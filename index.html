@@ -328,11 +328,16 @@ Teorias sociológicas (consenso e conflito)|9|sociolog;consenso;conflito;anomia;
 Vitimologia|8|vitimolog;vitima
 Prevenção do delito|6|prevenc
 Criminologia crítica|5|critica;abolicion`],
+lo:['Lei Orgânica e Estatuto','#5b6270',`Estrutura e organização do órgão|6|estrutura;organizac;competencia
+Carreira, ingresso e estágio probatório|6|carreira;ingresso;estagio;provimento
+Direitos, deveres e prerrogativas|7|direitos;deveres;prerrogativ;vedac
+Regime disciplinar e penalidades|9|disciplin;transgress;penalidad;infrac
+Processo administrativo disciplinar e sindicância|8|processo administrativo;sindicancia;pad`],
 eti:['Ética no Serviço Público','#455a64',`Ética e moral|6|etica;moral
 Código de Ética do servidor (Decreto 1.171/1994)|8|1.171;codigo de etica
 Conflito de interesses (Lei 12.813/2013)|4|conflito de interesses;12.813`]};
 const LIB={};Object.entries(LIBSRC).forEach(([k,[n,c,t]])=>{LIB[k]={n,c,t:t.split('\n').map(l=>{const[a,s,kw]=l.split('|');return{n:a,s:+s,k:kw.split(';')}})}});
-const CANON=[['pp',/process\w* penal/],['pc',/process\w* civil|\bcpc\b/],['ptrab',/process\w* (do )?trabalh/],['leg',/legisla\w*.*(penal|extravagan|especia)|leis penais|penal (especial|extravagante)/],['pen',/penal/],['trab',/trabalh/],['civ',/civil/],['con',/constitu/],['adm',/administrativo/],['trib',/tribut/],['cont',/contab/],['afo',/orcament|financas publicas|\bafo\b/],['rlm',/racioc|logic|matemat|estatist/],['inf',/informat|tecnologia da informac/],['port',/portugu|lingua patria/],['dh',/direitos humanos/],['ml',/medicina legal/],['cri',/criminolog/],['admg',/administracao|gestao/],['emp',/empresarial|comercial/],['eti',/etica/]];
+const CANON=[['lo',/lei organica|estatuto (do|dos|da) (servidor|policia|policial)|legislacao institucional|legislacao (estadual )?especifica/],['pp',/process\w* penal/],['pc',/process\w* civil|\bcpc\b/],['ptrab',/process\w* (do )?trabalh/],['leg',/legisla\w*.*(penal|extravagan|especia)|leis penais|penal (especial|extravagante)/],['pen',/penal/],['trab',/trabalh/],['civ',/civil/],['con',/constitu/],['adm',/administrativo/],['trib',/tribut/],['cont',/contab/],['afo',/orcament|financas publicas|\bafo\b/],['rlm',/racioc|logic|matemat|estatist/],['inf',/informat|tecnologia da informac/],['port',/portugu|lingua patria/],['dh',/direitos humanos/],['ml',/medicina legal/],['cri',/criminolog/],['admg',/administracao|gestao/],['emp',/empresarial|comercial/],['eti',/etica/]];
 const AREAS={pol:['Carreiras policiais',{port:10,con:8,adm:8,pen:12,pp:10,leg:8,dh:5,inf:5,rlm:5,cri:4,ml:4}],trib:['Tribunais',{port:15,rlm:5,inf:5,con:10,adm:10,civ:5,pc:10,pen:5,pp:5,eti:3}],fis:['Área fiscal',{port:10,rlm:8,con:8,adm:8,trib:15,cont:15,afo:8,admg:5,emp:5,inf:4}],jur:['Carreiras jurídicas',{con:12,adm:10,pen:10,pp:10,civ:12,pc:12,trib:6,emp:6,trab:5,dh:6,leg:6}],adm:['Área administrativa',{port:15,rlm:10,inf:10,con:10,adm:10,admg:10,afo:5,eti:5}],tra:['Área trabalhista',{port:10,con:8,adm:8,trab:15,ptrab:12,rlm:5,inf:5}]};
 const BANCAS=['Cebraspe','FGV','FCC','Vunesp','Cesgranrio','IBFC','Instituto AOCP','Quadrix','Idecan','Consulplan','Outra'];
 const BDICA={Cebraspe:'Certo/errado com desconto por erro: o plano dá mais blocos de questões e treina o "deixar em branco".',FGV:'Textos longos, casos práticos e jurisprudência: questões comentadas e julgados recentes pesam mais.',FCC:'Muita literalidade: o plano troca um bloco de teoria por lei seca nas matérias jurídicas.',Vunesp:'Lei seca e súmulas: o plano inclui blocos de lei seca nas matérias jurídicas.',Cesgranrio:'Interpretação e aplicação: questões contextualizadas, sem tanta pegadinha.'};
@@ -415,21 +420,25 @@ async function fileText(f){if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'
 const UPC='A-ZÀÁÂÃÇÉÊÍÓÔÕÚÜ';
 const STOPH=/^(anexo|cargo|cargos|nivel|conhecimentos (basicos|gerais|especificos|complementares)|conhecimentos|parte|bloco|grupo|modulo|observac|obs|nota|item|tabela|quadro|prova|provas|etapa|fase|onde se le|leia-se|requisitos|atribuicoes|remuneracao|vagas|local|data|horario|periodo|endereco|telefone|site|email|e-mail)\b/;
 function isUp(s){const l=s.replace(/[^A-Za-zÀ-ú]/g,'');if(l.length<4)return false;let u=0;for(const ch of l)if(ch===ch.toUpperCase())u++;return u/l.length>=.9}
+const JUNKH=/(requerimento|academia|carteira|documento|inscric|candidat|edital|recurso|taxa|vaga|convoca|nomeac|exame|avaliac|curso de formac|natureza|copia|certid|declarac|comprovante|atestado|titulo|pontuac|criterio|desempate|resultado|homolog|disposic|cronograma|psicolog|sindicancia|investigacao social|aptidao|teste|laudo|banca|comissao|concurso|inscrito|pagamento|isencao|lotacao|posse|exercicio|endereco|horario|contato|atendimento|deficiencia|cotas|negros|indigen|responsabilidade do|observac|importante|atencao)/;
 function splitTopics(seg){const t=seg.replace(/\n/g,' ').replace(/\s+/g,' ').trim();const re=/(?:^|[\s;.])(\d{1,2})(?!\.\d|\d|,\d)\.?\)?\s*[-–]?\s*(?=[A-Za-zÀ-ú])/g;let m,exp=1,mk=[];
  while((m=re.exec(t))){if(+m[1]===exp){mk.push({i:m.index+m[0].length,st:m.index});exp++}}
  let it=mk.length>=2?mk.map((k,j)=>t.slice(k.i,j+1<mk.length?mk[j+1].st:t.length)):t.split(/[;.]\s+(?=[A-ZÀ-Ý])/);
- return it.map(x=>{x=x.replace(/\s\d{1,2}(?:\.\d{1,2})+\.?\s+(?=[A-ZÀ-Ý])/g,'; ').replace(/\.\s*;/g,';').replace(/\s+/g,' ').trim().replace(/^[;.,:\s-]+|[;.,:\s]+$/g,'');if(x.length>170){x=x.slice(0,170);x=x.slice(0,x.lastIndexOf(' '))+'…'}return x}).filter(x=>x.length>=4&&/[a-zà-ú]{3}/i.test(x)).slice(0,90)}
+ const r=it.map(x=>{x=x.replace(/\s\d{1,2}(?:\.\d{1,2})+\.?\s+(?=[A-ZÀ-Ý])/g,'; ').replace(/\.\s*;/g,';').replace(/\s+/g,' ').trim().replace(/^[;.,:\s-]+|[;.,:\s]+$/g,'');if(x.length>170){x=x.slice(0,170);x=x.slice(0,x.lastIndexOf(' '))+'…'}return x}).filter(x=>x.length>=4&&/[a-zà-ú]{3}/i.test(x)).slice(0,90);
+ r.num=mk.length>=2&&mk[0].st<12;return r}
+const badHead=n=>{const k=norm(n);return STOPH.test(k)||JUNKH.test(k)||/^\(?[a-z]\)|^[ivxl]+\s*[).–-]/i.test(n.trim())||/\d{2}/.test(n)||n.split(' ').length>10};
 function parseFrom(s){const hs=[];let m;const re=/(?:^|\n|[.;]\s)\s*([^\n:.;]{4,90}):/g;
- while((m=re.exec(s))){const n=m[1].trim(),k=norm(n);if(STOPH.test(k)||/\d{2}/.test(n)||n.split(' ').length>12)continue;if(isUp(n)||canon(n)&&n.length<70)hs.push({i:m.index,b:m.index+m[0].length,nome:n})}
- const lines=s.split('\n');let pos=0;lines.forEach((l,j)=>{const t=l.trim();if(t.length>=4&&t.length<=70&&!/\d/.test(t)&&!t.includes(':')&&(isUp(t)||canon(t)&&t.split(' ').length<=6)&&!STOPH.test(norm(t))){const nx=(lines[j+1]||'').trim();if(/^\d/.test(nx)||canon(t))hs.push({i:pos,b:pos+l.length+1,nome:t})}pos+=l.length+1});
+ while((m=re.exec(s))){const n=m[1].trim().replace(/^(conhecimentos (basicos|gerais|especificos|específicos|básicos)\s*[-–:]\s*)/i,'');if(badHead(n))continue;if(isUp(n)||canon(n)&&n.length<70)hs.push({i:m.index,b:m.index+m[0].length,nome:n})}
+ const lines=s.split('\n');let pos=0;lines.forEach((l,j)=>{const t=l.trim();if(t.length>=4&&t.length<=70&&!/\d/.test(t)&&!t.includes(':')&&(isUp(t)||canon(t)&&t.split(' ').length<=6)&&!badHead(t)){const nx=(lines[j+1]||'').trim();if(/^\d{1,2}\b/.test(nx))hs.push({i:pos,b:pos+l.length+1,nome:t})}pos+=l.length+1});
  hs.sort((a,b)=>a.i-b.i);const H=hs.filter((h,j)=>!j||h.i>=hs[j-1].b);const out=[];
- H.forEach((h,j)=>{const seg=s.slice(h.b,j+1<H.length?H[j+1].i:s.length);const tp=splitTopics(seg);if(!tp.length)return;const nome=h.nome.replace(/\s+/g,' ').replace(/^(noções de|nocoes de)\s+/i,'').trim();const ck=canon(nome);
-  const ex=out.find(d=>ck?canon(d.nome)===ck:norm(d.nome)===norm(nome));if(ex)ex.topicos.push(...tp);else out.push({nome:ck&&isUp(nome)?LIB[ck].n:nome.length>3&&isUp(nome)?nome[0]+nome.slice(1).toLowerCase():nome,q:10,topicos:tp})});
- return out}
-function parseEdital(raw){const txt=String(raw).replace(/\r/g,'').replace(/ /g,' ').replace(/[ \t]+/g,' ');const lo=deac(txt.toLowerCase());
- const st=[0];const re=/conteudos? programaticos?|objetos? de avaliacao|programas? das? provas?/g;let m;while((m=re.exec(lo)))st.push(m.index);
- let best=null;st.forEach(i=>{const r=parseFrom(txt.slice(i));const sc=r.reduce((a,d)=>a+Math.min(d.topicos.length,40),0)+r.filter(d=>canon(d.nome)).length*8;if(!best||sc>best.sc)best={sc,r}});
- const discs=best?best.r:[];const flat=lo.replace(/\s+/g,' ');
+ H.forEach((h,j)=>{const seg=s.slice(h.b,j+1<H.length?H[j+1].i:s.length).split(/\s(?=ANEXO\s+[IVXL0-9]+\b)/)[0];const tp=splitTopics(seg);const nome=h.nome.replace(/\s+/g,' ').replace(/^(noções de|nocoes de)\s+/i,'').trim();const ck=canon(nome);
+  if(tp.length<2||!ck&&!(isUp(nome)&&tp.num))return;
+  const ex=out.find(d=>ck?canon(d.nome)===ck:norm(d.nome)===norm(nome));if(ex)ex.topicos.push(...tp);else out.push({nome:ck&&isUp(nome)?LIB[ck].n:nome.length>3&&isUp(nome)?nome[0]+nome.slice(1).toLowerCase():nome,q:10,topicos:tp,ck,num:tp.num})});
+ const nc=out.filter(d=>d.ck).length;return out.filter(d=>d.ck||(nc?d.num&&d.topicos.length>=3:true))}
+function parseEdital(raw){const txt=String(raw).replace(/\r/g,'').replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ');const lo=deac(txt.toLowerCase());
+ const st=[];const re=/conteudos? programaticos?|objetos? de avaliacao|programas? das? provas?|conhecimentos (basicos|gerais|especificos)/g;let m;while((m=re.exec(lo)))st.push(m.index);if(!st.length)st.push(0);
+ let best=null;st.forEach(i=>{const r=parseFrom(txt.slice(i));const sc=r.reduce((a,d)=>a+(d.ck?20+Math.min(d.topicos.length,40):Math.min(d.topicos.length,40)*.3),0);if(!best||sc>best.sc)best={sc,r}});
+ const discs=(best?best.r:[]).map(({ck,num,...d})=>d);const flat=lo.replace(/\s+/g,' ');
  discs.forEach(d=>{const n=deac(d.nome.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const r=new RegExp(n+'\\s*(?:\\([^)]{0,30}\\))?\\s+(\\d{1,3})\\s');const x=flat.match(r);if(x&&+x[1]>=1&&+x[1]<=120)d.q=+x[1]});
  const B=[['Cebraspe',/cebraspe|cespe/],['FGV',/fundacao getulio vargas|\bfgv\b/],['FCC',/fundacao carlos chagas|\bfcc\b/],['Vunesp',/vunesp/],['Cesgranrio',/cesgranrio/],['IBFC',/ibfc/],['Instituto AOCP',/aocp/],['Quadrix',/quadrix/],['Idecan',/idecan/],['Consulplan',/consulplan/]];
  const banca=(B.find(b=>b[1].test(lo.slice(0,20000)))||[''])[0];
