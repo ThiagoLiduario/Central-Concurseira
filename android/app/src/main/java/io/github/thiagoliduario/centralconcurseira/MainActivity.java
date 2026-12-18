@@ -32,6 +32,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         TimerNotif.channels(this);
+        Lembretes.channel(this);
         web = new WebView(this);
         setContentView(web);
 

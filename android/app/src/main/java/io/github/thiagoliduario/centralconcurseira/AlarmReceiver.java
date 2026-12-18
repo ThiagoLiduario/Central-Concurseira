@@ -10,6 +10,10 @@ import android.content.Intent;
 public class AlarmReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
+        if (Lembretes.ACTION.equals(i.getAction())) {
+            Lembretes.fire(c);
+            return;
+        }
         TimerNotif.channels(c);
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;

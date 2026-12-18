@@ -32,6 +32,16 @@ final class Bridge {
     }
 
     @JavascriptInterface
+    public void schedule(String json) {
+        Lembretes.save(a, json);
+    }
+
+    @JavascriptInterface
+    public void notifyTest(String title, String body) {
+        Lembretes.post(a, title, body, "agora", "");
+    }
+
+    @JavascriptInterface
     public void keepAwake(boolean on) {
         a.runOnUiThread(() -> {
             if (on) a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
