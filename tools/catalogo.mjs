@@ -47,13 +47,16 @@ page.on('pageerror', e => console.log('  [página] ' + e.message));
 await page.goto('http://127.0.0.1:8799/index.html');
 await page.waitForFunction(() => window.__cc && window.__cc.parseEdital);
 
+// versão do leitor: muda quando o código de leitura do app muda (relê tudo)
+const IDX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const LEITOR = hash(IDX.slice(IDX.indexOf('function cpClean'), IDX.indexOf('let CAT=null;')));
 const relatorio = [];
 const idx = [];
 for (const F of fontes) {
   if (ONLY.length && !ONLY.includes(F.id)) { continue; }
   const dest = path.join(OUT, 'editais', F.id + '.json');
   const urls = [].concat(F.url || []);
-  const sig = hash(JSON.stringify([urls, F.cargos || [], F.v || 0]));
+  const sig = hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.v || 0, LEITOR]));
   if (!FORCE && fs.existsSync(dest)) {
     try { const old = JSON.parse(fs.readFileSync(dest, 'utf8')); if (old.sig === sig) { continue; } } catch {}
   }
@@ -71,8 +74,15 @@ for (const F of fontes) {
     }
     fs.writeFileSync(path.join(TXT, F.id + '.txt'), texto);
     if (texto.replace(/\s/g, '').length < 2000) throw new Error('PDF sem texto (escaneado?)');
-    const res = await page.evaluate(([t, cargos]) => window.__cc.lerCatalogo(t, cargos), [texto, F.cargos || []]);
-    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area: F.area, ano: F.ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
+    const ini = texto.slice(0, 6000);
+    let area = F.area, nome = F.nome, filtro = F.filtro;
+    const mj = ini.match(/ju[ií]z(a)?\s+(de\s+direito\s+|federal\s+|do\s+trabalho\s+)?substitut/i);
+    if (mj && area === 'tribunal') { area = 'magistratura'; filtro = 'juiz'; nome = /federal/i.test(mj[0]) ? 'Juiz Federal Substituto' : /trabalho/i.test(mj[0]) ? 'Juiz do Trabalho Substituto' : 'Juiz de Direito Substituto'; }
+    const ano = F.ano || +((ini.match(/edital\s+n[º°o.]*\s*\d+\s*\/\s*(20[12]\d)/i) || ini.match(/\b(20[12]\d)\b/) || [])[1] || 0);
+    const res = await page.evaluate(([t, cargos, o]) => window.__cc.lerCatalogo(t, cargos, o), [texto, F.cargos || [], { filtro, nome }]);
+    if (!res.cargos.length || res.cargos.every(c => c.discs.length < 2)) throw new Error('conteúdo programático não reconhecido');
+    res.cargos = res.cargos.filter(c => c.discs.length >= 2);
+    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
     fs.writeFileSync(dest, JSON.stringify(ed));
     const resumo = ed.cargos.map(c => `${c.nome}: ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp/${c.discs.reduce((a, d) => a + (+d.q || 0), 0)}q`).join(' | ');
     console.log('ok ' + resumo);

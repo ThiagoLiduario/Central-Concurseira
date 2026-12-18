@@ -878,14 +878,20 @@ function lerCP(raw,cargos){cargos=(cargos||[]).map(c=>({...c,rx:new RegExp(c.re|
   for(let i=s0+5;i<e;i++)if(/^[A-ZÀ-Ý][A-Za-zÀ-ÿ\s'-]{2,40}(\/[A-Z]{2})?,\s*\d{1,2}\s+de\s+[a-zç]+\s+de\s+\d{4}\.?$/.test(L[i])){e=i;break}
   const r=cpRegion(L.slice(s0+1,e),cargos);const sc=r.reduce((a,c)=>a+c.discs.reduce((b,d)=>b+(canon(d.nome)?25+Math.min(d.topicos.length,30):/^(d[oa]s?)\s/i.test(d.nome)?-30:2),0),0);if(!best||sc>best.sc)best={sc,r}});
  return best.r}
+const cpNiv=c=>c.nivel||(/t[eé]cnic|auxiliar|assistente|agente\s+administrativ|escrevente/i.test(c.nome)?'med':'sup');
+function cpScope(d,cargos){const x=deac(d).toUpperCase();if(/TODOS\s+OS\s+CARGOS|CARGOS?:?\s*TODOS|COMUNS?\s+A\s+TODOS/.test(x))return cargos.map((c,i)=>i);
+ const m=x.match(/CARGOS?\s+((?:\d{1,2}\s*(?:,|E|A|AO|À|-|–)\s*)*\d{1,2})\b/);if(m&&cargos.some(c=>c.num)){const ns=new Set();m[1].replace(/(\d{1,2})\s*(?:A|AO|À|-|–)\s*(\d{1,2})/g,(a,b,c2)=>{for(let k=+b;k<=+c2;k++)ns.add(k);return''}).replace(/\d{1,2}/g,n=>{ns.add(+n);return n});m[1].match(/\d{1,2}/g).forEach(n=>ns.add(+n));
+  const r=cargos.map((c,i)=>ns.has(c.num)?i:-1).filter(i=>i>=0);if(/\bA\b|AO|À|-|–/.test(m[1])){const nn=m[1].match(/\d{1,2}/g).map(Number);if(nn.length===2)return cargos.map((c,i)=>c.num>=nn[0]&&c.num<=nn[1]?i:-1).filter(i=>i>=0)}return r}
+ if(/NIVEL\s+SUPERIOR/.test(x)&&!/NIVEL\s+MEDIO/.test(x))return cargos.map((c,i)=>cpNiv(c)==='sup'?i:-1).filter(i=>i>=0);
+ if(/NIVEL\s+MEDIO/.test(x)&&!/NIVEL\s+SUPERIOR/.test(x))return cargos.map((c,i)=>cpNiv(c)==='med'?i:-1).filter(i=>i>=0);return null}
 function cpRegion(L,cargos){const N=cargos.length,all=()=>cargos.map((c,i)=>i);let scope=all(),seenCargo=false,disc=null,ovr=null;const out=cargos.map(()=>[]),secs=[];
- const isCargoHd=l=>{const d=deac(l);if(l.length>160)return null;if(/^(cargos?|funcao|especialidade|area)\s*(\d+\s*)?[:–-]/i.test(d)||cpUp(l)&&/^(cargos?|funcao|especialidade)\b/i.test(d)||/^conteudos?\s+programaticos?\s*[–-]\s*cargo/i.test(d)||(cpUp(l)&&/\b(cargos? de|para o cargo)\b/i.test(d))){if(/^cargos?\s*:\s*todos/i.test(d))return'all';return cargos.map((c,i)=>c.rx.test(d)?i:-1).filter(i=>i>=0)}
+ const isCargoHd=l=>{const d=deac(l);if(l.length>160)return null;if(/^(cargos?|funcao|especialidade|area)\s*(\d+\s*)?[:–-]/i.test(d)||cpUp(l)&&/^(cargos?|funcao|especialidade)\b/i.test(d)||/^conteudos?\s+programaticos?\s*[–-]\s*cargo/i.test(d)||(cpUp(l)&&/\b(cargos? de|para o cargo)\b/i.test(d))){if(/^cargos?\s*:\s*todos/i.test(d))return'all';const own=cargos.map((c,i)=>c.rx.test(d)?i:-1).filter(i=>i>=0);if(own.length)return own;const sc=cpScope(l,cargos);return sc||[]}
   if(cpUp(l)&&!/:\s*\S/.test(l)){const h=cargos.map((c,i)=>c.rx.test(d)?i:-1).filter(i=>i>=0);if(h.length&&!/^(\d{1,2}[.)]?\s+)?(direito|nocoes|legislacao|lingua|conhecimentos)/i.test(d))return h}return null};
  const push=()=>{if(!disc)return;const tp=cpTopics(disc.body.join('\n'));if(tp.length){const sc=disc.ovr||disc.scope;secs.push({nome:disc.nome,topicos:tp,scope:sc,q:disc.q})}disc=null};
  for(let i=0;i<L.length;i++){let l=L[i];const d=deac(l);
   const ch=isCargoHd(l);if(window.__cpdbg&&ch)window.__cpdbg.push(i+' CH '+l);if(ch&&disc&&!disc.body.length){disc.ovr=ch==='all'?all():ch;continue}if(Array.isArray(ch)&&disc&&ch.join()===scope.join())continue;if(ch){push();if(ch==='all'){ovr=all();if(disc)disc.ovr=ovr}else{scope=ch;seenCargo=true}continue}
   if(/^cargos?\s*:/i.test(d)){push();continue}
-  if(cpUp(l)&&l.length<120&&/conhecimentos\s+(basicos|gerais|comuns)|parte\s+comum|comuns?\s+a\s+todos|todos\s+os\s+cargos/i.test(d)){push();if(/comu|todos/i.test(d)||!seenCargo)scope=all();continue}
+  if(cpUp(l)&&l.length<160&&/conhecimentos\s+(basicos|gerais|comuns)|parte\s+comum|comuns?\s+a\s+todos|todos\s+os\s+cargos/i.test(d)){push();const sc=cpScope(l,cargos);if(sc)scope=sc;else if(/comu|todos/i.test(d)||!seenCargo)scope=all();continue}
   if(cpUp(l)&&l.length<120&&/conhecimentos\s+especificos|parte\s+especifica/i.test(d)){push();continue}
   // título de disciplina: "NOME:" (com ou sem conteúdo na mesma linha) ou linha toda em maiúsculas
   let m=l.match(/^((?:\d{1,2}[.)]?\s+)?[A-ZÀ-Ý][^:]{2,130}?):\s*(.*)$/),nm=null,rest='',qq=null;
@@ -915,11 +921,15 @@ function cpQuestoes(raw,discs,rx){const flat=deac(String(raw).toLowerCase()).rep
  if(Object.keys(best).length<2){const i=flat.search(/n\.?\s*[º°o]?\s*de\s+quest|numero de quest|quantidade de quest/);if(i>=0){const r=find(flat.slice(i,i+6000));if(Object.keys(r).length>Object.keys(best).length)best=r}}
  const QN={};[...flat.matchAll(/(\d{1,3})\s+(?:\([a-z ]+\)\s+)?(?:questoes|itens)\s+(?:objetivas\s+)?(?:de|sobre)\s+([a-z ,]{4,90}?)(?=[.;,]|\s+e\s+\d|$)/g)].forEach(x=>{const k=canon(x[2])||'x:'+norm(x[2]);if(!(k in QN)&&+x[1]>0&&+x[1]<=120)QN[k]=+x[1]});
  discs.forEach(d=>{const k=canon(d.nome)||'x:'+norm(d.nome);if(!d.qx){if(best[d.nome])d.q=best[d.nome];else if(k in QN)d.q=QN[k]}delete d.qx})}
-function lerCatalogo(txt,cargos){cargos=(cargos||[]).filter(c=>c&&c.nome);if(!cargos.length)cargos=[{nome:'Cargo'}];const r0=parseEdital(txt);
+function cpAutoCargos(raw,filtro,nome0){const L=cpClean(raw),m=new Map();
+ L.forEach((l,i)=>{const x=l.match(/^CARGO\s+(\d{1,2})\s*[:–-]\s*(.{4,170})$/i);if(!x||!cpUp(x[2]))return;let n=x[2].trim();if(/[–-]$/.test(n)&&cpUp(L[i+1]||'')&&(L[i+1]||'').length<90)n+=' '+L[i+1];n=n.replace(/[.;:\s–-]+$/,'');if(!m.has(+x[1]))m.set(+x[1],n)});
+ let out=[...m.entries()].sort((a,b)=>a[0]-b[0]).map(([num,n])=>({num,nome:n.toLowerCase().replace(/(^|[\s(\/–-])(\S)/g,(a,b,c)=>b+c.toUpperCase()).replace(/\s(E|De|Da|Do|Das|Dos|Em|Na|No|Para)(?=\s)/g,x=>x.toLowerCase()).replace(/\bÁrea:\s*/,'Área: '),re:'^CARGO\\s+'+num+'\\s*[:–-]'}));
+ if(!out.length)return[{nome:nome0||'Cargo'}];const fr=filtro?new RegExp(filtro,'i'):null;out.forEach(c=>c.skip=!!fr&&!fr.test(deac(c.nome)));if(out.every(c=>c.skip))out.forEach((c,i)=>c.skip=i>=8);return out}
+function lerCatalogo(txt,cargos,opt){opt=opt||{};cargos=(cargos||[]).filter(c=>c&&c.nome);if(!cargos.length)cargos=cpAutoCargos(txt,opt.filtro,opt.nome);if(!cargos.length)cargos=[{nome:'Cargo'}];const r0=parseEdital(txt);
  let res=lerCP(txt,cargos);
  res=res.map((c,i)=>{let discs=c.discs;const ok=discs.filter(d=>canon(d.nome)).length;
   if(ok<2&&cargos.length===1&&r0.discs.filter(d=>canon(d.nome)).length>ok)discs=r0.discs.map(d=>({...d}));
-  cpQuestoes(txt,discs,cargos[i]&&new RegExp(deac(cargos[i].re||cargos[i].nome).toLowerCase().replace(/\\s\+/g,' ').replace(/\s+/g,'\\s+'),'i'));splitPenal(discs);return{nome:c.nome,discs}});
+  if(cargos[i].skip)return null;cpQuestoes(txt,discs,cargos[i]&&new RegExp(deac(cargos[i].re||cargos[i].nome).toLowerCase().replace(/\\s\+/g,' ').replace(/\s+/g,'\\s+'),'i'));splitPenal(discs);return{nome:c.nome,discs}}).filter(Boolean);
  return{banca:r0.banca,cargos:res}}
 let CAT=null;
 async function catalogo(){if(CAT)return CAT;const r=await fetch('catalogo/index.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);CAT=await r.json();return CAT}
@@ -1480,6 +1490,6 @@ window.addEventListener('error',()=>toast('Algo deu errado nesta ação. Seus da
 render();if(S.cfg.onb)persistStore();
 let lastDay=today(),lastB=Math.floor(nowMin()/5);setInterval(()=>{if(today()!==lastDay){lastDay=today();VER++;if($('#ov').hidden)render();return}const b=Math.floor(nowMin()/5);if(b!==lastB&&cur()==='agora'&&$('#ov').hidden&&!S.timer&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!$('details.more[open]')){lastB=b;render()}},60000);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__cc={parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,pdfText:b=>pdfBytesText(b),lerCatalogo:(t,c)=>lerCatalogo(t,c),lerCP:(t,c)=>lerCP(t,c),nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
+window.__cc={parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,pdfText:b=>pdfBytesText(b),lerCatalogo:(t,c,o)=>lerCatalogo(t,c,o),lerCP:(t,c)=>lerCP(t,c),nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
 }
 </script></body></html>
