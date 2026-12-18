@@ -450,6 +450,12 @@ const CFG0={nome:'',onb:false,step:0,area:'',banca:'',horas:20,unid:'semana',aco
 const S0=()=>({cfg:JSON.parse(JSON.stringify(CFG0)),editais:[],discs:[],topicos:[],fixos:[],exc:[],sess:[],errs:[],sims:[],treinos:[],taf:{tests:[{id:'t24',nome:'Corrida 2,4 km',tipo:'tempo',meta:720,menor:true}],res:[]},livros:[],links:[],folgas:[],timer:null,dia:null,aiCards:[],pad:[],revDone:null});
 let S=S0();
 try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.cfg){S=Object.assign(S0(),l);S.cfg=Object.assign(JSON.parse(JSON.stringify(CFG0)),l.cfg);S.cfg.tabs=Object.assign({order:TABS.map(t=>t[0]),off:{}},l.cfg.tabs);TABS.forEach(([k])=>{if(!S.cfg.tabs.order.includes(k))S.cfg.tabs.order.push(k)});S.cfg.wm=Object.assign({},CFG0.wm,l.cfg.wm)}}catch(e){}
+function migLPE(){if(S.cfg.migLPE)return;S.cfg.migLPE=1;if(!S.editais.some(e=>splitPenal(e.discs)))return;rebuild();
+ const L=S.discs.find(d=>d.key==='leg'),P=S.discs.find(d=>d.key==='pen');if(!L)return;
+ S.sess.forEach(x=>{const T=x.top&&S.topicos.find(t=>t.id===x.top);if(T&&T.disc===L.id){x.disc=L.id;x.dn=L.nome}});
+ if(P&&P.mats){const mv=P.mats.filter(m=>/legisla\S* penal especial|penal especial|extravagante/i.test(deac(m.nome||'')));if(mv.length){P.mats=P.mats.filter(m=>!mv.includes(m));L.mats=(L.mats||[]).concat(mv.map(m=>({...m,nome:m.nome.replace(/\s*·\s*Legisla\S*\s+Penal\s+(Especial|Extravagante)/i,'')})))}}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{migLPE()}catch(e){}
 let VER=0;
 function save(noRender){VER++;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Armazenamento cheio: exporte um backup')}if(!noRender)render()}
 let MEMO={},MV='';function memo(k,f){const v=VER+'|'+today();if(MV!==v){MEMO={};MV=v}if(k in MEMO)return MEMO[k];return MEMO[k]=f()}
@@ -539,14 +545,23 @@ function parseEdital(raw){const txt=String(raw).replace(/\r/g,'').replace(/\u00a
  const B=[['Cebraspe',/cebraspe|cespe/],['FGV',/fundacao getulio vargas|\bfgv\b/],['FCC',/fundacao carlos chagas|\bfcc\b/],['Vunesp',/vunesp/],['Cesgranrio',/cesgranrio/],['IBFC',/ibfc/],['Instituto AOCP',/aocp/],['Quadrix',/quadrix/],['Idecan',/idecan/],['Consulplan',/consulplan/]];
  const banca=(B.find(b=>b[1].test(lo.slice(0,20000)))||[''])[0];
  const cg=txt.replace(/\s+/g,' ').match(/cargos?\s+de\s+([A-ZÀ-Ý][A-ZÀ-Ý ]{3,60}[A-ZÀ-Ý])\b/)||txt.match(/cargo(?:s)?\s+(?:de\s+)?([A-ZÀ-Ýa-zà-ý ]{4,60}?)(?:\s*[-–,.;\n(]|\s+\d)/i);
- return{discs,banca,cargo:cg?cg[1].trim():''}}
+ splitPenal(discs);return{discs,banca,cargo:cg?cg[1].trim():''}}
+/* Editais que juntam "Direito Penal e Legislação Penal Extravagante/Especial" numa disciplina só: separa as leis penais
+ em "Legislação Penal Especial", para ter material, caderno de questões, meta e acompanhamento próprios.
+ As questões da prova são divididas pela incidência somada de cada parte (dá para ajustar o peso em Edital). */
+function splitPenal(discs){if(!Array.isArray(discs)||discs.some(d=>canon(d.nome)==='leg'))return false;let did=false;
+ discs.slice().forEach(d=>{if(canon(d.nome)!=='pen'||d.lpe)return;const L=d.topicos||[],i0=L.findIndex(t=>/^legisla\w*\s+penal\s+(extravagante|especial)/i.test(deac(t)));
+  const isLaw=(t,i)=>(i0>=0&&i>=i0)||/^(lei|decreto|lc)\b/i.test(deac(t).trim());const lp=L.filter(isLaw),pn=L.filter((t,i)=>!isLaw(t,i));
+  if(lp.length<3||pn.length<3||!(i0>=0||/legisla/i.test(deac(d.nome))))return;
+  const lpn=lp.map(t=>t.replace(/^Legisla\S*\s+Penal\s+(Extravagante|Especial)\s*:\s*/i,'')),q=+d.q||10,sum=(k,l)=>l.reduce((a,t)=>a+libInc(k,t),0),iP=sum('pen',pn),iL=sum('leg',lpn),qL=Math.max(1,Math.min(q-1,Math.round(q*iL/(iP+iL||1))));
+  d.topicos=pn;d.q=q-qL;d.lpe=1;discs.splice(discs.indexOf(d)+1,0,{nome:'Legislação Penal Especial',q:qL,topicos:lpn,lpe:1});did=true});return did}
 function libInc(dk,name){const L=LIB[dk];if(!L)return 4;const n=norm(name),hit=Lx=>{let r=0;Lx.t.forEach(t=>{if(t.k.some(k=>n.includes(norm(k))))r=Math.max(r,t.s)});return r};let s=/^(lei|decreto)/.test(n)&&(dk==='pen'||dk==='pp')?hit(LIB.leg):0;if(!s)s=hit(L);if(!s&&(dk==='pen'||dk==='pp'))s=hit(LIB.leg);return s||3}
 function rebuild(){const oD=S.discs,oT=S.topicos,used=new Set(),discs=[],tops=[];
  S.editais.filter(e=>e.on!==false).forEach(e=>e.discs.forEach(d=>{if(d.off)return;const key=canon(d.nome)||'x:'+norm(d.nome);let D=discs.find(x=>x.key===key);
   if(!D){const od=oD.find(x=>x.key===key);D={id:od?od.id:uid(),key,nome:od&&od.nomeMan?od.nome:(LIB[key]&&key!=='lo'?LIB[key].n:d.nome),nomeMan:od?od.nomeMan:false,cor:od?od.cor:(LIB[key]?LIB[key].c:PALC[discs.length%PALC.length]),pesoMan:od?od.pesoMan:null,q:0,eds:[],mats:od?od.mats||[]:[],ord:discs.length};discs.push(D)}
   D.q+=(+d.q||10)*(+e.prio||1);if(!D.eds.includes(e.id))D.eds.push(e.id);
   d.topicos.forEach(tn=>{const n=norm(tn);let T=tops.find(x=>x.disc===D.id&&!x.eds.includes(e.id)&&sim(x.n,n)>=.55);if(T){if(!T.eds.includes(e.id))T.eds.push(e.id);return}
-   const ot=oT.find(x=>!used.has(x.id)&&x.dk===key&&!x.manual&&sim(x.n,n)>=.55);const ord=tops.filter(x=>x.disc===D.id).length;
+   const ot=oT.find(x=>!used.has(x.id)&&(x.dk===key||(key==='leg'&&x.dk==='pen')||(key==='pen'&&x.dk==='leg'))&&!x.manual&&sim(x.n,n)>=.55);const ord=tops.filter(x=>x.disc===D.id).length;
    if(ot){used.add(ot.id);T={...ot,disc:D.id,dk:key,nome:tn,n,eds:[e.id],ord}}else T={id:uid(),disc:D.id,dk:key,nome:tn,n,ord,eds:[e.id],incMan:null,teo:null,est:null,rev:null,mats:[],onde:'',min:0};tops.push(T)})}));
  oT.filter(t=>t.manual).forEach(t=>{const D=discs.find(x=>x.key===t.dk);if(D)tops.push({...t,disc:D.id,ord:999})});
  S.discs=discs;S.topicos=tops}
