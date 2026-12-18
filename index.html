@@ -483,6 +483,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
 /* ================= edital: leitura e conciliação ================= */
 let pdfjs=null;
 function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);return pdfjs||(pdfjs=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(pdfjsLib)};s.onerror=()=>{pdfjs=null;rej(new Error('sem internet para ler PDF'))};document.head.appendChild(s)}))}
+async function pdfBytesText(bytes){const L=await loadPdfJs(),doc=await L.getDocument({data:bytes}).promise;let out='';
+ for(let p=1;p<=doc.numPages;p++){const c=await(await doc.getPage(p)).getTextContent();let ly=null,lx=null;c.items.forEach(it=>{if(!it.str&&!it.hasEOL)return;const y=Math.round(it.transform[5]),x=it.transform[4];if(ly!==null&&Math.abs(y-ly)>2)out+='\n';else if(lx!==null&&x-lx>1.5&&!/\s$/.test(out))out+=' ';out+=it.str;ly=y;lx=x+(it.width||0);if(it.hasEOL){out+='\n';ly=null;lx=null}});out+='\n'}return out}
 async function fileText(f){if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){const L=await loadPdfJs(),doc=await L.getDocument({data:await f.arrayBuffer()}).promise;let out='';
   for(let p=1;p<=doc.numPages;p++){const c=await(await doc.getPage(p)).getTextContent();let ly=null,lx=null;c.items.forEach(it=>{if(!it.str&&!it.hasEOL)return;const y=Math.round(it.transform[5]),x=it.transform[4];if(ly!==null&&Math.abs(y-ly)>2)out+='\n';else if(lx!==null&&x-lx>1.5&&!/\s$/.test(out))out+=' ';out+=it.str;ly=y;lx=x+(it.width||0);if(it.hasEOL){out+='\n';ly=null;lx=null}});out+='\n'}return out}
  return await f.text()}
@@ -837,6 +839,7 @@ function bindEditais(el){const st=el.querySelector('#edst');
  el.querySelectorAll('[data-ede]').forEach(b=>b.onclick=()=>reviewEdital(S.editais.find(e=>e.id===b.dataset.ede)));
  el.querySelectorAll('[data-edon]').forEach(b=>b.onclick=()=>{const e=S.editais.find(x=>x.id===b.dataset.edon);e.on=e.on===false;rebuild();save()});
  el.querySelectorAll('[data-edx]').forEach(b=>b.onclick=()=>confirm2(b,()=>{S.editais=S.editais.filter(e=>e.id!==b.dataset.edx);rebuild();save()}))}
+function lerCatalogo(txt,cargos){const r=parseEdital(txt);return{banca:r.banca,cargos:[{nome:(cargos[0]&&cargos[0].nome)||r.cargo||'Cargo',discs:r.discs}]}}
 function addDisc(){const libOf=v=>{const k=canon(v);if(k&&LIB[k])return LIB[k];return Object.values(LIB).find(L=>norm(L.n)===norm(v))||null};let auto=true;
  modal(`<h2>Adicionar disciplina</h2><form id="fad" class="grid" onsubmit="return false"><label class="w">Nome<input id="adn" list="dlL" autocomplete="off" placeholder="ex.: Informática, Legislação Estadual, Direito Eleitoral"><datalist id="dlL">${Object.values(LIB).map(L=>`<option value="${esc(L.n)}">`).join('')}</datalist></label>
  <label>Peso (questões na prova)<input type="number" id="adq" min="1" max="200" value="5" inputmode="numeric"></label><div></div>
@@ -1384,6 +1387,6 @@ window.addEventListener('error',()=>toast('Algo deu errado nesta ação. Seus da
 render();if(S.cfg.onb)persistStore();
 let lastDay=today(),lastB=Math.floor(nowMin()/5);setInterval(()=>{if(today()!==lastDay){lastDay=today();VER++;if($('#ov').hidden)render();return}const b=Math.floor(nowMin()/5);if(b!==lastB&&cur()==='agora'&&$('#ov').hidden&&!S.timer&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!$('details.more[open]')){lastB=b;render()}},60000);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__cc={parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
+window.__cc={parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,pdfText:b=>pdfBytesText(b),lerCatalogo:(t,c)=>lerCatalogo(t,c),nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
 }
 </script></body></html>

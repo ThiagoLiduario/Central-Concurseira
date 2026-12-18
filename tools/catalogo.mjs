@@ -1,0 +1,97 @@
+// Monta a biblioteca de editais (catalogo/) a partir de catalogo/fontes.json.
+// Baixa cada PDF, extrai o texto e lê com o mesmo leitor do app (index.html), separando por cargo.
+// Uso (no GitHub Actions): node tools/catalogo.mjs [--force] [--only=id1,id2]
+import { chromium } from 'playwright';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const OUT = path.join(ROOT, 'catalogo');
+const TXT = path.join(ROOT, 'catalogo-textos'); // vai como artefato, não para o repositório
+const args = process.argv.slice(2);
+const FORCE = args.includes('--force');
+const ONLY = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+fs.mkdirSync(path.join(OUT, 'editais'), { recursive: true });
+fs.mkdirSync(TXT, { recursive: true });
+
+const fontes = JSON.parse(fs.readFileSync(path.join(OUT, 'fontes.json'), 'utf8'));
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CentralConcurseira/1.0 (+https://thiagoliduario.github.io/Central-Concurseira/)';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
+
+async function baixar(url) {
+  let last;
+  for (let t = 0; t < 3; t++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept': 'application/pdf,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(90000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const b = Buffer.from(await r.arrayBuffer());
+      if (b.slice(0, 5).toString() !== '%PDF-') throw new Error('não é PDF (' + (r.headers.get('content-type') || '?') + ')');
+      return b;
+    } catch (e) { last = e; await sleep(3000 * (t + 1)); }
+  }
+  throw last;
+}
+
+// servidor local para abrir o app
+const srv = http.createServer((q, s) => {
+  const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
+  fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); s.end(); } else { s.writeHead(200); s.end(d); } });
+}).listen(8799);
+
+const browser = await chromium.launch();
+const page = await browser.newPage();
+page.on('pageerror', e => console.log('  [página] ' + e.message));
+await page.goto('http://127.0.0.1:8799/index.html');
+await page.waitForFunction(() => window.__cc && window.__cc.parseEdital);
+
+const relatorio = [];
+const idx = [];
+for (const F of fontes) {
+  if (ONLY.length && !ONLY.includes(F.id)) { continue; }
+  const dest = path.join(OUT, 'editais', F.id + '.json');
+  const urls = [].concat(F.url || []);
+  const sig = hash(JSON.stringify([urls, F.cargos || [], F.v || 0]));
+  if (!FORCE && fs.existsSync(dest)) {
+    try { const old = JSON.parse(fs.readFileSync(dest, 'utf8')); if (old.sig === sig) { continue; } } catch {}
+  }
+  process.stdout.write(`• ${F.id} … `);
+  try {
+    let texto = '';
+    for (const u of urls) {
+      const pdf = await baixar(u);
+      texto += await page.evaluate(async b64 => {
+        const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        return await window.__cc.pdfText(bin);
+      }, pdf.toString('base64'));
+      texto += '\n';
+      await sleep(1500);
+    }
+    fs.writeFileSync(path.join(TXT, F.id + '.txt'), texto);
+    if (texto.replace(/\s/g, '').length < 2000) throw new Error('PDF sem texto (escaneado?)');
+    const res = await page.evaluate(([t, cargos]) => window.__cc.lerCatalogo(t, cargos), [texto, F.cargos || []]);
+    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area: F.area, ano: F.ano, banca: res.banca || F.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
+    fs.writeFileSync(dest, JSON.stringify(ed));
+    const resumo = ed.cargos.map(c => `${c.nome}: ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp/${c.discs.reduce((a, d) => a + (+d.q || 0), 0)}q`).join(' | ');
+    console.log('ok ' + resumo);
+    relatorio.push(`OK   ${F.id} · ${resumo}`);
+  } catch (e) {
+    console.log('ERRO ' + e.message);
+    relatorio.push(`ERRO ${F.id} · ${e.message}`);
+  }
+}
+// índice leve com tudo o que já foi lido
+for (const f of fs.readdirSync(path.join(OUT, 'editais')).filter(f => f.endsWith('.json')).sort()) {
+  try {
+    const e = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'));
+    if (!fontes.some(F => F.id === e.id)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
+    idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, cargos: e.cargos.map(c => ({ nome: c.nome, nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) })) });
+  } catch {}
+}
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ atualizado: new Date().toISOString().slice(0, 10), editais: idx }));
+fs.writeFileSync(path.join(TXT, '_relatorio.txt'), relatorio.join('\n') + '\n');
+console.log(`\n${idx.length} editais no índice.`);
+await browser.close();
+srv.close();
