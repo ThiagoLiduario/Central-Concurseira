@@ -99,7 +99,7 @@ for (const F of fontes) {
     if (mj && area === 'tribunal') { area = 'magistratura'; filtro = 'juiz'; nome = /federal/i.test(mj[0]) ? 'Juiz Federal Substituto' : /trabalho/i.test(mj[0]) ? 'Juiz do Trabalho Substituto' : 'Juiz de Direito Substituto'; }
     const ano = F.ano || +((ini.match(/edital\s+n[º°o.]*\s*\d+\s*\/\s*(20[12]\d)/i) || ini.match(/\b(20[12]\d)\b/) || [])[1] || 0);
     const res = await page.evaluate(([t, cargos, o]) => window.__cc.lerCatalogo(t, cargos, o), [texto, F.cargos || [], { filtro, nome }]);
-    if (!res.cargos.length || res.cargos.every(c => c.discs.length < 2)) throw new Error('conteúdo programático não reconhecido');
+    if (!res.cargos.length || res.cargos.every(c => c.discs.length < 2)) throw new Error('nenhum cargo de interesse ou conteúdo programático não reconhecido');
     res.cargos = res.cargos.filter(c => c.discs.length >= 2);
     const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
     fs.writeFileSync(dest, JSON.stringify(ed));

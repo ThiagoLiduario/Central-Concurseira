@@ -607,7 +607,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/DPE_RO_21_SERVIDOR/arquivos/ED_1_DPE_RO_21_ABERTURA.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/DPE_RO_21_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|defensoria|juridic|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|defensoria|juridic|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista da Defensoria",
 "auto": true
 },
@@ -1057,7 +1057,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/MP_AP_21_SERVIDOR/arquivos/ED_1_MPAP_SERVIDOR_2021_ABERTURA.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/MP_AP_21_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1102,7 +1102,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/Ed_1_2024_MPCE_Servidor_Abertura_atualizado_ret_4.pdf",
 "pagina": "https://www.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1117,7 +1117,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpes-edital-atualizado-26.05.2026.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/mpes26",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1132,7 +1132,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/MP_GO_24_SERVIDOR/arquivos/ED_1_2024_MPGO_ABERTURA_ATUALIZADO_RET_2.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/MP_GO_24_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1147,7 +1147,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_n_01_2026_compilado_ate_a_1_a_retificacao_de_20_07_2026-1.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/mpmt",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1237,7 +1237,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/2o_mpsc_-_edital_11.05.2022.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/mpsc22",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1282,7 +1282,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/MP_TO_24_SERVIDOR/arquivos/ED_1_MP_TO_2024_SERVIDOR_ABERTURA_ATUALIZADO_RET_5.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/MP_TO_24_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1297,7 +1297,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/MPU_18/arquivos/ED_1_MPU_2018___ABT.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/MPU_18",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista do Ministério Público",
 "auto": true
 },
@@ -1557,21 +1557,6 @@
 "auto": true
 },
 {
-"id": "pc-pb-pol-geral-2021",
-"orgao": "Polícia Civil da Paraíba",
-"sigla": "PC/PB",
-"uf": "PB",
-"area": "policia",
-"ano": 2021,
-"banca": "Cebraspe",
-"url": "https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/ED_1_PCPB_21_ABERTURA.PDF",
-"pagina": "https://www.cebraspe.org.br/concursos/PC_PB_21",
-"cargos": [],
-"filtro": "delegad|escriv|investigador|agente de policia|oficial|inspetor|papilosc",
-"nome": "Policial civil",
-"auto": true
-},
-{
 "id": "pc-pe-pol-geral-2026",
 "orgao": "Polícia Civil de Pernambuco",
 "sigla": "PC/PE",
@@ -1812,21 +1797,6 @@
 "auto": true
 },
 {
-"id": "pge-pe-membro-2017",
-"orgao": "Procuradoria-Geral do Estado de Pernambuco",
-"sigla": "PGE/PE",
-"uf": "PE",
-"area": "procuradoria",
-"ano": 2017,
-"banca": "Cebraspe",
-"url": "https://cdn.cebraspe.org.br/concursos/PGE_PE_17_PROCURADOR/arquivos/EDITAL_N_2.PDF",
-"pagina": "https://www.cebraspe.org.br/concursos/PGE_PE_17_PROCURADOR",
-"cargos": [],
-"filtro": "procurador",
-"nome": "Procurador do Estado",
-"auto": true
-},
-{
 "id": "pge-pi-membro-2025",
 "orgao": "Procuradoria-Geral do Estado do Piauí",
 "sigla": "PGE/PI",
@@ -1851,21 +1821,6 @@
 "banca": "Cebraspe",
 "url": "https://cdn.cebraspe.org.br/concursos/PGE_PR_24_PROCURADOR/arquivos/Ed_1_PGE_PR_24_Procurador_abertura_atualizado_ret_11.pdf",
 "pagina": "https://www.cebraspe.org.br/concursos/PGE_PR_24_PROCURADOR",
-"cargos": [],
-"filtro": "procurador",
-"nome": "Procurador do Estado",
-"auto": true
-},
-{
-"id": "pge-rj-membro-2022",
-"orgao": "Procuradoria-Geral do Estado do Rio de Janeiro",
-"sigla": "PGE/RJ",
-"uf": "RJ",
-"area": "procuradoria",
-"ano": 2022,
-"banca": "Cebraspe",
-"url": "https://cdn.cebraspe.org.br/concursos/PGE_RJ_22/arquivos/ED_1_2021_PGE_RJ_ABERTURA_2.PDF",
-"pagina": "https://www.cebraspe.org.br/concursos/PGE_RJ_22",
 "cargos": [],
 "filtro": "procurador",
 "nome": "Procurador do Estado",
@@ -1942,7 +1897,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/STJ_24/arquivos/ED_1_2024_STJ_ABERTURA_ATUALIZADO_RET_ED_3.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/STJ_24",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -1957,7 +1912,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/STM_17_ANALISTA_TECNICO/arquivos/ED_1_STM_ANALISTA_E_T__CNICO_2017___ABT.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/STM_17_ANALISTA_TECNICO",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -1972,7 +1927,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TJ_CE_23_SERVIDOR/arquivos/ED_1_TJCE_SERVIDOR_2022_ABERTURA.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TJ_CE_23_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -1987,7 +1942,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/ED_1_2022_TJES_SERVIDOR_ABERTURA.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TJ_ES_23",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2002,7 +1957,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-1.2021.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjmg21",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2017,7 +1972,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-com-2a-retificacao-tjms-servidores-1_0.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjms25",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2032,7 +1987,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/Ed_1_2025_TJPA_Servidor_Abertura.pdf",
 "pagina": "https://www.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2047,7 +2002,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-tjpb_11.11.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjpb26",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2062,7 +2017,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjpe_edital_retificado_002_11.01.2023.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjpe22",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2077,7 +2032,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/sei_13641428_edital_14397-1.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjpr25",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2092,7 +2047,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_retificado_4.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjro21",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2107,7 +2062,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjscservidor26",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2122,7 +2077,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjto_-_edital_de_abertura_retificado_007_em_21-11-2022.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/tjto22",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2137,7 +2092,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRE_BA_17/arquivos/TRE_BA_2017_ED._1_ABT.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TRE_BA_17",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2152,7 +2107,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRE_PE_16/arquivos/ED_1_TRE_PE_2016___ABT.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TRE_PE_16",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2167,7 +2122,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRE_TO_17/arquivos/EDITAL_N.1.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TRE_TO_17",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2182,7 +2137,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRF1_17_SERVIDOR/arquivos/ED_1_2017_TRF_1__REGI__O_17_ABERTURA.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TRF1_17_SERVIDOR",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2197,7 +2152,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/Ed_1_TRF6_24_Abertura_atualizado_ret_9.pdf",
 "pagina": "https://www.cebraspe.org.br/concursos/TRF6_24",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2212,7 +2167,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/Ed_1_2024_TRT_10_Abertura_atualizado_at%C3%A9_ret_6.pdf",
 "pagina": "https://www.cebraspe.org.br/concursos/TRT10_24",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2227,7 +2182,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_trt-13_retificado_09.01.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/trt13",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2242,7 +2197,7 @@
 "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_trt_ma_05.08.2022_ultima_versao.pdf",
 "pagina": "https://conhecimento.fgv.br/concursos/trt16",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2257,7 +2212,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRT7_17_ANALISTA_TECNICO/arquivos/ED_1_2017_TRT7_17_ANALISTA_TECNICO_ABT.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TRT7_17_ANALISTA_TECNICO",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2272,7 +2227,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TRT8_22/arquivos/ED_1_2022_TRT8_ABERTURA.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TRT8_22",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 },
@@ -2287,7 +2242,7 @@
 "url": "https://cdn.cebraspe.org.br/concursos/TST_23/arquivos/ED_1_2023_TST_SERVIDOR_ABERTURA.PDF",
 "pagina": "https://www.cebraspe.org.br/concursos/TST_23",
 "cargos": [],
-"filtro": "^(?!.*especialidade:\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"filtro": "^(?!.*especialidade\\s*[:–-]\\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
 "auto": true
 }

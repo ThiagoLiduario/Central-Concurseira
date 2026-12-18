@@ -9,7 +9,7 @@ UF = {'ACRE':'AC','ALAGOAS':'AL','AMAPA':'AP','AMAZONAS':'AM','BAHIA':'BA','CEAR
 CAPITAIS = {'SAO PAULO':'SP','BELO HORIZONTE':'MG','FORTALEZA':'CE','RECIFE':'PE','MANAUS':'AM','NATAL':'RN','JOAO PESSOA':'PB','CAMPO GRANDE':'MS','BOA VISTA':'RR','CUIABA':'MT','ARACAJU':'SE','PORTO VELHO':'RO','SALVADOR':'BA','CURITIBA':'PR','PORTO ALEGRE':'RS','GOIANIA':'GO','BELEM':'PA','TERESINA':'PI','SAO LUIS':'MA','MACEIO':'AL','FLORIANOPOLIS':'SC','VITORIA':'ES','RIO DE JANEIRO':'RJ','PALMAS':'TO','MACAPA':'AP','RIO BRANCO':'AC'}
 SIG = {v: k for k, v in UF.items()}
 POL = 'delegad|escriv|investigador|agente de policia|oficial|inspetor|papilosc'
-SERV = r'^(?!.*especialidade:\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)'
+SERV = r'^(?!.*especialidade\s*[:–-]\s*(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)'
 
 def uf_de(T):
     for k in sorted(UF, key=len, reverse=True):
@@ -128,6 +128,7 @@ def sigla(C, uf, T, orgao):
 
 def main(achados, fontes_path):
     A = json.load(open(achados)); F = json.load(open(fontes_path))
+    EXCL = {'pge-pe-membro-2017', 'pge-rj-membro-2022', 'pc-pb-pol-geral-2021'}
     have = {f['id'] for f in F}; cand = {}
     for x in A:
         if not x['pdfs']: continue
@@ -146,6 +147,7 @@ def main(achados, fontes_path):
         key = (sg, C['tipo'])
         e = dict(id=re.sub(r'[^a-z0-9]+', '-', deac(f"{sg}-{C['tipo']}-{ano}").lower()).strip('-'), orgao=org, sigla=sg, uf=uf, area=C['area'], ano=ano,
                  banca='Cebraspe' if x['banca'] == 'cebraspe' else 'FGV', url=pdf, pagina=x['pagina'], cargos=[], filtro=C['filtro'], nome=C['nome'], auto=True)
+        if e['id'] in EXCL: continue
         if key not in cand or e['ano'] > cand[key]['ano']: cand[key] = e
     novos = [e for e in cand.values() if e['id'] not in have and not any(f.get('sigla') == e['sigla'] and f.get('area') == e['area'] and f.get('ano', 0) >= e['ano'] and (e['area'] != 'policia') for f in F)]
     # polícias já curadas manualmente: não duplicar o mesmo órgão
