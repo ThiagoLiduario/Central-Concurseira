@@ -344,6 +344,124 @@
 "auto": false
 },
 {
+"id": "dpesp-2026-defensor",
+"orgao": "Defensoria Pública de São Paulo",
+"sigla": "DPE/SP",
+"uf": "SP",
+"area": "defensoria",
+"ano": 2026,
+"banca": "FCC",
+"url": "https://arquivos.qconcursos.com/regulamento/arquivo/102414/dpe-sp-2026-x-concurso-defensor-publico-edital.pdf",
+"cargos": [
+{
+"nome": "Defensor Público"
+}
+]
+},
+{
+"id": "mpsp-2022-analista",
+"orgao": "Ministério Público de São Paulo",
+"sigla": "MP/SP",
+"uf": "SP",
+"area": "mp",
+"ano": 2022,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpsp-2o-edital-retificado-analista.pdf",
+"cargos": [],
+"filtro": "analista|oficial",
+"nome": "Analista Jurídico do Ministério Público"
+},
+{
+"id": "mpes-2025-promotor",
+"orgao": "Ministério Público do Espírito Santo",
+"sigla": "MP/ES",
+"uf": "ES",
+"area": "mp",
+"ano": 2025,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpes-edital_retificacao_06.10.pdf",
+"cargos": [
+{
+"nome": "Promotor de Justiça Substituto"
+}
+]
+},
+{
+"id": "mpgo-2025-promotor",
+"orgao": "Ministério Público de Goiás",
+"sigla": "MP/GO",
+"uf": "GO",
+"area": "mp",
+"ano": 2025,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-publicado.pdf",
+"cargos": [
+{
+"nome": "Promotor de Justiça Substituto"
+}
+]
+},
+{
+"id": "mprs-2025-promotor",
+"orgao": "Ministério Público do Rio Grande do Sul",
+"sigla": "MP/RS",
+"uf": "RS",
+"area": "mp",
+"ano": 2025,
+"banca": "MP/RS",
+"url": "https://www.mprs.mp.br/media/de/arquivos/demp-extra_nPZVzQh.pdf",
+"cargos": [
+{
+"nome": "Promotor de Justiça"
+}
+]
+},
+{
+"id": "mpma-2025-promotor",
+"orgao": "Ministério Público do Maranhão",
+"sigla": "MP/MA",
+"uf": "MA",
+"area": "mp",
+"ano": 2025,
+"banca": "",
+"url": "https://cj.estrategia.com/portal/wp-content/uploads/2025/06/04153727/8b47a489-0154-4d68-b4c1-d5dbbabe18cf.pdf",
+"cargos": [
+{
+"nome": "Promotor de Justiça Substituto"
+}
+]
+},
+{
+"id": "cnu-2025-bloco7",
+"orgao": "Concurso Nacional Unificado — Bloco 7 (Justiça e Defesa)",
+"sigla": "CNU",
+"uf": "",
+"area": "federal",
+"ano": 2025,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/cpnu2_anexo_blocotematico7_cnu_25f.pdf",
+"cargos": [
+{
+"nome": "Bloco 7 – Justiça e Defesa"
+}
+]
+},
+{
+"id": "cnu-2025-bloco5",
+"orgao": "Concurso Nacional Unificado — Bloco 5 (Administração)",
+"sigla": "CNU",
+"uf": "",
+"area": "federal",
+"ano": 2025,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/cpnu2_anexo_blocotematico5_cnu_25f.pdf",
+"cargos": [
+{
+"nome": "Bloco 5 – Administração"
+}
+]
+},
+{
 "id": "dpdf-membro-2019",
 "orgao": "Defensoria Pública do Distrito Federal",
 "sigla": "DPDF",
