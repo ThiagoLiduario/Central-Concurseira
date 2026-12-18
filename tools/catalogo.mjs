@@ -72,7 +72,7 @@ for (const F of fontes) {
     fs.writeFileSync(path.join(TXT, F.id + '.txt'), texto);
     if (texto.replace(/\s/g, '').length < 2000) throw new Error('PDF sem texto (escaneado?)');
     const res = await page.evaluate(([t, cargos]) => window.__cc.lerCatalogo(t, cargos), [texto, F.cargos || []]);
-    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area: F.area, ano: F.ano, banca: res.banca || F.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
+    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area: F.area, ano: F.ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
     fs.writeFileSync(dest, JSON.stringify(ed));
     const resumo = ed.cargos.map(c => `${c.nome}: ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp/${c.discs.reduce((a, d) => a + (+d.q || 0), 0)}q`).join(' | ');
     console.log('ok ' + resumo);
