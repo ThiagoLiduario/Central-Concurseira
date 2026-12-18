@@ -462,6 +462,145 @@
 ]
 },
 {
+"id": "pcap-2026-delegado",
+"orgao": "Polícia Civil do Amapá",
+"sigla": "PC/AP",
+"uf": "AP",
+"area": "policia",
+"ano": 2026,
+"banca": "",
+"url": "https://cdn-blog-cj.estrategia.com/portal/wp-content/uploads/2026/09/16172000/edital-delegado-ap-2026.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia"
+}
+]
+},
+{
+"id": "pcap-2017",
+"orgao": "Polícia Civil do Amapá",
+"sigla": "PC/AP",
+"uf": "AP",
+"area": "policia",
+"ano": 2017,
+"banca": "FCC",
+"url": "https://cdn.direcaoconcursos.com.br/uploads/2026/03/Edital-Concurso-PC-AP.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia",
+"re": "DELEGADO"
+},
+{
+"nome": "Agente de Polícia",
+"re": "AGENTE DE POL"
+},
+{
+"nome": "Oficial de Polícia Civil",
+"re": "OFICIAL DE POL"
+}
+]
+},
+{
+"id": "pcgo-2022-delegado",
+"orgao": "Polícia Civil de Goiás",
+"sigla": "PC/GO",
+"uf": "GO",
+"area": "policia",
+"ano": 2022,
+"banca": "IADES",
+"url": "https://cdn.direcaoconcursos.com.br/uploads/2022/08/Edital-PC-GO_Delegado.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia Substituto"
+}
+]
+},
+{
+"id": "pcgo-2022-agente-escrivao",
+"orgao": "Polícia Civil de Goiás",
+"sigla": "PC/GO",
+"uf": "GO",
+"area": "policia",
+"ano": 2022,
+"banca": "IADES",
+"url": "https://cdn.direcaoconcursos.com.br/uploads/2022/08/Edital-PC-GO_Agente-Escrivao-e-Papiloscopista.pdf",
+"cargos": [
+{
+"nome": "Agente de Polícia",
+"re": "AGENTE"
+},
+{
+"nome": "Escrivão de Polícia",
+"re": "ESCRIV[AÃ]O"
+},
+{
+"nome": "Papiloscopista Policial",
+"re": "PAPILOSCOPISTA"
+}
+]
+},
+{
+"id": "pcpa-2020",
+"orgao": "Polícia Civil do Pará",
+"sigla": "PC/PA",
+"uf": "PA",
+"area": "policia",
+"ano": 2020,
+"banca": "Instituto AOCP",
+"url": "https://arquivos.qconcursos.com/regulamento/arquivo/35816/pc_pa_2020_edital_n_01-edital.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia Civil",
+"re": "DELEGADO"
+},
+{
+"nome": "Escrivão de Polícia Civil",
+"re": "ESCRIV[AÃ]O"
+},
+{
+"nome": "Investigador de Polícia Civil",
+"re": "INVESTIGADOR"
+},
+{
+"nome": "Papiloscopista",
+"re": "PAPILOSCOPISTA"
+}
+]
+},
+{
+"id": "pcrr-2022",
+"orgao": "Polícia Civil de Roraima",
+"sigla": "PC/RR",
+"uf": "RR",
+"area": "policia",
+"ano": 2022,
+"banca": "Vunesp",
+"url": "https://cj.estrategia.com/portal/wp-content/uploads/2022/04/01065145/EDITAL-PCRR.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia",
+"re": "DELEGADO"
+},
+{
+"nome": "Escrivão de Polícia Civil",
+"re": "ESCRIV[AÃ]O"
+},
+{
+"nome": "Agente de Polícia Civil",
+"re": "AGENTE DE POL"
+},
+{
+"nome": "Perito Papiloscopista",
+"re": "PAPILOSCOPISTA"
+},
+{
+"nome": "Perito",
+"re": "PERITO CRIMINAL|M[EÉ]DICO|ODONTO|AUXILIAR",
+"skip": true
+}
+]
+},
+{
 "id": "dpdf-membro-2019",
 "orgao": "Defensoria Pública do Distrito Federal",
 "sigla": "DPDF",
