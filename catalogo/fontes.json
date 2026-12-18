@@ -1,5 +1,35 @@
 [
 {
+"id": "pcmg-2024-investigador",
+"orgao": "Polícia Civil de Minas Gerais",
+"sigla": "PC/MG",
+"uf": "MG",
+"area": "policia",
+"ano": 2024,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/investigador-de-policia-edital-retificado-1.pdf",
+"cargos": [
+{
+"nome": "Investigador de Polícia I"
+}
+]
+},
+{
+"id": "pcsp-2023-investigador",
+"orgao": "Polícia Civil de São Paulo",
+"sigla": "PC/SP",
+"uf": "SP",
+"area": "policia",
+"ano": 2023,
+"banca": "Vunesp",
+"url": "https://cdn.direcaoconcursos.com.br/uploads/2023/09/Investigador_.pdf",
+"cargos": [
+{
+"nome": "Investigador de Polícia"
+}
+]
+},
+{
 "id": "pcsp-2023-escrivao",
 "orgao": "Polícia Civil de São Paulo",
 "sigla": "PC/SP",
