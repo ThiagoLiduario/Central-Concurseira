@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Central Concurseira</string>
+    <string name="w_agora">Agora: próximo bloco</string>
+    <string name="w_hoje">Hoje: progresso do dia</string>
+    <string name="w_rev">Revisões de hoje</string>
+    <string name="w_semana">Semana por matéria</string>
+    <string name="w_prova">Dias para a prova</string>
+    <string name="wd_agora">O que estudar agora, com botão para começar o foco e o cronômetro do bloco.</string>
+    <string name="wd_hoje">Quanto da meta de hoje já foi feito e quantos blocos faltam.</string>
+    <string name="wd_rev">Quantas revisões estão pendentes hoje.</string>
+    <string name="wd_semana">Horas da semana e as matérias mais atrasadas.</string>
+    <string name="wd_prova">Contagem de dias até a prova e a fase (reta final ou revisão final).</string>
+</resources>

@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
+android {
+    namespace 'io.github.thiagoliduario.centralconcurseira'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.thiagoliduario.centralconcurseira'
+        minSdk 26
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    // Chave só para instalar fora da loja (testes). Na Play Store a assinatura é outra.
+    signingConfigs {
+        sideload {
+            storeFile file('../keystore/cc-sideload.jks')
+            storePassword 'centralconcurseira'
+            keyAlias 'cc'
+            keyPassword 'centralconcurseira'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.sideload }
+        debug { signingConfig signingConfigs.sideload }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
