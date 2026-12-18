@@ -47,5 +47,5 @@ jobs:
           git add catalogo/editais catalogo/index.json
           if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
           git commit -m "Biblioteca de editais: atualização automática"
-          git pull --rebase -q origin main
+          git pull --rebase -X theirs -q origin main
           git push
