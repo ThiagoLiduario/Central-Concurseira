@@ -20,6 +20,10 @@ def uf_de(T):
 
 def ano_de(x, pdf):
     slug = x['pagina'].rstrip('/').split('/')[-1]
+    if x['banca'] == 'fcc':
+        slug = x['pagina'].rstrip('/').split('/')[-2]
+        m = re.search(r'\d(\d{2})$', slug)
+        if m: return 2000 + int(m.group(1))
     for src in (slug, x['titulo']):
         m = re.search(r'(?:^|[_\s-]|[a-z])(2\d)(?:[_\s-]|$)', src)
         if m and 15 <= int(m.group(1)) <= 27: return 2000 + int(m.group(1))
@@ -41,13 +45,15 @@ def escolhe_pdf(x):
         if re.search(r'atualizad|consolidad|compilad|retificad[oa] em|retificado', t): s += 12
         if 'vlibras' in t or 'libras' in t: s -= 8
         if 'minuta' in u and 'rfb' not in u: s -= 60
-        if re.search(r'reabertura|prorroga|retificacao d|resultado|convoca|gabarito|comunicado|impugna|sessao|homolog|termo|aviso|cronograma|demanda|prova', t): s -= 100
+        if re.search(r'reclassifica|resultado|convocac|sub_?judice', u): s -= 100
+        if re.search(r'reabertura|prorroga|retificacao d|resultado|reclassifica|convoca|gabarito|comunicado|impugna|sessao|homolog|termo|aviso|cronograma|demanda|prova', t): s -= 100
         return s
     best = max(P, key=sc, default=None)
     return best['u'] if best and sc(best) > 0 else None
 
 def classifica(x):
     slug = x['pagina'].rstrip('/').split('/')[-1]
+    if slug == 'index.html': slug = x['pagina'].rstrip('/').split('/')[-2]
     T = deac(' '.join([x['titulo'], x.get('lista', ''), slug, unquote(x.get('_pdf', '')).split('/')[-1]])).upper().replace('_', ' ')
     if re.search(r'NOTARI|CARTORI|SERVENTIA|OUTORGA|ESTAGI|CONCILIADOR|JUIZ LEIGO|CONTAS|TPAG|\bADM\b|PERITO|CENTRO BRASILEIRO|DEFESA SOCIAL|TEFC|PROCESSO SELETIVO|PSS', T): return None
     if re.search(r'POLICIA CIVIL|POLICIA JUDICIARIA CIVIL|\bPC[ /]?[A-Z]{2}\b|\bPC [A-Z]{2} \d', T):
@@ -97,6 +103,7 @@ def org_pad(sg, C, uf):
 ORG = {'policia':'Polícia Civil', 'tribunal':'', 'magistratura':'', 'mp':'Ministério Público', 'defensoria':'Defensoria Pública', 'procuradoria':'Procuradoria-Geral', 'municipio':'Procuradoria-Geral do Município'}
 def nome_orgao(x, C):
     t = x.get('lista') if x['banca'] == 'fgv' else x['titulo']
+    t = re.sub(r'^FCC\s*-\s*', '', t or '')
     t = re.sub(r'^(XX?[IVX]*\s+)?(Concurso P[uú]blico|Processo Seletivo)( para( o| a)?( provimento de cargos de [^,]+ d[oa])?)?\s*', '', t or '', flags=re.I).strip()
     t = re.sub(r'\s*[-–]\s*(PROCURADOR|PROMOTOR|DELEGADO|20\d\d).*$', '', t, flags=re.I)
     if re.match(r'^[A-Z0-9_ /]+$', t) and ('_' in t or re.search(r'\d', t)):  # slug
@@ -128,7 +135,7 @@ def sigla(C, uf, T, orgao):
 
 def main(achados, fontes_path):
     A = json.load(open(achados)); F = json.load(open(fontes_path))
-    EXCL = {'pge-pe-membro-2017', 'pge-rj-membro-2022', 'pc-pb-pol-geral-2021'}
+    EXCL = {'pge-pe-membro-2017', 'pge-rj-membro-2022', 'pc-pb-pol-geral-2021', 'mp-rj-membro-2026', 'dpe-rj-membro-2026'}
     have = {f['id'] for f in F}; cand = {}
     for x in A:
         if not x['pdfs']: continue
@@ -146,7 +153,7 @@ def main(achados, fontes_path):
         org = org_pad(sg, C, uf) or nome_orgao(x, C) or sg
         key = (sg, C['tipo'])
         e = dict(id=re.sub(r'[^a-z0-9]+', '-', deac(f"{sg}-{C['tipo']}-{ano}").lower()).strip('-'), orgao=org, sigla=sg, uf=uf, area=C['area'], ano=ano,
-                 banca='Cebraspe' if x['banca'] == 'cebraspe' else 'FGV', url=pdf, pagina=x['pagina'], cargos=[], filtro=C['filtro'], nome=C['nome'], auto=True)
+                 banca={'cebraspe':'Cebraspe','fgv':'FGV','fcc':'FCC'}.get(x['banca'], x['banca']), url=pdf, pagina=x['pagina'], cargos=[], filtro=C['filtro'], nome=C['nome'], auto=True)
         if e['id'] in EXCL: continue
         if key not in cand or e['ano'] > cand[key]['ano']: cand[key] = e
     novos = [e for e in cand.values() if e['id'] not in have and not any(f.get('sigla') == e['sigla'] and f.get('area') == e['area'] and f.get('ano', 0) >= e['ano'] and (e['area'] != 'policia') for f in F)]
@@ -155,6 +162,13 @@ def main(achados, fontes_path):
     novos = [e for e in novos if not (e['area'] == 'policia' and e['nome'] == 'Policial civil' and any(f.get('sigla','').replace('/','') == e['sigla'].replace('/','') and f.get('ano',0) >= e['ano'] for f in F if not f.get('auto')))]
     novos = [e for e in novos if e['area'] != 'policia' or (e['sigla'].replace('/',''), e['nome'][:6].lower()) not in cur]
     F2 = [f for f in F if not f.get('auto')] + sorted(novos + [f for f in F if f.get('auto')], key=lambda e: (e['area'], e['sigla'], e['id']))
+    # entre os automáticos, fica só o mais recente de cada órgão/cargo
+    best = {}
+    for f in F2:
+        if not f.get('auto'): continue
+        k = (f['sigla'], f['area'], f.get('nome'))
+        if k not in best or f.get('ano', 0) > best[k].get('ano', 0): best[k] = f
+    F2 = [f for f in F2 if not f.get('auto') or best[(f['sigla'], f['area'], f.get('nome'))] is f]
     seen = set(); out = []
     for f in F2:
         if f['id'] in seen: continue

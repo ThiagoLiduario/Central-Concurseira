@@ -876,7 +876,7 @@ function lerCP(raw,cargos){cargos=(cargos||[]).map(c=>({...c,rx:new RegExp(c.re|
  if(!starts.length)starts.push(0);let best=null;
  starts.forEach(s0=>{let e=L.length;for(let i=s0+1;i<L.length;i++)if(/^ANEXO\s+[IVXL\d]+\b/.test(L[i])&&!/^ANEXO\s+[IVXL\d]+\s*$/.test(L[i-1]||'')&&i>s0+3){e=i;break}
   for(let i=s0+5;i<e;i++)if(/^[A-ZÀ-Ý][A-Za-zÀ-ÿ\s'-]{2,40}(\/[A-Z]{2})?,\s*\d{1,2}\s+de\s+[a-zç]+\s+de\s+\d{4}\.?$/.test(L[i])){e=i;break}
-  const r=cpRegion(L.slice(s0+1,e),cargos);const sc=r.reduce((a,c)=>a+c.discs.reduce((b,d)=>b+(canon(d.nome)?25+Math.min(d.topicos.length,30):/^(d[oa]s?)\s/i.test(d.nome)?-30:2),0),0);if(!best||sc>best.sc)best={sc,r}});
+  const R1=L.slice(s0+1,e),sco=r=>r.reduce((a,c)=>a+c.discs.reduce((b,d)=>b+(canon(d.nome)?25+Math.min(d.topicos.length,30):/^(d[oa]s?)\s/i.test(d.nome)?-30:2),0),0);let r=cpRegion(R1,cargos,false);if(r.reduce((a,c)=>a+c.discs.filter(d=>canon(d.nome)).length,0)<3*Math.max(1,r.length)){const r2=cpRegion(R1,cargos,true);if(sco(r2)>sco(r))r=r2}const sc=r.reduce((a,c)=>a+c.discs.reduce((b,d)=>b+(canon(d.nome)?25+Math.min(d.topicos.length,30):/^(d[oa]s?)\s/i.test(d.nome)?-30:2),0),0);if(!best||sc>best.sc)best={sc,r}});
  return best.r}
 const cpNiv=c=>c.nivel||(/t[eé]cnic|auxiliar|assistente|agente\s+administrativ|escrevente/i.test(c.nome)?'med':'sup');
 function cpScope(d,cargos){const x=deac(d).toUpperCase();if(/TODOS\s+OS\s+CARGOS|CARGOS?:?\s*TODOS|COMUNS?\s+A\s+TODOS/.test(x))return cargos.map((c,i)=>i);
@@ -884,7 +884,7 @@ function cpScope(d,cargos){const x=deac(d).toUpperCase();if(/TODOS\s+OS\s+CARGOS
   const r=cargos.map((c,i)=>ns.has(c.num)?i:-1).filter(i=>i>=0);if(/\bA\b|AO|À|-|–/.test(m[1])){const nn=m[1].match(/\d{1,2}/g).map(Number);if(nn.length===2)return cargos.map((c,i)=>c.num>=nn[0]&&c.num<=nn[1]?i:-1).filter(i=>i>=0)}return r}
  if(/NIVEL\s+SUPERIOR/.test(x)&&!/NIVEL\s+MEDIO/.test(x))return cargos.map((c,i)=>cpNiv(c)==='sup'?i:-1).filter(i=>i>=0);
  if(/NIVEL\s+MEDIO/.test(x)&&!/NIVEL\s+SUPERIOR/.test(x))return cargos.map((c,i)=>cpNiv(c)==='med'?i:-1).filter(i=>i>=0);return null}
-function cpRegion(L,cargos){const N=cargos.length,all=()=>cargos.map((c,i)=>i);let scope=all(),seenCargo=false,disc=null,ovr=null;const out=cargos.map(()=>[]),secs=[];
+function cpRegion(L,cargos,mix){const N=cargos.length,all=()=>cargos.map((c,i)=>i);let scope=all(),seenCargo=false,disc=null,ovr=null;const out=cargos.map(()=>[]),secs=[];
  const isCargoHd=l=>{const d=deac(l).replace(/^\d{1,2}(\.\d{1,2}){0,3}\.?\s+(?=CARGO)/i,"");if(l.length>160)return null;if(/^(cargos?|funcao|especialidade|area)\s*(\d+\s*)?[:–-]/i.test(d)||cpUp(l)&&/^(cargos?|funcao|especialidade)\b/i.test(d)||/^conteudos?\s+programaticos?\s*[–-]\s*cargo/i.test(d)||(cpUp(l)&&/\b(cargos? de|para o cargo)\b/i.test(d))){if(/^cargos?\s*:\s*todos/i.test(d))return'all';const own=cargos.map((c,i)=>c.rx.test(d)?i:-1).filter(i=>i>=0);if(own.length)return own;const sc=cpScope(l,cargos);return sc||[]}
   if(cpUp(l)&&!/:\s*\S/.test(l)){const h=cargos.map((c,i)=>c.rx.test(d)?i:-1).filter(i=>i>=0);if(h.length&&!/^(\d{1,2}[.)]?\s+)?(direito|nocoes|legislacao|lingua|conhecimentos)/i.test(d))return h}return null};
  const push=()=>{if(!disc)return;const tp=cpTopics(disc.body.join('\n'));if(tp.length){const sc=disc.ovr||disc.scope;secs.push({nome:disc.nome,topicos:tp,scope:sc,q:disc.q})}disc=null};
@@ -900,6 +900,10 @@ function cpRegion(L,cargos){const N=cargos.length,all=()=>cargos.map((c,i)=>i);l
   if(m&&cpUp(m[1])&&!/^\d{1,2}\.\d/.test(m[1])){nm=m[1];rest=m[2]}
   else if(cpUp(l)&&l.length<=130&&!/[;]/.test(l)){const nx=L[i+1]||'',m2=nx.match(/^([A-ZÀ-Ý][^:]{1,100}?):\s*(.*)$/);if(m2&&cpUp(m2[1])&&!/\d/.test(m2[1])&&!/^(cargos?|programa|conte[uú]do)\b/i.test(m2[1])){nm=l+' '+m2[1];rest=m2[2];i++}else{const sx=(L[i+1]||'');if(!CP_NOISE.test(deac(l).toUpperCase().replace(/^\d{1,2}[.)]?\s+/,''))&&cpUp(sx)&&sx.length<70&&!/^\d/.test(sx)&&!CP_NOISE.test(deac(sx).toUpperCase())&&!isCargoHd(sx)&&/^\d|^PROGRAMA|^[A-ZÀ-Ý][a-zà-ÿ]/.test(L[i+2]||'')){nm=l+' '+sx;i++}else nm=l}}
   if(window.__cpdbg&&nm)window.__cpdbg.push(i+' NM '+nm+' | '+rest.slice(0,40));if(window.__cpdbg&&ch)window.__cpdbg.push(i+' CH '+l);
+  if(mix&&!nm&&!cpUp(l)){const D0=/^(l[ií]ngua|no[cç][oõ]es|conhecimentos|legisla|direitos?\s|racioc|inform[aá]t|matem[aá]t|contabil|estat[ií]st|administra|[eé]tica|medicina|criminol|criminal[ií]st|arquivol|atualidades|hist[oó]ria|geografia|realidade|f[ií]sica|qu[ií]mica|biologia|teoria geral|tecnologia|seguran[cç]a|economia|finan[cç]as|auditoria|gest[aã]o|filosofia|sociologia|psicologia|portugu[eê]s|reda[cç][aã]o|ingl[eê]s|espanhol)/i;
+   const mm=l.match(/^((?:\d{1,2}[.)]?\s+)?[A-ZÀ-Ý][^:;.]{2,80}):\s*(.*)$/);
+   if(mm&&D0.test(mm[1].replace(/^\d{1,2}[.)]?\s+/,''))&&mm[1].split(/\s+/).length<=10){nm=mm[1];rest=mm[2]}
+   else if(l.length<=70&&!/[.;:,]$/.test(l)&&D0.test(l)&&l.split(/\s+/).length<=9&&(L[i+1]||'').length>40){nm=l}}
   if(nm){nm=nm.replace(/^\d{1,2}(\.\d{1,2})*[.)]?\s+/,'').replace(/^(GRUPO|BLOCO|M[OÓ]DULO|PARTE)\s+[IVX\d]+\s*[–:-]?\s*/i,'').replace(/^[IVX]{1,4}\s*[–.-]?\s+(?=[A-ZÀ-Ý]{3})/,'');const nd=deac(nm).toUpperCase();
    if(CP_NOISE.test(nd)||!nd.split(/[^A-Z]+/).some(w=>w.length>=5&&/[AEIOU]/.test(w))||/\//.test(nd)){if(disc){disc.body.push(/^PROGRAMA/.test(nd)?rest:rest?nm+': '+rest:l)}continue}
    if(/^(LEGISLACAO\s+)?COMPLEMENTAR$/.test(nd.trim())&&disc){const pn=disc.nome,sc=disc.scope,ov=disc.ovr;push();disc={nome:pn,body:rest?[rest]:[],scope:sc,ovr:ov};continue}
