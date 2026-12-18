@@ -39,3 +39,12 @@ Tudo fica no aparelho do usuário (localStorage + IndexedDB), sem servidor.
 - A sincronização direta com o Anki usa o complemento AnkiConnect no computador.
   Inclua o endereço do app em `webCorsOriginList` nas configurações do AnkiConnect.
 - Para sincronizar entre aparelhos no futuro, o caminho mais simples é Firebase ou Supabase.
+
+## App Android (widgets e cronômetro nativo)
+
+- O projeto fica em `android/`. Ele abre o mesmo site (`https://thiagoliduario.github.io/Central-Concurseira/`) dentro do app e acrescenta: widgets (Agora, Hoje, Revisões, Semana, Prova), cronômetro em notificação com aviso no fim do bloco, tela acesa durante o foco, arquivos salvos em Downloads e PDFs abertos no leitor.
+- Cada push que muda `android/` roda o GitHub Actions (`.github/workflows/android.yml`), que gera o APK e publica em Releases.
+- Link fixo para a última versão: https://github.com/ThiagoLiduario/Central-Concurseira/releases/latest/download/central-concurseira.apk
+- Mudanças no site (index.html) chegam ao app sozinhas; só mudanças em `android/` pedem instalar um APK novo (ele atualiza por cima, sem perder dados).
+- A chave em `android/keystore/` serve só para instalar fora da loja durante os testes. Para a Play Store, gerar uma chave privada nova e guardá-la fora do repositório (o Google assina a versão final pelo Play App Signing).
+- Os dados do app Android ficam separados dos do navegador: use Ajustes › Baixar backup no navegador e Ajustes › Restaurar backup no app.
