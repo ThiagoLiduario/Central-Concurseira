@@ -108,6 +108,7 @@ for (const F of fontes) {
     relatorio.push(`OK   ${F.id} · ${resumo}`);
   } catch (e) {
     console.log('ERRO ' + e.message);
+    if (fs.existsSync(dest)) fs.unlinkSync(dest); // não deixa versão antiga com leitura errada
     relatorio.push(`ERRO ${F.id} · ${e.message}`);
   }
 }
