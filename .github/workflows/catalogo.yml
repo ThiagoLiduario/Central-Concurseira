@@ -33,12 +33,13 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Ler editais
         run: node tools/catalogo.mjs ${{ github.event.inputs.args }}
-      - uses: actions/upload-artifact@v4
+      - name: Guardar em bastidores-textos
         if: always()
-        with:
-          name: catalogo-textos
-          path: catalogo-textos/
-          retention-days: 14
+        env:
+          TK: ${{ github.token }}
+        run: |
+          rm -rf /tmp/b && mkdir -p /tmp/b && for d in catalogo-textos; do [ -d "$d" ] && cp -r "$d" /tmp/b/; done
+          cd /tmp/b && git init -q && git checkout -q -b bastidores-textos && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm "dados $(date -u +%F)" && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-textos
       - name: Publicar resultado
         run: |
           git config user.name "Central Concurseira (robô)"

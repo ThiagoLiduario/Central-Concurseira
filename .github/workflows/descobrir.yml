@@ -8,6 +8,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: write
+
 jobs:
   varrer:
     runs-on: ubuntu-latest
@@ -23,9 +26,10 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Varrer bancas
         run: node tools/descobrir.mjs "${{ github.event.inputs.bancas }}"
-      - uses: actions/upload-artifact@v4
+      - name: Guardar em bastidores-descoberta
         if: always()
-        with:
-          name: descoberta
-          path: catalogo-descoberta/
-          retention-days: 14
+        env:
+          TK: ${{ github.token }}
+        run: |
+          rm -rf /tmp/b && mkdir -p /tmp/b && for d in catalogo-descoberta; do [ -d "$d" ] && cp -r "$d" /tmp/b/; done
+          cd /tmp/b && git init -q && git checkout -q -b bastidores-descoberta && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm "dados $(date -u +%F)" && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-descoberta

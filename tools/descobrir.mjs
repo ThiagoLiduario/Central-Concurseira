@@ -32,7 +32,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function links(url) {
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(1500);
     for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 4000); await page.waitForTimeout(300); }
     return await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => ({ u: a.href, t: (a.innerText || a.title || '').replace(/\s+/g, ' ').trim().slice(0, 200), c: (a.closest('li,tr,article,div') || a).innerText.replace(/\s+/g, ' ').trim().slice(0, 300) })));
   } catch (e) { console.log('  falhou ' + url + ': ' + e.message); return []; }
@@ -56,7 +56,7 @@ for (const [b, B] of Object.entries(BANCAS)) {
     const titulo = await page.title().catch(() => '');
     const h = await page.evaluate(() => (document.querySelector('h1,h2') || {}).innerText || '').catch(() => '');
     out.push({ banca: b, pagina: l.u, titulo: (h || titulo || l.t).replace(/\s+/g, ' ').trim(), lista: l.t, pdfs });
-    await sleep(800);
+    await sleep(300);
   }
   fs.mkdirSync('catalogo-descoberta', { recursive: true });
   fs.writeFileSync('catalogo-descoberta/achados.json', JSON.stringify(out, null, 1));
