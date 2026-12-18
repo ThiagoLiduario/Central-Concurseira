@@ -182,6 +182,168 @@
 ]
 },
 {
+"id": "pcsp-2023-delegado",
+"orgao": "Polícia Civil de São Paulo",
+"sigla": "PC/SP",
+"uf": "SP",
+"area": "policia",
+"ano": 2023,
+"banca": "Vunesp",
+"url": "https://cdn.direcaoconcursos.com.br/uploads/2023/09/Edital-Delegados_.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia"
+}
+]
+},
+{
+"id": "pcba-2026",
+"orgao": "Polícia Civil da Bahia",
+"sigla": "PC/BA",
+"uf": "BA",
+"area": "policia",
+"ano": 2026,
+"banca": "Instituto AOCP",
+"url": "https://cj.estrategia.com/portal/wp-content/uploads/2026/07/30021805/Edital-PC-BA-2026.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia Civil",
+"re": "DELEGADO"
+},
+{
+"nome": "Escrivão de Polícia Civil",
+"re": "ESCRIV[AÃ]O"
+},
+{
+"nome": "Investigador de Polícia Civil",
+"re": "INVESTIGADOR"
+}
+]
+},
+{
+"id": "pcsc-2023-delegado",
+"orgao": "Polícia Civil de Santa Catarina",
+"sigla": "PC/SC",
+"uf": "SC",
+"area": "policia",
+"ano": 2023,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-de-abertura-pc-sc-delegado-de-policia-doe-retificado_0.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia Substituto"
+}
+]
+},
+{
+"id": "pcsc-2025-escrivao",
+"orgao": "Polícia Civil de Santa Catarina",
+"sigla": "PC/SC",
+"uf": "SC",
+"area": "policia",
+"ano": 2025,
+"banca": "Idecan",
+"url": "https://arquivos.qconcursos.com/regulamento/arquivo/96751/pc-sc-2025-escrivao-de-policia-civil-edital-n-2-edital.pdf",
+"cargos": [
+{
+"nome": "Escrivão de Polícia Civil"
+}
+]
+},
+{
+"id": "pcrn-2020",
+"orgao": "Polícia Civil do Rio Grande do Norte",
+"sigla": "PC/RN",
+"uf": "RN",
+"area": "policia",
+"ano": 2020,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_retificado-08.03.2022_ret6.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia Civil Substituto",
+"re": "DELEGADO"
+},
+{
+"nome": "Agente de Polícia Civil Substituto",
+"re": "AGENTE"
+},
+{
+"nome": "Escrivão de Polícia Civil Substituto",
+"re": "ESCRIV"
+}
+]
+},
+{
+"id": "pcam-2021-delegado",
+"orgao": "Polícia Civil do Amazonas",
+"sigla": "PC/AM",
+"uf": "AM",
+"area": "policia",
+"ano": 2021,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_retificado_9_delegado.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia"
+}
+]
+},
+{
+"id": "pcam-2021-escrivao-investigador",
+"orgao": "Polícia Civil do Amazonas",
+"sigla": "PC/AM",
+"uf": "AM",
+"area": "policia",
+"ano": 2021,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_02_pc_am.pdf",
+"cargos": [
+{
+"nome": "Escrivão de Polícia",
+"re": "ESCRIV[AÃ]O"
+},
+{
+"nome": "Investigador de Polícia",
+"re": "INVESTIGADOR"
+},
+{
+"nome": "Perito",
+"re": "PERITO",
+"skip": true
+}
+]
+},
+{
+"id": "pcmg-2024-delegado",
+"orgao": "Polícia Civil de Minas Gerais",
+"sigla": "PC/MG",
+"uf": "MG",
+"area": "policia",
+"ano": 2024,
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/delegado-de-policia-edital-retificado-1.pdf",
+"cargos": [
+{
+"nome": "Delegado de Polícia Substituto"
+}
+]
+},
+{
+"id": "pcro-2022",
+"orgao": "Polícia Civil de Rondônia",
+"sigla": "PC/RO",
+"uf": "RO",
+"area": "policia",
+"ano": 2022,
+"banca": "Cebraspe",
+"pagina": "https://www.cebraspe.org.br/concursos/pc_ro_22",
+"cargos": [],
+"filtro": "delegad|escriv|investigador|agente|oficial|inspetor|papilosc",
+"nome": "Policial civil",
+"auto": false
+},
+{
 "id": "dpdf-membro-2019",
 "orgao": "Defensoria Pública do Distrito Federal",
 "sigla": "DPDF",

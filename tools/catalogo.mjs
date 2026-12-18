@@ -50,18 +50,37 @@ await page.waitForFunction(() => window.__cc && window.__cc.parseEdital);
 // versão do leitor: muda quando o código de leitura do app muda (relê tudo)
 const IDX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const LEITOR = hash(IDX.slice(IDX.indexOf('function cpClean'), IDX.indexOf('let CAT=null;')));
+// fonte só com a página do concurso: abre a página e escolhe o edital de abertura
+async function pdfDaPagina(url) {
+  const pg = await browser.newPage();
+  try {
+    await pg.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForTimeout(2500);
+    for (let i = 0; i < 6; i++) { await pg.mouse.wheel(0, 4000); await pg.waitForTimeout(300); }
+    const L = await pg.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => ({ u: a.href, t: (a.innerText || a.title || '').replace(/\s+/g, ' ').trim() })));
+    const sc = p => { const t = p.t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), u = decodeURIComponent(p.u).toLowerCase(); let s = 0;
+      if (!/\.pdf(\?|$)/i.test(p.u) && !/cdn\.cebraspe\.org\.br\/.+\/arquivos\//i.test(p.u)) return -999;
+      if (/abertura/.test(t)) s += 50; if (/^edital( \(retificad| de abertura|$| n.{0,5}0?1(\/\d{4})?( |$))/.test(t)) s += 40; if (/(ed|edital)_?0?1_|abertura/.test(u)) s += 15;
+      if (/atualizad|consolidad|compilad|retificad/.test(t)) s += 12; if (/libras/.test(t)) s -= 8;
+      if (/reabertura|prorroga|retificacao d|resultado|convoca|gabarito|comunicado|impugna|sessao|homolog|termo|aviso|cronograma|demanda|prova/.test(t)) s -= 100; return s; };
+    const best = L.map(p => ({ ...p, s: sc(p) })).sort((a, b) => b.s - a.s)[0];
+    if (!best || best.s <= 0) throw new Error('edital de abertura não encontrado na página');
+    return best.u;
+  } finally { await pg.close(); }
+}
 const relatorio = [];
 const idx = [];
 for (const F of fontes) {
   if (ONLY.length && !ONLY.includes(F.id)) { continue; }
   const dest = path.join(OUT, 'editais', F.id + '.json');
-  const urls = [].concat(F.url || []);
-  const sig = hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.v || 0, LEITOR]));
+  let urls = [].concat(F.url || []);
+  const sig = hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.pagina || '', F.v || 0, LEITOR]));
   if (!FORCE && fs.existsSync(dest)) {
     try { const old = JSON.parse(fs.readFileSync(dest, 'utf8')); if (old.sig === sig) { continue; } } catch {}
   }
   process.stdout.write(`• ${F.id} … `);
   try {
+    if (!urls.length && F.pagina) urls = [await pdfDaPagina(F.pagina)];
+    if (!urls.length) throw new Error('sem endereço');
     let texto = '';
     for (const u of urls) {
       const pdf = await baixar(u);
