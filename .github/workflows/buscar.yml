@@ -1,0 +1,24 @@
+name: Buscar editais na web
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          npm i --no-save playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - run: timeout 110m node tools/buscar.mjs tools/alvos.json || true
+      - name: Guardar
+        if: always()
+        env:
+          TK: ${{ github.token }}
+        run: |
+          rm -rf /tmp/b && mkdir -p /tmp/b && cp -r catalogo-busca /tmp/b/ || true
+          cd /tmp/b && git init -q && git checkout -q -b bastidores-busca && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm dados && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-busca

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const BANCAS = {
   cebraspe: { seeds: ['https://www.cebraspe.org.br/concursos/encerrado', 'https://www.cebraspe.org.br/concursos/inscricoes-abertas', 'https://www.cebraspe.org.br/concursos/em-andamento', 'https://www.cebraspe.org.br/concursos'], conc: /cebraspe\.org\.br\/concursos\/[A-Za-z0-9_]+$/i },
   fgv: { seeds: ['https://conhecimento.fgv.br/concursos', 'https://conhecimento.fgv.br/concursos/encerrados', 'https://conhecimento.fgv.br/concursos?page=1', 'https://conhecimento.fgv.br/concursos?page=2', 'https://conhecimento.fgv.br/concursos/encerrados?page=1', 'https://conhecimento.fgv.br/concursos/encerrados?page=2', 'https://conhecimento.fgv.br/concursos/encerrados?page=3', 'https://conhecimento.fgv.br/concursos/encerrados?page=4', 'https://conhecimento.fgv.br/concursos/encerrados?page=5'], conc: /conhecimento\.fgv\.br\/concursos\/[a-z0-9-]+$/i },
-  fcc: { seeds: ['https://www.concursosfcc.com.br/concursos/', 'https://www.concursosfcc.com.br/concursos/encerrados.html', 'https://www.concursosfcc.com.br/'], conc: /concursosfcc\.com\.br\/concursos\/[a-z0-9]+\/?$/i },
+  fcc: { seeds: ['https://www.concursosfcc.com.br/concursoOutraSituacao.html', 'https://www.concursosfcc.com.br/concursoAndamento.html', 'https://www.concursosfcc.com.br/concursoInscricaoAberta.html', 'https://www.concursosfcc.com.br/concursoNovo.html'], conc: /concursosfcc\.com\.br\/concursos\/[a-z0-9]+\/index\.html$/i },
   vunesp: { seeds: ['https://www.vunesp.com.br/', 'https://www.vunesp.com.br/busca'], conc: /vunesp\.com\.br\/[A-Z0-9]{4,}$/ },
   aocp: { seeds: ['https://www.institutoaocp.org.br/concursos', 'https://www.institutoaocp.org.br/concursos/encerrados'], conc: /institutoaocp\.org\.br\/concursos\/\d+/i },
   ibfc: { seeds: ['https://www.ibfc.org.br/', 'https://www.ibfc.org.br/concursos-encerrados'], conc: /ibfc\.org\.br\/concurso\/\d+/i },
@@ -52,7 +52,7 @@ for (const [b, B] of Object.entries(BANCAS)) {
   console.log(`  ${conc.size} concursos, ${alvo.length} de interesse`);
   for (const l of alvo.slice(0, 400)) {
     const L = await links(l.u);
-    const pdfs = L.filter(x => isPdf(x.u)).map(x => ({ t: x.t, u: x.u }));
+    const pdfs = L.map(x => { const m = x.u.match(/[?&]file=([^&]+)/); return m ? { t: x.t, u: decodeURIComponent(m[1]) } : x; }).filter(x => isPdf(x.u)).map(x => ({ t: x.t, u: x.u }));
     const titulo = await page.title().catch(() => '');
     const h = await page.evaluate(() => (document.querySelector('h1,h2') || {}).innerText || '').catch(() => '');
     out.push({ banca: b, pagina: l.u, titulo: (h || titulo || l.t).replace(/\s+/g, ' ').trim(), lista: l.t, pdfs });
