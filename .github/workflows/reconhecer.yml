@@ -14,7 +14,7 @@ jobs:
       - run: |
           npm i --no-save playwright@1.48.2
           npx playwright install --with-deps chromium
-      - run: node tools/reconhecer.mjs tools/reconhecer.txt
+      - run: timeout 40m node tools/reconhecer.mjs tools/reconhecer.txt || true
       - name: Guardar
         if: always()
         env:
