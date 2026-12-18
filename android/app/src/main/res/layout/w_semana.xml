@@ -46,6 +46,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/d0"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/acc" />
             <TextView
                 android:id="@+id/n0"
                 style="@style/WTitle"
@@ -86,6 +93,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/d1"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/acc" />
             <TextView
                 android:id="@+id/n1"
                 style="@style/WTitle"
@@ -126,6 +140,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/d2"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/acc" />
             <TextView
                 android:id="@+id/n2"
                 style="@style/WTitle"
@@ -166,6 +187,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/d3"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/acc" />
             <TextView
                 android:id="@+id/n3"
                 style="@style/WTitle"

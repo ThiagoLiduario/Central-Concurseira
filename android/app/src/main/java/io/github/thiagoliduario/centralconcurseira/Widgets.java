@@ -5,10 +5,8 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.net.Uri;
-import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -28,6 +26,7 @@ final class Widgets {
     private static final int[] NAMES = {R.id.n0, R.id.n1, R.id.n2, R.id.n3};
     private static final int[] VALS = {R.id.v0, R.id.v1, R.id.v2, R.id.v3};
     private static final int[] BARS = {R.id.p0, R.id.p1, R.id.p2, R.id.p3};
+    private static final int[] DOTS = {R.id.d0, R.id.d1, R.id.d2, R.id.d3};
 
     private Widgets() {}
 
@@ -93,9 +92,6 @@ final class Widgets {
         for (int id : ids) m.updateAppWidget(id, v);
     }
 
-    private static void tint(RemoteViews v, int id, String method, int color) {
-        if (Build.VERSION.SDK_INT >= 31) v.setColorStateList(id, method, ColorStateList.valueOf(color));
-    }
 
     private static RemoteViews agora(Context c, JSONObject s) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.w_agora);
@@ -104,7 +100,6 @@ final class Widgets {
         v.setOnClickPendingIntent(R.id.go, open(c, "agora", "start", 2));
         v.setViewVisibility(R.id.chr, View.GONE);
         v.setInt(R.id.bar, "setBackgroundColor", acc);
-        tint(v, R.id.go, "setBackgroundTintList", acc);
         if (s == null) {
             v.setTextViewText(R.id.eb, "Central Concurseira");
             v.setTextViewText(R.id.tit, "Abra o app para carregar seu plano");
@@ -187,7 +182,6 @@ final class Widgets {
         int p = Math.max(0, Math.min(100, h.optInt("pct")));
         v.setTextViewText(R.id.pct, p + "%");
         v.setProgressBar(R.id.pb, 100, p, false);
-        tint(v, R.id.pb, "setProgressTintList", p >= 100 ? 0xFF00A05A : color(s.optString("acc"), 0xFF1D3FD8));
         v.setTextViewText(R.id.l1, h.optString("l1"));
         v.setTextViewText(R.id.l2, h.optString("l2"));
         return v;
@@ -224,7 +218,7 @@ final class Widgets {
             v.setTextViewText(NAMES[i], r.optString("n"));
             v.setTextViewText(VALS[i], r.optString("v"));
             v.setProgressBar(BARS[i], 100, Math.max(0, Math.min(100, r.optInt("p"))), false);
-            tint(v, BARS[i], "setProgressTintList", color(r.optString("c"), 0xFF1D3FD8));
+            v.setInt(DOTS[i], "setBackgroundColor", color(r.optString("c"), 0xFF1D3FD8));
         }
         return v;
     }
