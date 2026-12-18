@@ -14,15 +14,27 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ userAgent: UA, locale: 'pt-BR' });
 const app = await ctx.newPage();
 await app.goto('http://127.0.0.1:8798/index.html'); await app.waitForFunction(() => window.__cc && window.__cc.pdfText);
-async function buscar(q) {
-  const pg = await ctx.newPage(); const res = [];
+async function buscaEm(motor, q) {
+  const ctx2 = await browser.newContext({ userAgent: UA, locale: 'pt-BR' });
+  const pg = await ctx2.newPage(); const res = [];
   try {
-    await pg.goto('https://search.yahoo.com/search?p=' + encodeURIComponent(q) + '&n=30', { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await pg.waitForTimeout(1500);
-    const L = await pg.evaluate(() => [...document.querySelectorAll('#web h3 a, #web a.d-ib, .algo a')].map(a => ({ t: a.innerText.replace(/\s+/g, ' ').trim(), u: a.href })));
-    for (const l of L) { let u = l.u; const m = u.match(/\/RU=([^/]+)\//); if (m) u = decodeURIComponent(m[1]); if (!/^https?:/.test(u) || /yahoo\.com|bing\.com/.test(u)) continue; if (!res.some(r => r.u === u)) res.push({ t: l.t, u }); }
-  } catch (e) { console.log('  busca falhou:', e.message); }
-  await pg.close(); return res;
+    const url = motor === 'bing' ? 'https://www.bing.com/search?q=' + encodeURIComponent(q) + '&count=30&setlang=pt-BR&cc=BR'
+      : 'https://search.yahoo.com/search?p=' + encodeURIComponent(q) + '&n=30';
+    await pg.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await pg.waitForTimeout(2000);
+    const L = await pg.evaluate(() => [...document.querySelectorAll('li.b_algo h2 a, #web h3 a, .algo a, #b_results a')].map(a => ({ t: a.innerText.replace(/\s+/g, ' ').trim(), u: a.href })));
+    for (const l of L) {
+      let u = l.u; let m = u.match(/\/RU=([^/]+)\//); if (m) u = decodeURIComponent(m[1]);
+      m = u.match(/bing\.com\/ck\/a\?.*?[&?]u=a1([^&]+)/); if (m) { try { u = Buffer.from(m[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString(); } catch {} }
+      if (!/^https?:/.test(u) || /yahoo\.com|bing\.com|microsoft\.com|msn\.com/.test(u)) continue; if (!res.some(r => r.u === u)) res.push({ t: l.t, u });
+    }
+  } catch (e) { console.log('  busca falhou (' + motor + '):', e.message); }
+  await ctx2.close(); return res;
+}
+async function buscar(q) {
+  let r = await buscaEm('bing', q); console.log(`  bing ${r.length}: ${q}`);
+  if (r.filter(x => /\.pdf/i.test(x.u)).length < 2) { await sleep(4000); const y = await buscaEm('yahoo', q); console.log(`  yahoo ${y.length}`); y.forEach(x => { if (!r.some(z => z.u === x.u)) r.push(x); }); }
+  return r;
 }
 async function baixar(url) {
   const r = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(60000) });
@@ -33,7 +45,7 @@ const out = [];
 for (const A of alvos) {
   console.log('== ' + A.id);
   const vistos = new Map();
-  for (const q of A.buscas) { for (const r of await buscar(q)) if (!vistos.has(r.u)) vistos.set(r.u, r); await sleep(2500); }
+  for (const q of A.buscas) { for (const r of await buscar(q)) if (!vistos.has(r.u)) vistos.set(r.u, r); await sleep(7000); }
   const pdfs = [...vistos.values()].filter(r => /\.pdf(\?|$)/i.test(r.u) || /\/arquivos?\/|download|uploads/i.test(r.u)).slice(0, 14);
   const cand = [];
   for (const r of pdfs) {

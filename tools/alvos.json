@@ -1,12 +1,137 @@
 [
- {"id":"pcap","orgao":["policia civil","amapa"],"cargo":["delegado","agente","oficial"],"buscas":["edital abertura concurso polícia civil amapá delegado agente pdf","concurso polícia civil do amapá edital nº 1 abertura pdf FCC"]},
- {"id":"pcgo","orgao":["policia civil","goias"],"cargo":["agente","escrivao","delegado"],"buscas":["edital 006/2022 polícia civil goiás agente escrivão papiloscopista pdf","edital abertura concurso polícia civil goiás delegado substituto 2022 pdf"]},
- {"id":"pcpa","orgao":["policia civil","para"],"cargo":["delegado","escrivao","investigador"],"buscas":["edital abertura concurso polícia civil do pará 2020 delegado escrivão investigador pdf aocp","edital nº 1 2020 pc pa concurso público pdf"]},
- {"id":"pcrr","orgao":["policia civil","roraima"],"cargo":["delegado","escrivao","agente"],"buscas":["edital abertura concurso polícia civil roraima 2022 vunesp pdf","edital polícia civil de roraima delegado agente escrivão pdf"]},
- {"id":"pcpb","orgao":["policia civil","paraiba"],"cargo":["delegado","escrivao","agente"],"buscas":["edital abertura concurso polícia civil paraíba delegado escrivão agente de investigação pdf","concurso pc pb edital agente de investigação escrivão pdf"]},
- {"id":"pcac","orgao":["policia civil","acre"],"cargo":["delegado","oficial investigador"],"buscas":["edital abertura concurso polícia civil acre 2026 oficial investigador delegado pdf","edital pcac 2026 concurso público pdf"]},
- {"id":"pcsp-escrivao","orgao":["policia civil","sao paulo"],"cargo":["escrivao de policia"],"buscas":["edital abertura concurso escrivão de polícia sp 2023 vunesp pdf","edital ep 1/2023 escrivão de polícia polícia civil são paulo pdf"]},
- {"id":"pcsp-investigador","orgao":["policia civil","sao paulo"],"cargo":["investigador de policia"],"buscas":["edital abertura concurso investigador de polícia sp 2023 vunesp pdf","edital ip 1/2023 investigador de polícia polícia civil são paulo pdf"]},
- {"id":"pcmg-investigador","orgao":["policia civil","minas gerais"],"cargo":["investigador"],"buscas":["edital 04/2024 investigador de polícia pcmg pdf conhecimento.fgv.br","edital investigador de polícia I polícia civil minas gerais 2024 pdf"]},
- {"id":"pcmg-escrivao","orgao":["policia civil","minas gerais"],"cargo":["escrivao"],"buscas":["edital concurso escrivão de polícia pcmg 2021 fumarc pdf","edital escrivão de polícia I polícia civil minas gerais pdf"]}
+ {
+  "id": "pcgo",
+  "orgao": [
+   "policia civil",
+   "goias"
+  ],
+  "cargo": [
+   "agente",
+   "escrivao",
+   "delegado"
+  ],
+  "buscas": [
+   "edital 006/2022 polícia civil goiás agente escrivão papiloscopista pdf",
+   "edital abertura concurso polícia civil goiás delegado substituto 2022 pdf"
+  ]
+ },
+ {
+  "id": "pcpa",
+  "orgao": [
+   "policia civil",
+   "para"
+  ],
+  "cargo": [
+   "delegado",
+   "escrivao",
+   "investigador"
+  ],
+  "buscas": [
+   "edital abertura concurso polícia civil do pará 2020 delegado escrivão investigador pdf aocp",
+   "edital nº 1 2020 pc pa concurso público pdf"
+  ]
+ },
+ {
+  "id": "pcrr",
+  "orgao": [
+   "policia civil",
+   "roraima"
+  ],
+  "cargo": [
+   "delegado",
+   "escrivao",
+   "agente"
+  ],
+  "buscas": [
+   "edital abertura concurso polícia civil roraima 2022 vunesp pdf",
+   "edital polícia civil de roraima delegado agente escrivão pdf"
+  ]
+ },
+ {
+  "id": "pcpb",
+  "orgao": [
+   "policia civil",
+   "paraiba"
+  ],
+  "cargo": [
+   "delegado",
+   "escrivao",
+   "agente"
+  ],
+  "buscas": [
+   "edital abertura concurso polícia civil paraíba delegado escrivão agente de investigação pdf",
+   "concurso pc pb edital agente de investigação escrivão pdf"
+  ]
+ },
+ {
+  "id": "pcac",
+  "orgao": [
+   "policia civil",
+   "acre"
+  ],
+  "cargo": [
+   "delegado",
+   "oficial investigador"
+  ],
+  "buscas": [
+   "edital abertura concurso polícia civil acre 2026 oficial investigador delegado pdf",
+   "edital pcac 2026 concurso público pdf"
+  ]
+ },
+ {
+  "id": "pcsp-escrivao",
+  "orgao": [
+   "policia civil",
+   "sao paulo"
+  ],
+  "cargo": [
+   "escrivao de policia"
+  ],
+  "buscas": [
+   "edital abertura concurso escrivão de polícia sp 2023 vunesp pdf",
+   "edital ep 1/2023 escrivão de polícia polícia civil são paulo pdf"
+  ]
+ },
+ {
+  "id": "pcsp-investigador",
+  "orgao": [
+   "policia civil",
+   "sao paulo"
+  ],
+  "cargo": [
+   "investigador de policia"
+  ],
+  "buscas": [
+   "edital abertura concurso investigador de polícia sp 2023 vunesp pdf",
+   "edital ip 1/2023 investigador de polícia polícia civil são paulo pdf"
+  ]
+ },
+ {
+  "id": "pcmg-investigador",
+  "orgao": [
+   "policia civil",
+   "minas gerais"
+  ],
+  "cargo": [
+   "investigador"
+  ],
+  "buscas": [
+   "edital 04/2024 investigador de polícia pcmg pdf conhecimento.fgv.br",
+   "edital investigador de polícia I polícia civil minas gerais 2024 pdf"
+  ]
+ },
+ {
+  "id": "pcmg-escrivao",
+  "orgao": [
+   "policia civil",
+   "minas gerais"
+  ],
+  "cargo": [
+   "escrivao"
+  ],
+  "buscas": [
+   "edital concurso escrivão de polícia pcmg 2021 fumarc pdf",
+   "edital escrivão de polícia I polícia civil minas gerais pdf"
+  ]
+ }
 ]
