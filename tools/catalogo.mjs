@@ -23,14 +23,14 @@ const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12)
 
 async function baixar(url) {
   let last;
-  for (let t = 0; t < 3; t++) {
+  for (let t = 0; t < 5; t++) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept': 'application/pdf,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(90000) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const b = Buffer.from(await r.arrayBuffer());
       if (b.slice(0, 5).toString() !== '%PDF-') throw new Error('não é PDF (' + (r.headers.get('content-type') || '?') + ')');
       return b;
-    } catch (e) { last = e; await sleep(3000 * (t + 1)); }
+    } catch (e) { last = e; await sleep(8000 * (t + 1)); }
   }
   throw last;
 }
@@ -108,7 +108,7 @@ for (const F of fontes) {
     relatorio.push(`OK   ${F.id} · ${resumo}`);
   } catch (e) {
     console.log('ERRO ' + e.message);
-    if (fs.existsSync(dest)) fs.unlinkSync(dest); // não deixa versão antiga com leitura errada
+    if (!/fetch failed|HTTP \d|timeout|aborted|não é PDF/i.test(e.message) && fs.existsSync(dest)) fs.unlinkSync(dest); // leitura errada sai; falha de rede mantém a anterior
     relatorio.push(`ERRO ${F.id} · ${e.message}`);
   }
 }
