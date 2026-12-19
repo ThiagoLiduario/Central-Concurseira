@@ -9,7 +9,7 @@ UF = {'ACRE':'AC','ALAGOAS':'AL','AMAPA':'AP','AMAZONAS':'AM','BAHIA':'BA','CEAR
 CAPITAIS = {'SAO PAULO':'SP','BELO HORIZONTE':'MG','FORTALEZA':'CE','RECIFE':'PE','MANAUS':'AM','NATAL':'RN','JOAO PESSOA':'PB','CAMPO GRANDE':'MS','BOA VISTA':'RR','CUIABA':'MT','ARACAJU':'SE','PORTO VELHO':'RO','SALVADOR':'BA','CURITIBA':'PR','PORTO ALEGRE':'RS','GOIANIA':'GO','BELEM':'PA','TERESINA':'PI','SAO LUIS':'MA','MACEIO':'AL','FLORIANOPOLIS':'SC','VITORIA':'ES','RIO DE JANEIRO':'RJ','PALMAS':'TO','MACAPA':'AP','RIO BRANCO':'AC'}
 SIG = {v: k for k, v in UF.items()}
 POL = '^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))'
-SERV = r'^(?!.*especialidade\s*[:–-]?\s*(?=\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)'
+SERV = r'^(?!.*especialidade\s*[:–-]?\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)'
 
 def uf_de(T):
     for k in sorted(UF, key=len, reverse=True):
