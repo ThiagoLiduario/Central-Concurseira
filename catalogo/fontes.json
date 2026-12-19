@@ -53,7 +53,21 @@
 "ano": 2026,
 "banca": "",
 "url": "https://sead.ac.gov.br/wp-content/uploads/2026/11/Edital-no-001-PCAC-Edital-de-abertura-05-11-2026.pdf",
-"cargos": [],
+"cargos": [
+{
+"nome": "Delegado de Polícia Civil",
+"re": "DELEGADO"
+},
+{
+"nome": "Oficial Investigador de Polícia",
+"re": "OFICIAL INVESTIGADOR"
+},
+{
+"nome": "Perito",
+"re": "PERITO|AUXILIAR|PAPILOSC",
+"skip": true
+}
+],
 "filtro": "delegad|escriv|investigador|agente|oficial|inspetor|papilosc",
 "nome": "Policial civil"
 },
@@ -469,21 +483,6 @@
 "cargos": [
 {
 "nome": "Promotor de Justiça"
-}
-]
-},
-{
-"id": "cnu-2025-bloco7",
-"orgao": "Concurso Nacional Unificado — Bloco 7 (Justiça e Defesa)",
-"sigla": "CNU",
-"uf": "",
-"area": "federal",
-"ano": 2025,
-"banca": "FGV",
-"url": "https://conhecimento.fgv.br/sites/default/files/concursos/cpnu2_anexo_blocotematico7_cnu_25f.pdf",
-"cargos": [
-{
-"nome": "Bloco 7 – Justiça e Defesa"
 }
 ]
 },
