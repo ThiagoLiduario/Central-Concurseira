@@ -3005,13 +3005,13 @@
 "uf": "",
 "area": "tribunal",
 "ano": 2024,
-"banca": "FCC",
-"url": "https://www.concursosfcc.com.br/concursos/trf4r124/edital_n0_11__de_14_de_novembro_de_2025_-_edital_n0_11__de_14_de_novembro_de_2025_-_dou_-_imprensa_nacional.pdf",
+"banca": "FGV",
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_1_2024-abertura-8o-concurso.pdf",
 "pagina": "https://www.concursosfcc.com.br/concursos/trf4r124/index.html",
 "cargos": [],
 "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
 "nome": "Analista Judiciário",
-"auto": true
+"auto": false
 },
 {
 "id": "trf5-serv-2017",
