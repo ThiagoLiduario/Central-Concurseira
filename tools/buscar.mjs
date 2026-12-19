@@ -5,7 +5,9 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const alvos = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const todos = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const PARTE = +(process.argv[3] || 0), PARTES = +(process.argv[4] || 1);
+const alvos = todos.filter((a, i) => i % PARTES === PARTE);
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const deac = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -69,6 +71,6 @@ for (const A of alvos) {
   cand.sort((a, b) => b.sc - a.sc);
   out.push({ id: A.id, fonte: A.fonte || null, escolhido: cand[0] && cand[0].org && cand[0].cp ? cand[0] : null, candidatos: cand, resultados: [...vistos.values()].slice(0, 40) });
   fs.mkdirSync('catalogo-busca', { recursive: true });
-  fs.writeFileSync('catalogo-busca/achados.json', JSON.stringify(out, null, 1));
+  fs.writeFileSync('catalogo-busca/achados-' + PARTE + '.json', JSON.stringify(out, null, 1));
 }
 console.log('fim'); process.exit(0);

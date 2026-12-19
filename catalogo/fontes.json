@@ -599,6 +599,45 @@
 ]
 },
 {
+"id": "tjsp-serv-2026",
+"sigla": "TJ/SP",
+"orgao": "Tribunal de Justiça de São Paulo",
+"uf": "SP",
+"area": "tribunal",
+"nome": "Escrevente Técnico Judiciário",
+"filtro": "escrevente|analista|oficial de justi",
+"cargos": [],
+"ano": 2026,
+"url": "https://www.acheconcursos.com.br/imagens/anexo/64846/edital-tjsp-escrevente-vunesp-2026.pdf",
+"banca": ""
+},
+{
+"id": "tjsp-juiz-2026",
+"sigla": "TJ/SP",
+"orgao": "Tribunal de Justiça de São Paulo",
+"uf": "SP",
+"area": "magistratura",
+"nome": "Juiz Substituto",
+"filtro": "juiz",
+"cargos": [],
+"ano": 2026,
+"url": "https://cdn.direcaoconcursos.com.br/uploads/2026/10/EDITAL-TJSP.pdf",
+"banca": ""
+},
+{
+"id": "tjrj-serv-2025",
+"sigla": "TJ/RJ",
+"orgao": "Tribunal de Justiça do Rio de Janeiro",
+"uf": "RJ",
+"area": "tribunal",
+"nome": "Analista Judiciário",
+"filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+"cargos": [],
+"ano": 2025,
+"url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-de-abertura-tjrj-analista-judiciario-final-23.10.pdf",
+"banca": ""
+},
+{
 "id": "dpdf-membro-2019",
 "orgao": "Defensoria Pública do Distrito Federal",
 "sigla": "DPDF",
