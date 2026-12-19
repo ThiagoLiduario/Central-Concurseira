@@ -67,7 +67,7 @@ for (const A of alvos) {
     await sleep(800);
   }
   cand.sort((a, b) => b.sc - a.sc);
-  out.push({ id: A.id, escolhido: cand[0] && cand[0].org && cand[0].cp ? cand[0] : null, candidatos: cand, resultados: [...vistos.values()].slice(0, 40) });
+  out.push({ id: A.id, fonte: A.fonte || null, escolhido: cand[0] && cand[0].org && cand[0].cp ? cand[0] : null, candidatos: cand, resultados: [...vistos.values()].slice(0, 40) });
   fs.mkdirSync('catalogo-busca', { recursive: true });
   fs.writeFileSync('catalogo-busca/achados.json', JSON.stringify(out, null, 1));
 }

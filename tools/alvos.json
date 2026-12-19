@@ -1,90 +1,525 @@
 [
  {
-  "id": "pcpb",
+  "id": "tjsp-serv",
   "orgao": [
-   "policia civil",
-   "paraiba"
-  ],
-  "cargo": [
-   "delegado",
-   "escrivao",
-   "agente"
-  ],
-  "buscas": [
-   "concurso polícia civil paraíba edital delegado pdf",
-   "pc pb concurso edital agente de investigação pdf"
-  ]
- },
- {
-  "id": "pcac",
-  "orgao": [
-   "policia civil",
-   "acre"
-  ],
-  "cargo": [
-   "delegado",
-   "oficial investigador",
-   "agente"
-  ],
-  "buscas": [
-   "concurso polícia civil acre edital 2026 pdf",
-   "pc ac concurso edital delegado agente escrivão pdf"
-  ]
- },
- {
-  "id": "pcsp-escrivao",
-  "orgao": [
-   "policia civil",
+   "tribunal de justica",
    "sao paulo"
   ],
   "cargo": [
-   "escrivao de policia"
+   "escrevente"
   ],
   "buscas": [
-   "concurso escrivão polícia civil sp 2023 edital pdf",
-   "edital escrivão de polícia vunesp pc sp pdf"
-  ]
+   "edital concurso escrevente técnico judiciário tjsp vunesp pdf",
+   "tjsp escrevente edital abertura 2025 pdf"
+  ],
+  "fonte": {
+   "id": "tjsp-serv",
+   "sigla": "TJ/SP",
+   "orgao": "Tribunal de Justiça de São Paulo",
+   "uf": "SP",
+   "area": "tribunal",
+   "nome": "Escrevente Técnico Judiciário",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
  },
  {
-  "id": "pcsp-investigador",
+  "id": "tjsp-juiz",
   "orgao": [
-   "policia civil",
+   "tribunal de justica",
    "sao paulo"
   ],
   "cargo": [
-   "investigador de policia"
+   "juiz"
   ],
   "buscas": [
-   "concurso investigador polícia civil sp 2023 edital pdf",
-   "edital investigador de polícia vunesp pc sp pdf"
-  ]
+   "edital concurso juiz substituto tjsp 2025 pdf",
+   "tjsp concurso magistratura edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjsp-juiz",
+   "sigla": "TJ/SP",
+   "orgao": "Tribunal de Justiça de São Paulo",
+   "uf": "SP",
+   "area": "magistratura",
+   "nome": "Juiz Substituto",
+   "filtro": "juiz",
+   "cargos": []
+  }
  },
  {
-  "id": "pcmg-investigador",
+  "id": "tjrj-serv",
   "orgao": [
-   "policia civil",
+   "tribunal de justica",
+   "rio de janeiro"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso tjrj 2025 analista técnico judiciário pdf fgv",
+   "tjrj servidores edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjrj-serv",
+   "sigla": "TJ/RJ",
+   "orgao": "Tribunal de Justiça do Rio de Janeiro",
+   "uf": "RJ",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjrj-juiz",
+  "orgao": [
+   "tribunal de justica",
+   "rio de janeiro"
+  ],
+  "cargo": [
+   "juiz"
+  ],
+  "buscas": [
+   "edital concurso juiz substituto tjrj pdf",
+   "tjrj magistratura edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjrj-juiz",
+   "sigla": "TJ/RJ",
+   "orgao": "Tribunal de Justiça do Rio de Janeiro",
+   "uf": "RJ",
+   "area": "magistratura",
+   "nome": "Juiz de Direito Substituto",
+   "filtro": "juiz",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjmg-serv",
+  "orgao": [
+   "tribunal de justica",
    "minas gerais"
   ],
   "cargo": [
-   "investigador"
+   "oficial judiciario",
+   "analista"
   ],
   "buscas": [
-   "pcmg investigador de polícia edital 04/2024 pdf",
-   "concurso pc mg investigador edital pdf"
-  ]
+   "edital concurso tjmg servidores oficial judiciário pdf",
+   "tjmg concurso servidor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjmg-serv",
+   "sigla": "TJ/MG",
+   "orgao": "Tribunal de Justiça de Minas Gerais",
+   "uf": "MG",
+   "area": "tribunal",
+   "nome": "Oficial Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)|oficial judiciario",
+   "cargos": []
+  }
  },
  {
-  "id": "pcmg-escrivao",
+  "id": "tjpr-serv",
   "orgao": [
-   "policia civil",
-   "minas gerais"
+   "tribunal de justica",
+   "parana"
   ],
   "cargo": [
-   "escrivao"
+   "tecnico judiciario",
+   "analista"
   ],
   "buscas": [
-   "pcmg escrivão de polícia edital 2021 pdf",
-   "concurso pc mg escrivão edital fumarc pdf"
-  ]
+   "edital concurso tjpr técnico judiciário pdf",
+   "tjpr servidores edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjpr-serv",
+   "sigla": "TJ/PR",
+   "orgao": "Tribunal de Justiça do Paraná",
+   "uf": "PR",
+   "area": "tribunal",
+   "nome": "Técnico Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjrs-serv",
+  "orgao": [
+   "tribunal de justica",
+   "rio grande do sul"
+  ],
+  "cargo": [
+   "tecnico judiciario",
+   "analista"
+  ],
+  "buscas": [
+   "edital concurso tjrs técnico judiciário pdf",
+   "tjrs servidores edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjrs-serv",
+   "sigla": "TJ/RS",
+   "orgao": "Tribunal de Justiça do Rio Grande do Sul",
+   "uf": "RS",
+   "area": "tribunal",
+   "nome": "Técnico Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjgo-serv",
+  "orgao": [
+   "tribunal de justica",
+   "goias"
+  ],
+  "cargo": [
+   "analista judiciario"
+  ],
+  "buscas": [
+   "edital concurso tjgo analista judiciário pdf",
+   "tjgo servidores edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjgo-serv",
+   "sigla": "TJ/GO",
+   "orgao": "Tribunal de Justiça de Goiás",
+   "uf": "GO",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjpe-serv",
+  "orgao": [
+   "tribunal de justica",
+   "pernambuco"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso tjpe analista técnico judiciário pdf",
+   "tjpe servidores edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjpe-serv",
+   "sigla": "TJ/PE",
+   "orgao": "Tribunal de Justiça de Pernambuco",
+   "uf": "PE",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjdft-serv",
+  "orgao": [
+   "tribunal de justica",
+   "distrito federal"
+  ],
+  "cargo": [
+   "analista judiciario"
+  ],
+  "buscas": [
+   "edital concurso tjdft analista técnico judiciário pdf",
+   "tjdft servidores edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjdft-serv",
+   "sigla": "TJDFT",
+   "orgao": "Tribunal de Justiça do Distrito Federal e dos Territórios",
+   "uf": "DF",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjmt-serv",
+  "orgao": [
+   "tribunal de justica",
+   "mato grosso"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso tjmt analista técnico judiciário pdf"
+  ],
+  "fonte": {
+   "id": "tjmt-serv",
+   "sigla": "TJ/MT",
+   "orgao": "Tribunal de Justiça de Mato Grosso",
+   "uf": "MT",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjrn-serv",
+  "orgao": [
+   "tribunal de justica",
+   "rio grande do norte"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso tjrn analista técnico judiciário pdf"
+  ],
+  "fonte": {
+   "id": "tjrn-serv",
+   "sigla": "TJ/RN",
+   "orgao": "Tribunal de Justiça do Rio Grande do Norte",
+   "uf": "RN",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjam-serv",
+  "orgao": [
+   "tribunal de justica",
+   "amazonas"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "assistente"
+  ],
+  "buscas": [
+   "edital concurso tjam analista judiciário pdf"
+  ],
+  "fonte": {
+   "id": "tjam-serv",
+   "sigla": "TJ/AM",
+   "orgao": "Tribunal de Justiça do Amazonas",
+   "uf": "AM",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "trt3-serv",
+  "orgao": [
+   "tribunal regional do trabalho",
+   "3"
+  ],
+  "cargo": [
+   "analista judiciario"
+  ],
+  "buscas": [
+   "edital concurso trt 3ª região analista técnico judiciário pdf",
+   "trt3 concurso edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "trt3-serv",
+   "sigla": "TRT3",
+   "orgao": "Tribunal Regional do Trabalho da 3ª Região",
+   "uf": "MG",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "trf2-serv",
+  "orgao": [
+   "tribunal regional federal",
+   "2"
+  ],
+  "cargo": [
+   "analista judiciario"
+  ],
+  "buscas": [
+   "edital concurso trf2 analista técnico judiciário pdf"
+  ],
+  "fonte": {
+   "id": "trf2-serv",
+   "sigla": "TRF2",
+   "orgao": "Tribunal Regional Federal da 2ª Região",
+   "uf": "RJ",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "trf4-serv",
+  "orgao": [
+   "tribunal regional federal",
+   "4"
+  ],
+  "cargo": [
+   "analista judiciario"
+  ],
+  "buscas": [
+   "edital concurso trf4 2024 analista técnico judiciário pdf"
+  ],
+  "fonte": {
+   "id": "trf4-serv",
+   "sigla": "TRF4",
+   "orgao": "Tribunal Regional Federal da 4ª Região",
+   "uf": "RS",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tse-serv",
+  "orgao": [
+   "eleitoral"
+  ],
+  "cargo": [
+   "analista judiciario"
+  ],
+  "buscas": [
+   "edital concurso unificado justiça eleitoral 2024 analista técnico pdf",
+   "tse concurso unificado edital abertura pdf cebraspe"
+  ],
+  "fonte": {
+   "id": "tse-serv",
+   "sigla": "TSE",
+   "orgao": "Tribunal Superior Eleitoral",
+   "uf": "",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "stf-serv",
+  "orgao": [
+   "supremo tribunal federal"
+  ],
+  "cargo": [
+   "analista judiciario"
+  ],
+  "buscas": [
+   "edital concurso stf analista técnico judiciário pdf"
+  ],
+  "fonte": {
+   "id": "stf-serv",
+   "sigla": "STF",
+   "orgao": "Supremo Tribunal Federal",
+   "uf": "",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
+   "cargos": []
+  }
+ },
+ {
+  "id": "trt-juiz",
+  "orgao": [
+   "trabalho"
+  ],
+  "cargo": [
+   "juiz do trabalho"
+  ],
+  "buscas": [
+   "edital concurso nacional unificado magistratura do trabalho juiz do trabalho substituto pdf"
+  ],
+  "fonte": {
+   "id": "trt-juiz",
+   "sigla": "TST",
+   "orgao": "Concurso Nacional da Magistratura do Trabalho",
+   "uf": "",
+   "area": "magistratura",
+   "nome": "Juiz do Trabalho Substituto",
+   "filtro": "juiz",
+   "cargos": []
+  }
+ },
+ {
+  "id": "trf-juiz-1",
+  "orgao": [
+   "tribunal regional federal",
+   "1"
+  ],
+  "cargo": [
+   "juiz federal"
+  ],
+  "buscas": [
+   "edital concurso juiz federal substituto trf1 pdf"
+  ],
+  "fonte": {
+   "id": "trf-juiz-1",
+   "sigla": "TRF1",
+   "orgao": "Tribunal Regional Federal da 1ª Região",
+   "uf": "",
+   "area": "magistratura",
+   "nome": "Juiz Federal Substituto",
+   "filtro": "juiz",
+   "cargos": []
+  }
+ },
+ {
+  "id": "trf-juiz-3",
+  "orgao": [
+   "tribunal regional federal",
+   "3"
+  ],
+  "cargo": [
+   "juiz federal"
+  ],
+  "buscas": [
+   "edital concurso juiz federal substituto trf3 pdf"
+  ],
+  "fonte": {
+   "id": "trf-juiz-3",
+   "sigla": "TRF3",
+   "orgao": "Tribunal Regional Federal da 3ª Região",
+   "uf": "",
+   "area": "magistratura",
+   "nome": "Juiz Federal Substituto",
+   "filtro": "juiz",
+   "cargos": []
+  }
+ },
+ {
+  "id": "trf-juiz-4",
+  "orgao": [
+   "tribunal regional federal",
+   "4"
+  ],
+  "cargo": [
+   "juiz federal"
+  ],
+  "buscas": [
+   "edital concurso juiz federal substituto trf4 pdf"
+  ],
+  "fonte": {
+   "id": "trf-juiz-4",
+   "sigla": "TRF4",
+   "orgao": "Tribunal Regional Federal da 4ª Região",
+   "uf": "",
+   "area": "magistratura",
+   "nome": "Juiz Federal Substituto",
+   "filtro": "juiz",
+   "cargos": []
+  }
  }
 ]
