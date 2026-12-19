@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [0,1,2,3,4,5,6,7,8,9,10,11]
+        parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +18,7 @@ jobs:
       - run: |
           npm i --no-save playwright@1.48.2
           npx playwright install --with-deps chromium
-      - run: timeout 50m node tools/buscar.mjs tools/alvos.json ${{ matrix.parte }} 12 || true
+      - run: timeout 50m node tools/buscar.mjs tools/alvos.json ${{ matrix.parte }} 20 || true
       - uses: actions/upload-artifact@v4
         with:
           name: busca-${{ matrix.parte }}

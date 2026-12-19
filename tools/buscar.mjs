@@ -57,12 +57,12 @@ for (const A of alvos) {
       const t = await app.evaluate(async b64 => window.__cc.pdfText(Uint8Array.from(atob(b64), c => c.charCodeAt(0))), b.toString('base64'));
       const ini = deac(t.slice(0, 8000)).toLowerCase(), tudo = deac(t).toLowerCase();
       const org = A.orgao.every(w => ini.includes(deac(w).toLowerCase()));
-      const cargo = !A.cargo || A.cargo.some(w => tudo.includes(deac(w).toLowerCase()));
+      const cargo = !A.cargo || A.cargo.some(w => ini.includes(deac(w).toLowerCase()));
       const abertura = /abertura|torna publica a realizacao|estarao abertas as inscricoes|ficam abertas|abertas as inscricoes/.test(ini);
       const cp = /conteudos? programatico|objetos? de avaliacao|programa das provas/.test(tudo);
       const ruim = /resultado|convocacao|gabarito|homologa/.test(ini.slice(0, 600)) && !abertura;
       const ano = +((ini.match(/edital[^\n]{0,40}?n[º°o.]*\s*\d+\s*[\/-]\s*(20[12]\d)/) || ini.match(/\b(202[0-7]|201[5-9])\b/) || [])[1] || 0);
-      const sc = (org ? 40 : 0) + (cargo ? 15 : 0) + (abertura ? 20 : 0) + (cp ? 30 : 0) - (ruim ? 50 : 0) + (ano ? (ano - 2015) * 3 : 0) + Math.min(t.length / 20000, 10);
+      const sc = (org ? 40 : 0) + (cargo ? 25 : -40) + (abertura ? 20 : 0) + (cp ? 30 : 0) - (ruim ? 50 : 0) + (ano ? (ano - 2015) * 3 : 0) + Math.min(t.length / 20000, 10);
       cand.push({ u: r.u, t: r.t, ano, org, cargo, abertura, cp, ruim, chars: t.length, sc: Math.round(sc) });
       console.log(`  ${Math.round(sc)} ano=${ano} org=${org} cp=${cp} ab=${abertura} ${r.u.slice(0, 110)}`);
     } catch (e) { console.log('  x ' + e.message + ' ' + r.u.slice(0, 100)); }

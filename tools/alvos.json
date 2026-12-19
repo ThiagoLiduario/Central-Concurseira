@@ -1,16 +1,1182 @@
 [
  {
+  "id": "mpsp-promotor",
+  "orgao": [
+   "ministerio publico",
+   "sao paulo"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público são paulo pdf",
+   "mpsp concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mpsp-promotor",
+   "sigla": "MP/SP",
+   "orgao": "Ministério Público de São Paulo",
+   "uf": "SP",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mprj-promotor",
+  "orgao": [
+   "ministerio publico",
+   "rio de janeiro"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público rio de janeiro pdf",
+   "mprj concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mprj-promotor",
+   "sigla": "MP/RJ",
+   "orgao": "Ministério Público do Rio de Janeiro",
+   "uf": "RJ",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpmg-promotor",
+  "orgao": [
+   "ministerio publico",
+   "minas gerais"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público minas gerais pdf",
+   "mpmg concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mpmg-promotor",
+   "sigla": "MP/MG",
+   "orgao": "Ministério Público de Minas Gerais",
+   "uf": "MG",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mppr-promotor",
+  "orgao": [
+   "ministerio publico",
+   "parana"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público paraná pdf",
+   "mppr concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mppr-promotor",
+   "sigla": "MP/PR",
+   "orgao": "Ministério Público do Paraná",
+   "uf": "PR",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpma-promotor",
+  "orgao": [
+   "ministerio publico",
+   "maranhao"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público maranhão pdf",
+   "mpma concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mpma-promotor",
+   "sigla": "MP/MA",
+   "orgao": "Ministério Público do Maranhão",
+   "uf": "MA",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mppe-promotor",
+  "orgao": [
+   "ministerio publico",
+   "pernambuco"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público pernambuco pdf",
+   "mppe concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mppe-promotor",
+   "sigla": "MP/PE",
+   "orgao": "Ministério Público de Pernambuco",
+   "uf": "PE",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mppb-promotor",
+  "orgao": [
+   "ministerio publico",
+   "paraiba"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público paraíba pdf",
+   "mppb concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mppb-promotor",
+   "sigla": "MP/PB",
+   "orgao": "Ministério Público da Paraíba",
+   "uf": "PB",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpal-promotor",
+  "orgao": [
+   "ministerio publico",
+   "alagoas"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público alagoas pdf",
+   "mpal concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mpal-promotor",
+   "sigla": "MP/AL",
+   "orgao": "Ministério Público de Alagoas",
+   "uf": "AL",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mprn-promotor",
+  "orgao": [
+   "ministerio publico",
+   "rio grande do norte"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público rio grande do norte pdf",
+   "mprn concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mprn-promotor",
+   "sigla": "MP/RN",
+   "orgao": "Ministério Público do Rio Grande do Norte",
+   "uf": "RN",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpms-promotor",
+  "orgao": [
+   "ministerio publico",
+   "mato grosso do sul"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público mato grosso do sul pdf",
+   "mpms concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mpms-promotor",
+   "sigla": "MP/MS",
+   "orgao": "Ministério Público de Mato Grosso do Sul",
+   "uf": "MS",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpmt-promotor",
+  "orgao": [
+   "ministerio publico",
+   "mato grosso"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público mato grosso pdf",
+   "mpmt concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mpmt-promotor",
+   "sigla": "MP/MT",
+   "orgao": "Ministério Público de Mato Grosso",
+   "uf": "MT",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpes-promotor",
+  "orgao": [
+   "ministerio publico",
+   "espirito santo"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça substituto ministério público espírito santo pdf",
+   "mpes concurso promotor edital abertura pdf"
+  ],
+  "fonte": {
+   "id": "mpes-promotor",
+   "sigla": "MP/ES",
+   "orgao": "Ministério Público do Espírito Santo",
+   "uf": "ES",
+   "area": "mp",
+   "nome": "Promotor de Justiça Substituto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpdft-promotor",
+  "orgao": [
+   "ministerio publico",
+   "distrito federal"
+  ],
+  "cargo": [
+   "promotor de justica"
+  ],
+  "buscas": [
+   "edital concurso promotor de justiça adjunto mpdft pdf"
+  ],
+  "fonte": {
+   "id": "mpdft-promotor",
+   "sigla": "MPDFT",
+   "orgao": "Ministério Público do Distrito Federal e Territórios",
+   "uf": "DF",
+   "area": "mp",
+   "nome": "Promotor de Justiça Adjunto",
+   "filtro": "promotor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpf-procurador",
+  "orgao": [
+   "ministerio publico federal"
+  ],
+  "cargo": [
+   "procurador da republica"
+  ],
+  "buscas": [
+   "edital concurso procurador da república mpf pdf",
+   "edital 30º concurso procurador da república pdf"
+  ],
+  "fonte": {
+   "id": "mpf-procurador",
+   "sigla": "MPF",
+   "orgao": "Ministério Público Federal",
+   "uf": "",
+   "area": "mp",
+   "nome": "Procurador da República",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpt-procurador",
+  "orgao": [
+   "ministerio publico do trabalho"
+  ],
+  "cargo": [
+   "procurador do trabalho"
+  ],
+  "buscas": [
+   "edital concurso procurador do trabalho mpt pdf"
+  ],
+  "fonte": {
+   "id": "mpt-procurador",
+   "sigla": "MPT",
+   "orgao": "Ministério Público do Trabalho",
+   "uf": "",
+   "area": "mp",
+   "nome": "Procurador do Trabalho",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mprj-serv",
+  "orgao": [
+   "ministerio publico",
+   "rio de janeiro"
+  ],
+  "cargo": [
+   "analista",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso servidores ministério público rio de janeiro analista técnico pdf"
+  ],
+  "fonte": {
+   "id": "mprj-serv",
+   "sigla": "MP/RJ",
+   "orgao": "Ministério Público do Rio de Janeiro",
+   "uf": "RJ",
+   "area": "mp",
+   "nome": "Analista do Ministério Público",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpmg-serv",
+  "orgao": [
+   "ministerio publico",
+   "minas gerais"
+  ],
+  "cargo": [
+   "analista",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso servidores ministério público minas gerais analista técnico pdf"
+  ],
+  "fonte": {
+   "id": "mpmg-serv",
+   "sigla": "MP/MG",
+   "orgao": "Ministério Público de Minas Gerais",
+   "uf": "MG",
+   "area": "mp",
+   "nome": "Analista do Ministério Público",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mppr-serv",
+  "orgao": [
+   "ministerio publico",
+   "parana"
+  ],
+  "cargo": [
+   "analista",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso servidores ministério público paraná analista técnico pdf"
+  ],
+  "fonte": {
+   "id": "mppr-serv",
+   "sigla": "MP/PR",
+   "orgao": "Ministério Público do Paraná",
+   "uf": "PR",
+   "area": "mp",
+   "nome": "Analista do Ministério Público",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpba-serv",
+  "orgao": [
+   "ministerio publico",
+   "bahia"
+  ],
+  "cargo": [
+   "analista",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso servidores ministério público bahia analista técnico pdf"
+  ],
+  "fonte": {
+   "id": "mpba-serv",
+   "sigla": "MP/BA",
+   "orgao": "Ministério Público da Bahia",
+   "uf": "BA",
+   "area": "mp",
+   "nome": "Analista do Ministério Público",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mprs-serv",
+  "orgao": [
+   "ministerio publico",
+   "rio grande do sul"
+  ],
+  "cargo": [
+   "analista",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso servidores ministério público rio grande do sul analista técnico pdf"
+  ],
+  "fonte": {
+   "id": "mprs-serv",
+   "sigla": "MP/RS",
+   "orgao": "Ministério Público do Rio Grande do Sul",
+   "uf": "RS",
+   "area": "mp",
+   "nome": "Analista do Ministério Público",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "mpgo-serv",
+  "orgao": [
+   "ministerio publico",
+   "goias"
+  ],
+  "cargo": [
+   "analista",
+   "tecnico"
+  ],
+  "buscas": [
+   "edital concurso servidores ministério público goiás analista técnico pdf"
+  ],
+  "fonte": {
+   "id": "mpgo-serv",
+   "sigla": "MP/GO",
+   "orgao": "Ministério Público de Goiás",
+   "uf": "GO",
+   "area": "mp",
+   "nome": "Analista do Ministério Público",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "dpemg-defensor",
+  "orgao": [
+   "defensoria publica",
+   "minas gerais"
+  ],
+  "cargo": [
+   "defensor publico"
+  ],
+  "buscas": [
+   "edital concurso defensor público defensoria pública minas gerais pdf"
+  ],
+  "fonte": {
+   "id": "dpemg-defensor",
+   "sigla": "DPE/MG",
+   "orgao": "Defensoria Pública de Minas Gerais",
+   "uf": "MG",
+   "area": "defensoria",
+   "nome": "Defensor Público",
+   "filtro": "defensor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "dperj-defensor",
+  "orgao": [
+   "defensoria publica",
+   "rio de janeiro"
+  ],
+  "cargo": [
+   "defensor publico"
+  ],
+  "buscas": [
+   "edital concurso defensor público defensoria pública rio de janeiro pdf"
+  ],
+  "fonte": {
+   "id": "dperj-defensor",
+   "sigla": "DPE/RJ",
+   "orgao": "Defensoria Pública do Rio de Janeiro",
+   "uf": "RJ",
+   "area": "defensoria",
+   "nome": "Defensor Público",
+   "filtro": "defensor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "dpepr-defensor",
+  "orgao": [
+   "defensoria publica",
+   "parana"
+  ],
+  "cargo": [
+   "defensor publico"
+  ],
+  "buscas": [
+   "edital concurso defensor público defensoria pública paraná pdf"
+  ],
+  "fonte": {
+   "id": "dpepr-defensor",
+   "sigla": "DPE/PR",
+   "orgao": "Defensoria Pública do Paraná",
+   "uf": "PR",
+   "area": "defensoria",
+   "nome": "Defensor Público",
+   "filtro": "defensor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "dpems-defensor",
+  "orgao": [
+   "defensoria publica",
+   "mato grosso do sul"
+  ],
+  "cargo": [
+   "defensor publico"
+  ],
+  "buscas": [
+   "edital concurso defensor público defensoria pública mato grosso do sul pdf"
+  ],
+  "fonte": {
+   "id": "dpems-defensor",
+   "sigla": "DPE/MS",
+   "orgao": "Defensoria Pública de Mato Grosso do Sul",
+   "uf": "MS",
+   "area": "defensoria",
+   "nome": "Defensor Público",
+   "filtro": "defensor",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgesp-procurador",
+  "orgao": [
+   "procuradoria",
+   "sao paulo"
+  ],
+  "cargo": [
+   "procurador do estado"
+  ],
+  "buscas": [
+   "edital concurso procurador do estado pge são paulo pdf"
+  ],
+  "fonte": {
+   "id": "pgesp-procurador",
+   "sigla": "PGE/SP",
+   "orgao": "Procuradoria-Geral do Estado de São Paulo",
+   "uf": "SP",
+   "area": "procuradoria",
+   "nome": "Procurador do Estado",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgerj-procurador",
+  "orgao": [
+   "procuradoria",
+   "rio de janeiro"
+  ],
+  "cargo": [
+   "procurador do estado"
+  ],
+  "buscas": [
+   "edital concurso procurador do estado pge rio de janeiro pdf"
+  ],
+  "fonte": {
+   "id": "pgerj-procurador",
+   "sigla": "PGE/RJ",
+   "orgao": "Procuradoria-Geral do Estado do Rio de Janeiro",
+   "uf": "RJ",
+   "area": "procuradoria",
+   "nome": "Procurador do Estado",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgemg-procurador",
+  "orgao": [
+   "procuradoria",
+   "minas gerais"
+  ],
+  "cargo": [
+   "procurador do estado"
+  ],
+  "buscas": [
+   "edital concurso procurador do estado pge minas gerais pdf"
+  ],
+  "fonte": {
+   "id": "pgemg-procurador",
+   "sigla": "PGE/MG",
+   "orgao": "Procuradoria-Geral do Estado de Minas Gerais",
+   "uf": "MG",
+   "area": "procuradoria",
+   "nome": "Procurador do Estado",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgers-procurador",
+  "orgao": [
+   "procuradoria",
+   "rio grande do sul"
+  ],
+  "cargo": [
+   "procurador do estado"
+  ],
+  "buscas": [
+   "edital concurso procurador do estado pge rio grande do sul pdf"
+  ],
+  "fonte": {
+   "id": "pgers-procurador",
+   "sigla": "PGE/RS",
+   "orgao": "Procuradoria-Geral do Estado do Rio Grande do Sul",
+   "uf": "RS",
+   "area": "procuradoria",
+   "nome": "Procurador do Estado",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgesc-procurador",
+  "orgao": [
+   "procuradoria",
+   "santa catarina"
+  ],
+  "cargo": [
+   "procurador do estado"
+  ],
+  "buscas": [
+   "edital concurso procurador do estado pge santa catarina pdf"
+  ],
+  "fonte": {
+   "id": "pgesc-procurador",
+   "sigla": "PGE/SC",
+   "orgao": "Procuradoria-Geral do Estado de Santa Catarina",
+   "uf": "SC",
+   "area": "procuradoria",
+   "nome": "Procurador do Estado",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgepe-procurador",
+  "orgao": [
+   "procuradoria",
+   "pernambuco"
+  ],
+  "cargo": [
+   "procurador do estado"
+  ],
+  "buscas": [
+   "edital concurso procurador do estado pge pernambuco pdf"
+  ],
+  "fonte": {
+   "id": "pgepe-procurador",
+   "sigla": "PGE/PE",
+   "orgao": "Procuradoria-Geral do Estado de Pernambuco",
+   "uf": "PE",
+   "area": "procuradoria",
+   "nome": "Procurador do Estado",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-rio-de-janeiro",
+  "orgao": [
+   "procurador",
+   "rio de janeiro"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Rio de Janeiro pdf"
+  ],
+  "fonte": {
+   "id": "pgm-rio-de-janeiro",
+   "sigla": "PGM Rio de Janeiro",
+   "orgao": "Procuradoria-Geral do Município de Rio de Janeiro",
+   "uf": "RJ",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-salvador",
+  "orgao": [
+   "procurador",
+   "salvador"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Salvador pdf"
+  ],
+  "fonte": {
+   "id": "pgm-salvador",
+   "sigla": "PGM Salvador",
+   "orgao": "Procuradoria-Geral do Município de Salvador",
+   "uf": "BA",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-curitiba",
+  "orgao": [
+   "procurador",
+   "curitiba"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Curitiba pdf"
+  ],
+  "fonte": {
+   "id": "pgm-curitiba",
+   "sigla": "PGM Curitiba",
+   "orgao": "Procuradoria-Geral do Município de Curitiba",
+   "uf": "PR",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-porto-alegre",
+  "orgao": [
+   "procurador",
+   "porto alegre"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Porto Alegre pdf"
+  ],
+  "fonte": {
+   "id": "pgm-porto-alegre",
+   "sigla": "PGM Porto Alegre",
+   "orgao": "Procuradoria-Geral do Município de Porto Alegre",
+   "uf": "RS",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-goiania",
+  "orgao": [
+   "procurador",
+   "goiania"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Goiânia pdf"
+  ],
+  "fonte": {
+   "id": "pgm-goiania",
+   "sigla": "PGM Goiânia",
+   "orgao": "Procuradoria-Geral do Município de Goiânia",
+   "uf": "GO",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-belem",
+  "orgao": [
+   "procurador",
+   "belem"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Belém pdf"
+  ],
+  "fonte": {
+   "id": "pgm-belem",
+   "sigla": "PGM Belém",
+   "orgao": "Procuradoria-Geral do Município de Belém",
+   "uf": "PA",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-teresina",
+  "orgao": [
+   "procurador",
+   "teresina"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Teresina pdf"
+  ],
+  "fonte": {
+   "id": "pgm-teresina",
+   "sigla": "PGM Teresina",
+   "orgao": "Procuradoria-Geral do Município de Teresina",
+   "uf": "PI",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-sao-luis",
+  "orgao": [
+   "procurador",
+   "sao luis"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município São Luís pdf"
+  ],
+  "fonte": {
+   "id": "pgm-sao-luis",
+   "sigla": "PGM São Luís",
+   "orgao": "Procuradoria-Geral do Município de São Luís",
+   "uf": "MA",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-maceio",
+  "orgao": [
+   "procurador",
+   "maceio"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Maceió pdf"
+  ],
+  "fonte": {
+   "id": "pgm-maceio",
+   "sigla": "PGM Maceió",
+   "orgao": "Procuradoria-Geral do Município de Maceió",
+   "uf": "AL",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-florianopolis",
+  "orgao": [
+   "procurador",
+   "florianopolis"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Florianópolis pdf"
+  ],
+  "fonte": {
+   "id": "pgm-florianopolis",
+   "sigla": "PGM Florianópolis",
+   "orgao": "Procuradoria-Geral do Município de Florianópolis",
+   "uf": "SC",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-vitoria",
+  "orgao": [
+   "procurador",
+   "vitoria"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Vitória pdf"
+  ],
+  "fonte": {
+   "id": "pgm-vitoria",
+   "sigla": "PGM Vitória",
+   "orgao": "Procuradoria-Geral do Município de Vitória",
+   "uf": "ES",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-palmas",
+  "orgao": [
+   "procurador",
+   "palmas"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Palmas pdf"
+  ],
+  "fonte": {
+   "id": "pgm-palmas",
+   "sigla": "PGM Palmas",
+   "orgao": "Procuradoria-Geral do Município de Palmas",
+   "uf": "TO",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-macapa",
+  "orgao": [
+   "procurador",
+   "macapa"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Macapá pdf"
+  ],
+  "fonte": {
+   "id": "pgm-macapa",
+   "sigla": "PGM Macapá",
+   "orgao": "Procuradoria-Geral do Município de Macapá",
+   "uf": "AP",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "pgm-rio-branco",
+  "orgao": [
+   "procurador",
+   "rio branco"
+  ],
+  "cargo": [
+   "procurador do municipio",
+   "procurador municipal"
+  ],
+  "buscas": [
+   "edital concurso procurador do município Rio Branco pdf"
+  ],
+  "fonte": {
+   "id": "pgm-rio-branco",
+   "sigla": "PGM Rio Branco",
+   "orgao": "Procuradoria-Geral do Município de Rio Branco",
+   "uf": "AC",
+   "area": "municipio",
+   "nome": "Procurador do Município",
+   "filtro": "procurador",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjgo-serv",
+  "orgao": [
+   "tribunal de justica",
+   "goias"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico judiciario",
+   "oficial de justica"
+  ],
+  "buscas": [
+   "edital concurso tribunal de justiça goiás analista técnico judiciário abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjgo-serv",
+   "sigla": "TJ/GO",
+   "orgao": "Tribunal de Justiça de Goiás",
+   "uf": "GO",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjam-serv",
+  "orgao": [
+   "tribunal de justica",
+   "amazonas"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico judiciario",
+   "oficial de justica"
+  ],
+  "buscas": [
+   "edital concurso tribunal de justiça amazonas analista técnico judiciário abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjam-serv",
+   "sigla": "TJ/AM",
+   "orgao": "Tribunal de Justiça do Amazonas",
+   "uf": "AM",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjpb-serv",
+  "orgao": [
+   "tribunal de justica",
+   "paraiba"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico judiciario",
+   "oficial de justica"
+  ],
+  "buscas": [
+   "edital concurso tribunal de justiça paraíba analista técnico judiciário abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjpb-serv",
+   "sigla": "TJ/PB",
+   "orgao": "Tribunal de Justiça da Paraíba",
+   "uf": "PB",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
+  "id": "tjrs-serv",
+  "orgao": [
+   "tribunal de justica",
+   "rio grande do sul"
+  ],
+  "cargo": [
+   "analista judiciario",
+   "tecnico judiciario",
+   "oficial de justica"
+  ],
+  "buscas": [
+   "edital concurso tribunal de justiça rio grande do sul analista técnico judiciário abertura pdf"
+  ],
+  "fonte": {
+   "id": "tjrs-serv",
+   "sigla": "TJ/RS",
+   "orgao": "Tribunal de Justiça do Rio Grande do Sul",
+   "uf": "RS",
+   "area": "tribunal",
+   "nome": "Analista Judiciário",
+   "filtro": "escrevente|analista|oficial de justi",
+   "cargos": []
+  }
+ },
+ {
   "id": "tjrj-juiz",
   "orgao": [
    "tribunal de justica",
    "rio de janeiro"
   ],
   "cargo": [
-   "juiz"
+   "juiz substituto",
+   "magistratura"
   ],
   "buscas": [
-   "edital concurso juiz substituto tjrj pdf",
-   "tjrj magistratura edital abertura pdf"
+   "edital concurso magistratura tjrj juiz substituto pdf"
   ],
   "fonte": {
    "id": "tjrj-juiz",
@@ -24,376 +1190,19 @@
   }
  },
  {
-  "id": "tjmg-serv",
-  "orgao": [
-   "tribunal de justica",
-   "minas gerais"
-  ],
-  "cargo": [
-   "oficial judiciario",
-   "analista"
-  ],
-  "buscas": [
-   "edital concurso tjmg servidores oficial judiciário pdf",
-   "tjmg concurso servidor edital abertura pdf"
-  ],
-  "fonte": {
-   "id": "tjmg-serv",
-   "sigla": "TJ/MG",
-   "orgao": "Tribunal de Justiça de Minas Gerais",
-   "uf": "MG",
-   "area": "tribunal",
-   "nome": "Oficial Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)|oficial judiciario",
-   "cargos": []
-  }
- },
- {
-  "id": "tjpr-serv",
-  "orgao": [
-   "tribunal de justica",
-   "parana"
-  ],
-  "cargo": [
-   "tecnico judiciario",
-   "analista"
-  ],
-  "buscas": [
-   "edital concurso tjpr técnico judiciário pdf",
-   "tjpr servidores edital abertura pdf"
-  ],
-  "fonte": {
-   "id": "tjpr-serv",
-   "sigla": "TJ/PR",
-   "orgao": "Tribunal de Justiça do Paraná",
-   "uf": "PR",
-   "area": "tribunal",
-   "nome": "Técnico Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tjrs-serv",
-  "orgao": [
-   "tribunal de justica",
-   "rio grande do sul"
-  ],
-  "cargo": [
-   "tecnico judiciario",
-   "analista"
-  ],
-  "buscas": [
-   "edital concurso tjrs técnico judiciário pdf",
-   "tjrs servidores edital abertura pdf"
-  ],
-  "fonte": {
-   "id": "tjrs-serv",
-   "sigla": "TJ/RS",
-   "orgao": "Tribunal de Justiça do Rio Grande do Sul",
-   "uf": "RS",
-   "area": "tribunal",
-   "nome": "Técnico Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tjgo-serv",
-  "orgao": [
-   "tribunal de justica",
-   "goias"
-  ],
-  "cargo": [
-   "analista judiciario"
-  ],
-  "buscas": [
-   "edital concurso tjgo analista judiciário pdf",
-   "tjgo servidores edital abertura pdf"
-  ],
-  "fonte": {
-   "id": "tjgo-serv",
-   "sigla": "TJ/GO",
-   "orgao": "Tribunal de Justiça de Goiás",
-   "uf": "GO",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tjpe-serv",
-  "orgao": [
-   "tribunal de justica",
-   "pernambuco"
-  ],
-  "cargo": [
-   "analista judiciario",
-   "tecnico"
-  ],
-  "buscas": [
-   "edital concurso tjpe analista técnico judiciário pdf",
-   "tjpe servidores edital abertura pdf"
-  ],
-  "fonte": {
-   "id": "tjpe-serv",
-   "sigla": "TJ/PE",
-   "orgao": "Tribunal de Justiça de Pernambuco",
-   "uf": "PE",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tjdft-serv",
-  "orgao": [
-   "tribunal de justica",
-   "distrito federal"
-  ],
-  "cargo": [
-   "analista judiciario"
-  ],
-  "buscas": [
-   "edital concurso tjdft analista técnico judiciário pdf",
-   "tjdft servidores edital abertura pdf"
-  ],
-  "fonte": {
-   "id": "tjdft-serv",
-   "sigla": "TJDFT",
-   "orgao": "Tribunal de Justiça do Distrito Federal e dos Territórios",
-   "uf": "DF",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tjmt-serv",
-  "orgao": [
-   "tribunal de justica",
-   "mato grosso"
-  ],
-  "cargo": [
-   "analista judiciario",
-   "tecnico"
-  ],
-  "buscas": [
-   "edital concurso tjmt analista técnico judiciário pdf"
-  ],
-  "fonte": {
-   "id": "tjmt-serv",
-   "sigla": "TJ/MT",
-   "orgao": "Tribunal de Justiça de Mato Grosso",
-   "uf": "MT",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tjrn-serv",
-  "orgao": [
-   "tribunal de justica",
-   "rio grande do norte"
-  ],
-  "cargo": [
-   "analista judiciario",
-   "tecnico"
-  ],
-  "buscas": [
-   "edital concurso tjrn analista técnico judiciário pdf"
-  ],
-  "fonte": {
-   "id": "tjrn-serv",
-   "sigla": "TJ/RN",
-   "orgao": "Tribunal de Justiça do Rio Grande do Norte",
-   "uf": "RN",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tjam-serv",
-  "orgao": [
-   "tribunal de justica",
-   "amazonas"
-  ],
-  "cargo": [
-   "analista judiciario",
-   "assistente"
-  ],
-  "buscas": [
-   "edital concurso tjam analista judiciário pdf"
-  ],
-  "fonte": {
-   "id": "tjam-serv",
-   "sigla": "TJ/AM",
-   "orgao": "Tribunal de Justiça do Amazonas",
-   "uf": "AM",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "trt3-serv",
-  "orgao": [
-   "tribunal regional do trabalho",
-   "3"
-  ],
-  "cargo": [
-   "analista judiciario"
-  ],
-  "buscas": [
-   "edital concurso trt 3ª região analista técnico judiciário pdf",
-   "trt3 concurso edital abertura pdf"
-  ],
-  "fonte": {
-   "id": "trt3-serv",
-   "sigla": "TRT3",
-   "orgao": "Tribunal Regional do Trabalho da 3ª Região",
-   "uf": "MG",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "trf2-serv",
-  "orgao": [
-   "tribunal regional federal",
-   "2"
-  ],
-  "cargo": [
-   "analista judiciario"
-  ],
-  "buscas": [
-   "edital concurso trf2 analista técnico judiciário pdf"
-  ],
-  "fonte": {
-   "id": "trf2-serv",
-   "sigla": "TRF2",
-   "orgao": "Tribunal Regional Federal da 2ª Região",
-   "uf": "RJ",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "trf4-serv",
-  "orgao": [
-   "tribunal regional federal",
-   "4"
-  ],
-  "cargo": [
-   "analista judiciario"
-  ],
-  "buscas": [
-   "edital concurso trf4 2024 analista técnico judiciário pdf"
-  ],
-  "fonte": {
-   "id": "trf4-serv",
-   "sigla": "TRF4",
-   "orgao": "Tribunal Regional Federal da 4ª Região",
-   "uf": "RS",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "tse-serv",
-  "orgao": [
-   "eleitoral"
-  ],
-  "cargo": [
-   "analista judiciario"
-  ],
-  "buscas": [
-   "edital concurso unificado justiça eleitoral 2024 analista técnico pdf",
-   "tse concurso unificado edital abertura pdf cebraspe"
-  ],
-  "fonte": {
-   "id": "tse-serv",
-   "sigla": "TSE",
-   "orgao": "Tribunal Superior Eleitoral",
-   "uf": "",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "stf-serv",
-  "orgao": [
-   "supremo tribunal federal"
-  ],
-  "cargo": [
-   "analista judiciario"
-  ],
-  "buscas": [
-   "edital concurso stf analista técnico judiciário pdf"
-  ],
-  "fonte": {
-   "id": "stf-serv",
-   "sigla": "STF",
-   "orgao": "Supremo Tribunal Federal",
-   "uf": "",
-   "area": "tribunal",
-   "nome": "Analista Judiciário",
-   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=\\S)(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-   "cargos": []
-  }
- },
- {
-  "id": "trt-juiz",
-  "orgao": [
-   "trabalho"
-  ],
-  "cargo": [
-   "juiz do trabalho"
-  ],
-  "buscas": [
-   "edital concurso nacional unificado magistratura do trabalho juiz do trabalho substituto pdf"
-  ],
-  "fonte": {
-   "id": "trt-juiz",
-   "sigla": "TST",
-   "orgao": "Concurso Nacional da Magistratura do Trabalho",
-   "uf": "",
-   "area": "magistratura",
-   "nome": "Juiz do Trabalho Substituto",
-   "filtro": "juiz",
-   "cargos": []
-  }
- },
- {
-  "id": "trf-juiz-1",
+  "id": "trf1-juiz",
   "orgao": [
    "tribunal regional federal",
    "1"
   ],
   "cargo": [
-   "juiz federal"
+   "juiz federal substituto"
   ],
   "buscas": [
-   "edital concurso juiz federal substituto trf1 pdf"
+   "edital concurso juiz federal substituto trf1 abertura pdf"
   ],
   "fonte": {
-   "id": "trf-juiz-1",
+   "id": "trf1-juiz",
    "sigla": "TRF1",
    "orgao": "Tribunal Regional Federal da 1ª Região",
    "uf": "",
@@ -404,19 +1213,19 @@
   }
  },
  {
-  "id": "trf-juiz-3",
+  "id": "trf3-juiz",
   "orgao": [
    "tribunal regional federal",
    "3"
   ],
   "cargo": [
-   "juiz federal"
+   "juiz federal substituto"
   ],
   "buscas": [
-   "edital concurso juiz federal substituto trf3 pdf"
+   "edital concurso juiz federal substituto trf3 abertura pdf"
   ],
   "fonte": {
-   "id": "trf-juiz-3",
+   "id": "trf3-juiz",
    "sigla": "TRF3",
    "orgao": "Tribunal Regional Federal da 3ª Região",
    "uf": "",
@@ -427,24 +1236,23 @@
   }
  },
  {
-  "id": "trf-juiz-4",
+  "id": "trt-juiz",
   "orgao": [
-   "tribunal regional federal",
-   "4"
+   "magistratura do trabalho"
   ],
   "cargo": [
-   "juiz federal"
+   "juiz do trabalho substituto"
   ],
   "buscas": [
-   "edital concurso juiz federal substituto trf4 pdf"
+   "edital concurso nacional unificado magistratura do trabalho juiz do trabalho substituto pdf"
   ],
   "fonte": {
-   "id": "trf-juiz-4",
-   "sigla": "TRF4",
-   "orgao": "Tribunal Regional Federal da 4ª Região",
+   "id": "trt-juiz",
+   "sigla": "TST",
+   "orgao": "Concurso Nacional Unificado da Magistratura do Trabalho",
    "uf": "",
    "area": "magistratura",
-   "nome": "Juiz Federal Substituto",
+   "nome": "Juiz do Trabalho Substituto",
    "filtro": "juiz",
    "cargos": []
   }
