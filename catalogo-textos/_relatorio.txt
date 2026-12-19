@@ -1,0 +1,34 @@
+OK   mpgo-serv-2024 · Analista do Ministério Público: 4 disc/55 tóp/25q
+OK   mprj-promotor-2026 · Promotor de Justiça Substituto: 21 disc/587 tóp/210q
+OK   dpemg-defensor-2023 · Defensor Público: 11 disc/723 tóp/100q
+OK   pgm-vitoria-2024 · Procurador do Município: 17 disc/424 tóp/170q
+OK   mpmt-promotor-2026 · Promotor de Justiça Substituto: 11 disc/1420 tóp/110q
+OK   trf1-juiz-2025 · Juiz Federal Substituto: 21 disc/595 tóp/480q
+OK   mpes-promotor-2025 · Promotor de Justiça Substituto: 11 disc/1378 tóp/110q
+OK   pgm-rio-de-janeiro-2025 · Procurador do Município: 17 disc/433 tóp/138q
+OK   pgm-curitiba-2026 · Procurador do Município: 9 disc/303 tóp/103q
+OK   mpt-procurador-2022 · Procurador do Trabalho: 11 disc/763 tóp/110q
+OK   pgm-porto-alegre-2026 · Procurador do Município: 9 disc/187 tóp/90q
+OK   mprj-serv-2025 · Analista do Ministério Público: 5 disc/270 tóp/50q
+OK   pgm-goiania-2015 · Procurador do Município: 15 disc/269 tóp/149q
+OK   mpmg-serv-2022 · Analista do Ministério Público: 13 disc/576 tóp/130q
+OK   mppr-serv-2024 · Analista do Ministério Público: 6 disc/123 tóp/90q
+OK   pgm-teresina-2022 · Procurador do Município: 9 disc/253 tóp/86q
+OK   mprs-serv-2025 · Analista do Ministério Público: 5 disc/284 tóp/70q
+OK   pgm-maceio-2012 · Procurador do Município: 10 disc/259 tóp/100q
+OK   mpmg-promotor-2024 · Promotor de Justiça Substituto: 13 disc/548 tóp/130q
+OK   pgm-palmas-2015 · Procurador do Município: 12 disc/268 tóp/115q
+OK   mpma-promotor-2025 · Promotor de Justiça Substituto: 19 disc/692 tóp/190q
+OK   dpems-defensor-2023 · Defensor Público: 19 disc/898 tóp/200q
+OK   pgm-rio-branco-2023 · Procurador do Município: 22 disc/272 tóp/220q
+OK   pgesp-procurador-2023 · Procurador do Estado: 9 disc/611 tóp/90q
+OK   tjgo-serv-2024 · Analista Judiciário: 10 disc/249 tóp/95q
+OK   tjrs-serv-2025 · Analista Judiciário: 2 disc/100 tóp/20q
+OK   mpms-promotor-2026 · Promotor de Justiça Substituto: 15 disc/455 tóp/150q
+OK   pgesc-procurador-2022 · Procurador do Estado: 13 disc/463 tóp/130q
+ERRO mp-go-serv-2024 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO tj-pb-serv-2026 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+OK   trf3-serv-2024 · Analista Judiciário: 12 disc/195 tóp/120q
+OK   trt14-serv-2022 · Analista Judiciário: 14 disc/322 tóp/220q
+OK   trt5-serv-2022 · Analista Judiciário: 16 disc/737 tóp/170q
+ERRO tst-serv-2023 · nenhum cargo de interesse ou conteúdo programático não reconhecido
