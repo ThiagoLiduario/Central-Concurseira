@@ -1,0 +1,44 @@
+-- Central Concurseira: contador anônimo de acessos.
+-- Guarda só o total por dia. Não recebe nem grava e-mail, IP, aparelho, edital ou qualquer identificador.
+-- Pode rodar de novo sem perder dados.
+
+create table if not exists public.acessos (dia date not null, tipo text not null, n integer not null default 0, primary key (dia, tipo));
+alter table public.acessos enable row level security;
+revoke all on public.acessos from anon, authenticated;
+
+-- Quem pode ver os números (a conta do responsável pelo app)
+create table if not exists public.donos (user_id uuid primary key references auth.users (id) on delete cascade);
+alter table public.donos enable row level security;
+revoke all on public.donos from anon, authenticated;
+
+-- Soma 1 em cada tipo recebido, no dia de São Paulo. Tipos fora da lista são ignorados.
+create or replace function public.contar (t text[])
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if t is null or cardinality(t) > 8 then return; end if;
+  insert into public.acessos as a (dia, tipo, n)
+  select (now() at time zone 'America/Sao_Paulo')::date, x.v, 1
+    from (select distinct unnest(t) as v) x
+   where x.v in ('site', 'app', 'novo', 'pronto', 'oab', 'estudou', 'volta')
+  on conflict (dia, tipo) do update set n = a.n + 1;
+end $$;
+revoke all on function public.contar (text[]) from public;
+grant execute on function public.contar (text[]) to anon, authenticated;
+
+-- Números para o dono. Para qualquer outra conta, devolve vazio.
+create or replace function public.numeros ()
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.donos d where d.user_id = auth.uid()) then return null; end if;
+  return jsonb_build_object(
+    'hoje', (now() at time zone 'America/Sao_Paulo')::date,
+    'linhas', coalesce((select jsonb_agg(jsonb_build_array(a.dia, a.tipo, a.n) order by a.dia) from public.acessos a), '[]'::jsonb),
+    'contas', (select count(*) from auth.users),
+    'confirmadas', (select count(*) from auth.users u where u.email_confirmed_at is not null),
+    'sincronizam', (select count(*) from public.estados e where e.atualizado > now() - interval '7 days'));
+end $$;
+revoke all on function public.numeros () from public, anon;
+grant execute on function public.numeros () to authenticated;
+
+-- Dono: a primeira conta criada (rodar uma vez, na instalação)
+insert into public.donos (user_id) select u.id from auth.users u order by u.created_at limit 1 on conflict do nothing;
