@@ -12,7 +12,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Locale;
 
-/** Entrega, só para leitura, os PDFs guardados no app para outro app abrir. */
+/** Entrega, só para leitura, os PDFs e as imagens gerados no app para outro app abrir. */
 public class FileShareProvider extends ContentProvider {
     @Override
     public boolean onCreate() {
@@ -35,7 +35,7 @@ public class FileShareProvider extends ContentProvider {
     @Override
     public String getType(Uri uri) {
         String n = String.valueOf(uri.getLastPathSegment()).toLowerCase(Locale.ROOT);
-        return n.endsWith(".pdf") ? "application/pdf" : "application/octet-stream";
+        return n.endsWith(".pdf") ? "application/pdf" : n.endsWith(".png") ? "image/png" : "application/octet-stream";
     }
 
     @Override

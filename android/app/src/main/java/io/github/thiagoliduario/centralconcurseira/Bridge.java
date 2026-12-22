@@ -5,6 +5,8 @@ import android.util.Base64;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 
+import org.json.JSONArray;
+
 import java.nio.charset.StandardCharsets;
 
 /** Métodos que o app web chama como window.CCNative.* */
@@ -70,6 +72,26 @@ final class Bridge {
             Files.openShared(a, name, Base64.decode(base64, Base64.DEFAULT), "application/pdf");
         } catch (Exception e) {
             a.toast("Não foi possível abrir o PDF");
+        }
+    }
+
+    /** Salva uma imagem PNG na galeria (pasta Central Concurseira). */
+    @JavascriptInterface
+    public String saveImage(String name, String base64) {
+        try {
+            return Files.saveToGallery(a, name, Base64.decode(base64, Base64.DEFAULT));
+        } catch (Exception e) {
+            return "Não foi possível salvar: " + e.getMessage();
+        }
+    }
+
+    /** Compartilha uma ou mais imagens PNG: [{"n": nome, "b": base64}]. */
+    @JavascriptInterface
+    public void shareImages(String json) {
+        try {
+            Files.shareImages(a, new JSONArray(json));
+        } catch (Exception e) {
+            a.toast("Não foi possível compartilhar a imagem");
         }
     }
 }

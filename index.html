@@ -130,6 +130,15 @@ details summary{cursor:pointer;font-weight:650;min-height:32px}
 .fb{border-radius:12px;padding:12px 14px;font-weight:750;margin-top:6px}.fb.ok{background:color-mix(in srgb,var(--grn) 16%,transparent)}.fb.no{background:color-mix(in srgb,var(--red) 13%,transparent)}
 .recall{background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:12px;padding:12px 14px}.recall b{color:var(--ink)}
 .set{background:var(--card);border-radius:var(--r);padding:18px;max-width:880px}.set+.set{margin-top:16px}.set>h3{margin-bottom:12px}
+.mxb{display:flex;height:30px;border-radius:9px;overflow:hidden;background:var(--ln);gap:2px}.mxb i{display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff;min-width:4px;overflow:hidden}.mxb i:nth-child(n){text-shadow:0 1px 2px rgb(0 0 0/.35)}
+.mxs{display:grid;gap:10px}.mxs label>span{display:flex;justify-content:space-between;color:var(--ink);font-size:16px}.mxs output{font-weight:800;font-variant-numeric:tabular-nums}.mxs input{min-height:36px;margin:0}
+.mxi{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:linear-gradient(var(--c),var(--c)) 0 50%/100% 6px no-repeat;opacity:1;margin:0;cursor:pointer}.mxi::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.mxi::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.mxr{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center}
+.mxc{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0 0}.mxc>div{flex:1 1 240px}
+.rt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px}.rt h2{font-size:18px;margin:0;text-align:center;flex:1}.rt h3{font-size:14px;margin:16px 0 8px}.rtn{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rtp{text-align:center}.rtp canvas{max-width:100%;max-height:66vh;border-radius:14px;box-shadow:0 6px 24px rgb(0 0 0/.22);display:block;margin:0 auto}
+.rtact{display:flex;gap:10px;margin-bottom:14px}.rtact .btn{flex:1}.rts label{flex-basis:70px}
+.rtcs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rtcs button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;padding:0}.rtcs button.on{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:700px){.rt{grid-template-columns:minmax(0,1fr);gap:14px}.rtp canvas{max-height:50vh}}
 .tips{margin:8px 0 0;padding-left:20px}.tips li{margin-bottom:6px}
 .subnav{max-width:600px;margin-bottom:18px}
 .ritmo{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px dashed var(--acc);border-radius:16px;padding:12px 16px;margin:0 0 14px;background:color-mix(in srgb,var(--acc) 6%,transparent)}.ritmo>div{flex:1 1 260px}.ritmo p{margin:4px 0 0}
@@ -456,6 +465,8 @@ function migLPE(){if(S.cfg.migLPE)return;S.cfg.migLPE=1;if(!S.editais.some(e=>sp
  if(P&&P.mats){const mv=P.mats.filter(m=>/legisla\S* penal especial|penal especial|extravagante/i.test(deac(m.nome||'')));if(mv.length){P.mats=P.mats.filter(m=>!mv.includes(m));L.mats=(L.mats||[]).concat(mv.map(m=>({...m,nome:m.nome.replace(/\s*·\s*Legisla\S*\s+Penal\s+(Especial|Extravagante)/i,'')})))}}
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{migLPE()}catch(e){}
+/* proporção: começa a contar no dia em que o ajuste passou a existir, sem cobrar o passado */
+if(!S.cfg.mix)S.cfg.mix={p:'auto',v:null,d:today()};
 let VER=0;
 function save(noRender){VER++;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Armazenamento cheio: exporte um backup')}if(!noRender)render();if(window.pushNative)pushNative()}
 let MEMO={},MV='';function memo(k,f){const v=VER+'|'+today();if(MV!==v){MEMO={};MV=v}if(k in MEMO)return MEMO[k];return MEMO[k]=f()}
@@ -579,9 +590,8 @@ function accTop(){return memo('act',()=>{const o={};S.sess.forEach(s=>{if(!s.top
 const weak=T=>{const x=accTop()[T.id];return!!(x&&x.q>=5&&x.ac/x.q<.65)};
 function shares(){return memo('sh',()=>{const A=accDisc(),r=S.discs.filter(d=>pesoOf(d)>0).map(D=>{const x=A[D.id],real=x&&x.q>=15,err=real?1-x.ac/x.q:.3;return{D,err,real,pr:pesoOf(D)*(1+err)}});const t=r.reduce((a,x)=>a+x.pr,0)||1;r.forEach(x=>x.prn=x.pr/t);return r})}
 function ordered(did,mode){mode=mode||S.cfg.modo;const l=S.topicos.filter(t=>t.disc===did&&!t.est);return l.sort((a,b)=>(!!b.teo-!!a.teo)||(mode==='inc'?(weak(b)-weak(a))||(incOf(b)-incOf(a)):0)||(a.ord-b.ord))}
-function stagesFor(T){const D=discOf(T.disc),law=D&&LAWK.has(D.key),b=S.cfg.banca,n=Math.max(1,+S.cfg.porTop||3);let st;
- if(T.teo)st=['Questões'];else{const k=nTh(T);st=Array(k).fill('Teoria').concat(Array(qNeed()).fill('Questões'));if(k>=2&&law&&(b==='FCC'||b==='Vunesp'))st[k-1]='Lei seca'}
- if(weak(T))st.push('Questões');return st}
+/* blocos que um tópico consome, contando que teoria e questões avançam na proporção escolhida */
+function blocosDe(T){const M=mixV(),cont=Math.max(.05,M[0]+M[2]+M[3]),qu=Math.max(.05,M[1]);return Math.max(T.teo?0:nTh(T)/cont,(qNeed()+(weak(T)?1:0))/qu,1)}
 function revDue(){const t=today();return[...S.errs.filter(e=>e.due<=t).map(o=>({k:'e',o})),...S.topicos.filter(a=>a.rev&&a.rev.due<=t).map(o=>({k:'a',o}))]}
 
 /* ================= rotina, janelas e plano ================= */
@@ -606,6 +616,18 @@ const TURN={manha:[0,720],tarde:[720,1080],noite:[1080,1440]};
  tempo livre e compromissos, hora de dormir, revisões vencidas, etapa real de cada tópico (blocos de teoria, questões, acerto),
  incidência, matérias atrasadas ou esquecidas, intercalação, data da prova, blocos pulados e escolhas feitas na hora. */
 const THT=new Set(['Teoria','Lei seca','Resumo','Jurisprudência']);
+/* Proporção entre as fontes: quanto do tempo de estudo (fora as revisões) vai para cada tipo de bloco.
+ O motor compara o que já foi feito com a meta e puxa o tipo que está devendo. */
+const MIXT=['Teoria','Questões','Lei seca','Jurisprudência'],MIXC=['#2f6bff','#00a05a','#f0a500','#00a3c4'];
+const MIXP={auto:['Automático','Segue a sua banca'],eq:['Equilibrado','Um pouco de tudo',[35,40,20,5]],base:['Construir base','Mais teoria, para quem está começando',[50,30,15,5]],quest:['Foco em questões','Metade do tempo resolvendo',[20,55,15,10]],lei:['Letra da lei','Lei seca forte, com questões',[20,35,40,5]],reta:['Reta final','Quase sem teoria nova',[10,50,25,15]]};
+function mixAuto(){const b=S.cfg.banca;return b==='Cebraspe'?[30,45,13,12]:b==='FCC'||b==='Vunesp'?[30,35,30,5]:b==='FGV'?[30,45,15,10]:[35,40,20,5]}
+function mixAlvo(){const m=S.cfg.mix||{};if(m.p==='man'&&Array.isArray(m.v)&&m.v.length===4&&m.v.some(x=>+x>0))return m.v.map(x=>Math.max(0,+x||0));return(MIXP[m.p]&&MIXP[m.p][2])||mixAuto()}
+const temLetra=D=>LAWK.has(D.key)||D.key==='lo',temLei=()=>memo('tml',()=>S.discs.some(d=>temLetra(d)&&pesoOf(d)>0));
+/* sem matéria jurídica no plano, lei seca e jurisprudência viram teoria e questões */
+function mixV(){return memo('mxv',()=>{let v=mixAlvo().slice();if(!temLei()){v=[v[0],v[1],0,0];if(!(v[0]+v[1]))v=[1,1,0,0]}const t=v.reduce((a,x)=>a+x,0)||1;return v.map(x=>x/t)})}
+const mixI=t=>t==='Questões'||t==='Simulado'?1:t==='Lei seca'?2:t==='Jurisprudência'?3:t==='Teoria'||t==='Resumo'||t==='Áudio'?0:-1;
+/* o que veio do YPT fica fora: lá só há a matéria, não a fonte */
+function mixFeito(a,b){const o=[0,0,0,0];S.sess.forEach(s=>{if(s.src==='ypt'||s.data<a||s.data>b)return;const i=mixI(s.tipo);if(i>=0)o[i]+=+s.min||0});return o}
 const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
 const bedMin=()=>{const a=tmin(S.cfg.acorda),z=tmin(S.cfg.dorme);return z<=a?1440:z};
 function daysToExam(){const p=S.cfg.prova;return p&&p>=today()?diff(today(),p):null}
@@ -618,36 +640,48 @@ function budget(d){const t=today();if(d<t||wk(d)!==wk(t)||S.cfg.recup===false)re
 function freeWins(d){return memo('fw'+d,()=>{const a=tmin(S.cfg.acorda),z=bedMin();return sub([a,z],busy(d).map(x=>[x.s,x.e]))})}
 function packSlots(d,from,bud){const B=+S.cfg.bloco||50,P=+S.cfg.pausa||10,c=[];freeWins(d).forEach(([x,y])=>{if(from!=null){if(y<=from)return;x=Math.max(x,from)}while(y-x>=25){const e=Math.min(y,x+B);c.push({s:x,e});x=e+P}});
  const T=TURN[S.cfg.turno],ord=T?c.slice().sort((p,q)=>((q.s>=T[0]&&q.s<T[1])-(p.s>=T[0]&&p.s<T[1]))||p.s-q.s):c;let b=bud;const out=[];for(const g of ord){if(b<20)break;const len=Math.min(g.e-g.s,b);if(len>=20){out.push({s:g.s,e:g.s+len});b-=len}}return out.sort((p,q)=>p.s-q.s)}
-function topStats(){return memo('tst',()=>{const o={};S.sess.forEach(s=>{if(!s.top)return;const x=o[s.top]=o[s.top]||{th:0,qs:0,q:0,ac:0,lastTh:null,lastQ:null};
+function topStats(){return memo('tst',()=>{const o={};S.sess.forEach(s=>{if(!s.top)return;const x=o[s.top]=o[s.top]||{th:0,qs:0,q:0,ac:0,le:0,ju:0,lastTh:null,lastQ:null,lastL:null};if(s.tipo==='Lei seca'){x.le++;if(!x.lastL||s.data>x.lastL)x.lastL=s.data}if(s.tipo==='Jurisprudência')x.ju++;
  if(THT.has(s.tipo)){x.th++;if(!x.lastTh||s.data>x.lastTh)x.lastTh=s.data}if(s.tipo==='Questões'||+s.q>0){if(!s.aq)x.qs++;x.q+=+s.q||0;x.ac+=+s.ac||0;if(!x.lastQ||s.data>x.lastQ)x.lastQ=s.data}});return o})}
-function simReal(){const t=today(),w0=wk(t),TS=topStats(),Z={tp:{},dmin:{},dlast:{},chain:{d:null,n:0}};
- S.topicos.forEach(T=>{const x=TS[T.id]||{};Z.tp[T.id]={th:x.th||0,teo:!!T.teo,qs:x.qs||0,q:x.q||0,ac:x.ac||0,est:!!T.est,lastTh:x.lastTh||T.teo||null}});
+function simReal(){const t=today(),w0=wk(t),TS=topStats(),Z={tp:{},dmin:{},dlast:{},chain:{d:null,n:0},mix:[0,0,0,0]},mD=(S.cfg.mix&&S.cfg.mix.d)||'';
+ for(let k=0;k<3;k++){const a=addD(w0,-7*k),b=k?addD(a,6):t;mixFeito(a>mD?a:mD,b).forEach((m,i)=>Z.mix[i]+=m*Math.pow(.5,k))}
+ S.topicos.forEach(T=>{const x=TS[T.id]||{};Z.tp[T.id]={th:x.th||0,teo:!!T.teo,qs:x.qs||0,q:x.q||0,ac:x.ac||0,est:!!T.est,lastTh:x.lastTh||T.teo||null,lastQ:x.lastQ||null,le:x.le||0,ju:x.ju||0,lastL:x.lastL||null}});
  S.sess.forEach(s=>{if(!s.disc)return;if(s.data>=w0&&s.data<=t)Z.dmin[s.disc]=(Z.dmin[s.disc]||0)+(+s.min||0);if(!Z.dlast[s.disc]||s.data>Z.dlast[s.disc])Z.dlast[s.disc]=s.data});
  S.sess.filter(s=>s.data===t).forEach(s=>{if(s.disc&&s.disc===Z.chain.d)Z.chain.n++;else Z.chain={d:s.disc||null,n:s.disc?1:0}});return Z}
 function simNow(){const Z=simReal(),T=S.timer;if(T&&T.mode!=='pausa'&&T.disc)applyZ(Z,{disc:T.disc,top:T.top,tipo:T.tipo||'Teoria',len:Math.max(+T.alvo||0,tel()/60000)},today());return Z}
-function applyZ(Z,it,d){if(!it.disc)return;Z.dmin[it.disc]=(Z.dmin[it.disc]||0)+(it.len||0);Z.dlast[it.disc]=d;if(Z.chain.d===it.disc)Z.chain.n++;else Z.chain={d:it.disc,n:1};const z=it.top&&Z.tp[it.top];if(!z)return;
+function applyZ(Z,it,d){const mi=mixI(it.tipo);if(mi>=0)Z.mix[mi]+=it.len||0;if(!it.disc)return;Z.dmin[it.disc]=(Z.dmin[it.disc]||0)+(it.len||0);Z.dlast[it.disc]=d;if(Z.chain.d===it.disc)Z.chain.n++;else Z.chain={d:it.disc,n:1};const z=it.top&&Z.tp[it.top];if(!z)return;
+ if(it.tipo==='Lei seca'){z.le++;z.lastL=d}if(it.tipo==='Jurisprudência')z.ju++;if(it.tipo==='Questões')z.lastQ=d;
  if(THT.has(it.tipo)){z.th++;z.lastTh=d;if(z.th>=nTh(topOf(it.top)))z.teo=true}
  else if(it.tipo==='Questões'){z.qs++;if(z.q>=5&&z.ac/z.q<.65){z.q+=10;z.ac+=8}else if(z.teo&&z.qs>=qNeed())z.est=true}}
 function skipSet(){const k=S.skip&&S.skip.d===today()?S.skip:null;return{t:new Set(k?k.t:[]),d:new Set(k?Object.keys(k.dc||{}).filter(x=>k.dc[x]>=2):[]),rev:!!(k&&k.rev)}}
-function topicNext(Z,did,ctx){const ph=phase(),t=ctx.d,D=discOf(did),law=!!(D&&LAWK.has(D.key)),b=S.cfg.banca,fl=law&&(b==='FCC'||b==='Vunesp'),seqRank={};
+function topicNext(Z,did,ctx){const ph=phase(),t=ctx.d,D=discOf(did),law=!!(D&&temLetra(D)),soLei=!!(D&&(D.key==='leg'||D.key==='lo')),b=S.cfg.banca,seqRank={},MX=mixV(),B=+S.cfg.bloco||50,mt=Z.mix.reduce((a,x)=>a+x,0)+ctx.len;
+ /* quantos blocos cada fonte está devendo (+) ou adiantada (-) em relação à meta */
+ const falta=MX.map((x,i)=>Math.max(-4,Math.min(4,(x*mt-Z.mix[i])/B))),dias=x=>x?diff(x,t):99;
  const L=S.topicos.filter(T=>T.disc===did&&!ctx.skipT.has(T.id));if(S.cfg.modo!=='inc')L.filter(T=>!Z.tp[T.id].th&&!Z.tp[T.id].teo).sort((a,c)=>a.ord-c.ord).forEach((T,i)=>seqRank[T.id]=i);
- const c=[];L.forEach(T=>{const z=Z.tp[T.id],inc=incOf(T),acc=z.q>=5?z.ac/z.q:null,need=nTh(T);
-  if(z.est){if(acc!=null&&acc<.6)c.push({T,tipo:'Questões',pri:62+(.6-acc)*60,why:[`Tópico concluído, mas o acerto está em ${pc(acc)}: reforço com questões`]});return}
+ const c=[],novo=T=>S.cfg.modo==='inc'?20+Math.min(incOf(T),10)*3:50-(seqRank[T.id]||0)*.01,wNovo=T=>S.cfg.modo==='inc'?`Assunto novo de incidência ${incOf(T)}/10${(T.eds||[]).length>1?', cobrado em '+T.eds.length+' editais':''}`:'Próximo assunto na ordem do edital';
+ L.forEach(T=>{const z=Z.tp[T.id],inc=Math.min(incOf(T),10),acc=z.q>=5?z.ac/z.q:null,need=nTh(T),visto=z.th>0||z.teo||z.est;
+  /* lei seca e jurisprudência: só nas matérias jurídicas, de preferência em assunto já começado */
+  if(law&&visto&&MX[2]>0)c.push({T,tipo:'Lei seca',pri:(z.teo||z.est?48:72)+inc*2.5-z.le*22-Math.max(0,6-dias(z.lastL))*8,why:[z.le?`Reler a lei deste assunto: última leitura há ${dias(z.lastL)} dia(s)`:'Letra da lei do assunto que você já começou']});
+  if(law&&D.key!=='lo'&&visto&&MX[3]>0)c.push({T,tipo:'Jurisprudência',pri:40+inc*3-z.ju*30,why:['Súmulas e julgados do assunto que você já estudou']});
+  if(z.est){if(acc!=null&&acc<.6)c.push({T,tipo:'Questões',pri:62+(.6-acc)*60,why:[`Tópico concluído, mas o acerto está em ${pc(acc)}: reforço com questões`]});
+   else c.push({T,tipo:'Questões',pri:Math.min(44,10+dias(z.lastQ)*2),why:[z.lastQ?`Manter vivo: últimas questões deste assunto há ${dias(z.lastQ)} dia(s)`:'Tópico concluído ainda sem questões registradas']});return}
   if(z.teo){const since=z.lastTh?diff(z.lastTh,t):30;
    if(!z.qs)c.push({T,tipo:'Questões',pri:since>=1?100+Math.min(since,10)*3:58,bo:since>=1?Math.min(220,150+since*15):0,why:[since>=1?`Teoria feita ${since===1?'ontem':'há '+since+' dias'} e ainda sem questões: responder agora, de memória, é o que fixa`:'Teoria concluída hoje: questões fecham o tópico']});
    else if(acc!=null&&acc<.65)c.push({T,tipo:'Questões',pri:80+(.65-acc)*100,rf:1,bo:60,why:[`Acerto de ${pc(acc)} neste tópico: bloco de reforço`]});
-   else c.push({T,tipo:ph===2&&fl?'Lei seca':'Questões',pri:45,why:[S.cfg.banca==='Cebraspe'&&z.qs<qNeed()?'Cebraspe: mais um bloco de questões antes de concluir':'Teoria feita: falta fechar o tópico com questões']});return}
-  if(z.th>0){if(ph===2)return;const k=Math.max(need,z.th+1);c.push({T,tipo:fl&&z.th===k-1&&k>=2?'Lei seca':'Teoria',pri:90,bo:Math.min(80,30+(z.lastTh?diff(z.lastTh,t):0)*8),why:[`Continuação: teoria ${z.th+1} de ${k}${T.onde?' · parou em '+T.onde:''}`].concat(fl&&z.th===k-1&&k>=2?[b+' cobra a letra da lei: este bloco é de lei seca']:[])});return}
+   else c.push({T,tipo:'Questões',pri:45,why:[b==='Cebraspe'&&z.qs<qNeed()?'Cebraspe: mais um bloco de questões antes de concluir':'Teoria feita: falta fechar o tópico com questões']});return}
+  if(z.th>0){if(!z.lastQ||z.lastTh&&z.lastQ<z.lastTh)c.push({T,tipo:'Questões',pri:64+Math.min(5,dias(z.lastTh))*4,why:['Questões sobre a parte já estudada, antes de seguir na teoria'+(T.onde?' · parou em '+T.onde:'')]});
+   if(ph===2||!MX[0])return;const k=Math.max(need,z.th+1);c.push({T,tipo:'Teoria',pri:90,bo:Math.min(80,30+(z.lastTh?diff(z.lastTh,t):0)*8),why:[`Continuação: teoria ${z.th+1} de ${k}${T.onde?' · parou em '+T.onde:''}`]});return}
   if(ph===2||(ph===1&&inc<5))return;
-  const pri=S.cfg.modo==='inc'?20+Math.min(inc,10)*3:50-(seqRank[T.id]||0)*.01;
-  c.push({T,tipo:fl&&need===1?'Lei seca':'Teoria',pri,nw:1,why:[S.cfg.modo==='inc'?`Assunto novo de incidência ${inc}/10${(T.eds||[]).length>1?', cobrado em '+T.eds.length+' editais':''}`:'Próximo assunto na ordem do edital']})});
- if(ctx.late||ctx.len<30){const old=L.filter(T=>Z.tp[T.id].est).sort((a,b2)=>String(topStats()[a.id]&&topStats()[a.id].lastQ||'').localeCompare(String(topStats()[b2.id]&&topStats()[b2.id].lastQ||'')))[0];if(old)c.push({T:old,tipo:'Questões',pri:40,bo:20,why:[ctx.late?'Perto da hora de dormir: questões do que você já estudou, sem matéria nova':`Janela curta (${ctx.len} min): questões de um assunto que você já estudou`]})}
- c.forEach(x=>{x.bo=x.bo||0;if(ctx.len<30&&x.tipo!=='Questões'){x.pri-=x.nw?45:25;x.bo-=x.nw?90:40;x.why.push(`Janela curta (${ctx.len} min): melhor para questões do que para teoria`)}if(ctx.late&&x.nw){x.pri-=40;x.bo-=150;x.why.push('Perto da hora de dormir: evita começar matéria nova')}});
- c.sort((a,b2)=>b2.pri-a.pri);if(c.length)return c[0];
- if(S.topicos.some(T=>T.disc===did))return{T:null,tipo:'Questões',pri:10,why:[ph===2?'Revisão final: questões variadas do que você já estudou':'Edital concluído nesta matéria: questões variadas mantêm o conteúdo vivo']};return null}
+  if(MX[0]>0)c.push({T,tipo:'Teoria',pri:novo(T),nw:1,why:[wNovo(T)]});
+  if(law&&MX[2]>0)c.push({T,tipo:'Lei seca',pri:novo(T)+(soLei?25:-14),nw:1,why:[wNovo(T),'Começar pela letra da lei']});
+  if(MX[1]>0)c.push({T,tipo:'Questões',pri:novo(T)-150-z.qs*14,bo:-260,nw:1,why:[wNovo(T),'Pré-teste: tentar responder antes da teoria prepara a memória']})});
+ if(ctx.late||ctx.len<30){const old=L.filter(T=>Z.tp[T.id].est).sort((a,b2)=>String(Z.tp[a.id].lastQ||'').localeCompare(String(Z.tp[b2.id].lastQ||'')))[0];if(old)c.push({T:old,tipo:'Questões',pri:40,bo:20,why:[ctx.late?'Perto da hora de dormir: questões do que você já estudou, sem matéria nova':`Janela curta (${ctx.len} min): questões de um assunto que você já estudou`]})}
+ c.forEach(x=>{x.bo=x.bo||0;if(ctx.len<30&&x.tipo!=='Questões'){x.pri-=x.nw?45:25;x.bo-=x.nw?90:40;x.why.push(`Janela curta (${ctx.len} min): melhor para questões do que para teoria`)}if(ctx.late&&x.nw){x.pri-=40;x.bo-=150;x.why.push('Perto da hora de dormir: evita começar matéria nova')}
+  const i=mixI(x.tipo),f=falta[i];x.mx=f;x.sel=x.pri+x.bo*.25+f*90;if(f>=.6)x.why.push(`${x.tipo} abaixo da sua meta de ${Math.round(MX[i]*100)}% do tempo: este bloco equilibra`)});
+ c.sort((a,b2)=>b2.sel-a.sel);if(c.length)return c[0];
+ if(S.topicos.some(T=>T.disc===did))return{T:null,tipo:'Questões',pri:10,mx:falta[1],why:[ph===2?'Revisão final: questões variadas do que você já estudou':'Edital concluído nesta matéria: questões variadas mantêm o conteúdo vivo']};return null}
 function pickFor(Z,ctx){const sh=shares(),W=weekMin(),out=[],lim=+S.cfg.seguidos||2;let blocked=null;
  sh.forEach(x=>{const D=x.D;if(ctx.skipD.has(D.id))return;if(Z.chain.d===D.id&&Z.chain.n>=lim&&sh.length>1){blocked=D;return}
-  const tn=topicNext(Z,D.id,ctx);if(!tn)return;const def=W*x.prn-(Z.dmin[D.id]||0),rec=Z.dlast[D.id]?diff(Z.dlast[D.id],ctx.d):null,sc=def+6*Math.min(rec??10,10)+tn.pri*.6+(tn.bo||0),why=[];
+  const tn=topicNext(Z,D.id,ctx);if(!tn)return;const def=W*x.prn-(Z.dmin[D.id]||0),rec=Z.dlast[D.id]?diff(Z.dlast[D.id],ctx.d):null,sc=def+6*Math.min(rec??10,10)+tn.pri*.6+(tn.bo||0)*.6+(tn.mx||0)*70,why=[];
   if(def>=15)why.push(`${D.nome}: faltam ${fh(def)} da meta da semana`);if(rec==null)why.push(`Primeiro contato com ${D.nome}`);else if(rec>=4)why.push(`${D.nome} sem estudo há ${rec} dias`);
   if(x.real&&x.err>=.35)why.push(`Acerto de ${pc(1-x.err)} em ${D.nome} (90 dias): a matéria ganha mais tempo`);
   out.push({D,x,tn,sc,why})});
@@ -668,7 +702,7 @@ function planAll(){const t=today(),nm=nowMin(),T=S.timer,k=VER+'|'+t+'|'+Math.fl
  const Z=simNow(),feito=S.sess.filter(s=>s.data===t).reduce((a,s)=>a+(+s.min||0),0);let from=Math.ceil(nm/5)*5,run=0;
  if(T&&T.mode!=='pausa'){run=Math.max(+T.alvo||0,tel()/60000);from=Math.ceil((nm+Math.max(0,(+T.alvo||0)-tel()/60000)+(+S.cfg.pausa||0))/5)*5}else if(T)from=Math.ceil((nm+Math.max(0,(+T.alvo||0)-tel()/60000))/5)*5;
  PLC={k,days:{},last:t,Z};PLC.days[t]=planDay(t,Z,from,Math.max(0,budget(t)-feito-run));return PLC}
-function planFor(d){const t=today();if(d<t||diff(t,d)>120)return[];const P=planAll();while(P.last<d){const n=addD(P.last,1);P.Z.chain={d:null,n:0};if(wk(n)!==wk(P.last))P.Z.dmin={};P.days[n]=planDay(n,P.Z,null,budget(n));P.last=n}return P.days[d]||[]}
+function planFor(d){const t=today();if(d<t||diff(t,d)>120)return[];const P=planAll();while(P.last<d){const n=addD(P.last,1);P.Z.chain={d:null,n:0};if(wk(n)!==wk(P.last)){P.Z.dmin={};P.Z.mix=P.Z.mix.map(x=>x*.5)}P.days[n]=planDay(n,P.Z,null,budget(n));P.last=n}return P.days[d]||[]}
 function pickNow(){const Z=simNow(),B=+S.cfg.bloco||50,sk=skipSet();return pickFor(Z,{d:today(),len:B,late:nowMin()>=bedMin()-45,skipT:sk.t,skipD:sk.d}).map(c=>mkItem(c,{s:null,e:null},B))}
 /* Pegar no ritmo: bloco curto de questões para começar. De preferência um assunto já estudado da mesma matéria do próximo bloco
  (acerto razoável, visto há mais tempo); sem nada estudado, vira pré-teste do assunto que vem a seguir. */
@@ -680,9 +714,9 @@ function ritmoItem(o){const R=Math.min(25,Math.max(5,+S.cfg.ritmoMin||10)),TS=to
  return null}
 const doneBlocks=d=>S.sess.filter(s=>s.data===d&&(+s.min||0)>=15).length;
 function projecao(mode){return memo('pj'+mode,()=>{const B=+S.cfg.bloco||50,bpw=Math.max(1,weekMin()/B),sh=shares();if(!sh.length)return null;
- const Q=sh.map(x=>({prn:x.prn,l:ordered(x.D.id,mode).map(t=>({n:stagesFor(t).length,inc:incOf(t),nome:t.nome,d:x.D.nome})),i:0,k:0,acc:0}));
+ const Q=sh.map(x=>({prn:x.prn,l:ordered(x.D.id,mode).map(t=>({n:blocosDe(t),inc:incOf(t),nome:t.nome,d:x.D.nome})),i:0,k:0,acc:0}));
  const totInc=Q.reduce((a,q)=>a+q.l.reduce((s,t)=>s+t.inc,0),0)||1;let w=0,doneInc=0,c4=null,c12=null;const first=[];
- while(Q.some(q=>q.i<q.l.length)&&w<520){w++;const lv=Q.filter(q=>q.i<q.l.length),lt=lv.reduce((a,q)=>a+q.prn,0)||1;lv.forEach(q=>{q.acc+=bpw*q.prn/lt;while(q.acc>=1&&q.i<q.l.length){q.acc--;q.k++;if(q.k>=q.l[q.i].n){doneInc+=q.l[q.i].inc;if(first.length<8)first.push(q.l[q.i]);q.i++;q.k=0}}});
+ while(Q.some(q=>q.i<q.l.length)&&w<520){w++;const lv=Q.filter(q=>q.i<q.l.length),lt=lv.reduce((a,q)=>a+q.prn,0)||1;lv.forEach(q=>{q.acc+=bpw*q.prn/lt;while(q.i<q.l.length&&q.acc>=q.l[q.i].n){q.acc-=q.l[q.i].n;doneInc+=q.l[q.i].inc;if(first.length<8)first.push(q.l[q.i]);q.i++}});
   if(w===4)c4=doneInc/totInc;if(w===12)c12=doneInc/totInc}
  return{sem:w,fim:addD(today(),w*7),c4:c4??1,c12:c12??1,first}})}
 function topDisc(){const sh=shares();if(!sh.length)return null;const mes=today().slice(0,7);return sh.map(x=>({x,f:x.prn*weekMin()*4.345-S.sess.filter(s=>s.disc===x.D.id&&s.data.slice(0,7)===mes).reduce((a,s)=>a+(+s.min||0),0)})).sort((a,b)=>b.f-a.f)[0].x.D}
@@ -716,9 +750,9 @@ function msg(el,t){let p=el.querySelector(':scope>.err');if(!p){p=document.creat
 function confirm2(b,fn){if(b.dataset.ok)fn();else{b.dataset.ok=1;b.textContent='Confirmar?'}}
 
 /* ================= materiais (links e PDFs) ================= */
-const MTP={teoria:'Teoria',questoes:'Questões',lei:'Lei seca',outro:'Outro'};
+const MTP={teoria:'Teoria',questoes:'Questões',lei:'Lei seca',juris:'Jurisprudência',outro:'Outro'};
 const tpOpts=sel=>Object.entries(MTP).map(([k,l])=>`<option value="${k}"${k===sel?' selected':''}>${l}</option>`).join('');
-const tpOfBlock=t=>/Quest|Simulado/.test(t||'')?'questoes':t==='Lei seca'?'lei':'teoria';
+const tpOfBlock=t=>/Quest|Simulado/.test(t||'')?'questoes':t==='Lei seca'?'lei':t==='Jurisprudência'?'juris':'teoria';
 function matChip(m,rm){return`<span class="mat"><button class="lk" data-mo="${m.id}">${m.t==='pdf'?'📄':'🔗'} ${esc(m.nome)}</button>${m.tp?`<span class="tag x">${MTP[m.tp]||''}</span>`:''}${rm?`<button data-mr="${m.id}" aria-label="Remover ${esc(m.nome)}">×</button>`:''}</span>`}
 function matsHtml(list,id,tp){return`<div class="mats">${(list||[]).map(m=>matChip(m,1)).join('')||'<span class="mut">Nenhum link ainda.</span>'}</div>
  <div class="row" style="margin-top:8px"><label style="flex:1 1 120px">Tipo<select id="${id}t">${tpOpts(tp||'teoria')}</select></label><label style="flex:3 1 220px">Link (aula, caderno de questões, lei)<input id="${id}u" inputmode="url" placeholder="https://…" autocomplete="off"></label><button class="btn s" id="${id}a">Adicionar link</button><label class="btn s" style="color:inherit">+ PDF<input type="file" id="${id}f" accept="application/pdf,.pdf" multiple hidden></label></div>`}
@@ -731,7 +765,8 @@ function bindMats(el,list,id,done){el.querySelectorAll('[data-mo]').forEach(b=>{
 function linkFor(o){if(!o||!o.disc)return null;const D=discOf(o.disc),T=topOf(o.top),tp=tpOfBlock(o.tipo);const pools=[T&&T.mats,D&&D.mats].filter(Boolean);
  for(const L of pools){const m=L.find(x=>x.tp===tp);if(m)return{m,lab:MTP[tp]+' · '+m.nome}}
  if(tp==='teoria')for(const L of pools){const m=L.find(x=>!x.tp);if(m)return{m,lab:'Material · '+m.nome}}
- if(tp==='lei'){const u=leiUrl(D&&D.key,o.tn||'');if(u)return{m:{t:'link',u,nome:'Planalto'},lab:'Lei seca · Planalto'}}return null}
+ if(tp==='lei'){const u=leiUrl(D&&D.key,o.tn||'');if(u)return{m:{t:'link',u,nome:'Planalto'},lab:'Lei seca · Planalto'}}
+ if(tp==='juris')return{m:{t:'link',u:'https://buscadordizerodireito.com.br/',nome:'Dizer o Direito'},lab:'Jurisprudência · Dizer o Direito'};return null}
 function leiUrl(dk,tn){const n=norm(tn||'');const m=n.match(/(?:lei|decreto-lei|decreto|lc|lei complementar)\s*(?:n\s*)?(\d{1,2}\.?\d{3})/);if(m){const k=m[1].replace('.','');if(LEIS[k])return PL+LEIS[k];return'https://www.google.com/search?q='+encodeURIComponent('site:planalto.gov.br lei '+m[1])}
  for(const[r,k]of KW)if(r.test(n))return k==='lc101'?PL+'leis/lcp/lcp101.htm':PL+LEIS[k];return LEID[dk]?PL+LEID[dk]:null}
 
@@ -739,7 +774,7 @@ function chipsFor(o,D,T){const ms=[...((T&&T.mats)||[]),...((D&&D.mats)||[])],le
  const h=ms.map(x=>`<button class="lnk" data-mo2="${x.id}">${x.t==='pdf'?'📄':'🔗'} ${esc(x.nome)}${x.tp?` <span class="tag x">${MTP[x.tp]}</span>`:''}</button>`).join('')+(lei&&!ms.some(x=>x.tp==='lei')?`<a class="lnk" href="${esc(lei)}" target="_blank" rel="noopener">📜 Lei seca · Planalto</a>`:'')+(D&&LAWK.has(D.key)?'<a class="lnk" href="https://buscadordizerodireito.com.br/" target="_blank" rel="noopener">⚖️ Jurisprudência</a>':'');
  return{h,ms}}
 function bindChips(el,CH){$$('[data-mo2]',el).forEach(b=>b.onclick=()=>openMat(CH.ms.find(x=>x.id===b.dataset.mo2)))}
-function linksModal(D,T){if(D)D.mats=D.mats||[];if(T)T.mats=T.mats||[];const draw=()=>{modal(`<h2>Links de estudo</h2><p class="mut">Ao começar o foco, o app abre o link do mesmo tipo do bloco (teoria, questões ou lei seca): primeiro o do tópico, depois o da disciplina.</p>${T?`<h3 class="sec" style="margin-top:14px">Deste tópico</h3><p class="mut" style="margin-top:0">${esc(T.nome.slice(0,140))}</p>${matsHtml(T.mats,'mlt')}`:''}${D?`<h3 class="sec">Da disciplina · ${esc(D.nome)}</h3>${matsHtml(D.mats,'mld')}`:''}`,null,null);mdDirty=true;if(T)bindMats($('#mdb'),T.mats,'mlt',()=>{save(true);draw()});if(D)bindMats($('#mdb'),D.mats,'mld',()=>{save(true);draw()})};draw()}
+function linksModal(D,T){if(D)D.mats=D.mats||[];if(T)T.mats=T.mats||[];const draw=()=>{modal(`<h2>Links de estudo</h2><p class="mut">Ao começar o foco, o app abre o link do mesmo tipo do bloco (teoria, questões, lei seca ou jurisprudência): primeiro o do tópico, depois o da disciplina.</p>${T?`<h3 class="sec" style="margin-top:14px">Deste tópico</h3><p class="mut" style="margin-top:0">${esc(T.nome.slice(0,140))}</p>${matsHtml(T.mats,'mlt')}`:''}${D?`<h3 class="sec">Da disciplina · ${esc(D.nome)}</h3>${matsHtml(D.mats,'mld')}`:''}`,null,null);mdDirty=true;if(T)bindMats($('#mdb'),T.mats,'mlt',()=>{save(true);draw()});if(D)bindMats($('#mdb'),D.mats,'mld',()=>{save(true);draw()})};draw()}
 function exportBackup(){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='central-concurseira-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);S.cfg.bkp=today();save(true);toast('Backup baixado')}
 const bkpDue=()=>S.sess.length>=10&&(!S.cfg.bkp||diff(S.cfg.bkp,today())>=30)&&(!S.cfg.bkpZ||S.cfg.bkpZ<=today());
 function doneList(d){const ss=S.sess.filter(s=>s.data===d);return ss.length?`<ul class="done-l">${ss.map(s=>`<li><span class="dot" style="--c:${(discOf(s.disc)||{}).cor||'#9aa3b2'}"></span><span><b>✓ ${esc(s.tipo)} · ${esc(s.dn||'Geral')}</b>${s.tn?' · '+esc(s.tn.slice(0,60)):''} <span class="mut">${+s.min?fh(+s.min):''}${+s.q?' · '+(+s.ac||0)+'/'+s.q+' questões':''}</span></span></li>`).join('')}</ul>`:'<p class="mut">Nada registrado.</p>'}
@@ -773,7 +808,7 @@ function openSess(v){const T=topOf(v.top);
   save();toast(v.aq?'Aquecido. Agora o bloco principal.':q?(ac/q<.65?'Acerto de '+pc(ac/q)+': leve os erros para o Caderno de erros':'Acerto de '+pc(ac/q)+' · sessão registrada'):lg?'Registrado. 4 blocos seguidos: pausa longa':'Sessão registrada')});
  const upd=auto=>{const tp=$('#stip').value,T2=topOf($('#stop').value),x=T2?(topStats()[T2.id]||{}):{},th=THT.has(tp);
   $('#lteo').hidden=!(th&&T2&&!T2.teo);$('#lfim').hidden=!(T2&&!T2.est);
-  if(auto){$('#steo').checked=!!(th&&T2&&!T2.teo&&(x.th||0)+1>=nTh(T2));$('#sfim').checked=!!(!v.aq&&T2&&tp==='Questões'&&(T2.teo||(x.th||0)>0)&&(x.qs||0)+1>=qNeed())}
+  if(auto){$('#steo').checked=!!(th&&T2&&!T2.teo&&(x.th||0)+1>=nTh(T2));$('#sfim').checked=!!(!v.aq&&T2&&tp==='Questões'&&(T2.teo||(x.th||0)>=nTh(T2))&&(x.qs||0)+1>=qNeed())}
   if($('#lteo').hidden)$('#steo').checked=false;if($('#lfim').hidden)$('#sfim').checked=false;
   const q=+$('#fs [name=q]').value||0,ac=+$('#fs [name=ac]').value||0,low=q>=5&&ac/q<.65;if(low&&$('#sfim').checked){$('#sfim').checked=false}$('#shint').textContent=low&&T2?'Acerto abaixo de 65%: o tópico fica aberto e o app agenda um bloco de reforço.':''};
  $('#stip').onchange=()=>upd(1);$('#stop').onchange=()=>upd(1);$('#sdis').onchange=e=>{$('#stop').innerHTML=topOpts(e.target.value,'');upd(1)};$('#fs [name=q]').oninput=()=>upd(0);$('#fs [name=ac]').oninput=()=>upd(0);upd(1)}
@@ -1058,7 +1093,7 @@ function bindDayRows(el,d,its){el.querySelectorAll('[data-reg]').forEach(b=>b.on
 let cvw='semana',cws=null,csel=null,cMes=null;
 function stDia(d){return memo('sd'+d,()=>{const t=today(),feito=S.sess.filter(x=>x.data===d).reduce((a,x)=>a+(+x.min||0),0),meta=d<=t?budget0(d):budget(d);if(S.folgas.some(f=>f.data===d))return{feito,meta,c:'folga',p:null};if(d>t)return{feito,meta,c:'fut',p:null};const ini=S.sess.length?S.sess.reduce((a,s)=>s.data<a?s.data:a,t):t;if(d<ini)return{feito,meta,c:'pre',p:null};if(!meta)return{feito,meta,c:feito?'v100':'livre',p:null};const p=Math.min(1,feito/meta);return{feito,meta,p,c:p>=1?'v100':p>=.5?'v50':p>0?'v1':d===t?'':'v0'}})}
 function vCron(m){const t=today();cws=cws||wk(t);csel=csel||t;
- const seg=`<div class="seg" style="max-width:480px">${[['semana','Semana'],['mes','Mês'],['comparar','Comparar cronogramas']].map(([k,l])=>`<label><input type="radio" name="cvw" value="${k}"${cvw===k?' checked':''}><span>${l}</span></label>`).join('')}</div>`;let h=`<div class="band"><div class="lvh"><span class="mut">Ordem dos assuntos: <b>${S.cfg.modo==='inc'?'por incidência':'sequencial'}</b></span>${seg}</div>`;
+ const seg=`<div class="seg" style="max-width:480px">${[['semana','Semana'],['mes','Mês'],['comparar','Comparar cronogramas']].map(([k,l])=>`<label><input type="radio" name="cvw" value="${k}"${cvw===k?' checked':''}><span>${l}</span></label>`).join('')}</div>`;let h=`<div class="band"><div class="lvh"><span class="mut">Ordem dos assuntos: <b>${S.cfg.modo==='inc'?'por incidência':'sequencial'}</b></span>${seg}</div>${mixCard()}`;
  if(cvw==='comparar')h+=compareBlock()+'</div>';
  else if(cvw==='semana'){const days=[...Array(7)].map((_,i)=>addD(cws,i));
   h+=`<div class="row"><button class="btn s" id="cwp">‹ semana anterior</button>${cws!==wk(t)?'<button class="btn s" id="cwh">Esta semana</button>':''}<button class="btn s" id="cwn">próxima ›</button><span class="mut">Planejado: ${fh(days.reduce((a,d)=>a+budget(d),0))} · meta ${fh(weekMin())}</span></div>
@@ -1067,7 +1102,7 @@ function vCron(m){const t=today();cws=cws||wk(t);csel=csel||t;
  else{cMes=cMes||t.slice(0,7);const[y,mo]=cMes.split('-').map(Number),nd=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7,ds=[...Array(nd)].map((_,i)=>ymd(new Date(y,mo-1,i+1)));
   h+=`<div class="row"><button class="btn s" id="cmp1">‹</button><b style="align-self:center">${MES[mo-1]} de ${y}</b><button class="btn s" id="cmn1">›</button></div><div class="cal">${DW.slice(1).concat(DW[0]).map(x=>`<span>${x}</span>`).join('')}${'<i></i>'.repeat(off)}${ds.map((d,i)=>{const o=stDia(d);return`<button class="cd ${o.c}${d===t?' now':''}" data-cd="${d}" aria-label="${dlab(d)}"><b>${i+1}</b>${o.p!=null?`<small>${pc(o.p)}</small>`:o.meta&&o.c==='fut'?`<small>${fh(o.meta)}</small>`:''}</button>`}).join('')}</div>
   <div class="leg"><span><i class="v100"></i>meta cumprida</span><span><i class="v50"></i>metade ou mais</span><span><i class="v1"></i>menos da metade</span><span><i class="v0"></i>nada</span><span><i class="livre"></i>sem meta</span>${S.cfg.gamif?'<span><i class="folga"></i>folga conquistada</span>':''}</div></div>`}
- m.innerHTML=h;$$('[name=cvw]').forEach(i=>i.onchange=()=>{cvw=i.value;render()});
+ m.innerHTML=h;$('[data-mix]').onclick=openMix;$$('[name=cvw]').forEach(i=>i.onchange=()=>{cvw=i.value;render()});
  if(cvw==='comparar')bindCompare(m);
  if(cvw==='semana'){$('#cwp').onclick=()=>{cws=addD(cws,-7);csel=cws;render()};$('#cwn').onclick=()=>{cws=addD(cws,7);csel=cws;render()};if($('#cwh'))$('#cwh').onclick=()=>{cws=null;csel=null;render()};
   $$('[data-cd]').forEach(b=>b.onclick=()=>{csel=b.dataset.cd;render()});bindDayRows(m,csel,planFor(csel));$('#cex').onclick=()=>openExc(csel);$$('[data-exd]').forEach(b=>b.onclick=()=>{S.exc=S.exc.filter(x=>x.id!==b.dataset.exd);save()});bindRec(m)}
@@ -1260,7 +1295,7 @@ function bindYPT(){if($('#ysync'))$('#ysync').onclick=()=>yptSync(true);
 function parseTable(txt){const L=String(txt).replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!L.length)return[];const d=L[0].includes('\t')?'\t':L[0].split(';').length>L[0].split(',').length?';':',';
  const cells=l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){c+='"';i++}else q=!q}else if(ch===d&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o.map(x=>x.trim())};return L.map(cells)}
 function importLinks(txt){const R=parseTable(txt);if(R.length<2)return{n:0};const H=R[0].map(h=>deac(h.toLowerCase()));const mi=H.findIndex(h=>/mat[eé]ria|disciplina/.test(h));const ci=mi<0?0:mi;
- const cols=H.map((h,i)=>{if(i===ci||/obs/.test(h))return null;const tp=/quest|caderno/.test(h)?'questoes':/lei|legisl|seca|planalto/.test(h)?'lei':/material|teoria|aula|curso|pdf|livro|resumo|video/.test(h)?'teoria':null;const lab=(R[0][i].match(/\(([^)]+)\)/)||[])[1];return tp?{i,tp,lab}:null}).filter(Boolean);
+ const cols=H.map((h,i)=>{if(i===ci||/obs/.test(h))return null;const tp=/quest|caderno/.test(h)?'questoes':/juris|sumula|informativo/.test(h)?'juris':/lei|legisl|seca|planalto/.test(h)?'lei':/material|teoria|aula|curso|pdf|livro|resumo|video/.test(h)?'teoria':null;const lab=(R[0][i].match(/\(([^)]+)\)/)||[])[1];return tp?{i,tp,lab}:null}).filter(Boolean);
  let n=0,sem=[];R.slice(1).forEach(r=>{const nome=(r[ci]||'').trim();if(!nome)return;const us=cols.filter(c=>/^https?:\/\//i.test(r[c.i]||''));if(!us.length)return;const D=discForName(nome);
   const L=D?(D.mats=D.mats||[]):(S.links=S.links||[]);if(!D)sem.push(nome);
   us.forEach(c=>{const u=normUrl(r[c.i]);if(!u||L.some(x=>x.u===u))return;L.push({id:uid(),t:'link',u,nome:(D?'':nome+' · ')+(c.lab||host(u))+(D&&canon(nome)!==D.key?' · '+nome:''),tp:c.tp});n++})});
@@ -1291,13 +1326,13 @@ function vPainel(m){const t=today(),w0=wk(t),mes=t.slice(0,7),sw=S.sess.filter(s
  const TC={Teoria:'#0a5cff',Questões:'#00a05a',Revisão:'#7a3cff','Lei seca':'#ffb400',Jurisprudência:'#00a3c4',Simulado:'#e6261f',Resumo:'#8a6d00','Áudio':'#5b6270'};
  const wks=[7,6,5,4,3,2,1,0].map(i=>{const a=addD(w0,-7*i);return{a,m:S.sess.filter(s=>s.data>=a&&s.data<=addD(a,6)).reduce((x,s)=>x+(+s.min||0),0)}}),wm=Math.max(1,weekMin(),...wks.map(w=>w.m));
  const dias={};S.sess.forEach(s=>dias[s.data]=(dias[s.data]||0)+(+s.min||0));const dv=Object.values(dias).filter(v=>v>0),tot=dv.reduce((a,b)=>a+b,0);
- m.innerHTML=`<div class="band"><div class="kpis"><div class="kpi"><span class="mut">Semana</span><b>${fh(minW)}</b><span class="mut">meta ${fh(weekMin())}</span></div><div class="kpi"><span class="mut">Mês</span><b>${fh(minM)}</b><span class="mut">${MES[pd(t).getMonth()]}</span></div><div class="kpi"><span class="mut">Edital concluído</span><b>${pc(ed[0]/Math.max(1,ed[1]))}</b><span class="mut">${ed[0]} de ${ed[1]} tópicos</span></div><div class="kpi"><span class="mut">Incidência coberta</span><b>${pc(incD/incT)}</b><span class="mut">peso do que mais cai</span></div></div></div>
+ m.innerHTML=`<div class="band"><div class="kpis"><div class="kpi"><span class="mut">Semana</span><b>${fh(minW)}</b><span class="mut">meta ${fh(weekMin())}</span></div><div class="kpi"><span class="mut">Mês</span><b>${fh(minM)}</b><span class="mut">${MES[pd(t).getMonth()]}</span></div><div class="kpi"><span class="mut">Edital concluído</span><b>${pc(ed[0]/Math.max(1,ed[1]))}</b><span class="mut">${ed[0]} de ${ed[1]} tópicos</span></div><div class="kpi"><span class="mut">Incidência coberta</span><b>${pc(incD/incT)}</b><span class="mut">peso do que mais cai</span></div></div><div class="row"><button class="btn p" id="prt">Ver retrospectiva</button><span class="mut" style="align-self:center">Semana, mês ou ano em imagem, para salvar ou compartilhar.</span></div></div>
  <div class="band" style="padding-top:0"><div class="dns4"><div class="card"><h3>Horas por disciplina (mês)</h3>${donut([...S.discs.map(d=>({l:d.nome,c:d.cor,v:sm.filter(s=>s.disc===d.id).reduce((a,s)=>a+(+s.min||0),0)})),{l:'Geral',c:'#9aa3b2',v:sm.filter(s=>!s.disc).reduce((a,s)=>a+(+s.min||0),0)}],fh(minM),'estudo líquido',fh)}</div>
  <div class="card"><h3>Tipo de sessão (mês)</h3>${donut(TSES.map(x=>({l:x,c:TC[x],v:sm.filter(s=>s.tipo===x).reduce((a,s)=>a+(+s.min||0),0)})),fh(minM),'tempo',fh)}</div>
  <div class="card"><h3>Tipos de erro</h3>${donut(TERR.map((x,i)=>({l:x,c:PALC[i],v:S.errs.filter(e=>e.tipo===x).length})),String(S.errs.length),'cartões')}</div></div></div>
  <div class="band two" style="padding-top:0"><div><h3>Edital por disciplina</h3>${S.discs.map(d=>{const l=S.topicos.filter(x=>x.disc===d.id),a=l.filter(x=>x.est).length;return`<div class="hr"><span>${esc(d.nome)}</span><div class="bar"><i style="width:${a/Math.max(1,l.length)*100}%;background:${d.cor}"></i></div><span class="n">${a}/${l.length}</span></div>`}).join('')}</div>
  <div><h3>Últimas 8 semanas</h3><div class="cols">${wks.map(w=>`<div class="col"><span class="n">${fh(w.m)}</span><div class="cb"><i style="height:${w.m/wm*100}%"></i></div><span class="mut">${dlab(w.a).slice(4)}</span></div>`).join('')}</div>
- <h3 class="sec">Geral</h3><table class="kv"><tbody>${[['Horas líquidas desde o início',fh(tot)],['Dias com estudo',dv.length],['Média por dia estudado',dv.length?fh(tot/dv.length):'—'],['Questões resolvidas',S.sess.reduce((a,s)=>a+(+s.q||0),0)],['Cartões no caderno de erros',S.errs.length],['Revisões pendentes',revDue().length],['Simulados',S.sims.length]].map(([k,v])=>`<tr><td>${k}</td><td class="n"><b>${v}</b></td></tr>`).join('')}</tbody></table></div></div>`}
+ <h3 class="sec">Geral</h3><table class="kv"><tbody>${[['Horas líquidas desde o início',fh(tot)],['Dias com estudo',dv.length],['Média por dia estudado',dv.length?fh(tot/dv.length):'—'],['Questões resolvidas',S.sess.reduce((a,s)=>a+(+s.q||0),0)],['Cartões no caderno de erros',S.errs.length],['Revisões pendentes',revDue().length],['Simulados',S.sims.length]].map(([k,v])=>`<tr><td>${k}</td><td class="n"><b>${v}</b></td></tr>`).join('')}</tbody></table></div></div>`;$('#prt').onclick=()=>openRetro()}
 
 /* ================= TREINO FÍSICO ================= */
 const TTRE=['Corrida (rua)','Corrida (esteira)','Intervalado/tiros','Musculação','Funcional','Natação','Outro'];
@@ -1327,7 +1362,7 @@ function vLeit(m){const card=b=>{const p=b.atual/b.pags,rt=ritmo(b);return`<div 
 let lkD='',lkF='';
 function vBib(m){lkD=lkD||((topDisc()||{}).id||'');const groups=[{id:'',nome:'Geral (sem matéria)',cor:'#9aa3b2',items:(S.links||[]).map(x=>({x,L:S.links,on:''}))},...S.discs.map(D=>({id:D.id,nome:D.nome,cor:D.cor,items:[...(D.mats||[]).map(x=>({x,L:D.mats,on:''})),...S.topicos.filter(t=>t.disc===D.id&&t.mats&&t.mats.length).flatMap(t=>t.mats.map(x=>({x,L:t.mats,on:t.nome})))]}))];
  const tot=groups.reduce((a,g)=>a+g.items.length,0);
- m.innerHTML=`<div class="band"><p class="lead">Links e PDFs ligados a cada matéria (ou tópico), separados por tipo: teoria, questões ou lei seca. Ao começar o foco, o app abre o do tipo do bloco. Sem link de lei seca, ele usa o Planalto quando reconhece a lei.</p>
+ m.innerHTML=`<div class="band"><p class="lead">Links e PDFs ligados a cada matéria (ou tópico), separados por tipo: teoria, questões, lei seca ou jurisprudência. Ao começar o foco, o app abre o do tipo do bloco. Sem link de lei seca, ele usa o Planalto quando reconhece a lei.</p>
  <div class="row" style="margin-top:0"><button class="btn p" id="lkadd">＋ Adicionar link ou PDF</button><button class="btn" id="lkim">Importar planilha</button><label style="flex:0 1 220px">Mostrar<select id="lkfi"><option value="">Todos os tipos</option>${tpOpts(lkF).replace(/ selected/,'')}</select></label><span class="mut" style="align-self:center">${tot} link(s)</span></div>
  ${groups.filter(g=>g.items.length).map(g=>`<h3 class="sec"><span class="dot" style="--c:${g.cor}"></span>${esc(g.nome)}</h3><div class="list">${g.items.filter(i=>!lkF||i.x.tp===lkF).map(i=>`<div class="ec" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="lnk" data-lo="${i.x.id}">${i.x.t==='pdf'?'📄':'🔗'} ${esc(i.x.nome)}</button>${i.on?`<span class="mut">· ${esc(i.on.slice(0,60))}</span>`:''}<span style="flex:1"></span><select data-ltp="${i.x.id}" style="width:auto;min-height:38px" aria-label="Tipo">${tpOpts(i.x.tp||'outro')}</select><button class="btn s" data-lrm="${i.x.id}">Excluir</button></div>`).join('')}</div>`).join('')||`<div class="emptyc" style="margin:4vh auto"><p class="mut">Nenhum link ainda. Adicione o material de teoria e o caderno de questões de cada matéria, ou importe uma planilha com tudo de uma vez.</p></div>`}
  <div class="card sec"><h3>Atalhos</h3><div class="row" style="margin-top:0"><a class="btn s" href="${PL}constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição</a><a class="btn s" href="https://www4.planalto.gov.br/legislacao" target="_blank" rel="noopener">Legislação (Planalto)</a><a class="btn s" href="https://buscadordizerodireito.com.br/" target="_blank" rel="noopener">Dizer o Direito</a></div></div></div>`;
@@ -1351,9 +1386,11 @@ function vAj(m){const c=S.cfg,seg=(n,v,o)=>`<div class="seg" style="margin-top:4
  m.innerHTML=`<div class="band"><p class="lead">As mudanças são salvas na hora.</p>
  <section class="set"><h3>Você e a prova</h3><div class="grid"><label>Nome<input id="jn" value="${esc(c.nome)}" autocomplete="given-name"></label><label>Data da prova (se já houver)<input type="date" id="jpv" value="${esc(c.prova||'')}"></label><label>Banca de foco<select id="jb"><option value="">Sem preferência</option>${BANCAS.map(b=>`<option${b===c.banca?' selected':''}>${b}</option>`).join('')}</select></label></div><p class="mut" style="margin-bottom:0">Horas de estudo, horários e compromissos ficam em <a href="#rotina">Rotina</a>; editais e pesos, em <a href="#edital">Edital</a>.</p></section>
  <section class="set"><h3>Foco e pausas</h3><div class="grid"><label>Bloco de foco (min)<input type="number" id="jbl" min="20" max="120" value="${c.bloco}"></label><label>Pausa (min)<input type="number" id="jpa" min="0" max="40" value="${c.pausa}"></label>
- <label class="chk w"><input type="checkbox" id="jpz"${c.pausaAuto?' checked':''}> Começar a pausa sozinha ao registrar um bloco (a cada 4 blocos, pausa longa)</label><label class="chk w"><input type="checkbox" id="jsm"${c.som?' checked':''}> Som e vibração ao fim do bloco</label><label class="chk w"><input type="checkbox" id="jrt"${c.ritmo!==false?' checked':''}> Sugerir "pegar no ritmo" (questões curtas) antes do primeiro bloco do dia</label><label>Duração do "pegar no ritmo" (min)<input type="number" id="jrm" min="5" max="25" value="${c.ritmoMin||10}"></label><label class="chk w"><input type="checkbox" id="jal"${c.abrirLink!==false?' checked':''}> Ao começar o foco, abrir o link da matéria (teoria, questões ou lei seca, conforme o bloco)</label></div></section>
+ <label class="chk w"><input type="checkbox" id="jpz"${c.pausaAuto?' checked':''}> Começar a pausa sozinha ao registrar um bloco (a cada 4 blocos, pausa longa)</label><label class="chk w"><input type="checkbox" id="jsm"${c.som?' checked':''}> Som e vibração ao fim do bloco</label><label class="chk w"><input type="checkbox" id="jrt"${c.ritmo!==false?' checked':''}> Sugerir "pegar no ritmo" (questões curtas) antes do primeiro bloco do dia</label><label>Duração do "pegar no ritmo" (min)<input type="number" id="jrm" min="5" max="25" value="${c.ritmoMin||10}"></label><label class="chk w"><input type="checkbox" id="jal"${c.abrirLink!==false?' checked':''}> Ao começar o foco, abrir o link da matéria (teoria, questões, lei seca ou jurisprudência, conforme o bloco)</label></div></section>
  <section class="set"><h3>Cronograma e revisões</h3><div class="grid"><label>Blocos por tópico<input type="number" id="jpt" min="1" max="8" value="${c.porTop}"></label><label>Máx. blocos seguidos da mesma disciplina<input type="number" id="jsg" min="1" max="6" value="${c.seguidos}"></label>
  <label>Intervalos de revisão (dias)<input id="jrv" value="${c.rev.join(', ')}" inputmode="numeric"></label><label class="chk w"><input type="checkbox" id="jrc"${c.recup!==false?' checked':''}> Recuperar o atraso da semana nos dias seguintes (no máximo 50% a mais por dia)</label><label>Bloco de revisão no<select id="jrp"><option value="fim">fim do dia</option><option value="ini"${c.revPos==='ini'?' selected':''}>início do dia</option></select></label></div><p class="mut" style="margin-bottom:0">Alternar disciplinas (no máximo ${c.seguidos} blocos seguidos da mesma) ajuda a fixar e a diferenciar os assuntos.</p></section>
+ <section class="set"><h3>Proporção do estudo</h3><p class="mut" style="margin-top:0">Quanto do tempo vai para teoria, questões, lei seca e jurisprudência.</p>${mixBar(mixV())}${mixLeg()}${mixCard()}</section>
+ <section class="set"><h3>Retrospectivas</h3><p class="mut" style="margin-top:0">No fim de cada período, o app mostra seu resumo em imagem, pronto para salvar ou compartilhar.</p><div class="grid">${[['sem','No fim da semana'],['mes','No fim do mês'],['ano','No fim do ano']].map(([k,l])=>`<label class="chk"><input type="checkbox" data-rta="${k}"${rtC().auto[k]?' checked':''}> ${l}</label>`).join('')}</div><div class="row"><button class="btn" id="jrto">Abrir agora</button></div></section>
  <section class="set"><h3>Motivação</h3><div class="grid"><label class="chk w"><input type="checkbox" id="jgm"${c.gamif?' checked':''}> Sequência de dias e folgas conquistadas</label><label>Dias verdes para 1 folga<input type="number" id="jrn" min="3" max="60" value="${c.recN}"></label></div></section>
  <section class="set"><h3>Menu</h3><p class="mut" style="margin-top:0">Escolha o que aparece no menu lateral. Agora, Links e Ajustes ficam sempre.</p><div class="grid">${optTabs.map(([k,L])=>`<label class="chk"><input type="checkbox" data-tab="${k}"${c.tabs.off[k]?'':' checked'}> ${L}${OPT.has(k)?' <span class="tag x">extra</span>':''}</label>`).join('')}</div></section>
  <section class="set"><h3>Integrações</h3><div class="grid"><label>Baralho do Anki<input id="jad" value="${esc(c.anki.deck)}"></label><label>Endereço do AnkiConnect<input id="jau" value="${esc(c.anki.url)}"></label></div><p class="mut">O AnkiConnect só funciona com o app aberto no mesmo computador do Anki. Nas configurações do complemento, inclua <code>${esc(location.origin)}</code> em <code>webCorsOriginList</code>.</p>${yptBlock().replace('<h3 class="sec">YPT (Yeolpumta)</h3>','<h3 class="sec" style="margin-top:18px">YPT (Yeolpumta)</h3>')}</section>
@@ -1379,6 +1416,7 @@ function vAj(m){const c=S.cfg,seg=(n,v,o)=>`<div class="seg" style="margin-top:4
  $$('[name=tmodo]').forEach(i=>i.onchange=()=>{c.modoCor=i.value;live()});$$('[name=tcanto]').forEach(i=>i.onchange=()=>{c.canto=i.value;live()});$$('[name=tfon]').forEach(i=>i.onchange=()=>{c.fonte=i.value;live()});$$('[name=tden]').forEach(i=>i.onchange=()=>{c.dens=i.value;live()});
  $$('[data-pal]').forEach(b=>b.onclick=()=>{c.pal=b.dataset.pal;c.acc='';save()});$('#jacc').oninput=e=>{c.acc=e.target.value;live()};$('#jacc').onchange=()=>save();
  $('#jwm').onchange=e=>{c.wm.on=e.target.checked;live()};$$('[name=twm]').forEach(i=>i.onchange=()=>{c.wm.tipo=i.value;live()});$('#jwo').oninput=e=>{c.wm.op=+e.target.value;live()};$('#jwo').onchange=()=>save();$('#jwt').oninput=e=>{c.wm.txt=e.target.value;live()};
+ $('[data-mix]').onclick=openMix;$('#jrto').onclick=()=>openRetro();$$('[data-rta]').forEach(i=>i.onchange=()=>{const r=rtC();r.auto[i.dataset.rta]=i.checked;S.cfg.retro=r;save(true);toast('Salvo')});
  const nfSet=f=>{const n=nfCfg();f(n);S.cfg.notif=n;save(true);pushNative();toast('Salvo')};
  $('#nfon').onchange=e=>nfSet(n=>n.on=e.target.checked);$$('[name=nffq]').forEach(i=>i.onchange=()=>nfSet(n=>n.freq=i.value));$$('[name=nfes]').forEach(i=>i.onchange=()=>nfSet(n=>n.est=i.value));$$('[data-nft]').forEach(i=>i.onchange=()=>nfSet(n=>n.tp[i.dataset.nft]=i.checked));
  $('#nfver').onclick=()=>{const L=nfPreview(nfSchedule());modal(`<h2>Próximos lembretes</h2><p class="mut">Os números (meta, o que falta, revisões) são conferidos de novo na hora do envio. Os condicionais só chegam se a condição valer.</p><div class="list">${L.map(x=>`<div class="ec"><span class="mut">${esc(x.q)}${x.c&&NFCOND[x.c]?' · '+NFCOND[x.c]:x.c&&x.c.startsWith('lt:')?' · só se o bloco ainda não foi feito':''}</span><p style="margin:4px 0"><b>${esc(x.t)}</b></p><p class="mut" style="margin:0">${esc(x.b)}</p></div>`).join('')||'<p class="mut">Nenhum lembrete nos próximos dias (lembretes desligados ou sem plano).</p>'}</div>`,null,null)};
@@ -1471,6 +1509,138 @@ function nfPreview(L){const t=today(),h=S.sess.filter(x=>x.data===t).reduce((a,x
  return L.map(x=>{const f=s=>s.replace(/\{feito\}/g,fh(h)).replace(/\{meta\}/g,fh(x.meta)).replace(/\{falta\}/g,fh(Math.max(0,x.meta-h))).replace(/\{pct\}/g,(x.meta?Math.min(100,Math.round(h/x.meta*100)):0)+'%').replace(/\{rev\}/g,x.rv||due).replace(/\{semfeito\}/g,fh(sm));const dt=new Date(x.at),d=ymdL(dt);return{q:dlab(d)+' · '+hm(dt.getHours()*60+dt.getMinutes()),t:f(x.t),b:f(x.b),c:x.cond}})}
 const NFCOND={nostudy:'só se ainda não estudou',behind:'só se estiver atrás da meta',metaok:'só se bater a meta',rev:'só se houver revisões'};
 
+/* ================= PROPORÇÃO ENTRE AS FONTES ================= */
+const mixBar=v=>{const t=v.reduce((a,x)=>a+x,0);return`<div class="mxb" role="img" aria-label="${MIXT.map((n,i)=>n+' '+(t?Math.round(v[i]/t*100):0)+'%').join(', ')}">${t?v.map((x,i)=>x?`<i style="flex:${x};background:${MIXC[i]}">${x/t>=.12?Math.round(x/t*100)+'%':''}</i>`:'').join(''):''}</div>`};
+const mixLeg=()=>`<div class="leg" style="margin-top:8px">${MIXT.map((n,i)=>`<span><i style="background:${MIXC[i]}"></i>${n}</span>`).join('')}</div>`;
+const mixNome=()=>{const m=S.cfg.mix||{};return m.p==='man'?'Personalizado':(MIXP[m.p]||MIXP.auto)[0]};
+/* mantém a soma em 100, em passos de 5: ao mexer em um, os outros cedem ou ganham na mesma proporção */
+function mixMove(v,i,n){n=Math.max(0,Math.min(100,Math.round(n/5)*5));const o=v.slice(),r=100-n,ot=[0,1,2,3].filter(k=>k!==i),s=ot.reduce((a,k)=>a+v[k],0);o[i]=n;
+ const ex=ot.map(k=>({k,x:s?v[k]/s*r:r/3}));ex.forEach(e=>{o[e.k]=Math.floor(e.x/5)*5;e.f=e.x-o[e.k]});let f=r-ex.reduce((a,e)=>a+o[e.k],0);ex.sort((a,b)=>b.f-a.f);for(let q=0;f>0;q++,f-=5)o[ex[q%3].k]+=5;return o}
+function mixPlano(){const o=[0,0,0,0],t=today();for(let i=0;i<7;i++)planFor(addD(t,i)).forEach(x=>{const k=mixI(x.tipo);if(k>=0&&!x.leve)o[k]+=x.len});return o}
+function openMix(){const orig=S.cfg.mix,t=today();let p=(orig&&orig.p)||'auto',v=mixAlvo().slice(),tm=0;const real=mixFeito(addD(t,-6),t);
+ const prev=()=>{const old=S.cfg.mix;S.cfg.mix={p,v,d:t};VER++;let r;try{r=mixPlano()}finally{S.cfg.mix=old;VER++}return r};
+ modal(`<h2>Proporção do estudo</h2><p class="mut">Quanto do seu tempo vai para cada fonte. Vale para o total da semana, sem contar as revisões.</p>
+ <div class="chips" id="mxp">${Object.entries(MIXP).map(([k,x])=>`<button type="button" class="chip" data-mxp="${k}">${x[0]}</button>`).join('')}</div><p class="mut" id="mxd" style="margin:8px 0 14px"></p>
+ <div class="mxs">${MIXT.map((n,i)=>`<label for="mx${i}" style="--c:${MIXC[i]}"><span><b>${n}</b><output id="mxo${i}"></output></span><input type="range" id="mx${i}" min="0" max="100" step="5" class="mxi" style="--c:${MIXC[i]}"></label>`).join('')}</div>
+ ${temLei()?'':'<p class="note">Seu plano não tem matéria jurídica: a parte de lei seca e jurisprudência vai para teoria e questões.</p>'}
+ <h3 class="sec" style="margin-top:18px">Como fica</h3><div class="mxr"><span class="mut">Últimos 7 dias</span>${real.some(x=>x)?mixBar(real):'<span class="mut">sem sessões registradas</span>'}<span class="mut">Próximos 7 dias</span><div id="mxn"></div></div>${mixLeg()}
+ <p class="mut">O dia não fica idêntico à meta: o app equilibra ao longo da semana. Lei seca e jurisprudência entram só nas matérias jurídicas. Perto da prova, a teoria nova diminui sozinha.</p>`,'Usar esta proporção',()=>{S.cfg.mix={p,v:p==='man'?v:null,d:t};S.ovr=null;save();toast('Cronograma refeito com a nova proporção')});
+ const draw=()=>{$$('[data-mxp]').forEach(b=>{b.classList.toggle('on',b.dataset.mxp===p);b.setAttribute('aria-pressed',b.dataset.mxp===p)});$('#mxd').textContent=p==='man'?'Personalizado: ajuste feito por você.':MIXP[p][1]+(p==='auto'?(S.cfg.banca?` (${S.cfg.banca})`:' (sem banca definida: distribuição geral)'):'')+'.';
+  v.forEach((x,i)=>{$('#mx'+i).value=x;$('#mxo'+i).textContent=x+'%'});clearTimeout(tm);tm=setTimeout(()=>{if($('#mxn'))$('#mxn').innerHTML=mixBar(prev())},160)};
+ $$('[data-mxp]').forEach(b=>b.onclick=()=>{p=b.dataset.mxp;v=(MIXP[p][2]||mixAuto()).slice();draw()});
+ MIXT.forEach((n,i)=>$('#mx'+i).oninput=e=>{v=mixMove(v,i,+e.target.value);p='man';draw()});draw()}
+function mixCard(){return`<div class="mxc"><div><b>Proporção: ${esc(mixNome())}</b> <span class="mut">${mixV().map((x,i)=>x?MIXT[i].toLowerCase()+' '+Math.round(x*100)+'%':'').filter(Boolean).join(' · ')}</span></div><button class="btn s" data-mix>Ajustar</button></div>`}
+
+/* ================= RETROSPECTIVA: semana, mês e ano em imagem ================= */
+const RTL={resumo:'Resumo',ritmo:'Ritmo',materias:'Matérias',fontes:'Fontes',numeros:'Números'},RTS={marca:'Cor cheia',noite:'Noite',claro:'Claro',grad:'Degradê',foto:'Sua foto'},RTF={story:['Story',1080,1920],feed:['Feed',1080,1350],quad:['Quadrado',1080,1080]};
+const RTT={sans:['Moderna','Inter,Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'],serif:['Clássica','Georgia,"Noto Serif","Times New Roman",serif'],mono:['Máquina','"Roboto Mono","Noto Sans Mono",Menlo,Consolas,monospace']};
+const RT0={st:'marca',ly:'resumo',fmt:'story',cor:'',ft:'sans',nome:true,cmp:true,ac:true,frase:'',auto:{sem:true,mes:true,ano:true},vis:{},ult:''};
+const rtC=()=>{const r=S.cfg.retro||{};return{...RT0,...r,auto:{...RT0.auto,...(r.auto||{})},vis:r.vis||{}}};
+let rtFoto=null;
+function rtPer(k,ref){const[y,m]=ref.split('-').map(Number);if(k==='sem'){const a=wk(ref);return{k,a,b:addD(a,6),id:'s'+a}}if(k==='mes'){const a=y+'-'+pad(m)+'-01';return{k,a,b:ymd(new Date(y,m,0)),id:'m'+a.slice(0,7)}}return{k,a:y+'-01-01',b:y+'-12-31',id:'a'+y}}
+const rtMove=(P,n)=>{const[y,m]=P.a.split('-').map(Number);return rtPer(P.k,P.k==='sem'?addD(P.a,7*n):P.k==='mes'?ymd(new Date(y,m-1+n,1)):(y+n)+'-01-01')};
+function rtTit(P){const[y,m,d]=P.a.split('-').map(Number),b=pd(P.b);if(P.k==='ano')return{t:'Meu '+y,s:'Retrospectiva de estudos'};if(P.k==='mes')return{t:'Meu mês de '+MES[m-1],s:String(y)};
+ return{t:'Minha semana',s:b.getMonth()===m-1?`${d} a ${b.getDate()} de ${MES[m-1]} de ${b.getFullYear()}`:`${d} de ${MES[m-1]} a ${b.getDate()} de ${MES[b.getMonth()]} de ${b.getFullYear()}`}}
+function rtDados(P){const t=today(),inn=s=>s.data>=P.a&&s.data<=P.b,ss=S.sess.filter(inn),mn=l=>l.reduce((a,s)=>a+(+s.min||0),0),Q=rtMove(P,-1),dia={};ss.forEach(s=>{if(+s.min)dia[s.data]=(dia[s.data]||0)+(+s.min)});
+ /* comparação justa: com o período ainda aberto, compara com o mesmo número de dias do anterior */
+ const ab=P.b>t&&P.a<=t,lim=ab?addD(Q.a,diff(P.a,t)):Q.b,pmin=mn(S.sess.filter(s=>s.data>=Q.a&&s.data<=(lim<Q.b?lim:Q.b)));
+ const ds=Object.keys(dia).sort();let sq=0,run=0,pr=null;ds.forEach(d=>{run=pr&&diff(pr,d)===1?run+1:1;sq=Math.max(sq,run);pr=d});const best=ds.slice().sort((a,b)=>dia[b]-dia[a])[0];
+ const by={};ss.forEach(s=>{const D=discOf(s.disc),k=D?D.id:'x'+(s.dn||'Geral');by[k]=by[k]||{n:D?D.nome:s.dn||'Geral',c:D?D.cor:'#9aa3b2',v:0};by[k].v+=+s.min||0});const mats=Object.values(by).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ const ft=[...MIXT.map((n,i)=>({n,c:MIXC[i],v:0})),{n:'Revisão',c:'#8b5cff',v:0}];ss.forEach(s=>{if(s.src==='ypt')return;const i=s.tipo==='Revisão'?4:mixI(s.tipo);if(i>=0)ft[i].v+=+s.min||0});
+ const q=ss.reduce((a,s)=>a+(+s.q||0),0),ac=ss.reduce((a,s)=>a+(+s.ac||0),0);let bk;
+ if(P.k==='sem')bk=[...Array(7)].map((_,i)=>{const d=addD(P.a,i);return{l:DW[(i+1)%7],v:dia[d]||0,d}});
+ else if(P.k==='mes'){const n=pd(P.b).getDate();bk=[...Array(n)].map((_,i)=>{const d=addD(P.a,i);return{l:String(i+1),v:dia[d]||0,d}})}
+ else bk=[...Array(12)].map((_,i)=>{const k=P.a.slice(0,5)+pad(i+1);return{l:MES[i].slice(0,3),v:ds.filter(d=>d.startsWith(k)).reduce((a,d)=>a+dia[d],0)}});
+ return{P,min:mn(ss),pmin,dias:ds.length,nd:Math.min(diff(P.a,P.b),Math.max(0,diff(P.a,t)))+1,sq,best:best?{d:best,v:dia[best]}:null,mats,ft:ft.filter(x=>x.v>0),q,ac,top:S.topicos.filter(T=>T.est&&T.est>=P.a&&T.est<=P.b).length,bk,n:ss.length}}
+/* cores */
+const hx=c=>{const n=parseInt(String(c).slice(1),16);return[n>>16,n>>8&255,n&255]},rgba=(c,a)=>{const[r,g,b]=hx(c);return`rgba(${r},${g},${b},${a})`},mixc=(a,b,p)=>{const A=hx(a),B=hx(b);return'#'+A.map((x,i)=>Math.round(x+(B[i]-x)*p).toString(16).padStart(2,'0')).join('')},lum=c=>{const[r,g,b]=hx(c);return(.299*r+.587*g+.114*b)};
+function giraMatiz(c,g){let[r,gg,b]=hx(c).map(x=>x/255);const M=Math.max(r,gg,b),m=Math.min(r,gg,b),l=(M+m)/2,d=M-m;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=M===r?((gg-b)/d)%6:M===gg?(b-r)/d+2:(r-gg)/d+4;h*=60}h=(h+(h<90?-g*.8:g)+360)%360;const C=(1-Math.abs(2*l-1))*s,X=C*(1-Math.abs(h/60%2-1)),n=l-C/2,t=h<60?[C,X,0]:h<120?[X,C,0]:h<180?[0,C,X]:h<240?[0,X,C]:h<300?[X,0,C]:[C,0,X];return'#'+t.map(x=>Math.round((x+n)*255).toString(16).padStart(2,'0')).join('')}
+function rtTema(st,cor){const on=lum(cor)>165?'#14161b':'#ffffff';
+ if(st==='noite'){const a=lum(cor)<110?mixc(cor,'#ffffff',.38):cor;return{bg:'#0c0f15',ink:'#f5f7fb',mut:'#a4adbd',acc:a,trk:'#222836',cores:1}}
+ if(st==='claro')return{bg:mixc(cor,'#ffffff',.93),ink:mixc(cor,'#0b0d12',.82),mut:mixc(mixc(cor,'#0b0d12',.7),'#ffffff',.28),acc:lum(cor)>190?mixc(cor,'#000000',.35):cor,trk:mixc(cor,'#ffffff',.76),cores:1};
+ if(st==='foto')return{bg:'#111318',ink:'#ffffff',mut:'rgba(255,255,255,.82)',acc:'#ffc531',trk:'rgba(255,255,255,.24)',cores:0};
+ const y=lum(cor)>165?'#14161b':'#ffc531';return{bg:cor,g2:st==='grad'?giraMatiz(mixc(cor,on==='#ffffff'?'#000000':'#ffffff',.18),55):null,ink:on,mut:rgba(on,.8),acc:y,trk:rgba(on,.2),cores:0}}
+function rtDesenha(cv,D,o){const[,W,H]=RTF[o.fmt],c=cv.getContext('2d'),cor=o.cor||S.cfg.acc||(PALS[S.cfg.pal]||PALS.azul)[1],K=rtTema(o.st,cor),fam=RTT[o.ft][1],P=76;cv.width=W;cv.height=H;
+ const f=(s,w)=>{c.font=`${w||800} ${s}px ${fam}`},cut=(t,mw)=>{t=String(t);if(c.measureText(t).width<=mw)return t;while(t.length>1&&c.measureText(t.trimEnd()+'…').width>mw)t=t.slice(0,-1);return t.trimEnd()+'…'};
+ const tx=(t,x,y,s,w,col,al,mw)=>{f(s,w);c.fillStyle=col||K.ink;c.textAlign=al||'left';c.textBaseline='alphabetic';c.fillText(mw?cut(t,mw):t,x,y)};
+ const fit=(t,mw,s,w)=>{f(s,w);const m=c.measureText(t).width;return m>mw?Math.floor(s*mw/m):s},rr=(x,y,w,h,r,col)=>{if(w<=0||h<=0)return;c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));c.fill()};
+ /* fundo */
+ if(K.g2){const g=c.createLinearGradient(0,0,W*.7,H);g.addColorStop(0,K.bg);g.addColorStop(1,K.g2);c.fillStyle=g}else c.fillStyle=K.bg;c.fillRect(0,0,W,H);
+ if(o.st==='foto'&&rtFoto){const i=rtFoto,e=Math.max(W/i.width,H/i.height),w=i.width*e,h=i.height*e;c.drawImage(i,(W-w)/2,(H-h)/2,w,h);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(8,10,14,.66)');g.addColorStop(.4,'rgba(8,10,14,.58)');g.addColorStop(1,'rgba(8,10,14,.84)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+ else{c.save();c.strokeStyle=o.st==='noite'||o.st==='claro'?rgba(K.acc,o.st==='noite'?.14:.07):rgba(K.ink,.1);c.lineCap='round';const R=W*.62,cx=W*1.02,cy=H*.17;c.lineWidth=R*.32;[1,.5].forEach(q=>{c.beginPath();c.arc(cx,cy,R*q,Math.PI*.25,Math.PI*1.75);c.stroke()});c.restore()}
+ const st=o.fmt==='story',sq=o.fmt==='quad',top=st?210:P,bot=st?H-250:H-P,w=W-2*P,N=rtTit(D.P);
+ /* topo */
+ const ts=fit(N.t,w,sq?66:84,800);let y=top+ts*.8;tx(N.t,P,y,ts,800);y+=sq?46:56;tx(N.s,P,y,sq?32:36,600,K.mut);y+=sq?34:56;
+ /* rodapé: marca e nome */
+ const fy=bot-6,lk=48;c.save();c.translate(P,fy-38);c.scale(lk/64,lk/64);c.strokeStyle=K.ink;c.lineCap='round';c.lineWidth=6.5;[20,10].forEach(r=>{c.beginPath();c.arc(32,32,r,Math.PI*.25,Math.PI*1.75);c.stroke()});c.fillStyle=o.st==='claro'?K.acc:'#ffc531';if(o.st==='marca'&&lum(K.bg)>165)c.fillStyle=K.ink;c.beginPath();c.arc(51.5,32,4.6,0,7);c.fill();c.restore();
+ tx('Central Concurseira',P+lk+14,fy-4,30,700);if(o.nome&&S.cfg.nome)tx(S.cfg.nome,W-P,fy-4,30,600,K.mut,'right',w*.42);
+ let b=fy-(sq?70:92);if(o.frase){const fs=sq?34:40;f(fs,700);const ws=o.frase.split(/\s+/),ls=[];let l='';ws.forEach(z=>{const n=l?l+' '+z:z;if(c.measureText(n).width>w&&l){ls.push(l);l=z}else l=n});ls.push(l);const L=ls.slice(0,2);L.forEach((z,i)=>tx(z,P,b-(L.length-1-i)*fs*1.25,fs,700,K.acc,'left',w));b-=L.length*fs*1.25+(sq?14:30)}
+ const dif=D.min-D.pmin,ant={sem:'a semana anterior',mes:'o mês anterior',ano:'o ano anterior'}[D.P.k],cmp=o.cmp&&D.pmin>0?(Math.abs(dif)<5?'no mesmo ritmo que '+ant:fh(Math.abs(dif))+(dif>0?' a mais que ':' a menos que ')+ant):'';
+ const acT=D.q?Math.round(D.ac/D.q*100)+'%':'—',nQ=D.q.toLocaleString('pt-BR');
+ /* gráfico de barras ou calendário */
+ const barras=(x,y0,ww,h,val)=>{const B=D.bk,mx=Math.max(1,...B.map(z=>z.v)),n=B.length,gp=n>12?5:n>7?14:22,bw=(ww-gp*(n-1))/n,lh=46,vh=val?44:0,hh=h-lh-vh;B.forEach((z,i)=>{const bx=x+i*(bw+gp),bh=z.v?Math.max(10,z.v/mx*hh):0,by=y0+vh+hh-bh;rr(bx,y0+vh,bw,hh,n>12?6:16,K.trk);rr(bx,by,bw,bh,n>12?6:16,z.v===mx?K.acc:K.cores?rgba(K.acc,.55):K.ink);
+   if(val&&z.v)tx(n>7?Math.round(z.v/60)+'h':fh(z.v),bx+bw/2,y0+vh-14,n>7?25:28,700,z.v===mx?K.ink:K.mut,'center');if(n<=12||[0,4,9,14,19,24].includes(i)||i===n-1&&n!==28&&false)tx(z.l,bx+bw/2,y0+h-6,n>12?24:n>7?25:30,600,K.mut,'center')})};
+ const calend=(x,y0,ww,h)=>{const B=D.bk,off=(pd(D.P.a).getDay()+6)%7,rows=Math.ceil((off+B.length)/7),gp=12,cw=(ww-gp*6)/7,lh=48,ch=Math.min(cw,(h-lh-gp*(rows-1))/rows),mx=Math.max(1,...B.map(z=>z.v));DW.slice(1).concat(DW[0]).forEach((l,i)=>tx(l,x+i*(cw+gp)+cw/2,y0+26,26,600,K.mut,'center'));
+  B.forEach((z,i)=>{const p=i+off,bx=x+p%7*(cw+gp),by=y0+lh+Math.floor(p/7)*(ch+gp),a=z.v/mx,cc=z.v?mixc(K.bg,K.acc,.3+.7*a):K.trk;rr(bx,by,cw,ch,18,cc);const tc=z.v?(lum(mixc(K.bg,K.acc,.3+.7*a))>140?'#14161b':'#ffffff'):K.mut;tx(z.l,bx+cw/2,by+ch/2+11,32,700,tc,'center')});return lh+rows*(ch+gp)-gp};
+ const kpi=(L,y0)=>{const n=L.length,cw=w/n;c.fillStyle=K.trk;c.fillRect(P,y0,w,3);L.forEach(([v,l],i)=>{const x=P+i*cw,s=fit(v,cw-24,sq?62:76,800);tx(v,x,y0+(sq?76:98),s,800);tx(l,x,y0+(sq?112:142),sq?25:29,600,K.mut,'left',cw-20)});return sq?118:150};
+ const KP=[[D.dias+'/'+D.nd,D.nd===1?'dia com estudo':'dias com estudo'],[nQ,'questões']];if(o.ac&&D.q)KP.push([acT,'de acerto']);else if(D.top)KP.push([String(D.top),D.top===1?'tópico concluído':'tópicos concluídos']);
+ const horas=(y0,s)=>{const t=fh(D.min),z=fit(t,w,s,800);tx(t,P-z*.04,y0+z*.78,z,800);return z*.78};
+ if(o.ly==='resumo'){y+=horas(y,sq?190:st?330:270)+(sq?44:60);tx('de estudo líquido',P,y,sq?36:44,700);if(cmp){y+=sq?42:54;tx(cmp,P,y,sq?30:36,600,K.mut,'left',w)}const kh=sq?118:150,ky=b-kh;kpi(KP,ky);const y1=y+(sq?26:56);barras(P,y1,w,ky-y1-(sq?22:46),!sq&&D.P.k==='sem')}
+ else if(o.ly==='ritmo'){const kh=sq?118:150,ky=b-kh,L=[[fh(D.min),'no total'],[D.sq+(D.sq===1?' dia':' dias'),'maior sequência'],[D.best?fh(D.best.v):'—',D.best?'no melhor dia, '+pad(pd(D.best.d).getDate())+'/'+pad(pd(D.best.d).getMonth()+1):'melhor dia']];kpi(L,ky);const h=ky-y-(sq?22:50);if(D.P.k==='mes'){calend(P,y,w,h)}else barras(P,y,w,h,true)}
+ else if(o.ly==='materias'){const mxn=sq?5:st?7:6,L=D.mats.slice(0,mxn),mx=L.length?L[0].v:1,h=b-y,cab=sq?56:84;tx(D.mats.length===1?'Uma matéria estudada':`${D.mats.length} matérias estudadas`,P,y+(sq?28:36),sq?34:42,700,K.mut);const rh=Math.min(sq?128:176,(h-cab)/Math.max(1,L.length)),y0=y+cab;
+  L.forEach((m,i)=>{const yy=y0+i*rh,s=Math.min(sq?34:44,rh*.3),col=K.cores?m.c:i?K.ink:K.acc;tx(fh(m.v),W-P,yy+s,s,800,K.ink,'right');f(s,800);const vw=c.measureText(fh(m.v)).width;tx(m.n,P,yy+s,s,700,K.ink,'left',w-vw-30);const bh=Math.max(14,Math.min(34,rh*.2));rr(P,yy+s+rh*.13,w,bh,bh/2,K.trk);rr(P,yy+s+rh*.13,Math.max(bh,w*m.v/mx),bh,bh/2,col)})}
+ else if(o.ly==='fontes'){const tot=D.ft.reduce((a,x)=>a+x.v,0)||1,L=D.ft.slice().sort((a,z)=>z.v-a.v),rh=sq?62:84,lh=L.length*rh,h=b-y,R=Math.min((h-lh-(sq?30:70))/2,w/2,360),cx=W/2,cy=y+R+(h-lh-2*R)*.3,lw=R*.3,tons=[1,.72,.5,.34,.22];
+  let a0=-Math.PI/2;L.forEach((x,i)=>{x.k=K.cores?x.c:i?rgba(K.ink.startsWith('#')?K.ink:'#ffffff',tons[i]):K.acc;const a1=a0+x.v/tot*2*Math.PI,g=L.length>1?.018:0;c.strokeStyle=x.k;c.lineWidth=lw;c.lineCap='butt';c.beginPath();c.arc(cx,cy,R-lw/2,a0+g,Math.max(a0+g+.01,a1-g));c.stroke();a0=a1});
+  const ct=o.ac&&D.q?acT:nQ,cl=o.ac&&D.q?'de acerto':'questões',cs=fit(ct,(R-lw)*1.45,R*.52,800);tx(ct,cx,cy+cs*.24,cs,800,K.ink,'center');tx(cl,cx,cy+cs*.24+R*.17,Math.max(22,R*.105),600,K.mut,'center');if(o.ac&&D.q)tx('em '+nQ+' questões',cx,cy+cs*.24+R*.31,Math.max(20,R*.085),600,K.mut,'center',(R-lw)*1.5);
+  L.forEach((x,i)=>{const yy=b-lh+i*rh+rh*.66,s=sq?34:42;rr(P,yy-s*.74,s*.8,s*.8,10,x.k);tx(x.n,P+s*1.25,yy,s,700);tx(Math.round(x.v/tot*100)+'%',W-P,yy,s,800,K.ink,'right');tx(fh(x.v),W-P-s*3,yy,s*.82,600,K.mut,'right')})}
+ else{const L=[[fh(D.min),'de estudo'],[String(D.dias),D.dias===1?'dia com estudo':'dias com estudo'],[nQ,o.ac&&D.q?`questões, ${acT} de acerto`:'questões'],[String(D.sq),D.sq===1?'dia de sequência':'dias seguidos']];if(D.top)L.push([String(D.top),D.top===1?'tópico concluído':'tópicos concluídos']);if(!sq&&D.mats[0])L.push([fh(D.mats[0].v),'de '+D.mats[0].n]);const h=b-y,rh=h/L.length;
+  L.forEach(([v,l],i)=>{const yy=y+i*rh;c.fillStyle=K.trk;c.fillRect(P,yy,w,3);const s=fit(v,w*.5,Math.min(sq?104:170,rh*.66),800);tx(v,P,yy+rh/2+s*.36,s,800,i?K.ink:K.acc);f(s,800);const vw=c.measureText(v).width,ls=sq?32:42;tx(l,P+vw+28,yy+rh/2+s*.36,ls,600,K.mut,'left',w-vw-28)})}
+ return cv}
+const rtBlob=cv=>new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(new Error('imagem vazia')),'image/png'));
+const rtB64=b=>new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]||'');fr.onerror=j;fr.readAsDataURL(b)});
+const rtNome=(P,ly)=>'retrospectiva-'+(P.k==='sem'?'semana-'+P.a:P.k==='mes'?P.a.slice(0,7):P.a.slice(0,4))+'-'+deac(RTL[ly]).toLowerCase()+'.png';
+async function rtSalvar(L){if(NATIVE){if(typeof CCNative.saveImage!=='function'){rtAtual();return}let m='';for(const x of L)m=CCNative.saveImage(x.n,await rtB64(x.b));toast(L.length>1&&/^Salv/.test(m)?L.length+' imagens salvas na galeria':m);return}
+ for(const x of L){const u=URL.createObjectURL(x.b),a=document.createElement('a');a.href=u;a.download=x.n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);if(L.length>1)await new Promise(r=>setTimeout(r,350))}toast(L.length>1?L.length+' imagens salvas':'Imagem salva')}
+async function rtEnviar(L){if(NATIVE){if(typeof CCNative.shareImages!=='function'){rtAtual();return}const o=[];for(const x of L)o.push({n:x.n,b:await rtB64(x.b)});CCNative.shareImages(JSON.stringify(o));return}
+ const fs=L.map(x=>new File([x.b],x.n,{type:'image/png'}));if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs})}catch(e){if(e&&e.name!=='AbortError'){await rtSalvar(L);toast('O compartilhamento falhou: a imagem foi salva')}}}else{await rtSalvar(L);toast('Este navegador não compartilha imagens: ela foi salva no aparelho')}}
+function rtAtual(){toast('Atualize o app Android para salvar e compartilhar imagens');CCNative.openUrl(APK)}
+const rtLys=D=>Object.keys(RTL).filter(k=>k==='fontes'?D.ft.length:k==='materias'?D.mats.length:true);
+function openRetro(P,auto){P=P||rtPer('sem',today());const O=rtC();let busyR=false;
+ const keep=()=>{const{vis,ult,auto:au,...r}=O;S.cfg.retro={...rtC(),...r};save(true)},mark=()=>{const r=rtC();r.vis={...r.vis,[P.id]:1};Object.keys(r.vis).sort().slice(0,-60).forEach(k=>delete r.vis[k]);if(auto)r.ult=today();S.cfg.retro=r;save(true)};
+ const rad=(n,v,o)=>`<div class="seg rts">${o.map(([k,l])=>`<label><input type="radio" name="${n}" value="${k}"${v===k?' checked':''}><span>${l}</span></label>`).join('')}</div>`;
+ modal(`<div class="rt"><div class="rtp"><div class="rtn"><button class="btn s" id="rtb" aria-label="Período anterior">‹</button><h2 id="rth"></h2><button class="btn s" id="rtf" aria-label="Próximo período">›</button></div><canvas id="rtc" role="img"></canvas><p class="mut" id="rte" hidden>Nenhum estudo registrado neste período.</p></div>
+ <div class="rto"><div class="rtact"><button class="btn p" id="rtsh">Compartilhar</button><button class="btn" id="rtsv">Salvar imagem</button></div>
+ ${rad('rtk',P.k,[['sem','Semana'],['mes','Mês'],['ano','Ano']])}
+ <h3>Layout</h3><div class="chips" id="rtl"></div><h3>Estilo</h3><div class="chips" id="rts">${Object.entries(RTS).map(([k,l])=>`<button type="button" class="chip" data-rst="${k}">${l}</button>`).join('')}</div><input type="file" id="rtfo" accept="image/*" hidden>
+ <h3>Cor</h3><div class="rtcs">${Object.entries(PALS).map(([k,x])=>`<button type="button" data-rco="${x[1]}" aria-label="${x[0]}" style="background:${x[1]}"></button>`).join('')}<input type="color" id="rtco" aria-label="Outra cor" value="${O.cor||S.cfg.acc||(PALS[S.cfg.pal]||PALS.azul)[1]}"></div>
+ <h3>Formato</h3>${rad('rtm',O.fmt,Object.entries(RTF).map(([k,x])=>[k,x[0]]))}
+ <details class="sec" style="margin-top:14px"><summary>Mais opções</summary><h3>Letra</h3>${rad('rtt',O.ft,Object.entries(RTT).map(([k,x])=>[k,x[0]]))}<label style="margin-top:12px">Sua frase (opcional)<input id="rtx" maxlength="90" value="${esc(O.frase)}" placeholder="ex.: Rumo à posse"></label>
+ <div class="grid" style="margin-top:12px"><label class="chk"><input type="checkbox" data-rtg="nome"${O.nome?' checked':''}> Mostrar meu nome</label><label class="chk"><input type="checkbox" data-rtg="ac"${O.ac?' checked':''}> Mostrar % de acerto</label><label class="chk"><input type="checkbox" data-rtg="cmp"${O.cmp?' checked':''}> Comparar com o período anterior</label></div>
+ <button class="btn s" id="rtall" style="margin-top:14px">Salvar todos os layouts</button> <button class="btn s" id="rtals" style="margin-top:14px">Compartilhar todos</button></details></div></div>`,null,null,true);
+ const cv=$('#rtc');let D;
+ const draw=()=>{if(!$('#rtc'))return;D=rtDados(P);const ly=rtLys(D);if(!ly.includes(O.ly))O.ly='resumo';$('#rth').textContent=P.k==='sem'?rtTit(P).s.replace(/ de \d{4}$/,''):P.k==='mes'?MES[+P.a.slice(5,7)-1]+' de '+P.a.slice(0,4):P.a.slice(0,4);
+  $('#rtl').innerHTML=ly.map(k=>`<button type="button" class="chip${k===O.ly?' on':''}" data-rly="${k}" aria-pressed="${k===O.ly}">${RTL[k]}</button>`).join('');$$('[data-rly]').forEach(b=>b.onclick=()=>{O.ly=b.dataset.rly;keep();draw()});
+  $$('[data-rst]').forEach(b=>{b.classList.toggle('on',b.dataset.rst===O.st);b.setAttribute('aria-pressed',b.dataset.rst===O.st)});const cc=O.cor||S.cfg.acc||(PALS[S.cfg.pal]||PALS.azul)[1];$$('[data-rco]').forEach(b=>b.classList.toggle('on',b.dataset.rco===cc));
+  $('#rtf').disabled=rtMove(P,1).a>today();const vz=!D.min;$('#rte').hidden=!vz;cv.hidden=vz;['rtsh','rtsv','rtall','rtals'].forEach(i=>$('#'+i).disabled=vz);if(!vz){rtDesenha(cv,D,O);const N=rtTit(P);cv.setAttribute('aria-label',`${N.t}, ${N.s}: ${fh(D.min)} de estudo, ${D.dias} dias, ${D.q} questões`)}};
+ const uma=async()=>[{n:rtNome(P,O.ly),b:await rtBlob(cv)}],todas=async()=>{const L=[];for(const k of rtLys(D)){const z=document.createElement('canvas');rtDesenha(z,D,{...O,ly:k});L.push({n:rtNome(P,k),b:await rtBlob(z)})}return L};
+ const go=(g,h)=>async()=>{if(busyR)return;busyR=true;try{await h(await g())}catch(e){toast('Não foi possível gerar a imagem')}busyR=false};
+ $('#rtsh').onclick=go(uma,rtEnviar);$('#rtsv').onclick=go(uma,rtSalvar);$('#rtall').onclick=go(todas,rtSalvar);$('#rtals').onclick=go(todas,rtEnviar);
+ const nav=n=>{P=rtMove(P,n);mark();draw()};$('#rtb').onclick=()=>nav(-1);$('#rtf').onclick=()=>nav(1);
+ $$('[name=rtk]').forEach(i=>i.onchange=()=>{P=rtPer(i.value,P.b<today()?P.b:today());mark();draw()});$$('[name=rtm]').forEach(i=>i.onchange=()=>{O.fmt=i.value;keep();draw()});$$('[name=rtt]').forEach(i=>i.onchange=()=>{O.ft=i.value;keep();draw()});
+ $$('[data-rst]').forEach(b=>b.onclick=()=>{if(b.dataset.rst==='foto'&&(!rtFoto||O.st==='foto')){$('#rtfo').click();return}O.st=b.dataset.rst;keep();draw()});
+ $('#rtfo').onchange=e=>{const x=e.target.files[0];e.target.value='';if(!x)return;const u=URL.createObjectURL(x),im=new Image();im.onload=()=>{rtFoto=im;O.st='foto';keep();draw()};im.onerror=()=>toast('Não consegui abrir esta foto');im.src=u};
+ $$('[data-rco]').forEach(b=>b.onclick=()=>{O.cor=b.dataset.rco;$('#rtco').value=O.cor;if(O.st==='foto')O.st='marca';keep();draw()});$('#rtco').oninput=e=>{O.cor=e.target.value;if(O.st==='foto')O.st='marca';draw()};$('#rtco').onchange=keep;
+ $('#rtx').oninput=e=>{O.frase=e.target.value.trim();draw()};$('#rtx').onchange=keep;$$('[data-rtg]').forEach(i=>i.onchange=()=>{O[i.dataset.rtg]=i.checked;keep();draw()});
+ if(O.st==='foto'&&!rtFoto)O.st='marca';mark();draw()}
+/* qual retrospectiva está na hora: no fim do período (último dia, a partir das 18h) ou logo depois dele */
+function rtDevida(){const r=rtC(),t=today(),h=nowMin()>=1080,d=pd(t),L=[],fimM=ymd(new Date(d.getFullYear(),d.getMonth()+1,0))===t;
+ if(d.getMonth()===11&&d.getDate()===31&&h)L.push(rtPer('ano',t));else if(d.getMonth()===0)L.push(rtPer('ano',(d.getFullYear()-1)+'-12-31'));
+ if(fimM&&h)L.push(rtPer('mes',t));else if(d.getDate()<=10)L.push(rtPer('mes',ymd(new Date(d.getFullYear(),d.getMonth(),0))));
+ if(d.getDay()===0&&h)L.push(rtPer('sem',t));else L.push(rtPer('sem',addD(wk(t),-1)));
+ return L.find(P=>r.auto[P.k]&&!r.vis[P.id]&&S.sess.some(s=>s.data>=P.a&&s.data<=P.b&&+s.min>0))||null}
+function rtChecar(){if(!S.cfg.onb||S.timer||!$('#ov').hidden||document.visibilityState==='hidden'||document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')||rtC().ult===today())return;const P=rtDevida();if(P)openRetro(P,true)}
+setTimeout(rtChecar,1500);setInterval(rtChecar,5*60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(rtChecar,1200)});
+
 /* ================= app Android: widgets, cronômetro nativo e arquivos ================= */
 const NATIVE=!!(window.CCNative&&window.CCNative.version);
 const APK='https://github.com/ThiagoLiduario/Central-Concurseira/releases/latest/download/central-concurseira.apk';
@@ -1497,6 +1667,6 @@ window.addEventListener('error',()=>toast('Algo deu errado nesta ação. Seus da
 render();if(S.cfg.onb)persistStore();
 let lastDay=today(),lastB=Math.floor(nowMin()/5);setInterval(()=>{if(today()!==lastDay){lastDay=today();VER++;if($('#ov').hidden)render();return}const b=Math.floor(nowMin()/5);if(b!==lastB&&cur()==='agora'&&$('#ov').hidden&&!S.timer&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!$('details.more[open]')){lastB=b;render()}},60000);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__cc={parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,pdfText:b=>pdfBytesText(b),lerCatalogo:(t,c,o)=>lerCatalogo(t,c,o),lerCP:(t,c)=>lerCP(t,c),nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
+window.__cc={mixMove,openMix,openRetro,rtPer,rtDados,rtDevida,rtDesenha,mixV,mixFeito,parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,pdfText:b=>pdfBytesText(b),lerCatalogo:(t,c,o)=>lerCatalogo(t,c,o),lerCP:(t,c)=>lerCP(t,c),nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
 }
 </script></body></html>
