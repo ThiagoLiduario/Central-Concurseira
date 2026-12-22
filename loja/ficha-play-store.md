@@ -53,21 +53,37 @@ A Central Concurseira é independente. Não tem vínculo com bancas, tribunais, 
 - Site: https://centralconcurseira.com.br/conheca.html
 - E-mail de contato: appcentralconcurseira@gmail.com
 
-## Segurança dos dados
+## Declarações no Play Console (preenchidas em 22/12/2026)
 
-Com a nuvem desligada (`config.js` vazio): não coleta nem compartilha dados.
+Ficam em Visão geral da publicação e só valem depois de "Enviar app para revisão".
 
-Com a nuvem ligada:
-
-| Pergunta | Resposta |
+| Declaração | Resposta |
 |---|---|
-| Coleta dados? | Sim |
-| Compartilha com terceiros? | Não (o Supabase é prestador de serviço) |
-| Criptografados em trânsito? | Sim |
-| A pessoa pode pedir exclusão? | Sim, no app e pelo link acima |
-| Endereço de e-mail | Coletado, opcional, para gerenciar a conta |
-| IDs do usuário | Coletado, opcional, para gerenciar a conta |
-| Outro conteúdo gerado pelo usuário (registros de estudo) | Coletado, opcional, para o funcionamento do app |
+| Política de privacidade | https://centralconcurseira.com.br/privacidade.html |
+| Anúncios | Não |
+| Detalhes do login | Nenhuma parte restrita: o login é opcional e nada exige pagamento. Mudar quando houver assinatura |
+| Público-alvo | Maiores de 18 anos |
+| ID de publicidade | Não usa |
+| App governamental | Não |
+| Recursos financeiros | Nenhum |
+| Saúde | Atividade e condicionamento físicos (aba Treino e TAF) |
+| Classificação de conteúdo | Falta: preencher significa aceitar os termos da IARC, então é com o dono da conta |
+
+### Segurança dos dados
+
+Coleta: sim. Compartilha com terceiros: não (o Supabase é prestador de serviço). Criptografia em trânsito: sim. Conta: e-mail e senha. Exclusão: https://centralconcurseira.com.br/excluir-conta.html
+
+Todos os dados são opcionais (só existem para quem cria conta) e não são efêmeros.
+
+| Dado | Finalidade |
+|---|---|
+| Nome | Funcionalidade do app, personalização |
+| E-mail | Gerenciamento de contas |
+| IDs de usuários | Funcionalidade do app, gerenciamento de contas |
+| Condicionamento físico | Funcionalidade do app |
+| Outro conteúdo gerado pelo usuário | Funcionalidade do app |
+
+Rever quando entrar login com Google (OAuth) ou assinatura (informações financeiras).
 
 ## Permissões que o Google pode questionar
 - Alarmes exatos: a versão da loja pede autorização à pessoa e serve para o aviso de fim do bloco e os lembretes de estudo.
