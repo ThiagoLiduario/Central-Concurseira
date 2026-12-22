@@ -4,7 +4,7 @@ O que já está pronto, o que falta e quem precisa fazer cada parte.
 
 | Parte | Situação |
 |---|---|
-| Site e app instalável (PWA) | No ar, publicado a cada mudança no `main` |
+| Site e app instalável (PWA) | No ar em https://centralconcurseira.com.br/ desde 22/12/2026, publicado a cada mudança no `main` |
 | APK Android para instalar sem loja | Gerado sozinho em Releases |
 | Pacote da Play Store (AAB) | Compila a cada mudança; só falta a chave para sair assinado |
 | Login e sincronização | Ligados em 22/12/2026 (projeto Supabase em São Paulo). Por enquanto, só a equipe do projeto recebe o e-mail de confirmação |
@@ -51,9 +51,9 @@ Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico
 
 ## 2. Google Play
 
-1. **Domínio antes de tudo.** Os dados de quem usa sem conta ficam presos ao endereço do site. Trocar o endereço depois do lançamento faz o app abrir vazio para quem não tem conta nem backup.
+1. **Domínio (feito em 22/12/2026).** O endereço antigo, no github.io, redireciona para o novo. Não troque de novo: os dados de quem usa sem conta ficam presos ao endereço do site. Outra troca faria o app abrir vazio para quem não tem conta nem backup.
 2. **Nome do pacote:** `br.com.centralconcurseira` (definido em 22/12/2026, em `android/app/build.gradle`). Não muda depois do primeiro envio. Convive com o APK de teste no mesmo aparelho; os dados passam de um para o outro pela conta.
-3. **Conta** em https://play.google.com/console: US$ 25, uma vez, com verificação de identidade.
+3. **Conta (feita e verificada em 22/12/2026)** em https://play.google.com/console, tipo pessoal, nome Central Concurseira.
 4. **Chave de envio.** Gere em um computador seu e guarde cópia fora do GitHub:
    ```
    keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
