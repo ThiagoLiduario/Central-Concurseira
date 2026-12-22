@@ -48,9 +48,9 @@ A Central Concurseira é independente. Não tem vínculo com bancas, tribunais, 
 - App de notícias: não. App governamental: não.
 
 ## Links
-- Política de privacidade: https://thiagoliduario.github.io/Central-Concurseira/privacidade.html
-- Exclusão de conta: https://thiagoliduario.github.io/Central-Concurseira/excluir-conta.html
-- Site: https://thiagoliduario.github.io/Central-Concurseira/conheca.html
+- Política de privacidade: https://centralconcurseira.com.br/privacidade.html
+- Exclusão de conta: https://centralconcurseira.com.br/excluir-conta.html
+- Site: https://centralconcurseira.com.br/conheca.html
 - E-mail de contato: a Play Store exige um e-mail público. Use um só para o app.
 
 ## Segurança dos dados

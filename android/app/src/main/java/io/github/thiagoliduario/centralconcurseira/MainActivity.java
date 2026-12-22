@@ -34,7 +34,7 @@ import java.io.InputStream;
 
 /** Abre a Central Concurseira (o mesmo app do site) com recursos do Android: widgets, cronômetro e arquivos. */
 public class MainActivity extends Activity {
-    static final String BASE = "https://thiagoliduario.github.io/Central-Concurseira/";
+    static final String BASE = "https://centralconcurseira.com.br/";
     private static final int REQ_FILE = 1;
     private static final int REQ_NOTIF = 2;
 
@@ -136,8 +136,9 @@ public class MainActivity extends Activity {
     private static boolean isOwn(Uri u) {
         String host = u.getHost() == null ? "" : u.getHost();
         String path = u.getPath() == null ? "" : u.getPath().toLowerCase();
-        return "https".equals(u.getScheme()) && host.equalsIgnoreCase("thiagoliduario.github.io")
-                && path.startsWith("/central-concurseira");
+        if (!"https".equals(u.getScheme())) return false;
+        return host.equalsIgnoreCase("centralconcurseira.com.br") || host.equalsIgnoreCase("www.centralconcurseira.com.br")
+                || (host.equalsIgnoreCase("thiagoliduario.github.io") && path.startsWith("/central-concurseira"));
     }
 
     void openExternal(Uri u) {

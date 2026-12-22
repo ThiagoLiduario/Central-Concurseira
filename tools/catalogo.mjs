@@ -17,7 +17,7 @@ fs.mkdirSync(path.join(OUT, 'editais'), { recursive: true });
 fs.mkdirSync(TXT, { recursive: true });
 
 const fontes = JSON.parse(fs.readFileSync(path.join(OUT, 'fontes.json'), 'utf8'));
-const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CentralConcurseira/1.0 (+https://thiagoliduario.github.io/Central-Concurseira/)';
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CentralConcurseira/1.0 (+https://centralconcurseira.com.br/)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
 
