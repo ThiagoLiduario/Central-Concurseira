@@ -100,6 +100,7 @@ for (const F of fontes) {
     const ano = F.ano || +((ini.match(/edital\s+n[º°o.]*\s*\d+\s*\/\s*(20[12]\d)/i) || ini.match(/\b(20[12]\d)\b/) || [])[1] || 0);
     const res = F.radar ? await page.evaluate(([t, so]) => { const r = window.__cc.lerEdital(t); const c = r.cargos.filter(x => so.includes(x.nome)); return { banca: r.banca, cargos: c.length ? c : r.cargos.slice(0, 1) }; }, [texto, F.so || []]) : await page.evaluate(([t, cargos, o]) => window.__cc.lerCatalogo(t, cargos, o), [texto, F.cargos || [], { filtro, nome }]);
     // leitura fraca: tenta de novo com o outro leitor e fica com a melhor
+    if (res.cargos.length === 1) res.cargos[0].discs = await page.evaluate(([t, d, tit]) => tit ? window.__cc.lerTit(t) : window.__cc.edMelhor(t, d), [texto, res.cargos[0].discs, !!F.tit]); // tit: escolhido à mão
     for (const c of res.cargos) { c.discs = await page.evaluate(d => window.__cc.edLimpa(d), c.discs); if (await page.evaluate(d => window.__cc.edRuim(d), c.discs)) { const alt = await page.evaluate(([t, n]) => { const r = window.__cc.lerEdital(t, n).cargos[0], p = window.__cc.edLimpa(window.__cc.parseEdital(t).discs); return [r ? r.discs : [], p].sort((a, b) => window.__cc.edNota(b) - window.__cc.edNota(a))[0]; }, [texto, c.nome]); if (await page.evaluate(([a, b]) => window.__cc.edNota(a) > window.__cc.edNota(b) && !window.__cc.edRuim(a), [alt, c.discs])) c.discs = alt; } }
     if (!res.cargos.length || res.cargos.every(c => c.discs.length < 2)) throw new Error('nenhum cargo de interesse ou conteúdo programático não reconhecido');
     res.cargos = res.cargos.filter(c => c.discs.length >= 2);
@@ -123,7 +124,7 @@ for (const f of fs.readdirSync(path.join(OUT, 'editais')).filter(f => f.endsWith
     if (!fontes.some(F => F.id === e.id)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
     const lim = await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos);
     if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e)); }
-    idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova, insc: e.insc || '' } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
+    idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
   } catch {}
 }
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ atualizado: new Date().toISOString().slice(0, 10), editais: idx }));

@@ -1,5 +1,4 @@
-// Radar de concursos: olha todo dia as páginas públicas das bancas, o Diário Oficial da União e o Querido Diário
-// (API aberta dos diários municipais), encontra concursos de carreiras jurídicas e policiais, lê o edital com o
+// Radar de concursos: olha todo dia as páginas públicas das bancas, encontra concursos de carreiras jurídicas e policiais, lê o edital com o
 // mesmo leitor do app e, se a leitura passar no controle de qualidade, coloca na biblioteca.
 // O que não deu para ler entra em catalogo/radar.json só com órgão, datas e endereço oficial.
 import { chromium } from 'playwright';
@@ -63,7 +62,7 @@ const novos = [], itens = [];
 for (const [banca, B] of Object.entries(BANCAS)) {
   const conc = new Map();
   for (const s of B.seeds) { try { const R = await links(s); let n = 0; R.forEach(l => { const u = l.u.replace(/#.*$/, ''); if (B.conc.test(u) && !conc.has(u)) { conc.set(u, l); n++; } }); L(`${banca} ${s}: ${R.length} links, ${n} concursos`); } catch (e) { L(`${banca} ${s}: falhou ${e.message.split('\n')[0]}`); } }
-  for (const [u, l] of conc) {
+  for (const [u, l] of conc) { // o mapa cresce durante a volta: subpáginas entram no fim da fila
     const rot = (l.t.length > 12 ? l.t : l.c).slice(0, 200), k = chave(u), v = radar.visto[k];
     if (!ORG.test(rot + ' ' + l.c + ' ' + u) || FORA.test(rot)) continue;
     if (conhecidas.has(k)) continue;
@@ -71,8 +70,9 @@ for (const [banca, B] of Object.entries(BANCAS)) {
     if (Date.now() > FIM) { L('tempo esgotado'); break; }
     try {
       const R = await links(u), tit = await pg.evaluate(() => ((document.querySelector('h1') || document.querySelector('h2') || {}).innerText || document.title || '').replace(/\s+/g, ' ').trim().slice(0, 200));
-      const nome = tit.length > 8 && !/^(concursos?|inicio|home|fgv)/i.test(tit) ? tit : rot;
+      const nome = /\/\d+$/.test(u) ? rot : tit.length > 8 && !/^(concursos?|inicio|home|fgv)/i.test(tit) ? tit : rot;
       const P = R.map(x => { const m = x.u.match(/[?&]file=([^&]+)/); return m ? { ...x, u: decodeURIComponent(m[1]) } : x; }).map(p => ({ ...p, s: nota(p) })).filter(p => p.s > 0).sort((a, b) => b.s - a.s);
+      if (!P.length && !/\/\d+$/.test(u)) for (const x of R) { const w = x.u.replace(/#.*$/, ''); if (w.startsWith(u + '/') && /\/\d+$/.test(w) && !conc.has(w)) conc.set(w, { u: w, t: nome + ' - ' + x.t.replace(/^\W+/, '').replace(/^edital( de abertura)?( n[º°o.]*)?\s*[\d\/]+\s*[-–]?\s*/i, ''), c: l.c }); }
       if (!P.length) { radar.visto[k] = { r: 'sem-pdf', d: HOJE, t: nome }; L(`  - ${nome} · sem edital na página · ${R.filter(x => /pdf|edital|arquivo|download/i.test(x.u + x.t)).slice(0, 6).map(x => x.t.slice(0, 50) + ' <' + x.u.slice(-60) + '>').join(' ; ')}`); continue; }
       if (conhecidas.has(chave(P[0].u))) { radar.visto[k] = { r: 'lido', d: HOJE, t: nome }; continue; }
       const t = await texto(await baixar(P[0].u)); fs.writeFileSync(path.join(DUMP, slug(nome) + '.txt'), t);
@@ -88,22 +88,6 @@ for (const [banca, B] of Object.entries(BANCAS)) {
     await sleep(700);
   }
 }
-// Diário Oficial da União (seção 3): busca pública do portal
-try {
-  for (const q of ['"concurso público" "procurador"', '"concurso público" "juiz substituto"', '"concurso público" "delegado de polícia"']) {
-    await pg.goto('https://www.in.gov.br/consulta/-/buscar/dou?q=' + encodeURIComponent(q) + '&s=do3&exactDate=mes&sortType=0&delta=50', { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForTimeout(2500);
-    fs.writeFileSync(path.join(DUMP, 'dou.html'), (await pg.content()).slice(0, 400000)); const A = await pg.evaluate(() => { const s = [...document.scripts].find(x => /jsonArray/.test(x.textContent || '')); try { return JSON.parse(s.textContent).jsonArray; } catch (e) { return []; } });
-    L(`DOU ${q}: ${A.length}`); fs.writeFileSync(path.join(DUMP, 'dou-' + slug(q) + '.json'), JSON.stringify(A.slice(0, 50), null, 1));
-  }
-} catch (e) { L('DOU falhou: ' + e.message.split('\n')[0]); }
-// Querido Diário: API aberta dos diários oficiais municipais (procuradorias municipais)
-for (const base of ['https://api.queridodiario.ok.org.br/gazettes', 'https://queridodiario.ok.org.br/api/gazettes']) {
-  try {
-    const u = base + '?querystring=' + encodeURIComponent('"procurador do município" + "edital de abertura" + "concurso público"') + '&published_since=' + dias(45) + '&excerpt_size=700&number_of_excerpts=2&size=40&sort_by=descending_date';
-    const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(60000) }), t = await r.text(); L('Querido Diário ' + base + ': HTTP ' + r.status + ' ' + t.length + ' bytes ' + t.slice(0, 80)); fs.writeFileSync(path.join(DUMP, 'querido-diario.json'), t); if (r.ok && /gazettes/.test(t.slice(0, 200))) break;
-  } catch (e) { L('Querido Diário ' + base + ' falhou: ' + e.message + ' ' + (e.cause ? e.cause.code || e.cause.message : '')); }
-}
-
 const velhos = (radar.itens || []).filter(x => (!x.prova || x.prova >= HOJE) && x.d > dias(120) && !itens.some(y => y.pagina === x.pagina) && !conhecidas.has(chave(x.pagina)));
 for (const k of Object.keys(radar.visto)) if (radar.visto[k].d < dias(400)) delete radar.visto[k];
 fs.writeFileSync(path.join(CAT, 'radar.json'), JSON.stringify({ atualizado: HOJE, itens: velhos.concat(itens.map(x => ({ ...x, d: HOJE }))), visto: radar.visto }));

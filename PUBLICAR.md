@@ -80,6 +80,10 @@ Dentro do app da Play Store, a venda de assinatura digital segue as regras de pa
 
 ## 5. Manutenção
 
+- Site: cada alteração enviada ao ramo `main` entra no ar sozinha em 1 a 2 minutos (GitHub Pages). O app instalado e o Android pegam a versão nova na próxima abertura com internet.
+- Play Store: o app da loja abre o mesmo conteúdo do site, então telas e funções novas não dependem de revisão. Só mudanças em `android/` (ícone, widgets, notificações) exigem enviar um novo AAB no Play Console e esperar a análise do Google.
+- `.github/workflows/radar.yml` procura concursos novos nas bancas todo dia às 6h40, lê o edital e coloca na biblioteca. O que ele não lê com segurança entra em `catalogo/radar.json`, só com o endereço oficial.
+- Em `catalogo/fontes.json`, `tit: true` força a leitura por títulos de matéria; aumentar `v` manda reler aquele edital.
 - `catalogo/informativos.json` se atualiza sozinho duas vezes por dia (robô em `.github/workflows/informativos.yml`).
 - `catalogo/novidades.json` é a lista "Mudou na lei". Precisa de alguém para acrescentar as leis novas.
 - Mudou `index.html` ou outro arquivo do site: aumente o número em `sw.js` para os aparelhos baixarem a versão nova.
