@@ -26,7 +26,7 @@ Passos registrados para refazer, se um dia for preciso.
 6. Em **Project Settings › API Keys**, copie o endereço do projeto e a chave **publishable** (ou `anon`).
 7. Preencha `config.js`:
    ```js
-   nuvem:{url:'https://SEU-PROJETO.supabase.co',chave:'CHAVE-PUBLICA',codigo:false,provedores:[]},
+   nuvem:{url:'https://SEU-PROJETO.supabase.co',chave:'CHAVE-PUBLICA',codigo:true,provedores:[]},
    ```
    Nunca coloque a chave `secret` nem a `service_role` neste arquivo: ele é público.
 8. Abra o app em cada aparelho: Ajustes › Conta e nuvem › Entrar.
@@ -34,6 +34,7 @@ Passos registrados para refazer, se um dia for preciso.
 Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico completo, entre primeiro.
 
 ### 1b. Para abrir a outras pessoas
+Feito em 22/12/2026: envio pelo Gmail do app (smtp.gmail.com, porta 465, até 30 e-mails por hora) e os dois modelos com código. Um domínio com Resend ou Brevo entrega melhor e fica para quando crescer.
 1. **E-mail próprio (SMTP).** O e-mail embutido do Supabase só atende a equipe do projeto. É preciso um domínio seu e um serviço de envio (Brevo ou Resend, por exemplo), configurado em Authentication › Emails › SMTP Settings.
 2. **Modelos com código.** No plano grátis, os modelos só podem ser editados depois do SMTP próprio. Use:
    - *Confirm signup*, assunto `Seu código da Central Concurseira`:

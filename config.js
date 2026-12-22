@@ -5,6 +5,6 @@
    provedores: 'google', 'apple' e 'facebook', só os que já estiverem ativados no Supabase.
    assinatura: false deixa tudo liberado. Só mude para true quando a cobrança estiver funcionando. */
 window.CC_CONFIG={
-  nuvem:{url:'https://qusztxsvuvtdfhfsyjal.supabase.co',chave:'sb_publishable_2tBtGRIJSsfH89KVLJ1DGw_eCt3Dz0x',codigo:false,provedores:[]},
+  nuvem:{url:'https://qusztxsvuvtdfhfsyjal.supabase.co',chave:'sb_publishable_2tBtGRIJSsfH89KVLJ1DGw_eCt3Dz0x',codigo:true,provedores:[]},
   assinatura:false
 };
