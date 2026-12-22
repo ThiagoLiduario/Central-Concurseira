@@ -1,0 +1,10 @@
+{
+ "atualizado": "2026-12-22",
+ "itens": [
+  {"id": "l15402", "t": "Lei 15.402/2026 (dosimetria)", "r": "Mexe na progressão de regime (art. 112 da LEP) e inclui os arts. 359-M-A e 359-M-B no Código Penal. O STF validou a lei em 15/12/2026; a aplicação estava suspensa até o julgamento.", "u": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15402.htm", "dk": ["pen", "leg", "pp", "con"]},
+  {"id": "l15397", "t": "Lei 15.397/2026 (crimes patrimoniais)", "r": "Aumenta penas e cria qualificadoras de furto e altera roubo e fraude eletrônica no Código Penal. De 30/4/2026.", "u": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15397.htm", "dk": ["pen", "leg"]},
+  {"id": "l15384", "t": "Lei 15.384/2026 (vicaricídio)", "r": "Altera os crimes contra a vida no Código Penal.", "u": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15384.htm", "dk": ["pen", "leg"]},
+  {"id": "l15358", "t": "Lei 15.358/2026 (antifacção)", "r": "Cria tipos penais novos e altera CP, CPP, LEP, Drogas, Desarmamento, Lavagem e Crimes Hediondos. De março de 2026.", "u": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15358.htm", "dk": ["pen", "leg", "pp"]},
+  {"id": "l15211", "t": "Lei 15.211/2025 (ECA Digital)", "r": "Proteção de crianças e adolescentes em ambientes digitais. Em vigor desde 17/3/2026.", "u": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2025/Lei/L15211.htm", "dk": ["civ", "con", "dh"]}
+ ]
+}

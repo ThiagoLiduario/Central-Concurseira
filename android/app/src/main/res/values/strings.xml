@@ -11,4 +11,5 @@
     <string name="wd_rev">Quantas revisões estão pendentes hoje.</string>
     <string name="wd_semana">Horas da semana e as matérias mais atrasadas.</string>
     <string name="wd_prova">Contagem de dias até a prova e a fase (reta final ou revisão final).</string>
+    <string name="share_label">Guardar na Central</string>
 </resources>

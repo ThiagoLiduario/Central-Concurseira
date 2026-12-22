@@ -1,30 +1,47 @@
 plugins { id 'com.android.application' }
 
 def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+def chaveLoja = System.getenv('UPLOAD_STORE_FILE')
 
 android {
     namespace 'io.github.thiagoliduario.centralconcurseira'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId 'io.github.thiagoliduario.centralconcurseira'
         minSdk 26
-        targetSdk 34
+        targetSdk 36
         versionCode runNumber
-        versionName "1.0.${runNumber}"
+        versionName "1.1.${runNumber}"
     }
 
-    // Chave só para instalar fora da loja (testes). Na Play Store a assinatura é outra.
     signingConfigs {
+        // Chave só para instalar fora da loja (testes). É pública de propósito.
         sideload {
             storeFile file('../keystore/cc-sideload.jks')
             storePassword 'centralconcurseira'
             keyAlias 'cc'
             keyPassword 'centralconcurseira'
         }
+        // Chave de envio da Play Store: vem dos segredos do GitHub, nunca do repositório.
+        loja {
+            if (chaveLoja) {
+                storeFile file(chaveLoja)
+                storePassword System.getenv('UPLOAD_STORE_PASSWORD')
+                keyAlias System.getenv('UPLOAD_KEY_ALIAS')
+                keyPassword System.getenv('UPLOAD_KEY_PASSWORD')
+            }
+        }
+    }
+
+    // direto: APK para instalar sem loja. loja: pacote AAB para a Play Store.
+    flavorDimensions = ['canal']
+    productFlavors {
+        direto { dimension 'canal'; signingConfig signingConfigs.sideload }
+        loja { dimension 'canal'; if (chaveLoja) signingConfig signingConfigs.loja }
     }
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.sideload }
+        release { minifyEnabled false }
         debug { signingConfig signingConfigs.sideload }
     }
     compileOptions {

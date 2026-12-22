@@ -1,7 +1,7 @@
 {
   "name": "Central Concurseira",
   "short_name": "Concurseira",
-  "description": "Cronograma de estudos para concursos a partir do edital, com cronômetro, questões, caderno de erros e revisões.",
+  "description": "Cronograma de estudos para concursos a partir do edital, que abre seus cursos, questões, lei seca e jurisprudência na hora certa.",
   "id": "/",
   "start_url": "./#agora",
   "scope": "./",
@@ -72,6 +72,18 @@
       ]
     },
     {
+      "name": "Lei e informativos",
+      "short_name": "Lei seca",
+      "description": "Continuar a leitura da lei",
+      "url": "./#lei",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Caderno de erros",
       "short_name": "Erros",
       "description": "Novo cartão de erro",
@@ -83,5 +95,25 @@
         }
       ]
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./compartilhar",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "application/pdf",
+            "image/*",
+            ".pdf"
+          ]
+        }
+      ]
+    }
+  }
 }
