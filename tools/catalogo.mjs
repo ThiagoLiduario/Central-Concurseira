@@ -98,10 +98,11 @@ for (const F of fontes) {
     const mj = ini.match(/ju[ií]z(a)?\s+(de\s+direito\s+|federal\s+|do\s+trabalho\s+)?substitut/i);
     if (mj && area === 'tribunal') { area = 'magistratura'; filtro = 'juiz'; nome = /federal/i.test(mj[0]) ? 'Juiz Federal Substituto' : /trabalho/i.test(mj[0]) ? 'Juiz do Trabalho Substituto' : 'Juiz de Direito Substituto'; }
     const ano = F.ano || +((ini.match(/edital\s+n[º°o.]*\s*\d+\s*\/\s*(20[12]\d)/i) || ini.match(/\b(20[12]\d)\b/) || [])[1] || 0);
-    const res = await page.evaluate(([t, cargos, o]) => window.__cc.lerCatalogo(t, cargos, o), [texto, F.cargos || [], { filtro, nome }]);
+    const res = F.radar ? await page.evaluate(([t, so]) => { const r = window.__cc.lerEdital(t); const c = r.cargos.filter(x => so.includes(x.nome)); return { banca: r.banca, cargos: c.length ? c : r.cargos.slice(0, 1) }; }, [texto, F.so || []]) : await page.evaluate(([t, cargos, o]) => window.__cc.lerCatalogo(t, cargos, o), [texto, F.cargos || [], { filtro, nome }]);
     if (!res.cargos.length || res.cargos.every(c => c.discs.length < 2)) throw new Error('nenhum cargo de interesse ou conteúdo programático não reconhecido');
     res.cargos = res.cargos.filter(c => c.discs.length >= 2);
-    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
+    const dt = await page.evaluate(t => window.__cc.edDatas(t), texto);
+    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', insc: F.insc || dt.insc || '', prova: F.prova || dt.prova || '', cargos: res.cargos, lido: new Date().toISOString().slice(0, 10) };
     fs.writeFileSync(dest, JSON.stringify(ed));
     const resumo = ed.cargos.map(c => `${c.nome}: ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp/${c.discs.reduce((a, d) => a + (+d.q || 0), 0)}q`).join(' | ');
     console.log('ok ' + resumo);
@@ -112,12 +113,13 @@ for (const F of fontes) {
     relatorio.push(`ERRO ${F.id} · ${e.message}`);
   }
 }
-// índice leve com tudo o que já foi lido
+// índice leve com tudo o que já foi lido; datas só dos concursos recentes (o app decide se está aberto)
+const limite = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
 for (const f of fs.readdirSync(path.join(OUT, 'editais')).filter(f => f.endsWith('.json')).sort()) {
   try {
     const e = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'));
     if (!fontes.some(F => F.id === e.id)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
-    idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, cargos: e.cargos.map(c => ({ nome: c.nome, nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) })) });
+    idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova, insc: e.insc || '' } : {}), cargos: e.cargos.map(c => ({ nome: c.nome, nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) })) });
   } catch {}
 }
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ atualizado: new Date().toISOString().slice(0, 10), editais: idx }));

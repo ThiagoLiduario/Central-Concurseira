@@ -1,0 +1,52 @@
+name: Radar de concursos
+
+on:
+  schedule:
+    - cron: '40 9 * * *'
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: 'Tempo máximo de busca, em minutos'
+        required: false
+        default: '45'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogo
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador
+        run: |
+          npm i --no-save playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Procurar concursos
+        run: node tools/radar.mjs ${{ github.event.inputs.minutos || '45' }}
+      - name: Ler os editais novos
+        run: node tools/catalogo.mjs
+      - name: Guardar em bastidores-radar
+        if: always()
+        env:
+          TK: ${{ github.token }}
+        run: |
+          rm -rf /tmp/b && mkdir -p /tmp/b && cp -r radar-bastidores /tmp/b/ || true; cp -r catalogo-textos /tmp/b/ || true
+          cd /tmp/b && git init -q && git checkout -q -b bastidores-radar && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm "dados $(date -u +%F)" && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-radar
+      - name: Publicar resultado
+        run: |
+          git config user.name "Central Concurseira (robô)"
+          git config user.email "actions@users.noreply.github.com"
+          git add catalogo/editais catalogo/index.json catalogo/fontes.json catalogo/radar.json
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -m "Radar de concursos: atualização automática"
+          git pull --rebase -X theirs -q origin main
+          git push
