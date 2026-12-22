@@ -38,9 +38,8 @@ android {
     flavorDimensions = ['canal']
     productFlavors {
         direto { dimension 'canal'; signingConfig signingConfigs.sideload }
-        // Antes do primeiro envio à Play Store, escolha o nome definitivo do pacote (depois não muda):
-        // acrescente applicationId 'br.com.centralconcurseira' na linha de baixo.
-        loja { dimension 'canal'; if (chaveLoja) signingConfig signingConfigs.loja }
+        // Nome definitivo na Play Store: não muda depois do primeiro envio. Convive com o APK direto no mesmo aparelho.
+        loja { dimension 'canal'; applicationId 'br.com.centralconcurseira'; if (chaveLoja) signingConfig signingConfigs.loja }
     }
     buildTypes {
         release { minifyEnabled false }

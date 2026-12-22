@@ -52,7 +52,7 @@ Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico
 ## 2. Google Play
 
 1. **Domínio antes de tudo.** Os dados de quem usa sem conta ficam presos ao endereço do site. Trocar o endereço depois do lançamento faz o app abrir vazio para quem não tem conta nem backup.
-2. **Nome do pacote.** Não muda depois do primeiro envio. Sugestão: `br.com.centralconcurseira`. O lugar da mudança está comentado em `android/app/build.gradle`. Com nome diferente do APK de teste, os dois convivem no aparelho; leve os dados pela conta ou pelo backup.
+2. **Nome do pacote:** `br.com.centralconcurseira` (definido em 22/12/2026, em `android/app/build.gradle`). Não muda depois do primeiro envio. Convive com o APK de teste no mesmo aparelho; os dados passam de um para o outro pela conta.
 3. **Conta** em https://play.google.com/console: US$ 25, uma vez, com verificação de identidade.
 4. **Chave de envio.** Gere em um computador seu e guarde cópia fora do GitHub:
    ```
