@@ -61,7 +61,7 @@
 
         <provider
             android:name=".FileShareProvider"
-            android:authorities="io.github.thiagoliduario.centralconcurseira.files"
+            android:authorities="${applicationId}.files"
             android:exported="false"
             android:grantUriPermissions="true" />
 

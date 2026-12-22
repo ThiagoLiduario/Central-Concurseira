@@ -1,50 +1,87 @@
-# Central Concurseira — como publicar
+# Central Concurseira: como publicar
 
-O app é um PWA: um site que se instala como aplicativo e funciona offline.
-Tudo fica no aparelho do usuário (localStorage + IndexedDB), sem servidor.
+O que já está pronto, o que falta e quem precisa fazer cada parte.
 
-## 1. Hospedar (grátis)
-1. Crie um repositório no GitHub e envie todos os arquivos desta pasta.
-2. Em Settings › Pages, publique a branch `main`.
-3. Abra o endereço no celular: o navegador oferece "Instalar app".
-   (Alternativas: Netlify ou Cloudflare Pages — é só arrastar a pasta.)
+| Parte | Situação |
+|---|---|
+| Site e app instalável (PWA) | No ar, publicado a cada mudança no `main` |
+| APK Android para instalar sem loja | Gerado sozinho em Releases |
+| Pacote da Play Store (AAB) | Compila a cada mudança; só falta a chave para sair assinado |
+| Login e sincronização | Código e banco prontos; falta criar o projeto no Supabase |
+| Política, termos, exclusão de conta | No ar: `privacidade.html`, `termos.html`, `excluir-conta.html` |
+| Ficha da Play Store | Textos em `loja/ficha-play-store.md`; imagens no pacote de artes |
+
+## 1. Ligar o login e a nuvem (Supabase)
+
+### 1a. Só para os seus aparelhos (cerca de 10 minutos, grátis)
+1. Crie a conta em https://supabase.com e um projeto novo. Região: São Paulo.
+2. Abra **SQL Editor**, cole o conteúdo inteiro de `nuvem/banco.sql` e execute. Pode rodar de novo sem estragar nada.
+3. Em **Authentication › URL Configuration**:
+   - Site URL: `https://thiagoliduario.github.io/Central-Concurseira/`
+   - Redirect URLs: o mesmo endereço e também `centralconcurseira://entrar`
+4. Em **Authentication › Users › Add user**, crie o seu usuário com e-mail e senha, já confirmado.
+5. Desligue a criação de contas novas (**Allow new users to sign up**) enquanto o e-mail do passo 1b não estiver pronto.
+6. Em **Project Settings › API Keys**, copie o endereço do projeto e a chave **publishable** (ou `anon`).
+7. Preencha `config.js`:
+   ```js
+   nuvem:{url:'https://SEU-PROJETO.supabase.co',chave:'CHAVE-PUBLICA',provedores:[]},
+   ```
+   Nunca coloque a chave `secret` nem a `service_role` neste arquivo: ele é público.
+8. Abra o app em cada aparelho: Ajustes › Conta e nuvem › Entrar.
+
+Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico completo, entre primeiro.
+
+### 1b. Para abrir a outras pessoas
+1. **E-mail próprio (SMTP).** O e-mail embutido do Supabase só atende a equipe do projeto. É preciso um domínio seu e um serviço de envio (Brevo ou Resend, por exemplo), configurado em Authentication › Emails › SMTP Settings.
+2. **Modelos com código.** No plano grátis, os modelos só podem ser editados depois do SMTP próprio. Use:
+   - *Confirm signup*, assunto `Seu código da Central Concurseira`:
+     `<h2>Confirme seu e-mail</h2><p>Digite este código no app:</p><p style="font-size:28px"><b>{{ .Token }}</b></p><p>Se não foi você, ignore este e-mail.</p>`
+   - *Reset password*, assunto `Código para trocar a senha`:
+     `<h2>Trocar a senha</h2><p>Digite este código no app:</p><p style="font-size:28px"><b>{{ .Token }}</b></p><p>Se não foi você, ignore este e-mail.</p>`
+3. Senha mínima de 8 caracteres (Authentication › Providers › Email). O app já exige 8.
+4. Religue a criação de contas.
+5. **Google, Apple e Facebook**, quando quiser: ative cada um em Authentication › Providers e acrescente em `config.js`, por exemplo `provedores:['google']`.
+   - Google: tela de consentimento e credencial OAuth no Google Cloud (grátis).
+   - Apple: exige a conta Apple Developer, US$ 99 por ano.
+   - Facebook: exige um app no Meta for Developers, aprovado para uso público.
+   - Comece por Google. Na App Store, a Apple cobra uma opção de login equivalente quando há login social.
+6. O projeto grátis é pausado depois de uma semana sem uso. Com usuários de verdade, considere o plano Pro (US$ 25 por mês).
 
 ## 2. Google Play
-1. Acesse https://www.pwabuilder.com, cole o endereço do app e gere o pacote Android.
-2. Crie a conta no Play Console (taxa única de US$ 25).
-3. Conta pessoal nova: teste fechado com 12 testadores por 14 dias seguidos antes
-   de pedir acesso à produção. Conta de empresa (com D-U-N-S) não tem essa exigência.
-4. Publique o arquivo `assetlinks.json` gerado pelo PWABuilder em `/.well-known/`
-   do seu site (sem ele o app abre com barra de navegador).
+
+1. **Domínio antes de tudo.** Os dados de quem usa sem conta ficam presos ao endereço do site. Trocar o endereço depois do lançamento faz o app abrir vazio para quem não tem conta nem backup.
+2. **Nome do pacote.** Não muda depois do primeiro envio. Sugestão: `br.com.centralconcurseira`. O lugar da mudança está comentado em `android/app/build.gradle`. Com nome diferente do APK de teste, os dois convivem no aparelho; leve os dados pela conta ou pelo backup.
+3. **Conta** em https://play.google.com/console: US$ 25, uma vez, com verificação de identidade.
+4. **Chave de envio.** Gere em um computador seu e guarde cópia fora do GitHub:
+   ```
+   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+   base64 -w0 upload.jks
+   ```
+   Em Settings › Secrets and variables › Actions do repositório, crie `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS` e `UPLOAD_KEY_PASSWORD`.
+5. **Pacote.** Em Actions › Android APK › Run workflow. O arquivo sai em *Artifacts*, com o nome `central-concurseira-play-store`.
+6. **Ficha.** Copie de `loja/ficha-play-store.md`.
+7. **Teste fechado.** Conta pessoal nova precisa de 12 testadores inscritos por 14 dias seguidos antes de pedir a produção. Convide uns 20, porque alguém sempre sai.
+8. **Produção.** Responda às perguntas sobre o teste e peça acesso. A análise costuma levar até 7 dias.
 
 ## 3. App Store (iPhone)
-1. Precisa de um Mac com Xcode e da conta Apple Developer (US$ 99/ano).
-2. Empacote com Capacitor:
-   npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/ios
-   npx cap init "Central Concurseira" br.com.centralconcurseira --web-dir .
-   npx cap add ios && npx cap open ios
-3. Atenção à regra 4.2 da Apple (apps que são só um site embrulhado são recusados).
-   Antes de enviar, acrescente recursos nativos: notificações locais nos horários
-   dos blocos (@capacitor/local-notifications), widget com o próximo bloco,
-   compartilhamento/abertura de PDFs pelo app de Arquivos.
 
-## 4. O que as lojas pedem
-- Política de privacidade publicada (modelo em PRIVACIDADE.md).
-- Ícones (pasta icons), capturas de tela do celular e descrição.
-- Classificação etária: livre. Categoria: Educação.
+Deixe para depois da Play Store. Pede Mac com Xcode, US$ 99 por ano e recursos nativos, porque a Apple recusa apps que são só um site embrulhado (regra 4.2). Até lá, no iPhone: abrir o site no Safari › Compartilhar › Adicionar à Tela de Início.
 
-## Observações técnicas
-- A leitura de PDF do edital usa pdf.js (cdnjs). Na primeira leitura precisa de internet;
-  depois fica em cache.
-- A sincronização direta com o Anki usa o complemento AnkiConnect no computador.
-  Inclua o endereço do app em `webCorsOriginList` nas configurações do AnkiConnect.
-- Para sincronizar entre aparelhos no futuro, o caminho mais simples é Firebase ou Supabase.
+## 4. Cobrança
 
-## App Android (widgets e cronômetro nativo)
+O app já sabe separar o grátis do completo, mas `assinatura:false` em `config.js` deixa tudo liberado. Só mude depois de:
+- cobrança funcionando e gravando na tabela `assinaturas`;
+- termos de uso com preço, renovação e cancelamento;
+- conferir as regras do seu cargo sobre atividade remunerada.
 
-- O projeto fica em `android/`. Ele abre o mesmo site (`https://thiagoliduario.github.io/Central-Concurseira/`) dentro do app e acrescenta: widgets (Agora, Hoje, Revisões, Semana, Prova), cronômetro em notificação com aviso no fim do bloco, tela acesa durante o foco, arquivos salvos em Downloads e PDFs abertos no leitor.
-- Cada push que muda `android/` roda o GitHub Actions (`.github/workflows/android.yml`), que gera o APK e publica em Releases.
-- Link fixo para a última versão: https://github.com/ThiagoLiduario/Central-Concurseira/releases/latest/download/central-concurseira.apk
-- Mudanças no site (index.html) chegam ao app sozinhas; só mudanças em `android/` pedem instalar um APK novo (ele atualiza por cima, sem perder dados).
-- A chave em `android/keystore/` serve só para instalar fora da loja durante os testes. Para a Play Store, gerar uma chave privada nova e guardá-la fora do repositório (o Google assina a versão final pelo Play App Signing).
-- Os dados do app Android ficam separados dos do navegador: use Ajustes › Baixar backup no navegador e Ajustes › Restaurar backup no app.
+Dentro do app da Play Store, a venda de assinatura digital segue as regras de pagamento do Google.
+
+## 5. Manutenção
+
+- `catalogo/informativos.json` se atualiza sozinho duas vezes por dia (robô em `.github/workflows/informativos.yml`).
+- `catalogo/novidades.json` é a lista "Mudou na lei". Precisa de alguém para acrescentar as leis novas.
+- Mudou `index.html` ou outro arquivo do site: aumente o número em `sw.js` para os aparelhos baixarem a versão nova.
+- Só mudanças em `android/` pedem instalar um APK novo. Ele atualiza por cima, sem perder dados.
+- Link fixo do APK: https://github.com/ThiagoLiduario/Central-Concurseira/releases/latest/download/central-concurseira.apk
+- A chave em `android/keystore/` serve só para o APK de teste e é pública de propósito. Nunca use na loja.
+- Anki: o complemento AnkiConnect precisa do endereço do app em `webCorsOriginList`.
