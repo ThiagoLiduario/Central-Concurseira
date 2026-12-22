@@ -7,24 +7,26 @@ O que já está pronto, o que falta e quem precisa fazer cada parte.
 | Site e app instalável (PWA) | No ar, publicado a cada mudança no `main` |
 | APK Android para instalar sem loja | Gerado sozinho em Releases |
 | Pacote da Play Store (AAB) | Compila a cada mudança; só falta a chave para sair assinado |
-| Login e sincronização | Código e banco prontos; falta criar o projeto no Supabase |
+| Login e sincronização | Ligados em 22/12/2026 (projeto Supabase em São Paulo). Por enquanto, só a equipe do projeto recebe o e-mail de confirmação |
 | Política, termos, exclusão de conta | No ar: `privacidade.html`, `termos.html`, `excluir-conta.html` |
 | Ficha da Play Store | Textos em `loja/ficha-play-store.md`; imagens no pacote de artes |
 
 ## 1. Ligar o login e a nuvem (Supabase)
 
-### 1a. Só para os seus aparelhos (cerca de 10 minutos, grátis)
+### 1a. Só para os seus aparelhos (feito em 22/12/2026)
+Passos registrados para refazer, se um dia for preciso.
+
 1. Crie a conta em https://supabase.com e um projeto novo. Região: São Paulo.
 2. Abra **SQL Editor**, cole o conteúdo inteiro de `nuvem/banco.sql` e execute. Pode rodar de novo sem estragar nada.
 3. Em **Authentication › URL Configuration**:
    - Site URL: `https://thiagoliduario.github.io/Central-Concurseira/`
    - Redirect URLs: o mesmo endereço e também `centralconcurseira://entrar`
-4. Em **Authentication › Users › Add user**, crie o seu usuário com e-mail e senha, já confirmado.
-5. Desligue a criação de contas novas (**Allow new users to sign up**) enquanto o e-mail do passo 1b não estiver pronto.
+4. Crie a sua conta dentro do app, com o mesmo e-mail da conta do Supabase: o e-mail embutido só atende quem é da equipe do projeto.
+5. Contas de outras pessoas só funcionam depois do passo 1b. Até lá, o app avisa que as contas novas estão em teste.
 6. Em **Project Settings › API Keys**, copie o endereço do projeto e a chave **publishable** (ou `anon`).
 7. Preencha `config.js`:
    ```js
-   nuvem:{url:'https://SEU-PROJETO.supabase.co',chave:'CHAVE-PUBLICA',provedores:[]},
+   nuvem:{url:'https://SEU-PROJETO.supabase.co',chave:'CHAVE-PUBLICA',codigo:false,provedores:[]},
    ```
    Nunca coloque a chave `secret` nem a `service_role` neste arquivo: ele é público.
 8. Abra o app em cada aparelho: Ajustes › Conta e nuvem › Entrar.
@@ -38,9 +40,9 @@ Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico
      `<h2>Confirme seu e-mail</h2><p>Digite este código no app:</p><p style="font-size:28px"><b>{{ .Token }}</b></p><p>Se não foi você, ignore este e-mail.</p>`
    - *Reset password*, assunto `Código para trocar a senha`:
      `<h2>Trocar a senha</h2><p>Digite este código no app:</p><p style="font-size:28px"><b>{{ .Token }}</b></p><p>Se não foi você, ignore este e-mail.</p>`
+   Depois de trocar os modelos, mude `codigo:false` para `codigo:true` em `config.js`.
 3. Senha mínima de 8 caracteres (Authentication › Providers › Email). O app já exige 8.
-4. Religue a criação de contas.
-5. **Google, Apple e Facebook**, quando quiser: ative cada um em Authentication › Providers e acrescente em `config.js`, por exemplo `provedores:['google']`.
+4. **Google, Apple e Facebook**, quando quiser: ative cada um em Authentication › Providers e acrescente em `config.js`, por exemplo `provedores:['google']`.
    - Google: tela de consentimento e credencial OAuth no Google Cloud (grátis).
    - Apple: exige a conta Apple Developer, US$ 99 por ano.
    - Facebook: exige um app no Meta for Developers, aprovado para uso público.
