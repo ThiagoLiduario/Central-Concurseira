@@ -34,7 +34,7 @@ Passos registrados para refazer, se um dia for preciso.
 Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico completo, entre primeiro.
 
 ### 1b. Para abrir a outras pessoas
-Feito em 22/12/2026: envio pelo Gmail do app (smtp.gmail.com, porta 465, até 30 e-mails por hora) e os dois modelos com código. Um domínio com Resend ou Brevo entrega melhor e fica para quando crescer.
+Feito em 22/12/2026: envio pelo Resend, com o remetente conta@centralconcurseira.com.br (smtp.resend.com, porta 465, usuário `resend`, senha = chave de envio do Resend), e os dois modelos com código. Limites: 100 e-mails por dia no plano grátis do Resend e 30 por hora no Supabase (Authentication › Rate Limits). Quatro registros no Registro.br sustentam o envio: `resend._domainkey`, `send`, `rsend` e `_dmarc`. Não apague.
 1. **E-mail próprio (SMTP).** O e-mail embutido do Supabase só atende a equipe do projeto. É preciso um domínio seu e um serviço de envio (Brevo ou Resend, por exemplo), configurado em Authentication › Emails › SMTP Settings.
 2. **Modelos com código.** No plano grátis, os modelos só podem ser editados depois do SMTP próprio. Use:
    - *Confirm signup*, assunto `Seu código da Central Concurseira`:
