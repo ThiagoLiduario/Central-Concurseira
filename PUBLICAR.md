@@ -19,7 +19,7 @@ Passos registrados para refazer, se um dia for preciso.
 1. Crie a conta em https://supabase.com e um projeto novo. Região: São Paulo.
 2. Abra **SQL Editor**, cole o conteúdo inteiro de `nuvem/banco.sql` e execute. Pode rodar de novo sem estragar nada.
 3. Em **Authentication › URL Configuration**:
-   - Site URL: `https://thiagoliduario.github.io/Central-Concurseira/`
+   - Site URL: `https://centralconcurseira.com.br/`
    - Redirect URLs: o mesmo endereço e também `centralconcurseira://entrar`
 4. Crie a sua conta dentro do app, com o mesmo e-mail da conta do Supabase: o e-mail embutido só atende quem é da equipe do projeto.
 5. Contas de outras pessoas só funcionam depois do passo 1b. Até lá, o app avisa que as contas novas estão em teste.
