@@ -32,8 +32,8 @@ const BANCAS = {
   Fafipa: { seeds: ['https://www.fundacaofafipa.org.br/concursos', 'https://fafipa.selecao.net.br/'], conc: /fafipa[^?#]*(concurso|informacoes)[^?#]*\d+/i },
 };
 const ORG = /pol[ií]cia (civil|federal|rodovi|penal)|\bpc[\s_-]?[a-z]{2}\b|\bprf\b|tribunal|\btj[\s_-]?[a-z]{2}|\btrf|\btrt|\btre\b|minist[eé]rio p[uú]blico|\bmp[\s_-]?[a-z]{2}\b|defensor|\bdpe|procurador|\bpg[em][\s_-]?|\bagu\b|prefeitura|munic[ií]p|c[aâ]mara|assembleia|delegad|juiz|magistrat|promotor|cart[oó]r|not[aá]ri|enam|enac/i;
-const FORA = /heteroidentific|vestibular|resid[eê]ncia|professor|educa[cç][aã]o|sa[uú]de|processo seletivo simplificado|est[aá]gi|conselho regional|conselho federal/i;
-const CARGO = /delegad|escriv|investigador|agente (de|da) policia|inspetor de policia|oficial (investigador|de justica|de policia)|papiloscop|perito|policial (penal|rodoviari)|promotor|procurador|defensor|\bjuiz|magistrat|analista (judici|do ministerio|ministerial|juridic|process|de promotor)|tecnico (judici|do ministerio|ministerial)|escrevente|advogad|assessor juridic|notari|registr/i;
+const FORA = /heteroidentific|guarda (civil )?municipal|bombeiro|pol[ií]cia militar|peniten|vestibular|resid[eê]ncia|professor|educa[cç][aã]o|sa[uú]de|processo seletivo simplificado|est[aá]gi|conselho regional|conselho federal/i;
+const CARGO = /delegad|escriv|investigador|agente (de|da) policia|inspetor de policia|oficial (investigador|de justica|de policia)|papiloscop|perito|policial (penal|rodoviari)|promotor|procurador|defensor|\bjuiz|magistrat|analista (judici|do ministerio|ministerial|juridic|process|de promotor)|tecnico (judici|do ministerio|ministerial)|escrevente|advogad|assessor juridic|cartorio|serventias|analista de procuradoria/i;
 
 const srv = http.createServer((q, s) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html'); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200); s.end(e ? '' : d); }); }).listen(8797);
 const browser = await chromium.launch(), ctx = await browser.newContext({ userAgent: UA, locale: 'pt-BR' }), pg = await ctx.newPage(), app = await (await browser.newContext()).newPage();
@@ -53,6 +53,8 @@ const texto = b => app.evaluate(async b64 => window.__cc.pdfText(Uint8Array.from
 const UFN = { acre: 'AC', alagoas: 'AL', amazonas: 'AM', amapa: 'AP', bahia: 'BA', ceara: 'CE', 'distrito federal': 'DF', 'espirito santo': 'ES', goias: 'GO', maranhao: 'MA', 'minas gerais': 'MG', 'mato grosso do sul': 'MS', 'mato grosso': 'MT', para: 'PA', paraiba: 'PB', pernambuco: 'PE', piaui: 'PI', parana: 'PR', 'rio de janeiro': 'RJ', 'rio grande do norte': 'RN', rondonia: 'RO', roraima: 'RR', 'rio grande do sul': 'RS', 'santa catarina': 'SC', sergipe: 'SE', 'sao paulo': 'SP', tocantins: 'TO' };
 const uf = t => { const m = t.match(/[\/–-]\s?([A-Z]{2})\b/); if (m && Object.values(UFN).includes(m[1])) return m[1]; const d = low(t); const k = Object.keys(UFN).sort((a, b) => b.length - a.length).find(n => new RegExp('\\b' + n + '\\b').test(d)); return k ? UFN[k] : ''; };
 const area = (t, c) => { const d = low(t + ' ' + c); return /juiz|magistrat/.test(d) ? 'magistratura' : /policia|delegad/.test(d) ? 'policia' : /defensor/.test(d) ? 'defensoria' : /ministerio publico|promotor/.test(d) ? 'mp' : /prefeitura|municip|camara/.test(d) ? 'municipio' : /procurador/.test(d) ? 'procuradoria' : /tribunal|judiciari/.test(d) ? 'tribunal' : 'federal'; };
+// nome legível: "PC TO 26 PERITO" vira PC/TO; "Concurso Público para a Procuradoria..." perde o prefixo
+const limpa = t => { const x = t.replace(/^FCC\s*-\s*/i, '').replace(/^concurso p[uú]blico (nacional )?para (o |a |provimento de |as |os )?/i, '').replace(/\s*edital n.*$/i, '').replace(/^governo do estado d[aeo] [^-]+-\s*(secretaria [^-]+-\s*)?/i, '').replace(/\s+/g, ' ').trim(); const m = x.match(/^(PC|TJ|MP|DPE|PGE|PGM|TRF|TRT|TRE|TCE|SEFAZ)\s?(\d{1,2}|[A-Z]{2})\b(?:\s\d{2}\b)?/); return m ? { sigla: m[1] + (/\d/.test(m[2]) ? m[2] : '/' + m[2]), orgao: ({ PC: 'Polícia Civil', TJ: 'Tribunal de Justiça', MP: 'Ministério Público', DPE: 'Defensoria Pública', PGE: 'Procuradoria-Geral do Estado', PGM: 'Procuradoria-Geral do Município', TRF: 'Tribunal Regional Federal', TRT: 'Tribunal Regional do Trabalho', TRE: 'Tribunal Regional Eleitoral', TCE: 'Tribunal de Contas', SEFAZ: 'Secretaria da Fazenda' })[m[1]] + (/\d/.test(m[2]) ? ' ' + m[2] + 'ª Região' : ' ' + m[2]) } : { sigla: '', orgao: x.slice(0, 90) }; };
 const slug = s => low(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 56);
 const chave = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/[#].*$/, '').replace(/\/$/, '').toLowerCase();
 const conhecidas = new Set(fontes.flatMap(f => [f.pagina, ...[].concat(f.url || [])]).filter(Boolean).map(chave));
@@ -71,16 +73,16 @@ for (const [banca, B] of Object.entries(BANCAS)) {
       const R = await links(u), tit = await pg.evaluate(() => ((document.querySelector('h1') || document.querySelector('h2') || {}).innerText || document.title || '').replace(/\s+/g, ' ').trim().slice(0, 200));
       const nome = tit.length > 8 && !/^(concursos?|inicio|home|fgv)/i.test(tit) ? tit : rot;
       const P = R.map(x => { const m = x.u.match(/[?&]file=([^&]+)/); return m ? { ...x, u: decodeURIComponent(m[1]) } : x; }).map(p => ({ ...p, s: nota(p) })).filter(p => p.s > 0).sort((a, b) => b.s - a.s);
-      if (!P.length) { radar.visto[k] = { r: 'sem-pdf', d: HOJE, t: nome }; L(`  - ${nome} · sem edital na página`); continue; }
+      if (!P.length) { radar.visto[k] = { r: 'sem-pdf', d: HOJE, t: nome }; L(`  - ${nome} · sem edital na página · ${R.filter(x => /pdf|edital|arquivo|download/i.test(x.u + x.t)).slice(0, 6).map(x => x.t.slice(0, 50) + ' <' + x.u.slice(-60) + '>').join(' ; ')}`); continue; }
       if (conhecidas.has(chave(P[0].u))) { radar.visto[k] = { r: 'lido', d: HOJE, t: nome }; continue; }
       const t = await texto(await baixar(P[0].u)); fs.writeFileSync(path.join(DUMP, slug(nome) + '.txt'), t);
       const R2 = await app.evaluate(t => { const r = window.__cc.lerEdital(t), f = c => ({ nome: c.nome, nd: c.discs.length, nk: c.discs.filter(d => window.__cc.canon(d.nome)).length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }); return { prova: r.prova, insc: r.insc, banca: r.banca, cargos: r.cargos.map(f), multi: r.cargos.length > 1, guess: window.__cc.edCargo(t) }; }, t);
-      const alvo = R2.cargos.filter(c => CARGO.test(low(c.nome)));
+      R2.cargos.forEach(c => { if (!c.nome) c.nome = R2.guess; }); const alvo = R2.cargos.filter(c => c.nome && CARGO.test(low(c.nome)));
       if (!alvo.length && !CARGO.test(low(nome + ' ' + R2.guess))) { radar.visto[k] = { r: 'fora', d: HOJE, t: nome }; L(`  - ${nome} · fora do foco`); continue; }
       if (R2.prova && R2.prova < HOJE) { radar.visto[k] = { r: 'fora', d: HOJE, t: nome }; L(`  - ${nome} · prova já passou (${R2.prova})`); continue; }
       const bons = alvo.filter(c => c.nd >= 3 && c.nk >= 3 && c.nk >= c.nd * .4 && c.nt >= 25);
-      const cg = (alvo[0] || R2.cargos[0] || {}).nome || R2.guess, base = { orgao: nome, uf: uf(nome), area: area(nome, cg), banca, insc: R2.insc, prova: R2.prova, pagina: u, url: P[0].u };
-      if (bons.length) { const id = slug(nome + ' ' + (R2.prova || HOJE).slice(0, 4)); if (!fontes.some(f => f.id === id)) { fontes.push({ id, orgao: nome, sigla: '', uf: base.uf, area: base.area, ano: +(HOJE.slice(0, 4)), banca, url: P[0].u, pagina: u, radar: true, cargos: [], so: bons.map(c => c.nome) }); novos.push(id); } radar.visto[k] = { r: 'lido', d: HOJE, t: nome }; L(`  + ${nome} · ${bons.map(c => `${c.nome} ${c.nd}d/${c.nt}t`).join(' | ')} · insc ${R2.insc} prova ${R2.prova}`); }
+      const cg = (alvo[0] || R2.cargos[0] || {}).nome || R2.guess, N = limpa(nome), base = { orgao: N.orgao, sigla: N.sigla, uf: uf(N.sigla ? N.sigla.replace(/^\w+(?=\/)/, '') : nome), area: area(nome, cg), banca, insc: R2.insc, prova: R2.prova, pagina: u, url: P[0].u };
+      if (bons.length) { const id = slug(nome + ' ' + (R2.prova || HOJE).slice(0, 4)); if (!fontes.some(f => f.id === id)) { fontes.push({ id, orgao: base.orgao, sigla: base.sigla, uf: base.uf, area: base.area, ano: +(HOJE.slice(0, 4)), banca, url: P[0].u, pagina: u, radar: true, cargos: [], so: bons.map(c => c.nome) }); novos.push(id); } radar.visto[k] = { r: 'lido', d: HOJE, t: nome }; L(`  + ${nome} · ${bons.map(c => `${c.nome} ${c.nd}d/${c.nt}t`).join(' | ')} · insc ${R2.insc} prova ${R2.prova}`); }
       else { itens.push({ ...base, cargo: cg }); radar.visto[k] = { r: 'so-link', d: HOJE, t: nome }; L(`  ~ ${nome} · leitura fraca (${R2.cargos.slice(0, 4).map(c => `${c.nome} ${c.nd}d/${c.nk}k/${c.nt}t`).join(' | ')}) · insc ${R2.insc} prova ${R2.prova}`); }
     } catch (e) { radar.visto[k] = { r: 'erro', d: HOJE, t: rot }; L(`  ! ${rot} · ${e.message.split('\n')[0]}`); }
     await sleep(700);
@@ -90,15 +92,17 @@ for (const [banca, B] of Object.entries(BANCAS)) {
 try {
   for (const q of ['"concurso público" "procurador"', '"concurso público" "juiz substituto"', '"concurso público" "delegado de polícia"']) {
     await pg.goto('https://www.in.gov.br/consulta/-/buscar/dou?q=' + encodeURIComponent(q) + '&s=do3&exactDate=mes&sortType=0&delta=50', { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForTimeout(2500);
-    const A = await pg.evaluate(() => { const s = [...document.scripts].find(x => /jsonArray/.test(x.textContent || '')); try { return JSON.parse(s.textContent).jsonArray; } catch (e) { return []; } });
+    fs.writeFileSync(path.join(DUMP, 'dou.html'), (await pg.content()).slice(0, 400000)); const A = await pg.evaluate(() => { const s = [...document.scripts].find(x => /jsonArray/.test(x.textContent || '')); try { return JSON.parse(s.textContent).jsonArray; } catch (e) { return []; } });
     L(`DOU ${q}: ${A.length}`); fs.writeFileSync(path.join(DUMP, 'dou-' + slug(q) + '.json'), JSON.stringify(A.slice(0, 50), null, 1));
   }
 } catch (e) { L('DOU falhou: ' + e.message.split('\n')[0]); }
-// Querido Diário: API aberta dos diários oficiais municipais
-try {
-  const u = 'https://api.queridodiario.ok.org.br/gazettes?querystring=' + encodeURIComponent('"procurador do município" + "edital de abertura" + "concurso público"') + '&published_since=' + dias(45) + '&excerpt_size=700&number_of_excerpts=2&size=40&sort_by=descending_date';
-  const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }), t = await r.text(); L('Querido Diário: HTTP ' + r.status + ' ' + t.length + ' bytes'); fs.writeFileSync(path.join(DUMP, 'querido-diario.json'), t);
-} catch (e) { L('Querido Diário falhou: ' + e.message); }
+// Querido Diário: API aberta dos diários oficiais municipais (procuradorias municipais)
+for (const base of ['https://api.queridodiario.ok.org.br/gazettes', 'https://queridodiario.ok.org.br/api/gazettes']) {
+  try {
+    const u = base + '?querystring=' + encodeURIComponent('"procurador do município" + "edital de abertura" + "concurso público"') + '&published_since=' + dias(45) + '&excerpt_size=700&number_of_excerpts=2&size=40&sort_by=descending_date';
+    const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(60000) }), t = await r.text(); L('Querido Diário ' + base + ': HTTP ' + r.status + ' ' + t.length + ' bytes ' + t.slice(0, 80)); fs.writeFileSync(path.join(DUMP, 'querido-diario.json'), t); if (r.ok && /gazettes/.test(t.slice(0, 200))) break;
+  } catch (e) { L('Querido Diário ' + base + ' falhou: ' + e.message + ' ' + (e.cause ? e.cause.code || e.cause.message : '')); }
+}
 
 const velhos = (radar.itens || []).filter(x => (!x.prova || x.prova >= HOJE) && x.d > dias(120) && !itens.some(y => y.pagina === x.pagina) && !conhecidas.has(chave(x.pagina)));
 for (const k of Object.keys(radar.visto)) if (radar.visto[k].d < dias(400)) delete radar.visto[k];

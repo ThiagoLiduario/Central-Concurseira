@@ -95,7 +95,7 @@ final class Widgets {
 
     private static RemoteViews agora(Context c, JSONObject s) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.w_agora);
-        int acc = color(s == null ? null : s.optString("acc"), 0xFF1D3FD8);
+        int acc = color(s == null ? null : s.optString("acc"), 0xFF2440A0);
         v.setOnClickPendingIntent(R.id.root, open(c, "agora", null, 1));
         v.setOnClickPendingIntent(R.id.go, open(c, "agora", "start", 2));
         v.setViewVisibility(R.id.chr, View.GONE);
@@ -218,7 +218,7 @@ final class Widgets {
             v.setTextViewText(NAMES[i], r.optString("n"));
             v.setTextViewText(VALS[i], r.optString("v"));
             v.setProgressBar(BARS[i], 100, Math.max(0, Math.min(100, r.optInt("p"))), false);
-            v.setInt(DOTS[i], "setBackgroundColor", color(r.optString("c"), 0xFF1D3FD8));
+            v.setInt(DOTS[i], "setBackgroundColor", color(r.optString("c"), 0xFF2440A0));
         }
         return v;
     }

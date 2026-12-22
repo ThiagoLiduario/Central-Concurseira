@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
                 String html = "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
                         + "<body style='font-family:sans-serif;padding:32px;text-align:center;color:#111418'>"
                         + "<h2>Sem conexão</h2><p>Na primeira vez, o app precisa de internet para carregar. Depois funciona offline.</p>"
-                        + "<p><a href='" + BASE + "' style='display:inline-block;padding:12px 20px;background:#1d3fd8;color:#fff;border-radius:10px;text-decoration:none'>Tentar de novo</a></p></body></html>";
+                        + "<p><a href='" + BASE + "' style='display:inline-block;padding:12px 20px;background:#2440a0;color:#fff;border-radius:10px;text-decoration:none'>Tentar de novo</a></p></body></html>";
                 v.loadDataWithBaseURL(BASE, html, "text/html", "utf-8", null);
             }
 
