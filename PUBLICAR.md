@@ -54,12 +54,7 @@ Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico
 1. **Domínio (feito em 22/12/2026).** O endereço antigo, no github.io, redireciona para o novo. Não troque de novo: os dados de quem usa sem conta ficam presos ao endereço do site. Outra troca faria o app abrir vazio para quem não tem conta nem backup.
 2. **Nome do pacote:** `br.com.centralconcurseira` (definido em 22/12/2026, em `android/app/build.gradle`). Não muda depois do primeiro envio. Convive com o APK de teste no mesmo aparelho; os dados passam de um para o outro pela conta.
 3. **Conta (feita e verificada em 22/12/2026)** em https://play.google.com/console, tipo pessoal, nome Central Concurseira.
-4. **Chave de envio.** Gere em um computador seu e guarde cópia fora do GitHub:
-   ```
-   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
-   base64 -w0 upload.jks
-   ```
-   Em Settings › Secrets and variables › Actions do repositório, crie `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS` e `UPLOAD_KEY_PASSWORD`.
+4. **Chave de envio.** Feita uma vez, no computador do dono, com a página "Chave de assinatura.html" (funciona sem internet). Dois segredos em Settings › Secrets and variables › Actions: `UPLOAD_KEYSTORE_BASE64` e `UPLOAD_STORE_PASSWORD`. O nome interno da chave é `upload` e a senha da chave é a mesma do arquivo. Guarde o arquivo e a senha fora do GitHub.
 5. **Pacote.** Em Actions › Android APK › Run workflow. O arquivo sai em *Artifacts*, com o nome `central-concurseira-play-store`.
 6. **Ficha.** Copie de `loja/ficha-play-store.md`.
 7. **Teste fechado.** Conta pessoal nova precisa de 12 testadores inscritos por 14 dias seguidos antes de pedir a produção. Convide uns 20, porque alguém sempre sai.

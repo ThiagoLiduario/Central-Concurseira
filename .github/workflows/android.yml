@@ -39,9 +39,12 @@ jobs:
         working-directory: android
         env:
           UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
-          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
-          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS || 'upload' }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD || secrets.UPLOAD_STORE_PASSWORD }}
         run: gradle bundleLojaRelease --no-daemon --stacktrace
+      - name: Conferir a assinatura do pacote
+        if: env.UPLOAD_STORE_FILE != ''
+        run: jarsigner -verify android/app/build/outputs/bundle/lojaRelease/app-loja-release.aab | grep -q "jar verified"
       - uses: actions/upload-artifact@v4
         if: env.UPLOAD_STORE_FILE != ''
         with:
