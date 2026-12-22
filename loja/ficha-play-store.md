@@ -51,7 +51,7 @@ A Central Concurseira é independente. Não tem vínculo com bancas, tribunais, 
 - Política de privacidade: https://centralconcurseira.com.br/privacidade.html
 - Exclusão de conta: https://centralconcurseira.com.br/excluir-conta.html
 - Site: https://centralconcurseira.com.br/conheca.html
-- E-mail de contato: a Play Store exige um e-mail público. Use um só para o app.
+- E-mail de contato: appcentralconcurseira@gmail.com
 
 ## Segurança dos dados
 
