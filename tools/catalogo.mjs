@@ -2,6 +2,7 @@
 // Baixa cada PDF, extrai o texto e lê com o mesmo leitor do app (index.html), separando por cargo.
 // Uso (no GitHub Actions): node tools/catalogo.mjs [--force] [--only=id1,id2]
 import { chromium } from 'playwright';
+import { polir, vocabulario } from './polir.mjs';
 import http from 'node:http';
 import { nomeCargo, nomeMateria } from './nome_cargo.mjs';
 import fs from 'node:fs';
@@ -156,11 +157,13 @@ for (const F of fontes) {
 }
 // índice leve com tudo o que já foi lido; datas só dos concursos recentes (o app decide se está aberto)
 const limite = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
-for (const f of fs.readdirSync(path.join(OUT, 'editais')).filter(f => f.endsWith('.json')).sort()) {
+const ARQ = fs.readdirSync(path.join(OUT, 'editais')).filter(f => f.endsWith('.json')).sort();
+const VOC = vocabulario(ARQ.flatMap(f => { try { return [JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'))]; } catch { return []; } }));
+for (const f of ARQ) {
   try {
     const e = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'));
     if (!fontes.some(F => F.id === e.id)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
-    const lim = fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos);
+    const lim = polir(fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos), VOC);
     if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e).normalize('NFC')); }
     idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
   } catch {}

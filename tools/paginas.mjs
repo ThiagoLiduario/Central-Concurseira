@@ -1,0 +1,97 @@
+// Páginas públicas: um edital verticalizado por cargo da biblioteca, o índice com busca e o sitemap.
+// Abre o próprio app para calcular incidência e peso, então a página mostra os mesmos números que a pessoa vê depois.
+// Uso: node tools/paginas.mjs   (roda no fim do radar e da leitura de editais)
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { chromium } from 'playwright';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), SAI = path.join(ROOT, 'edital-verticalizado'), SITE = 'https://centralconcurseira.com.br';
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90).replace(/-$/, '');
+const num = n => String(n).replace('.', ','), pl = (n, a, b) => `${n} ${n === 1 ? a : b}`, pct = p => p > 0 && p < .01 ? 'menos de 1%' : Math.round(p * 100) + '%';
+const AREA = { policia: 'Polícias', tribunal: 'Tribunais', magistratura: 'Magistratura', mp: 'Ministério Público', defensoria: 'Defensorias', procuradoria: 'Procuradorias', fiscal: 'Fisco e controle', municipio: 'Municípios', cartorio: 'Cartórios', federal: 'Federais' };
+const LOGO = fs.readFileSync(path.join(ROOT, 'conheca.html'), 'utf8').match(/<svg viewBox="0 0 64 64"[\s\S]*?<\/svg>/)[0];
+// linha que ainda parece regra do concurso, e não conteúdo: sai da página; se forem muitas, a leitura não serve para publicar
+const REGRA = /\b(?:o|a|ao|os|todos os)(?:\(a\))? candidat|subitem|item; deste|gabarito|teste de aptid|prova (?:discursiva|objetiva|oral|did[áa]tica)|edital de (?:abertura|convoca)|inscri[çc][ãa]o (?:definitiva|preliminar)|interposi[çc][ãa]o de recursos e demais|^\W*§/i;
+
+const srv = http.createServer((q, s) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html'); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'Content-Type': /\.html$/.test(f) ? 'text/html' : /\.js(on)?$/.test(f) ? 'text/javascript' : 'application/octet-stream' }); s.end(e ? '' : d); }); }).listen(8798);
+const nav = await chromium.launch(), pg = await nav.newPage();
+pg.on('pageerror', e => console.log('  [app] ' + e.message));
+await pg.route(/supabase|cdnjs/, r => r.abort());
+await pg.goto('http://127.0.0.1:8798/index.html#inicio'); await pg.waitForFunction(() => window.__cc && window.__cc.vtPub);
+
+const topo = (d = '') => `<header class="w topo"><a class="m" href="/conheca.html">${LOGO}Central Concurseira</a><a class="b s" href="${d || '/'}">${d ? 'Ver outros' : 'Abrir o app'}</a></header>`;
+const pe = `<footer class="w pe"><a href="/edital-verticalizado/">Editais verticalizados</a><a href="/conheca.html">Conheça a Central</a><a href="/metodo.html">Método</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></footer>`;
+const cabeca = (t, d, url, extra = '') => `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(t)}</title><meta name="description" content="${esc(d)}"><link rel="canonical" href="${url}"><meta name="theme-color" content="#101b3b">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/marca/site.css"><link rel="stylesheet" href="/marca/edital.css">
+<meta property="og:type" content="article"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/marca/capa.png">${extra}</head>`;
+
+const IDX = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/index.json'), 'utf8')).editais, P = [], FORA = [];
+for (const e of IDX) {
+  const E = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/editais', e.id + '.json'), 'utf8'));
+  for (const [i, c] of e.cargos.entries()) {
+    if (await pg.evaluate(c => window.__cc.edFraco(c), c)) { FORA.push([e.id, c.nome, 'leitura parcial']); continue; }
+    const d = await pg.evaluate(([a, b, x]) => window.__cc.vtPub(a, b, x), [e.id, i, e.area]); let r = 0, n = 0;
+    d.mats.forEach(m => { m.t = m.t.filter(t => { n++; if (REGRA.test(t.n)) { r++; return false; } return true; }); }); d.mats = d.mats.filter(m => m.t.length); const s = d.mats.reduce((a, m) => a + m.p, 0) || 1; d.mats.forEach(m => m.p /= s);
+    if (r > n * .02 || d.soma || d.mats.length < 4 || d.mats.some(m => m.p > .75)) { FORA.push([e.id, c.nome, `${r} de ${n} linhas não são conteúdo`]); continue; }
+    P.push({ e, i, c, d, lido: E.lido || '', pagina: E.pagina || '', nt: d.mats.reduce((a, m) => a + m.t.length, 0) });
+  }
+}
+await nav.close(); srv.close();
+
+// endereço estável: o edital mais novo do cargo fica sem o ano, para a página não mudar de lugar quando sair outro
+const usados = new Set();
+[...P].sort((a, b) => b.e.ano - a.e.ano || a.e.id.localeCompare(b.e.id)).forEach(p => { const o = p.e.sigla || p.e.orgao, k = slug(`${o} ${p.c.nome}`); p.slug = [k, `${k}-${p.e.ano}`, `${k}-${p.e.id}`].find(x => !usados.has(x)); usados.add(p.slug); p.org = o; p.url = `${SITE}/edital-verticalizado/${p.slug}/`; });
+fs.rmSync(SAI, { recursive: true, force: true }); fs.mkdirSync(SAI, { recursive: true });
+
+for (const p of P) {
+  const { e, c, d } = p, junto = p.org.replace(/[\/\s-]/g, ''), nm = `${p.org}, ${c.nome}`, abre = `/?prova=${encodeURIComponent(e.id)}&amp;cargo=${p.i}`, M = [...d.mats].sort((a, b) => b.p - a.p);
+  const top = m => m.t.reduce((a, t) => t.i > a.i ? t : a, m.t[0]), curto = s => s.length > 90 ? s.slice(0, s.lastIndexOf(' ', 88)).replace(/[;:,.]+$/, '') + '…' : s;
+  const irmaos = [...P.filter(q => q !== p && q.e.id === e.id), ...P.filter(q => q !== p && q.e.id !== e.id && q.org === p.org)].slice(0, 8), carreira = d.pf ? P.filter(q => q !== p && q.d.pf === d.pf && q.org !== p.org).sort((a, b) => b.e.ano - a.e.ano || a.org.localeCompare(b.org)).slice(0, 8) : [];
+  const lista = L => `<ul class="evl">${L.map(q => `<li><a href="/edital-verticalizado/${q.slug}/">${esc(q.org)}, ${esc(q.c.nome)}</a> <span>${q.e.ano}</span></li>`).join('')}</ul>`;
+  const est = d.mats.filter(m => !m.med).map(m => m.n), trunc = d.mats.some(m => m.t.some(t => /…$/.test(t.n)));
+  const nota = d.med ? `Incidência medida em ${d.med}${est.length ? `; estimada em ${est.length > 3 ? est.length + ' matérias sem medição própria' : est.join(', ').replace(/, ([^,]*)$/, ' e $1')}` : ''}.` : 'Incidência estimada pelo que é comum na área.';
+  const desc = `Edital verticalizado ${junto} ${c.nome} ${e.ano}: ${d.mats.length} matérias e ${p.nt} assuntos, com a incidência de cada um. Baixe em PDF e planilha, grátis e sem cadastro.`;
+  const html = cabeca(`Edital verticalizado ${p.org} ${c.nome} (${e.ano}): PDF e planilha`, desc, p.url, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Editais verticalizados', item: SITE + '/edital-verticalizado/' }, { '@type': 'ListItem', position: 2, name: nm }] })}</script>`) + `<body>
+${topo('/edital-verticalizado/')}
+<main class="w ev" data-t="${esc(`${nm} (${e.ano})`)}" data-nota="${esc(nota)}" data-ano="${e.ano}" data-url="${p.url}">
+<h1>Edital verticalizado ${esc(p.org)}: ${esc(c.nome)}</h1>
+<p class="evs">${d.mats.length} matérias e ${pl(p.nt, 'assunto', 'assuntos')} do edital de ${e.ano}${e.banca ? ` (${esc(e.banca)})` : ''}, com a incidência de cada um: quanto ele costuma cair nas provas.</p>
+<div class="bs"><a class="b p" href="${abre}">Montar meu cronograma</a><button class="b" data-bx="planilha">Baixar planilha</button><button class="b" data-bx="pdf">Baixar PDF</button></div>
+<p class="evm" id="st" role="status">Tudo grátis. O cronograma já abre com este edital, antes de criar conta. Os arquivos não pedem cadastro.</p>
+<h2>O que mais pesa nesta prova</h2>
+<div class="evt"><table><thead><tr><th>Matéria</th><th class="n">Parte da prova</th><th class="n">Assuntos</th><th>O que mais cai</th></tr></thead><tbody>${M.map(m => `<tr><td><a href="#m${d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td><td class="n">${pct(m.p)}</td><td class="n">${m.t.length}</td><td>${m.med ? esc(curto(top(m).n)) : '<span class="evm">Sem medição própria</span>'}</td></tr>`).join('')}</tbody></table></div>
+<p class="evm">${esc(d.peso || 'A parte de cada matéria vem do quadro de questões do edital.')} ${esc(nota)}</p>
+<div class="evc"><h2>Conteúdo por matéria</h2><button class="b s" id="todas" aria-expanded="false">Abrir todas</button></div>
+${d.mats.map((m, k) => `<details class="evd" id="m${k + 1}" data-n="${esc(m.n)}" data-p="${Math.round(m.p * 1e4) / 1e4}" data-c="${m.c}"${k ? '' : ' open'}><summary><i style="background:${m.c}"></i><b>${esc(m.n)}</b><span>${pl(m.t.length, 'assunto', 'assuntos')}${m.med ? '' : ', estimada'}</span></summary><ol>${m.t.map(t => `<li>${esc(t.n)}<b${t.i >= 8 ? ' class="a"' : ''}>${num(t.i)}</b></li>`).join('')}</ol></details>`).join('\n')}
+<h2>Do edital ao que estudar hoje</h2>
+<p>A planilha e o PDF trazem colunas de teoria, questões, acertos e revisões para você marcar. Se preferir não preencher nada, a Central Concurseira faz isso sozinha: encaixa estes assuntos no seu horário de trabalho, começa pelo que mais cai, abre o seu curso e marca cada revisão antes de você esquecer.</p>
+<p><a class="b p" href="${abre}">Montar meu cronograma</a></p>
+${irmaos.length ? `<h2>Outros editais ${esc(p.org)}</h2>${lista(irmaos)}` : ''}${carreira.length ? `<h2>O mesmo tipo de cargo em outros lugares</h2>${lista(carreira)}` : ''}
+<p class="evm">Página feita a partir do <a href="${esc(p.pagina || d.fonte)}" rel="noopener nofollow" target="_blank">edital oficial</a>. Confira nele o texto completo e as retificações.${trunc ? ' Assuntos muito longos aparecem resumidos, com reticências.' : ''} A Central Concurseira não tem vínculo com o órgão nem com a banca.</p>
+</main>
+${pe}<script src="/marca/vertical.js" defer></script><script src="/marca/edital.js" defer></script></body></html>`;
+  fs.mkdirSync(path.join(SAI, p.slug)); fs.writeFileSync(path.join(SAI, p.slug, 'index.html'), html.normalize('NFC'));
+}
+
+// índice
+const orgs = new Set(P.map(p => p.e.id)).size, G = Object.keys(AREA).map(a => [a, P.filter(p => p.e.area === a).sort((x, y) => x.org.localeCompare(y.org, 'pt') || y.e.ano - x.e.ano || x.c.nome.localeCompare(y.c.nome, 'pt'))]).filter(g => g[1].length);
+const perg = [['O que é edital verticalizado?', 'É o conteúdo programático do edital reescrito em lista, um assunto por linha, com espaço para marcar o que você já estudou. Fica fácil ver o que falta e nenhum tópico passa despercebido.'], ['O que muda no da Central?', 'Cada assunto traz a incidência, de 1 a 10: quanto ele costuma cair nas provas da carreira. Assim você sabe por onde começar. Quando a matéria não tem medição própria, a página avisa que o número é estimado.'], ['Preciso me cadastrar para baixar?', 'Não. A planilha e o PDF são gerados no seu aparelho, sem formulário e sem e-mail.'], ['E se a minha prova não estiver aqui?', 'Abra a Central e envie o PDF do edital: o app separa as matérias e monta o mesmo quadro para você. Também dá para começar só pelo cargo, sem edital.']];
+const url0 = SITE + '/edital-verticalizado/';
+fs.writeFileSync(path.join(SAI, 'index.html'), (cabeca('Edital verticalizado grátis em PDF e planilha: polícias, tribunais, MP e mais', `Editais verticalizados de ${P.length} cargos, com a incidência de cada assunto nas provas. Baixe em PDF e planilha, grátis e sem cadastro.`, url0, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: perg.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}</script>`) + `<body>
+${topo()}
+<main class="w ev"><h1>Edital verticalizado, com o que mais cai</h1>
+<p class="evs">${P.length} cargos de ${orgs} concursos, assunto por assunto e com a incidência de cada um. Baixe em PDF ou planilha, ou monte o seu cronograma direto do edital.</p>
+<label class="evb">Procure a sua prova<input type="search" id="q" placeholder="órgão, cargo ou estado" autocomplete="off"></label><p class="evm" id="qn" role="status"></p>
+${G.map(([a, L]) => `<section class="evg"><h2>${AREA[a]}</h2><ul class="evl">${L.map(p => `<li data-b="${esc([p.org, p.org.replace(/[\/\s-]/g, ''), p.e.orgao, p.e.uf, p.c.nome, p.e.banca, p.e.ano].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())}"><a href="/edital-verticalizado/${p.slug}/">${esc(p.org)}, ${esc(p.c.nome)}</a> <span>${p.e.ano}</span></li>`).join('')}</ul></section>`).join('\n')}
+<p id="qz" hidden>Não tenho essa prova pronta. <a href="/#inicio">Abra a Central</a> e envie o PDF do edital, ou comece só pelo cargo.</p>
+<section class="perg"><h2>Perguntas frequentes</h2>${perg.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
+</main>
+${pe}<script src="/marca/edital.js" defer></script></body></html>`).normalize('NFC'));
+const ult = P.map(p => p.lido).sort().pop();
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[[SITE + '/conheca.html'], [url0, ult], [SITE + '/metodo.html'], ...P.map(p => [p.url, p.lido]).sort((a, b) => a[0].localeCompare(b[0]))].map(([u, l]) => `<url><loc>${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`${P.length} páginas de ${orgs} editais. Fora: ${FORA.length}`); FORA.forEach(f => console.log('  ' + f.join(' | ')));
