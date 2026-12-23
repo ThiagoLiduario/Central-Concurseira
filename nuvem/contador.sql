@@ -15,11 +15,11 @@ revoke all on public.donos from anon, authenticated;
 create or replace function public.contar (t text[])
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if t is null or cardinality(t) > 8 then return; end if;
+  if t is null or cardinality(t) > 12 then return; end if;
   insert into public.acessos as a (dia, tipo, n)
   select (now() at time zone 'America/Sao_Paulo')::date, x.v, 1
     from (select distinct unnest(t) as v) x
-   where x.v in ('site', 'app', 'novo', 'pronto', 'oab', 'estudou', 'volta')
+   where x.v in ('site', 'app', 'novo', 'prova', 'demo', 'conta', 'pronto', 'oab', 'estudou', 'volta')
   on conflict (dia, tipo) do update set n = a.n + 1;
 end $$;
 revoke all on function public.contar (text[]) from public;
@@ -34,6 +34,7 @@ begin
     'hoje', (now() at time zone 'America/Sao_Paulo')::date,
     'linhas', coalesce((select jsonb_agg(jsonb_build_array(a.dia, a.tipo, a.n) order by a.dia) from public.acessos a), '[]'::jsonb),
     'contas', (select count(*) from auth.users),
+    'contasdia', coalesce((select jsonb_object_agg(x.d, x.n) from (select (u.created_at at time zone 'America/Sao_Paulo')::date as d, count(*) as n from auth.users u group by 1) x), '{}'::jsonb),
     'confirmadas', (select count(*) from auth.users u where u.email_confirmed_at is not null),
     'sincronizam', (select count(*) from public.estados e where e.atualizado > now() - interval '7 days'));
 end $$;
