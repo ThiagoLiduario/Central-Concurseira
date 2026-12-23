@@ -1018,13 +1018,16 @@ const PALS={azul:['Azul caneta','#2440a0'],eletrico:['Azul elétrico','#1d3fd8']
 /* ================= utilidades ================= */
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* encurta para caber na tela sem partir palavra nem terminar em "e", "de", "da" */
+const curto=(v,n)=>{const x=String(v??'').trim();if(x.length<=n)return x;let c=x.slice(0,n+1).replace(/\s+\S*$/,'');if(c.length>n)c=x.slice(0,n);
+ for(let k;(k=c.replace(/[\s.,;:(–-]+$/,'').replace(/\s+(?:e|ou|a|o|as|os|à|às|ao|aos|de|da|do|das|dos|em|no|na|nos|nas|com|por|para|sem|sobre|art\.?|n\.?º?)$/i,''))!==c;)c=k;return c+'…'};
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
 const today=()=>ymd(new Date());
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=36;/* igual ao número do cache em sw.js */
+const VS=37;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -1308,7 +1311,7 @@ function topicNext(Z,did,ctx){if((discOf(did)||{}).key===PCK&&ctx.len<30)return 
  /* intervalo mínimo para um assunto concluído voltar: cresce com o domínio e encurta perto da prova. O tempo que sobra vai para assunto novo. */
  const volta=(z,acc)=>acc!=null&&acc<.6?(ph===2?3:Math.min(10,2+z.qs*2)):ph===2?4:ph===1?10:z.qs<=1?14:28;
  const oab1=!!(oabX()&&oabX().oab.f===1),algum=L.some(T=>{const z=Z.tp[T.id];return z.th||z.teo||z.est||z.qs});
- const c=[],novo=T=>S.cfg.modo==='inc'?20+Math.min(incOf(T),10)*3:50-(seqRank[T.id]||0)*.01,wNovo=T=>S.cfg.modo==='inc'?`Assunto novo de incidência ${incOf(T)}/10${(T.eds||[]).length>1?', cobrado em '+T.eds.length+' editais':''}`:'Próximo assunto na ordem do edital';
+ const c=[],novo=T=>S.cfg.modo==='inc'?20+Math.min(incOf(T),10)*3:50-(seqRank[T.id]||0)*.01,wNovo=T=>S.cfg.modo==='inc'?`Assunto novo de incidência ${String(incOf(T)).replace('.',',')}/10${(T.eds||[]).length>1?', cobrado em '+T.eds.length+' editais':''}`:'Próximo assunto na ordem do edital';
  L.forEach(T=>{const z=Z.tp[T.id],inc=Math.min(incOf(T),10),acc=z.q>=5?z.ac/z.q:null,need=nTh(T,t),visto=z.th>0||z.teo||z.est;
   /* lei seca e jurisprudência: só nas matérias jurídicas. No assunto em andamento, a lei vale como parte da teoria; no concluído, volta com intervalo */
   const feito=z.teo||z.est;
@@ -1440,13 +1443,13 @@ function chipsFor(o,D,T){const ms=[...((T&&T.mats)||[]),...((D&&D.mats)||[])],le
  const tb=o&&o.tipo?tpOfBlock(o.tipo):'',ap=[...new Set([tb&&ms.some(x=>x.tp===tb)?tb:'','pdf','cards'])].map(k=>k&&appDe(k)?[k,appDe(k)]:null).filter(Boolean),ass=assCurto(o&&(o.tn||(T&&T.nome))||'');
  return{h:h+ap.map(([k,a])=>`<button class="lnk" data-ap2="${k}">${lnkIn(k,a.n)}</button>`).join(''),ms,ass}}
 function bindChips(el,CH){$$('[data-ap2]',el).forEach(b=>b.onclick=()=>openApp(appDe(b.dataset.ap2),b.dataset.ap2==='pdf'||b.dataset.ap2==='cards'?'':CH.ass));$$('[data-mo2]',el).forEach(b=>b.onclick=()=>openMat(CH.ms.find(x=>x.id===b.dataset.mo2)))}
-function linksModal(D,T){if(D)D.mats=D.mats||[];if(T)T.mats=T.mats||[];const draw=()=>{modal(`<h2>Links de estudo</h2><p class="mut">Ao começar o foco, o app abre o link do mesmo tipo do bloco (teoria, questões, lei seca ou jurisprudência): primeiro o do assunto, depois o da matéria.</p>${T?`<h3 class="sec" style="margin-top:14px">Deste assunto</h3><p class="mut" style="margin-top:0">${esc(T.nome.slice(0,140))}</p>${matsHtml(T.mats,'mlt')}`:''}${D?`<h3 class="sec">Da matéria: ${esc(D.nome)}</h3>${matsHtml(D.mats,'mld')}`:''}`,null,null);mdDirty=true;if(T)bindMats($('#mdb'),T.mats,'mlt',()=>{save(true);draw()});if(D)bindMats($('#mdb'),D.mats,'mld',()=>{save(true);draw()})};draw()}
+function linksModal(D,T){if(D)D.mats=D.mats||[];if(T)T.mats=T.mats||[];const draw=()=>{modal(`<h2>Links de estudo</h2><p class="mut">Ao começar o foco, o app abre o link do mesmo tipo do bloco (teoria, questões, lei seca ou jurisprudência): primeiro o do assunto, depois o da matéria.</p>${T?`<h3 class="sec" style="margin-top:14px">Deste assunto</h3><p class="mut" style="margin-top:0">${esc(curto(T.nome,140))}</p>${matsHtml(T.mats,'mlt')}`:''}${D?`<h3 class="sec">Da matéria: ${esc(D.nome)}</h3>${matsHtml(D.mats,'mld')}`:''}`,null,null);mdDirty=true;if(T)bindMats($('#mdb'),T.mats,'mlt',()=>{save(true);draw()});if(D)bindMats($('#mdb'),D.mats,'mld',()=>{save(true);draw()})};draw()}
 function exportBackup(){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='central-concurseira-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);S.cfg.bkp=today();save(true);toast('Backup baixado')}
 const bkpDue=()=>S.sess.length>=10&&(!S.cfg.bkp||diff(S.cfg.bkp,today())>=30)&&(!S.cfg.bkpZ||S.cfg.bkpZ<=today());
-function doneList(d){const ss=S.sess.filter(s=>s.data===d);return ss.length?`<ul class="done-l">${ss.map(s=>`<li><span class="dot" style="--c:${(discOf(s.disc)||{}).cor||'#9aa3b2'}"></span><span><b>✓ ${esc(s.tipo)} · ${esc(s.dn||'Geral')}</b>${s.tn?' · '+esc(s.tn.slice(0,60)):''} <span class="mut">${+s.min?fh(+s.min):''}${+s.q?' · '+(+s.ac||0)+'/'+s.q+' questões':''}</span></span></li>`).join('')}</ul>`:'<p class="mut">Nada registrado.</p>'}
+function doneList(d){const ss=S.sess.filter(s=>s.data===d);return ss.length?`<ul class="done-l">${ss.map(s=>`<li><span class="dot" style="--c:${(discOf(s.disc)||{}).cor||'#9aa3b2'}"></span><span><b>✓ ${esc(s.tipo)} · ${esc(s.dn||'Geral')}</b>${s.tn?' · '+esc(curto(s.tn,60)):''} <span class="mut">${+s.min?fh(+s.min):''}${+s.q?' · '+(+s.ac||0)+'/'+s.q+' questões':''}</span></span></li>`).join('')}</ul>`:'<p class="mut">Nada registrado.</p>'}
 function trocar(cur){const C=pickNow().filter(x=>!(cur&&x.disc===cur.disc&&x.top===cur.top)),seen=new Set(),L=[];C.forEach(x=>{if(L.length<4&&!seen.has(x.disc+'|'+x.tipo)){seen.add(x.disc+'|'+x.tipo);L.push(x)}});const due=revDue().length;
  if(due&&!(cur&&cur.tipo==='Revisão'))L.unshift({tipo:'Revisão',disc:null,top:null,topic:pl(due,'item agendado','itens agendados'),why:['Revisões vencidas: rápidas e fixam o que você já estudou']});
- modal(`<h2>Outras opções para agora</h2><p class="mut">Em ordem de prioridade. Depois deste bloco, o plano segue normalmente.</p><div class="list">${L.map((x,i)=>{const D=discOf(x.disc);return`<div class="ec" style="border-left:6px solid ${D?D.cor:'var(--acc)'}"><b>${esc(titBl(x))}</b><p style="margin:4px 0">${esc(String(x.topic).slice(0,170))}</p>${x.why&&x.why.length?`<p class="mut" style="margin:0">${esc(x.why.slice(0,2).join(' · '))}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn s p" data-alt="${i}">Escolher</button></div></div>`}).join('')||'<p class="mut">Sem outras opções no momento.</p>'}</div>`,null,null);
+ modal(`<h2>Outras opções para agora</h2><p class="mut">Em ordem de prioridade. Depois deste bloco, o plano segue normalmente.</p><div class="list">${L.map((x,i)=>{const D=discOf(x.disc);return`<div class="ec" style="border-left:6px solid ${D?D.cor:'var(--acc)'}"><b>${esc(titBl(x))}</b><p style="margin:4px 0">${esc(curto(x.topic,170))}</p>${x.why&&x.why.length?`<p class="mut" style="margin:0">${esc(x.why.slice(0,2).join(' · '))}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn s p" data-alt="${i}">Escolher</button></div></div>`}).join('')||'<p class="mut">Sem outras opções no momento.</p>'}</div>`,null,null);
  $$('[data-alt]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.alt];closeM();if(x.tipo==='Revisão'){location.hash='revisoes';return}S.ovr={d:today(),o:{...x,s:null,e:null,why:['Escolhido por você',...(x.why||[])]}};save();toast('Combinado: '+x.tipo+' · '+((discOf(x.disc)||{}).nome||''))})}
 function greet(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite'}
 function ring(p,lab,aria){const R=32,C=2*Math.PI*R,v=Math.max(0,Math.min(1,p||0));return`<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="${esc(aria)}: ${esc(lab)}"><circle cx="40" cy="40" r="${R}" fill="none" stroke="var(--ln)" stroke-width="9"/>${v?`<circle cx="40" cy="40" r="${R}" fill="none" stroke="${v>=1?'var(--grn)':'var(--acc)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 40 40)"/>`:''}<text x="40" y="46" text-anchor="middle" class="rgv">${esc(lab)}</text></svg>`}
@@ -1454,7 +1457,7 @@ function persistStore(){try{if(navigator.storage&&navigator.storage.persist)navi
 
 /* ================= registro de sessão ================= */
 const discOpts=sel=>S.discs.map(d=>`<option value="${d.id}"${d.id===sel?' selected':''}>${esc(d.nome)}</option>`).join('')+`<option value=""${!sel?' selected':''}>Geral / várias</option>`;
-const topOpts=(did,sel)=>'<option value="">Sem assunto específico</option>'+S.topicos.filter(t=>t.disc===did).sort((a,b)=>(!!a.est-!!b.est)||a.ord-b.ord).map(t=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(t.nome.slice(0,90))}${t.est?' (concluído)':t.teo?' (teoria feita)':''}</option>`).join('');
+const topOpts=(did,sel)=>'<option value="">Sem assunto específico</option>'+S.topicos.filter(t=>t.disc===did).sort((a,b)=>(!!a.est-!!b.est)||a.ord-b.ord).map(t=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(curto(t.nome,90))}${t.est?' (concluído)':t.teo?' (teoria feita)':''}</option>`).join('');
 function openSess(v){const T=topOf(v.top);
  const rcl=fn('recall')&&v.fromTimer&&!/Quest|Simulado|Revis|Discurs|Oral/.test(v.tipo||'');
  modal(`<h2>${v.aq?'No ritmo! Registre as questões':v.fromTimer?'Bloco concluído':'Registrar sessão'}</h2>${rcl?`<div class="recall"><b>Recordação ativa · 1 minuto</b><p class="mut" style="margin:4px 0 8px">Sem olhar o material, escreva o que você lembra. Puxar da memória fixa mais do que reler; nas revisões, o app mostra isso de volta.</p><textarea id="srec" placeholder="Pontos principais, com suas palavras"></textarea></div>`:''}<form id="fs" class="grid" onsubmit="return false"${rcl?' style="margin-top:14px"':''}>
@@ -1543,7 +1546,7 @@ function vInicio(m){const c=S.cfg,s=Math.min(STEPS.length-1,Math.max(0,c.step||0
  if(s===2){const bl=(k,t)=>{const a=appDe(k),L=APPS[k].filter(x=>x[0]!=='Decorando a Lei Seca');return`<h3 class="sec">${t}</h3><div class="chips">${L.map(x=>`<button class="chip${a&&a.n===x[0]?' on':''}" data-ia="${k}" data-in="${esc(x[0])}">${esc(x[0])}</button>`).join('')}<button class="chip${a&&!L.some(x=>x[0]===a.n)?' on':''}" data-ia="${k}" data-in="">${a&&!L.some(x=>x[0]===a.n)?esc(a.n):'Outro'}</button></div>`};
   h=cab('Onde você estuda?','A Central abre o seu curso e o seu banco de questões na hora do bloco. Pode pular e escolher depois.')+bl('teoria','Curso ou videoaula')+bl('questoes','Questões')+`<p class="mut" style="margin-top:16px">Lei seca, jurisprudência, PDFs e flashcards ficam em Apps e links.</p>`+pe(appDe('teoria')||appDe('questoes')?'Continuar':'Pular')}
  if(s===3){let o=null;try{const A=S.discs.length?agoraItem():null;o=A&&A.o}catch(e){}const D=o&&discOf(o.disc);
-  h=cab('Seu cronograma está pronto','Você pode mudar tudo depois.')+`<div class="card"><p style="margin:0 0 6px"><b>${esc(eds.map(e=>e.nome).join(' + ')||'Edital')}</b></p><p class="mut" style="margin:0">${S.discs.length} matérias, ${S.topicos.length} assuntos e ${c.horas}h por semana.${c.prova?' Prova em '+c.prova.split('-').reverse().join('/')+'.':''}</p>${o?`<p style="margin:16px 0 0;padding-top:14px;border-top:1.5px solid var(--ln)"><span class="mut">Seu primeiro bloco</span><br><b style="font-size:19px">${esc(D?D.nome:titBl(o))}</b><br>${D?esc(o.tipo)+': ':''}${esc(String(o.topic).slice(0,110))}</p>`:''}</div>${oabX()?oabCard(1):''}
+  h=cab('Seu cronograma está pronto','Você pode mudar tudo depois.')+`<div class="card"><p style="margin:0 0 6px"><b>${esc(eds.map(e=>e.nome).join(' + ')||'Edital')}</b></p><p class="mut" style="margin:0">${S.discs.length} matérias, ${S.topicos.length} assuntos e ${c.horas}h por semana.${c.prova?' Prova em '+c.prova.split('-').reverse().join('/')+'.':''}</p>${o?`<p style="margin:16px 0 0;padding-top:14px;border-top:1.5px solid var(--ln)"><span class="mut">Seu primeiro bloco</span><br><b style="font-size:19px">${esc(D?D.nome:titBl(o))}</b><br>${D?esc(o.tipo)+': ':''}${esc(curto(o.topic,110))}</p>`:''}</div>${oabX()?oabCard(1):''}
   <div class="grid" style="margin-top:16px"><label>Como quer ser chamado? (opcional)<input id="wnome" value="${esc(c.nome)}" autocomplete="given-name"></label><label>Data da prova (se já souber)<input type="date" id="wpv" value="${esc(c.prova||'')}"></label></div>`+pe('Começar a estudar')}
  m.innerHTML='<div class="band">'+h+'</div>';
  if($('#wb'))$('#wb').onclick=()=>go(s-1);
@@ -1840,7 +1843,7 @@ function compareBlock(){const a=projecao('seq'),b=projecao('inc');if(!a||!b)retu
   bar=v=>`<b class="ocv">${pc(v)}</b><div class="bar"><i style="width:${Math.min(100,v*100)}%"></i></div>`,sem=x=>`<b class="ocv">${pl(x.sem,'semana','semanas')}</b><span class="mut">até ${pd(x.fim).toLocaleDateString('pt-BR')}</span>`;
  return`<div class="ordc">${P.map(x=>`<div class="occ och${x[0]===em?' on':''}"><b>${x[1]}</b><span class="mut">${x[2]}</span></div>`).join('')}
  ${lin('Do que mais cai, quanto você já viu em 4 semanas',x=>bar(x.c4))}${lin('E em 12 semanas',x=>bar(x.c12))}${lin('Edital completo',sem)}
- ${lin('Primeiros assuntos',x=>`<ol>${x.first.slice(0,5).map(y=>`<li>${esc(y.nome.length>58?y.nome.slice(0,58).replace(/[\s.,;:]+\S*$/,'')+'…':y.nome)}<span class="mut">${esc(y.d)}</span></li>`).join('')}</ol>`)}
+ ${lin('Primeiros assuntos',x=>`<ol>${x.first.slice(0,5).map(y=>`<li>${esc(curto(y.nome,58))}<span class="mut">${esc(y.d)}</span></li>`).join('')}</ol>`)}
  ${P.map(x=>`<div class="occ ocb${x[0]===em?' on':''}"><button class="btn${x[0]===em?'':' p'}" data-modo="${x[0]}"${x[0]===em?' disabled':''}>${x[0]===em?'Em uso':'Usar esta'}</button></div>`).join('')}</div>`}
 function ordemModal(){modal(`<h2>Ordem dos assuntos</h2><p class="mut">As duas cobrem o edital inteiro, no ritmo de ${fh(weekMin())} por semana. Muda o que você vê primeiro.</p>${compareBlock()}<p class="mut">A incidência vem da contagem de provas anteriores, por carreira e banca, e pode ser editada em Edital.</p>`,null,null,true);bindCompare($('#mdb'))}
 function bindCompare(el){el.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{S.cfg.modo=b.dataset.modo;save();closeM();toast('Cronograma refeito, '+(S.cfg.modo==='inc'?'por incidência':'na ordem do edital'))})}
@@ -1866,7 +1869,7 @@ function vAgora(m){const t=today(),c=S.cfg,T0=S.timer;
  const mi=(id,ic,tx,sb)=>`<button id="${id}">${ico(ic)}<span>${tx}${sb?`<small>${sb}</small>`:''}</span></button>`;
  const menu=`<details class="more"><summary>${ico('mais')}Mais</summary><div class="menu">${RT&&!showRT?mi('agRt2','raio','Pegar no ritmo',RT.len+' min de questões'):''}${mi('tlv','crono','Cronômetro livre','sem meta de tempo')}${A&&!A.extra?mi('agSk','pula',o&&o.tipo==='Revisão'?'Deixar a revisão para o fim do dia':'Pular este bloco hoje'):''}${LVH?'':mi('agDf','chuva','Dia difícil','a meta de hoje vira 25 minutos')}${mi('agOut','soma','Registrar outra sessão')}</div></details>`;
  const trc=`<button id="agTr">${ico('troca')}Trocar</button>${A&&A.ovr?`<button id="agOvx">${ico('aceno')}Voltar ao recomendado</button>`:''}`;
- const RIT=showRT?`<button class="rit" id="agRt">${ico('raio')}<span><b>Sem pique? Pegar no ritmo, ${RT.len} min</b><span>${RT.pre?'Pré-teste':'Questões'} de ${esc((discOf(RT.disc)||{}).nome||'')}: ${esc(String(RT.topic).slice(0,70))}</span></span></button>`:'';
+ const RIT=showRT?`<button class="rit" id="agRt">${ico('raio')}<span><b>Sem pique? Pegar no ritmo, ${RT.len} min</b><span>${RT.pre?'Pré-teste':'Questões'} de ${esc((discOf(RT.disc)||{}).nome||'')}: ${esc(curto(RT.topic,70))}</span></span></button>`:'';
  const abre=LK&&c.abrirLink!==false?'Abre junto: <b>'+esc(LK.lab.replace(' · ',', '))+'</b>':o&&tpOfBlock(o.tipo)==='outro'?'Celular longe, folha e caneta na mesa.':o&&MTP[tpOfBlock(o.tipo)]?'<button class="tl" id="agAp">Escolha seu app de '+esc(MTP[tpOfBlock(o.tipo)].toLowerCase())+'</button> para abrir junto com o foco.':'';
  let body='';
  if(run)body=`<div class="focus"><div class="clock" data-tm>--:--</div>${T0.mode==='foco'?'<div class="bar thin"><i data-tb style="width:0"></i></div>':''}<p class="mut" style="margin:10px 0 0">${T0.mode==='livre'?'Cronômetro livre':'Meta de '+T0.alvo+' min'}${T0.pz?', <b>pausado</b>':''}. Celular longe e uma aba só.</p></div>
@@ -2438,7 +2441,7 @@ function nfSchedule(){const N=nfCfg();if(!N.on||!S.cfg.onb||!S.discs.length)retu
    else if(x.tp==='esp')tt=E[est==='serio'?1:0]||E[0];
    else if(x.tp==='prova')tt=nfPick(est,x.dias===0?'prova0':x.dias===1?'prova1':'prova',d,2);
    else tt=nfPick(est,x.tp,d,3+i);
-   const v={nome,disc:D?D.nome:'',tipo:o?o.tipo:'',hora:o?hm(o.s):'',top:T?T.nome.slice(0,70)+(T.nome.length>70?'…':''):'',dias:x.dias,semana:fh(weekMin())};
+   const v={nome,disc:D?D.nome:'',tipo:o?o.tipo:'',hora:o?hm(o.s):'',top:T?curto(T.nome,70):'',dias:x.dias,semana:fh(weekMin())};
    const[y,mo,dd]=d.split('-').map(Number);out.push({at:new Date(y,mo-1,dd,0,x.m).getTime(),t:nfFill(tt[0],v),b:nfFill(tt[1],v),cond:x.cond,hash:x.hash,cmd:x.cmd||'',meta:Math.round(meta),rv:x.rv||rv,tp:x.tp})})}
  return out.sort((a,b)=>a.at-b.at)}
 const nfCan=()=>NATIVE&&typeof CCNative.schedule==='function';
@@ -2969,8 +2972,8 @@ function nativeState(){const t=today(),c=S.cfg,acc=c.acc||(PALS[c.pal]||PALS.azu
  const ds=shares().map(x=>({D:x.D,tg:W*x.prn,dn:S.sess.filter(y=>y.disc===x.D.id&&y.data>=w0).reduce((a,y)=>a+(+y.min||0),0)})).sort((a,b)=>(b.tg-b.dn)-(a.tg-a.dn)).slice(0,4);
  const el=T?tel():0;
  return{d:t,at:Date.now(),acc,
-  agora:o?{eb:(A.ovr?'Escolhido por você':A.extra?'Bloco extra':'Bloco '+(A.i+1)+' de '+A.tot)+(o.s!=null?' · '+(o.s<=nowMin()+5?'agora':'às '+hm(o.s)):''),tit:titBl(o),top:String(o.topic||'').slice(0,160),cor:D?D.cor:acc,rev:o.tipo==='Revisão',st:o.e!=null&&o.s!=null?fh(o.e-o.s):(+c.bloco||50)+'min'}:null,
-  timer:T?{mode:T.mode,pz:!!T.pz,end:Date.now()+(T.alvo*60000-el),start:Date.now()-el,remTxt:fclk(T.alvo*60000-el),tit:T.mode==='pausa'?'Pausa':(T.aq?'Pegando no ritmo · ':'')+(T.tipo||'Estudo')+' · '+dname(T.disc),top:TT?TT.nome.slice(0,120):'',cor:(discOf(T.disc)||{}).cor||acc}:null,
+  agora:o?{eb:(A.ovr?'Escolhido por você':A.extra?'Bloco extra':'Bloco '+(A.i+1)+' de '+A.tot)+(o.s!=null?' · '+(o.s<=nowMin()+5?'agora':'às '+hm(o.s)):''),tit:titBl(o),top:curto(o.topic,160),cor:D?D.cor:acc,rev:o.tipo==='Revisão',st:o.e!=null&&o.s!=null?fh(o.e-o.s):(+c.bloco||50)+'min'}:null,
+  timer:T?{mode:T.mode,pz:!!T.pz,end:Date.now()+(T.alvo*60000-el),start:Date.now()-el,remTxt:fclk(T.alvo*60000-el),tit:T.mode==='pausa'?'Pausa':(T.aq?'Pegando no ritmo · ':'')+(T.tipo||'Estudo')+' · '+dname(T.disc),top:TT?curto(TT.nome,120):'',cor:(discOf(T.disc)||{}).cor||acc}:null,
   hoje:{min:Math.round(feito),meta:Math.round(meta),pct:meta?Math.round(Math.min(1,feito/meta)*100):0,l1:fh(feito)+' de '+fh(meta),l2:pl(doneBlocks(t),'feito','feitos')+' · '+its.length+' a seguir'+(due?' · '+pl(due,'revisão','revisões'):'')},
   rev:due,
   sem:{min:Math.round(dW),meta:Math.round(W),sub:fh(dW)+' de '+fh(W),ds:ds.map(r=>({n:r.D.nome,v:fh(r.dn)+' / '+fh(r.tg),p:Math.round(Math.min(1,r.dn/Math.max(1,r.tg))*100),c:r.D.cor}))},
