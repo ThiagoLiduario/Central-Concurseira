@@ -732,22 +732,344 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://www.acheconcursos.com.br/imagens/anexo/64846/edital-tjsp-escrevente-vunesp-2026.pdf",
-  "banca": "",
-  "v": 2
+  "banca": "Vunesp",
+  "v": 2,
+  "prova": "2027-03-14",
+  "guia": [
+   {
+    "nome": "Escrevente Técnico Judiciário",
+    "qo": "igual",
+    "de": [
+     "^CONTE.DO PROGRAM.TICO$",
+     "^BLOCO I: L"
+    ],
+    "mat": [
+     [
+      "Língua Portuguesa",
+      16,
+      "BLOCO I: Língua Portuguesa"
+     ],
+     [
+      "Direito Penal",
+      5,
+      "(?:\\d\\.\\s*)?Direito\\s+Penal",
+      [
+       "Falsidade de títulos e outros papéis públicos (CP, arts. 293 a 295)",
+       "Falsidade documental (CP, arts. 296 a 305)",
+       "Falsa identidade (CP, arts. 307 e 308)",
+       "Fraudes em certames de interesse público (CP, art. 311-A)",
+       "Peculato, concussão e corrupção passiva (CP, arts. 312 a 317)",
+       "Prevaricação, condescendência criminosa, advocacia administrativa e conceito de funcionário público (CP, arts. 319 a 327)",
+       "Usurpação de função, resistência, desobediência, desacato, tráfico de influência e corrupção ativa (CP, arts. 328 a 333)",
+       "Inutilização de edital ou de sinal e subtração de livro ou documento (CP, arts. 336 e 337)",
+       "Denunciação caluniosa, falso testemunho, coação no curso do processo e fraude processual (CP, arts. 339 a 347)",
+       "Exploração de prestígio e desobediência a decisão judicial (CP, arts. 357 e 359)"
+      ]
+     ],
+     [
+      "Direito Processual Penal",
+      5,
+      "(?:\\d\\.\\s*)?Direito\\s+Processual\\s+Penal",
+      [
+       "Juiz, Ministério Público, acusado e defensor (CPP, arts. 251 a 258 e 261 a 267)",
+       "Suspeição dos serventuários da justiça (CPP, art. 274)",
+       "Citações e intimações (CPP, arts. 351 a 372)",
+       "Procedimento comum ordinário (CPP, arts. 394 a 405)",
+       "Tribunal do Júri (CPP, arts. 406 a 497)",
+       "Procedimento sumário (CPP, arts. 531 a 538)",
+       "Restauração de autos extraviados ou destruídos (CPP, arts. 541 a 548)",
+       "Recursos em geral e recurso em sentido estrito (CPP, arts. 574 a 592)",
+       "Apelação (CPP, arts. 593 a 603)",
+       "Demais recursos e julgamento nos tribunais (CPP, arts. 609 a 620 e 637 a 646)",
+       "Revisão criminal (CPP, arts. 621 a 631)",
+       "Habeas corpus (CPP, arts. 647 a 667)",
+       "Juizados Especiais Criminais (Lei nº 9.099/1995, arts. 60 a 83, 88 e 89)"
+      ]
+     ],
+     [
+      "Direito Processual Civil",
+      5,
+      "(?:\\d\\.\\s*)?Direito\\s+Processual\\s+Civil",
+      [
+       "Impedimentos e suspeição (CPC, arts. 144 a 148)",
+       "Auxiliares da justiça: escrivão, chefe de secretaria e oficial de justiça (CPC, arts. 149 a 155)",
+       "Forma dos atos processuais e atos eletrônicos (CPC, arts. 188 a 211)",
+       "Tempo, lugar e prazos dos atos processuais (CPC, arts. 212 a 235)",
+       "Comunicação dos atos: citação, cartas e intimações (CPC, arts. 236 a 275)",
+       "Tutela provisória (CPC, arts. 294 a 311)",
+       "Petição inicial, audiência de conciliação e contestação (CPC, arts. 318 a 346)",
+       "Providências preliminares, julgamento conforme o estado do processo e audiência (CPC, arts. 347 a 368)",
+       "Provas (CPC, arts. 369 a 484)",
+       "Sentença e coisa julgada (CPC, arts. 485 a 508)",
+       "Liquidação e cumprimento de sentença (CPC, arts. 509 a 538)",
+       "Recursos: disposições gerais (CPC, arts. 994 a 1.008)",
+       "Apelação e agravos (CPC, arts. 1.009 a 1.021)",
+       "Embargos de declaração (CPC, arts. 1.022 a 1.026)",
+       "Juizados Especiais Cíveis (Lei nº 9.099/1995, arts. 3º a 19)",
+       "Juizados Especiais da Fazenda Pública (Lei nº 12.153/2009)"
+      ]
+     ],
+     [
+      "Direito Constitucional",
+      5,
+      "(?:\\d\\.\\s*)?Direito\\s+Constitucional",
+      [
+       "Direitos e deveres individuais e coletivos (CF, art. 5º)",
+       "Direitos sociais (CF, arts. 6º a 11)",
+       "Nacionalidade (CF, arts. 12 e 13)",
+       "Administração Pública: disposições gerais (CF, arts. 37 e 38)",
+       "Servidores públicos (CF, arts. 39 a 41)",
+       "Órgãos do Poder Judiciário (CF, art. 92)"
+      ]
+     ],
+     [
+      "Direito Administrativo",
+      5,
+      "(?:\\d\\.\\s*)?Direito\\s+Administrativo",
+      [
+       "Estatuto dos Funcionários Públicos Civis do Estado de São Paulo (Lei nº 10.261/1968, arts. 1º a 86)",
+       "Estatuto dos Funcionários Públicos Civis do Estado de São Paulo (Lei nº 10.261/1968, arts. 171 a 175)",
+       "Estatuto dos Funcionários Públicos Civis do Estado de São Paulo (Lei nº 10.261/1968, arts. 239 a 323)",
+       "Improbidade administrativa (Lei nº 8.429/1992)"
+      ]
+     ],
+     [
+      "Legislação Interna",
+      5,
+      "(?:\\d\\.\\s*)?Legislação\\s+Interna",
+      [
+       "Teletrabalho no TJSP (Resolução TJSP nº 850/2021)",
+       "Governança e uso do sistema eproc (Resolução TJSP nº 963/2025)",
+       "Plano de Cargos e Carreiras dos servidores do TJSP (Lei Complementar estadual nº 1.111/2010)",
+       "Regimento Interno do Tribunal de Justiça",
+       "Normas da Corregedoria: Tomo I, Capítulo II, Seção I, subseções I e II",
+       "Normas da Corregedoria: Tomo I, Capítulo III, Seções I, II, V, VI e VII",
+       "Normas da Corregedoria: Tomo I, Capítulo III, Seção VIII, subseções I, II e III",
+       "Normas da Corregedoria: Tomo I, Capítulo III, Seções IX a XIX",
+       "Normas da Corregedoria: Tomo I, Capítulo XI, Seções I a VII"
+      ]
+     ],
+     [
+      "Atualidades",
+      4
+     ],
+     [
+      "Matemática",
+      4
+     ],
+     [
+      "Informática",
+      9
+     ],
+     [
+      "Raciocínio Lógico",
+      7
+     ]
+    ]
+   }
+  ]
  },
  {
-  "id": "tjsp-juiz-2026",
+  "id": "tjsp-oficial-2026",
   "sigla": "TJ/SP",
   "orgao": "Tribunal de Justiça de São Paulo",
   "uf": "SP",
-  "area": "magistratura",
-  "nome": "Juiz Substituto",
-  "filtro": "juiz",
+  "area": "tribunal",
+  "nome": "Oficial de Justiça",
+  "filtro": "oficial de justi",
   "cargos": [],
   "ano": 2026,
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2026/10/EDITAL-TJSP.pdf",
-  "banca": "",
-  "v": 3
+  "banca": "Vunesp",
+  "v": 3,
+  "prova": "2027-03-14",
+  "guia": [
+   {
+    "nome": "Oficial de Justiça",
+    "qo": "igual",
+    "de": [
+     "^CONTE.DO PROGRAM.TICO$",
+     "^BLOCO I: L"
+    ],
+    "ate": "^EDITAL DE ABERTURA N",
+    "mat": [
+     [
+      "Língua Portuguesa",
+      15,
+      "BLOCO I: Língua Portuguesa"
+     ],
+     [
+      "Direito Penal",
+      5.5,
+      "(?:\\d\\.\\s*)?Direito\\s+Penal",
+      [
+       "Aplicação da lei penal (CP, arts. 1º a 12)",
+       "Ação penal (CP, arts. 100 a 106)",
+       "Extinção da punibilidade (CP, arts. 107 a 120)",
+       "Homicídio (CP, art. 121)",
+       "Lesão corporal (CP, art. 129)",
+       "Violação de domicílio (CP, art. 150)",
+       "Violação do segredo profissional (CP, art. 154)",
+       "Falsidade de títulos e outros papéis públicos (CP, arts. 293 a 295)",
+       "Falsidade documental (CP, arts. 296 a 305)",
+       "Falsa identidade (CP, arts. 307 e 308)",
+       "Fraudes em certames de interesse público (CP, art. 311-A)",
+       "Peculato, concussão e corrupção passiva (CP, arts. 312 a 317)",
+       "Prevaricação, condescendência criminosa, advocacia administrativa e conceito de funcionário público (CP, arts. 319 a 327)",
+       "Usurpação de função, resistência, desobediência, desacato, tráfico de influência e corrupção ativa (CP, arts. 328 a 333)",
+       "Inutilização de edital ou de sinal e subtração de livro ou documento (CP, arts. 336 e 337)",
+       "Denunciação caluniosa, falso testemunho, coação no curso do processo e fraude processual (CP, arts. 339 a 347)",
+       "Exploração de prestígio e desobediência a decisão judicial (CP, arts. 357 e 359)"
+      ]
+     ],
+     [
+      "Direito Processual Penal",
+      5.5,
+      "(?:\\d\\.\\s*)?Direito\\s+Processual\\s+Penal",
+      [
+       "Ação penal (CPP, arts. 24 a 42)",
+       "Extinção da punibilidade e ação civil (CPP, arts. 61 a 68)",
+       "Competência (CPP, arts. 69 a 74)",
+       "Incompatibilidades e impedimentos (CPP, art. 112)",
+       "Sequestro de bens (CPP, arts. 125 a 131)",
+       "Ônus da prova (CPP, art. 156)",
+       "Interrogatório do acusado (CPP, art. 185)",
+       "Testemunhas (CPP, arts. 202 a 204 e 218 a 225)",
+       "Busca e apreensão (CPP, arts. 240 a 250)",
+       "Suspeição dos serventuários da justiça (CPP, art. 274)",
+       "Prisão e prisão em flagrante (CPP, arts. 283 a 303)",
+       "Citações (CPP, arts. 351 a 363)",
+       "Intimações (CPP, arts. 370 a 372)",
+       "Resposta à acusação (CPP, arts. 396 e 396-A)",
+       "Tribunal do Júri: recebimento da denúncia e citação (CPP, art. 406)",
+       "Função do jurado (CPP, arts. 436 a 446)",
+       "Júri: votação dos quesitos (CPP, arts. 485 a 487)",
+       "Crimes de responsabilidade dos funcionários públicos (CPP, arts. 513 a 518)",
+       "Nulidades (CPP, arts. 563 a 570)",
+       "Apelação (CPP, art. 593)",
+       "Habeas corpus (CPP, arts. 647 a 654)",
+       "Execução das medidas de segurança (CPP, arts. 762 e 763)",
+       "Audiências, sessões e atos processuais (CPP, art. 792)",
+       "Prazos (CPP, arts. 798 e 798-A)",
+       "Juizados Especiais: disposições gerais e parte criminal (Lei nº 9.099/1995, arts. 1º, 2º, 60 a 62 e 66 a 68)"
+      ]
+     ],
+     [
+      "Direito Processual Civil",
+      5.5,
+      "(?:\\d\\.\\s*)?Direito\\s+Processual\\s+Civil",
+      [
+       "Normas fundamentais do processo civil (CPC, arts. 1º a 11)",
+       "Aplicação das normas processuais, jurisdição e ação (CPC, arts. 13 a 18)",
+       "Limites da jurisdição nacional e cooperação internacional (CPC, arts. 21 a 27 e 36)",
+       "Competência e incompetência (CPC, arts. 42 a 53 e 64 a 66)",
+       "Partes, deveres, despesas e honorários (CPC, arts. 70 a 85)",
+       "Gratuidade da justiça (CPC, arts. 98 a 102)",
+       "Sucessão das partes e dos procuradores (CPC, arts. 110 e 111)",
+       "Intervenção de terceiros: denunciação da lide, chamamento e desconsideração (CPC, arts. 125 a 135)",
+       "Poderes, deveres e responsabilidade do juiz (CPC, arts. 139 a 143)",
+       "Auxiliares da justiça: escrivão, chefe de secretaria e oficial de justiça (CPC, arts. 149 a 155)",
+       "Depositário e administrador (CPC, arts. 159 a 161)",
+       "Ministério Público, Advocacia Pública e Defensoria (CPC, arts. 176 a 187)",
+       "Forma dos atos processuais e atos eletrônicos (CPC, arts. 188 a 199 e 203 a 211)",
+       "Tempo, lugar e prazos dos atos processuais (CPC, arts. 212 a 235)",
+       "Comunicação dos atos: disposições gerais e citação (CPC, arts. 236 a 259)",
+       "Intimações (CPC, arts. 269 a 275)",
+       "Prova testemunhal (CPC, arts. 447 a 449, 453 e 454)",
+       "Coisa julgada (CPC, art. 502)",
+       "Cumprimento de sentença: alimentos, Fazenda Pública, obrigação de fazer e entrega de coisa (CPC, arts. 528, 535, 536 e 538)",
+       "Ações possessórias (CPC, arts. 554 e 560 a 563)",
+       "Citação no inventário, nas ações de família e na interdição (CPC, arts. 626, 695 e 751)",
+       "Atos executivos e responsabilidade patrimonial (CPC, arts. 782 e 795)",
+       "Execução para entrega de coisa (CPC, arts. 806 e 807)",
+       "Execução por quantia certa: citação, arresto e penhora (CPC, arts. 827 a 846)",
+       "Avaliação dos bens penhorados (CPC, arts. 870 a 875)",
+       "Recursos: espécies, cabimento e prazos (CPC, arts. 994, 1.001, 1.003, 1.009, 1.010, 1.015 e 1.022)",
+       "Juizados Especiais Cíveis: partes, citações e intimações (Lei nº 9.099/1995, arts. 8º, 9º, 18 e 19)"
+      ]
+     ],
+     [
+      "Direito Constitucional",
+      5.5,
+      "(?:\\d\\.\\s*)?Direito\\s+Constitucional",
+      [
+       "Princípios fundamentais (CF, arts. 1º a 4º)",
+       "Direitos e deveres individuais e coletivos (CF, art. 5º)",
+       "Direitos sociais (CF, arts. 6º a 11)",
+       "Nacionalidade (CF, arts. 12 e 13)",
+       "Direitos políticos (CF, arts. 14 a 16)",
+       "Organização político-administrativa (CF, art. 18)",
+       "Administração Pública e servidores públicos (CF, arts. 37 a 41)",
+       "Poder Judiciário: disposições gerais (CF, arts. 92 a 99)",
+       "Tribunais e juízes dos Estados (CF, art. 125)",
+       "Ministério Público (CF, art. 127)",
+       "Defensoria Pública (CF, art. 134)"
+      ]
+     ],
+     [
+      "Direito Administrativo",
+      5.5,
+      "(?:\\d\\.\\s*)?Direito\\s+Administrativo",
+      [
+       "Estatuto dos Funcionários Públicos Civis do Estado de São Paulo (Lei nº 10.261/1968, arts. 1º, 3º, 4º, 11, 13, 14, 46, 47, 57 e 78)",
+       "Estatuto dos Funcionários Públicos Civis do Estado de São Paulo (Lei nº 10.261/1968, arts. 110, 120, 127 e 176)",
+       "Estatuto dos Funcionários Públicos Civis do Estado de São Paulo (Lei nº 10.261/1968, arts. 241 a 243 e 251)",
+       "Improbidade administrativa (Lei nº 8.429/1992, arts. 9º e 13)"
+      ]
+     ],
+     [
+      "Direito Civil",
+      5.5,
+      "(?:\\d\\.\\s*)?Direito\\s+Civil",
+      [
+       "Pessoas naturais e ausência (CC, arts. 1º a 25)",
+       "Pessoas jurídicas, associações e fundações (CC, arts. 40 a 45, 49 a 50, 53 e 62)",
+       "Domicílio e bens (CC, arts. 70 a 103)",
+       "Representação (CC, arts. 115 a 120)",
+       "Defeitos do negócio jurídico (CC, arts. 138 a 159)",
+       "Invalidade, atos ilícitos e prescrição (CC, arts. 166 a 201)",
+       "Prova (CC, arts. 212 a 215)",
+       "Mandato (CC, arts. 653 a 666)",
+       "Prepostos (CC, arts. 1.169 a 1.173)",
+       "Posse (CC, arts. 1.196 a 1.203)",
+       "Penhor (CC, arts. 1.431, 1.432, 1.442, 1.444 a 1.447, 1.451 e 1.461)",
+       "Penhor legal (CC, arts. 1.467 a 1.472)",
+       "Tutela e curatela (CC, arts. 1.728, 1.767 e 1.775 a 1.778)",
+       "Pagamento das dívidas do falecido (CC, art. 1.997)",
+       "Lei de Introdução às Normas do Direito Brasileiro (Decreto-Lei nº 4.657/1942)"
+      ]
+     ],
+     [
+      "Legislação e Normas da Corregedoria",
+      5.5,
+      "(?:\\d\\.\\s*)?Legislação\\s+Especial",
+      [
+       "Execução fiscal (Lei nº 6.830/1980, arts. 1º, 2º, 7º, 8º, 11 e 37)",
+       "Audiências e atos por videoconferência (Resolução CNJ nº 354/2020, arts. 1º e 8º a 10)",
+       "Taxa judiciária do Estado de São Paulo (Lei estadual nº 11.608/2003)",
+       "Normas da Corregedoria: Tomo I, Capítulo I (arts. 1º a 4º)",
+       "Normas da Corregedoria: Tomo I, Capítulo III (arts. 33, 47, 49 e 105 a 110)",
+       "Normas da Corregedoria: Tomo I, Capítulo IV (arts. 196, XX, 282, § 1º, 310, 315, 410, 436, 436-A, 439, 440 e 440-A)",
+       "Normas da Corregedoria: Tomo I, Capítulo VII (arts. 994 a 1.091-A)",
+       "Normas da Corregedoria: Tomo I, Capítulo X, Seção III (arts. 1.137 a 1.139)",
+       "Normas da Corregedoria: Tomo I, Capítulo XI, Seção VII (arts. 1.245 e 1.247)"
+      ]
+     ],
+     [
+      "Atualidades",
+      3
+     ],
+     [
+      "Matemática e Raciocínio Lógico",
+      7
+     ],
+     [
+      "Informática",
+      5
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "tjrj-serv-2025",
@@ -762,20 +1084,6 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-de-abertura-tjrj-analista-judiciario-final-23.10.pdf",
   "banca": "",
   "v": 2
- },
- {
-  "id": "tjmg-serv-2023",
-  "sigla": "TJ/MG",
-  "orgao": "Tribunal de Justiça de Minas Gerais",
-  "uf": "MG",
-  "area": "tribunal",
-  "nome": "Oficial Judiciário",
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)|oficial judiciario",
-  "cargos": [],
-  "ano": 2023,
-  "url": "https://arquivos.qconcursos.com/regulamento/arquivo/70237/tj_mg_2025_oficial_judiciario-edital.pdf",
-  "banca": "",
-  "v": 1
  },
  {
   "id": "tse-serv-2024",
@@ -906,7 +1214,7 @@
   "nome": "Analista do Ministério Público",
   "filtro": "escrevente|analista|oficial de justi",
   "cargos": [],
-  "ano": 2024,
+  "ano": 2026,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2026/05/04230134/edital-concurso-mp-go-2026.pdf",
   "banca": ""
  },
@@ -1237,20 +1545,6 @@
   "banca": ""
  },
  {
-  "id": "tjrs-serv-2025",
-  "sigla": "TJ/RS",
-  "orgao": "Tribunal de Justiça do Rio Grande do Sul",
-  "uf": "RS",
-  "area": "tribunal",
-  "nome": "Analista Judiciário",
-  "filtro": "escrevente|analista|oficial de justi",
-  "cargos": [],
-  "ano": 2025,
-  "url": "https://arquivos.qconcursos.com/regulamento/arquivo/77767/tj_rs_2025_analista_do_poder_judiciario-edital.pdf",
-  "banca": "",
-  "v": 3
- },
- {
   "id": "mpms-promotor-2026",
   "sigla": "MP/MS",
   "orgao": "Ministério Público de Mato Grosso do Sul",
@@ -1343,7 +1637,7 @@
   "sigla": "DPE/AM",
   "uf": "AM",
   "area": "defensoria",
-  "ano": 2024,
+  "ano": 2026,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpeam124/edital_de_abertura_dpeam_servidores_revisado_30_10_2026__2_.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpeam124/index.html",
@@ -1374,7 +1668,7 @@
   "sigla": "DPE/BA",
   "uf": "BA",
   "area": "defensoria",
-  "ano": 2025,
+  "ano": 2026,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpeba125/edital_de_abertura_dpeba_23_02_2026.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpeba125/index.html",
@@ -2421,22 +2715,6 @@
   "auto": true
  },
  {
-  "id": "mp-mt-serv-2026",
-  "orgao": "Ministério Público de Mato Grosso",
-  "sigla": "MP/MT",
-  "uf": "MT",
-  "area": "mp",
-  "ano": 2026,
-  "banca": "FGV",
-  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_n_01_2026_compilado_ate_a_1_a_retificacao_de_20_07_2026-1.pdf",
-  "pagina": "https://conhecimento.fgv.br/concursos/mpmt",
-  "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista do Ministério Público",
-  "auto": true,
-  "v": 2
- },
- {
   "id": "mp-pa-membro-2022",
   "orgao": "Ministério Público do Pará",
   "sigla": "MP/PA",
@@ -2503,7 +2781,7 @@
   "sigla": "MP/PI",
   "uf": "PI",
   "area": "mp",
-  "ano": 2024,
+  "ano": 2025,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/mpepi124/edital_01-2024_-_27_03_2025.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/mpepi124/index.html",
@@ -3099,8 +3377,9 @@
       17
      ],
      [
-      "Legislação Especial",
-      4
+      "Legislação Institucional",
+      4,
+      "Legislação Especial"
      ],
      [
       "Língua Portuguesa",
@@ -3532,7 +3811,7 @@
   "sigla": "TJ/CE",
   "uf": "CE",
   "area": "tribunal",
-  "ano": 2025,
+  "ano": 2026,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/tjuce125/tjuce125_edital_de_abertura_final_20260515153002950.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tjuce125/index.html",
@@ -3664,22 +3943,6 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true
- },
- {
-  "id": "tj-pr-serv-2025",
-  "orgao": "Tribunal de Justiça do Paraná",
-  "sigla": "TJ/PR",
-  "uf": "PR",
-  "area": "tribunal",
-  "ano": 2025,
-  "banca": "FGV",
-  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/sei_13641428_edital_14397-1.pdf",
-  "pagina": "https://conhecimento.fgv.br/concursos/tjpr25",
-  "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true,
-  "v": 3
  },
  {
   "id": "tj-ro-serv-2021",
@@ -3945,7 +4208,7 @@
   "sigla": "TRT1",
   "uf": "",
   "area": "tribunal",
-  "ano": 2024,
+  "ano": 2025,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/trt1r124/trt1r124_edital_de_abertura_2025_final.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt1r124/index.html",
@@ -4115,7 +4378,7 @@
   "sigla": "TRT2",
   "uf": "",
   "area": "tribunal",
-  "ano": 2024,
+  "ano": 2025,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/trt2r124/trt2r124_edital_de_abertura.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt2r124/index.html",
@@ -4323,7 +4586,7 @@
   "sigla": "TRT4",
   "uf": "",
   "area": "tribunal",
-  "ano": 2025,
+  "ano": 2026,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/trt4r125/trt4r125_edital_de_abertura_21_10_26__1___1__publicar.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt4r125/index.html",
@@ -5417,19 +5680,6 @@
   "banca": ""
  },
  {
-  "id": "tjsp-juiz-2025",
-  "sigla": "TJ/SP",
-  "orgao": "Tribunal de Justiça de São Paulo",
-  "uf": "SP",
-  "area": "magistratura",
-  "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz",
-  "cargos": [],
-  "ano": 2025,
-  "url": "https://dhg1h5j42swfq.cloudfront.net/2025/08/01053902/tj-sp.pdf",
-  "banca": ""
- },
- {
   "id": "iss-portoalegre-2024",
   "sigla": "ISS Porto Alegre",
   "orgao": "Prefeitura de Porto Alegre, Fisco Municipal",
@@ -5882,19 +6132,6 @@
   "cargos": [],
   "ano": 2024,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tce-go-edital-retificado-001-04-03-2024.pdf",
-  "banca": ""
- },
- {
-  "id": "tjrn-juiz-2025",
-  "sigla": "TJ/RN",
-  "orgao": "Tribunal de Justiça de Rio Grande do Norte",
-  "uf": "RN",
-  "area": "magistratura",
-  "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz",
-  "cargos": [],
-  "ano": 2025,
-  "url": "https://atreus-prd.qconcursos.com/articles/assets/481a3122-e9f3-4537-b2ef-df2407fc9c97/tj_rn_01_2025_concurso.pdf",
   "banca": ""
  },
  {
