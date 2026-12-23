@@ -144,7 +144,7 @@ for (const F of fontes) {
     const nomeLido = res.cargos.map(c => c.nome); if (!guiada) res.cargos.forEach((c, i) => { c.nome = (F.nomes || [])[i] || nomeCargo(c.nome); });
     const dt = await page.evaluate(t => window.__cc.edDatas(t), texto);
     const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', insc: F.insc || dt.insc || '', prova: F.prova || dt.prova || '', cargos: await Promise.all(res.cargos.map(async (c, i) => { const d = res.cargos.length > 1 ? await page.evaluate(([t, n]) => window.__cc.edDatas(t, n), [texto, nomeLido[i]]) : dt; return d.prova && d.prova !== dt.prova && !F.prova ? { ...c, prova: d.prova } : c; })), lido: new Date().toISOString().slice(0, 10) };
-    fs.writeFileSync(dest, JSON.stringify(ed));
+    fs.writeFileSync(dest, JSON.stringify(ed).normalize('NFC'));
     const resumo = ed.cargos.map(c => `${c.nome}: ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp/${c.discs.reduce((a, d) => a + (+d.q || 0), 0)}q`).join(' | ');
     console.log('ok ' + resumo);
     relatorio.push(`OK   ${F.id} · ${resumo}`);
@@ -161,11 +161,11 @@ for (const f of fs.readdirSync(path.join(OUT, 'editais')).filter(f => f.endsWith
     const e = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'));
     if (!fontes.some(F => F.id === e.id)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
     const lim = fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos);
-    if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e)); }
+    if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e).normalize('NFC')); }
     idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
   } catch {}
 }
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ atualizado: new Date().toISOString().slice(0, 10), editais: idx }));
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ atualizado: new Date().toISOString().slice(0, 10), editais: idx }).normalize('NFC'));
 fs.writeFileSync(path.join(TXT, '_relatorio.txt'), relatorio.join('\n') + '\n');
 console.log(`\n${idx.length} editais no índice.`);
 await browser.close();

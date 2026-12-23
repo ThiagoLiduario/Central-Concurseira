@@ -1,6 +1,6 @@
 // deixa o nome do cargo curto e bem escrito: "Analista Judiciário – Área: Judiciária – Especialidade: Oficial de Justiça Avaliador Federal" vira "Analista Judiciário, Oficial de Justiça"
 export function nomeCargo(n) {
-  n = String(n).replace(/\s*\((affc|ace|oce)\)/ig, '').replace(/;\s*[A-Z]\d{2}\b.*$/, '').replace(/\s*\d+ª Posi[çc][ãa]o.*$/i, '').replace(/([a-zà-ÿ])\s+\d{1,3}$/, '$1').replace(/\s+/g, ' ').trim();
+  n = String(n).normalize('NFC').replace(/\s*\((affc|ace|oce)\)/ig, '').replace(/;\s*[A-Z]\d{2}\b.*$/, '').replace(/\s*\d+ª Posi[çc][ãa]o.*$/i, '').replace(/([a-zà-ÿ])\s+\d{1,3}$/, '$1').replace(/\s+/g, ' ').trim();
   if (/^Analista Judici[áa]rio\b.*Oficial de Justi[çc]a/i.test(n) && !/ e Oficial/i.test(n)) return 'Analista Judiciário, Oficial de Justiça';
   n = n.replace(/;/g, ' –').replace(/\s*[–-]\s*(?:[ÁA]rea|Especialidade)\s*[–:-]?\s*(?=[A-ZÀ-Ý])/g, (m, i, s) => /Especialidade/i.test(m) ? ', ' : ', Área ').replace(/, Área de Atuação:\s*/i, ', ').replace(/\s*–\s*[ÁA]rea de Atua[çc][ãa]o:\s*/i, ', ').replace(/,\s*Área ([a-z])/g, (m, a) => ', Área ' + a.toUpperCase());
   n = n.replace(/\s*[–-]\s*Área:administrativa/i, ', Área Administrativa').replace(/\bAo\b/g, 'ao').replace(/T[ée]cnico- Administrativo/, 'Técnico-Administrativo').replace(/,\s*,/g, ',').replace(/\s+(E|Da|De|Do)$/, '').replace(/\s*,\s*/g, ', ');
