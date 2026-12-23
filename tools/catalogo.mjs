@@ -3,6 +3,7 @@
 // Uso (no GitHub Actions): node tools/catalogo.mjs [--force] [--only=id1,id2]
 import { chromium } from 'playwright';
 import http from 'node:http';
+import { nomeCargo, nomeMateria } from './nome_cargo.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -105,6 +106,7 @@ for (const F of fontes) {
     const mj = ini.match(/ju[ií]z(a)?\s+(de\s+direito\s+|federal\s+|do\s+trabalho\s+)?substitut/i);
     if (mj && area === 'tribunal') { area = 'magistratura'; filtro = 'juiz'; nome = /federal/i.test(mj[0]) ? 'Juiz Federal Substituto' : /trabalho/i.test(mj[0]) ? 'Juiz do Trabalho Substituto' : 'Juiz de Direito Substituto'; }
     const ano = F.ano || +((ini.match(/edital\s+n[º°o.]*\s*\d+\s*\/\s*(20[12]\d)/i) || ini.match(/\b(20[12]\d)\b/) || [])[1] || 0);
+    texto = texto.replace(/[\ue000-\uf8ff]/g, ' '); // marcadores de lista de fontes de símbolos
     if (F.corta) texto = texto.replace(new RegExp(F.corta, 'gm'), '\n'); // trecho repetido que não é conteúdo
     // leitura guiada: fontes.json diz onde começa e termina cada cargo e quais são as matérias (com o número de questões do quadro)
     const marcos = F.guia && F.guia.flatMap(G => (G.partes || [G]).flatMap(p => [].concat(p.de, p.ate || [], p.mat.map(m => { const [n, , re] = [].concat(m); return '^\\s*' + (re || n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')); }))));
@@ -137,8 +139,11 @@ for (const F of fontes) {
     for (const [r, v] of F.val || []) for (const c of res.cargos) for (const d of c.discs) if (new RegExp(r, 'i').test(d.nome)) { if (v > 1) d.v = v; else delete d.v; }
     if (!res.cargos.length || res.cargos.every(c => c.discs.length < 2)) throw new Error('nenhum cargo de interesse ou conteúdo programático não reconhecido');
     res.cargos = res.cargos.filter(c => c.discs.length >= 2);
+    for (const c of res.cargos) c.discs = c.discs.reduce((o, d) => { const n = nomeMateria(d.nome); if (!n && o.length) o[o.length - 1].topicos.push(...d.topicos); else o.push({ ...d, nome: n || d.nome }); return o; }, []);
+    // nomes curtos e bem escritos; `nomes` vale quando o edital quebra o nome no meio
+    const nomeLido = res.cargos.map(c => c.nome); if (!guiada) res.cargos.forEach((c, i) => { c.nome = (F.nomes || [])[i] || nomeCargo(c.nome); });
     const dt = await page.evaluate(t => window.__cc.edDatas(t), texto);
-    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', insc: F.insc || dt.insc || '', prova: F.prova || dt.prova || '', cargos: await Promise.all(res.cargos.map(async c => { const d = res.cargos.length > 1 ? await page.evaluate(([t, n]) => window.__cc.edDatas(t, n), [texto, c.nome]) : dt; return d.prova && d.prova !== dt.prova && !F.prova ? { ...c, prova: d.prova } : c; })), lido: new Date().toISOString().slice(0, 10) };
+    const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', insc: F.insc || dt.insc || '', prova: F.prova || dt.prova || '', cargos: await Promise.all(res.cargos.map(async (c, i) => { const d = res.cargos.length > 1 ? await page.evaluate(([t, n]) => window.__cc.edDatas(t, n), [texto, nomeLido[i]]) : dt; return d.prova && d.prova !== dt.prova && !F.prova ? { ...c, prova: d.prova } : c; })), lido: new Date().toISOString().slice(0, 10) };
     fs.writeFileSync(dest, JSON.stringify(ed));
     const resumo = ed.cargos.map(c => `${c.nome}: ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp/${c.discs.reduce((a, d) => a + (+d.q || 0), 0)}q`).join(' | ');
     console.log('ok ' + resumo);
