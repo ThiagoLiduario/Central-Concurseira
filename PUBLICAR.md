@@ -29,7 +29,7 @@ Passos registrados para refazer, se um dia for preciso.
    nuvem:{url:'https://SEU-PROJETO.supabase.co',chave:'CHAVE-PUBLICA',codigo:true,provedores:[]},
    ```
    Nunca coloque a chave `secret` nem a `service_role` neste arquivo: ele é público.
-8. Abra o app em cada aparelho: Ajustes › Conta e nuvem › Entrar.
+8. Abra o app em cada aparelho: Ajustes › Entrar ou criar conta › Já tenho conta.
 
 Faça um backup em Ajustes antes do primeiro login. No aparelho com o histórico completo, entre primeiro.
 
@@ -82,7 +82,7 @@ Dentro do app da Play Store, a venda de assinatura digital segue as regras de pa
 - Em `catalogo/fontes.json`, `tit: true` força a leitura por títulos de matéria; aumentar `v` manda reler aquele edital.
 - `catalogo/informativos.json` se atualiza sozinho duas vezes por dia (robô em `.github/workflows/informativos.yml`).
 - `catalogo/novidades.json` é a lista "Mudou na lei". Precisa de alguém para acrescentar as leis novas.
-- Mudou `index.html` ou outro arquivo do site: aumente o número em `sw.js` para os aparelhos baixarem a versão nova.
+- Mudou `index.html` ou outro arquivo do site: aumente o número em `sw.js` para os aparelhos baixarem a versão nova, e deixe `VS`, no `index.html`, com o mesmo número (é a versão que aparece em Ajustes).
 - Só mudanças em `android/` pedem instalar um APK novo. Ele atualiza por cima, sem perder dados.
 - Link fixo do APK: https://github.com/ThiagoLiduario/Central-Concurseira/releases/latest/download/central-concurseira.apk
 - A chave em `android/keystore/` serve só para o APK de teste e é pública de propósito. Nunca use na loja.
