@@ -1,0 +1,557 @@
+[
+ {
+  "url": "https://cdn.cebraspe.org.br/robots.txt",
+  "final": "https://cdn.cebraspe.org.br/robots.txt",
+  "status": 404,
+  "title": "404 - File or directory not found.",
+  "text": "Server Error\n404 - File or directory not found.\nThe resource you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
+  "links": []
+ },
+ {
+  "url": "https://oab.fgv.br/robots.txt",
+  "final": "https://oab.fgv.br/robots.txt",
+  "status": 200,
+  "title": "",
+  "text": "User-agent: *\nDisallow: /arq/630/792825_Resultado_Preliminar_2_fase_XXVII.pdf\nDisallow: /arq/630/1075103_Resultado_Definitivo_2_fase_XXVII.pdf\nDisallow: /arq/630/1143383_Resultado_Definitivo_1_fase.pdf\nDisallow: /arq/421/20140714015330-Resultado_Definitivo_2_fase_Geral.pdf",
+  "links": []
+ },
+ {
+  "url": "https://oab.fgv.br/home.aspx?key=650",
+  "final": "https://oab.fgv.br/home.aspx?key=650",
+  "status": 200,
+  "title": "FGV Conhecimento",
+  "text": "Home\nExame de Ordem da OAB\n\nSelecione a Seccional de inscrição na OAB\n\nSelecione a seccional\nOAB / AC\nOAB / AL\nOAB / AM\nOAB / AP\nOAB / BA\nOAB / CE\nOAB / DF\nOAB / ES\nOAB / GO\nOAB / MA\nOAB / MG\nOAB / MS\nOAB / MT\nOAB / PA\nOAB / PB\nOAB / PE\nOAB / PI\nOAB / PR\nOAB / RJ\nOAB / RN\nOAB / RO\nOAB / RR\nOAB / RS\nOAB / SC\nOAB / SE\nOAB / SP\nOAB / TO\n\n\n\n\nAtendimento\n\nDe segunda a sexta-feira das 08h00 às 17h30\n\nE-mail: examedeordem@fgv.br\n\nTel.: 0800 283 4628\n\nAssessorando empresas públicas e privadas no Brasil e no exterior.",
+  "links": [
+   {
+    "t": "Página inicial",
+    "u": "https://conhecimento.fgv.br/"
+   },
+   {
+    "t": "Home",
+    "u": "https://conhecimento.fgv.br/concursos"
+   }
+  ]
+ },
+ {
+  "url": "https://www.estrategiaconcursos.com.br/robots.txt",
+  "final": "https://www.estrategiaconcursos.com.br/robots.txt",
+  "status": 200,
+  "title": "",
+  "text": "User-agent: *\nDisallow: /pesquisa/*\nDisallow: /eventos/*\nDisallow: /blog/page/*\nDisallow: /blog/search/*\nDisallow: /?gclid=\nDisallow: /&gclid=\nDisallow: /?fbclid=\nDisallow: /&fbclid=\nDisallow: /?hsCtaTracking=\nDisallow: /?__hstc=\nDisallow: /?_hsenc=\nDisallow: /?bvid=\nDisallow: /?_gl=\n\nUser-agent: Googlebot-News\nAllow: *\n\nSitemap: https://estrategiaconcursos.com.br/sitemap.xml\nSitemap: https://www.estrategiaconcursos.com.br/blog/sitemap_index.xml",
+  "links": []
+ },
+ {
+  "url": "https://conhecimento.fgv.br/concursos?page=6",
+  "final": "https://conhecimento.fgv.br/concursos?page=6",
+  "status": 200,
+  "title": "ㅤ | FGV Conhecimento",
+  "text": "FGV\nPular para o conteúdo principal\nNavegação principal\nQUEM SOMOS\nEXAMES\nAVALIAÇÕES\nCONCURSOS\nCERTIFICAÇÕES\nCENTROS DE PESQUISA\nPUBLICAÇÕES\nEVENTOS\nVÍDEOS\nCONTATOS\nㅤ\nPara candidatos\nNosso portfólio\nConteúdo\nEm andamento\nRealizados\nConselho Federal de Contabilidade (CFC) - Exame de Suficiência nº 2/2024\nConcurso Público para o Tribunal de Contas do Estado do Piauí\nConcurso Público para a Secretaria Municipal de Educação do Município de São Lourenço da Mata\nConcurso Público para o Tribunal de Justiça do Estado de Santa Catarina - Juiz Substituto (2024)\nConcurso Público para o Tribunal de Justiça do Estado de Roraima\nConcurso Público para a Secretaria de Administração Penitenciária e Ressocialização do Estado da Bahia - SEAP-BA\nConcurso Público para a Prefeitura Municipal de Vitória - Guarda Municipal\nConcurso Público para a Polícia Militar do Estado de São Paulo\nProcesso Seletivo para o Tribunal de Justiça do Estado do Rio de Janeiro\nProcesso Seletivo Simplificado para a Prefeitura de Cabo de Santo Agostinho\nConcurso Público para o Tribunal de Justiça do Estado do Espírito Santo\nConcurso Público para a Secretaria de Estado da Administração - SEAD-AP\nPaginação\nPrimeira página\n« Primeira \nPágina anterior\n‹‹ \nPage\n1 \nPage\n2 \nPage\n3 \nPage\n4 \nPage\n5 \nPage\n6 \nPágina atual\n7\nContatos\n\nAtendimento aos candidatos\n\n +55 0800 283 4628\n\nReceba nossas novidades\nemail\nRodapé\nCÓDIGO DE ÉTICA\nTERMOS DE USO\nAVISO DE PRIVACIDADE\nÁREA RESTRITA\nRio de Janeiro\n\nRua Jornalista Orlando Dantas, 36.\nCEP: 22231-010\n\nSão Paulo\n\nAv. Paulista, 542, 7º andar.\nCEP: 01311-000\n\nContrate-nos\n\n demanda.conhecimento@fgv.br\n + 55 (21) 3799-6066\n\nAtendimento aos candidatos\n\n 0800 2834628\n\nSiga nas redes\n\n           \n\nNosso website coleta informações do seu dispositivo e da sua navegação e utiliza tecnologias como cookies para armazená-las e permitir funcionalidades como: melhorar o funcionamento técnico das páginas, mensurar a audiência do website e oferecer produtos e serviços relevantes por meio de anúncios personalizados. Para mais informações, acesse o nosso Aviso de Cookies e o nosso Aviso de Privacidade.\n\nCiente",
+  "links": [
+   {
+    "t": "FGV",
+    "u": "https://portal.fgv.br/"
+   },
+   {
+    "t": "Pular para o conteúdo principal",
+    "u": "https://conhecimento.fgv.br/concursos?page=6#main-content"
+   },
+   {
+    "t": "",
+    "u": "https://conhecimento.fgv.br/"
+   },
+   {
+    "t": "QUEM SOMOS",
+    "u": "https://conhecimento.fgv.br/quem-somos"
+   },
+   {
+    "t": "EXAMES",
+    "u": "https://conhecimento.fgv.br/exames"
+   },
+   {
+    "t": "AVALIAÇÕES",
+    "u": "https://conhecimento.fgv.br/avaliacoes-educacionais"
+   },
+   {
+    "t": "CONCURSOS",
+    "u": "https://conhecimento.fgv.br/concursos"
+   },
+   {
+    "t": "Seguros",
+    "u": "https://conhecimento.fgv.br/seguros"
+   },
+   {
+    "t": "CENTROS DE PESQUISA",
+    "u": "https://conhecimento.fgv.br/centro-de-pesquisa"
+   },
+   {
+    "t": "PUBLICAÇÕES",
+    "u": "https://conhecimento.fgv.br/publicacoes"
+   },
+   {
+    "t": "EVENTOS",
+    "u": "https://conhecimento.fgv.br/eventos"
+   },
+   {
+    "t": "VÍDEOS",
+    "u": "https://conhecimento.fgv.br/videos"
+   },
+   {
+    "t": "CONTATOS",
+    "u": "https://conhecimento.fgv.br/contatos"
+   },
+   {
+    "t": "Para candidatos",
+    "u": "https://conhecimento.fgv.br/concursos#tabs"
+   },
+   {
+    "t": "Nosso portfólio",
+    "u": "https://conhecimento.fgv.br/concursos/nosso-portfolio#tabs"
+   },
+   {
+    "t": "Em andamento",
+    "u": "https://conhecimento.fgv.br/concursos?page=6#tab-text-127-content"
+   },
+   {
+    "t": "Realizados",
+    "u": "https://conhecimento.fgv.br/concursos?page=6#tab-text-129-content"
+   },
+   {
+    "t": "Conselho Federal de Contabilidade (CFC) - Exame de Suficiência nº 2/2024",
+    "u": "https://conhecimento.fgv.br/exames/cfc/2024.2"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Contas do Estado do Piauí",
+    "u": "https://conhecimento.fgv.br/concursos/tcepi"
+   },
+   {
+    "t": "Concurso Público para a Secretaria Municipal de Educação do Município de São Lourenço da Mata",
+    "u": "https://conhecimento.fgv.br/concursos/smesaolourencodamata24"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado de Santa Catarina - Juiz Substituto (2024)",
+    "u": "https://conhecimento.fgv.br/concursos/tjscjuiz24"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado de Roraima",
+    "u": "https://conhecimento.fgv.br/concursos/tjrr24"
+   },
+   {
+    "t": "Concurso Público para a Secretaria de Administração Penitenciária e Ressocialização do Estado da Bahia - SEAP-BA",
+    "u": "https://conhecimento.fgv.br/concursos/seapba24"
+   },
+   {
+    "t": "Concurso Público para a Prefeitura Municipal de Vitória - Guarda Municipal",
+    "u": "https://conhecimento.fgv.br/concursos/guardavitoria24"
+   },
+   {
+    "t": "Concurso Público para a Polícia Militar do Estado de São Paulo",
+    "u": "https://conhecimento.fgv.br/concursos/pmespsoldado24"
+   },
+   {
+    "t": "Processo Seletivo para o Tribunal de Justiça do Estado do Rio de Janeiro",
+    "u": "https://conhecimento.fgv.br/concursos/tjerj2023"
+   },
+   {
+    "t": "Processo Seletivo Simplificado para a Prefeitura de Cabo de Santo Agostinho",
+    "u": "https://conhecimento.fgv.br/concursos/ppscabo-pe23"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado do Espírito Santo",
+    "u": "https://conhecimento.fgv.br/concursos/tjes23"
+   },
+   {
+    "t": "Concurso Público para a Secretaria de Estado da Administração - SEAD-AP",
+    "u": "https://conhecimento.fgv.br/concursos/seadap22"
+   },
+   {
+    "t": "Primeira página « Primeira",
+    "u": "https://conhecimento.fgv.br/concursos?page=0"
+   },
+   {
+    "t": "Página anterior ‹‹",
+    "u": "https://conhecimento.fgv.br/concursos?page=5"
+   },
+   {
+    "t": "Page 1",
+    "u": "https://conhecimento.fgv.br/concursos?page=0"
+   },
+   {
+    "t": "Page 2",
+    "u": "https://conhecimento.fgv.br/concursos?page=1"
+   },
+   {
+    "t": "Page 3",
+    "u": "https://conhecimento.fgv.br/concursos?page=2"
+   },
+   {
+    "t": "Page 4",
+    "u": "https://conhecimento.fgv.br/concursos?page=3"
+   },
+   {
+    "t": "Page 5",
+    "u": "https://conhecimento.fgv.br/concursos?page=4"
+   },
+   {
+    "t": "Page 6",
+    "u": "https://conhecimento.fgv.br/concursos?page=5"
+   },
+   {
+    "t": "Página atual 7",
+    "u": "https://conhecimento.fgv.br/concursos?page=6"
+   },
+   {
+    "t": "Concurso Público para a Secretaria Municipal de Fazenda de Niterói",
+    "u": "https://conhecimento.fgv.br/concursos/smfniteroi"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado do Piauí",
+    "u": "https://conhecimento.fgv.br/concursos/tjpi"
+   },
+   {
+    "t": "Concurso Público para a Procuradoria Geral do Estado de Rondônia",
+    "u": "https://conhecimento.fgv.br/concursos/pgero"
+   },
+   {
+    "t": "Concurso Público para a Prefeitura Municipal de Paulínia",
+    "u": "https://conhecimento.fgv.br/concursos/prefeituradepaulinia"
+   },
+   {
+    "t": "Concurso Público para a Companhia de Desenvolvimento Econômico de Minas Gerais",
+    "u": "https://conhecimento.fgv.br/concursos/codemig"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado de Rondônia",
+    "u": "https://conhecimento.fgv.br/concursos/tjro"
+   },
+   {
+    "t": "Processo de Escolha dos Membros do Conselho Tutelar do Distrito Federal - Quadriênio 2016/2019",
+    "u": "https://conhecimento.fgv.br/concursos/conselhotutelardf"
+   },
+   {
+    "t": "Concurso Público para a Prefeitura da Cidade do Recife - Educação",
+    "u": "https://conhecimento.fgv.br/concursos/pcr-aadee"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Contas do Município de São Paulo",
+    "u": "https://conhecimento.fgv.br/concursos/tcm-sp"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Contas do Estado do Rio de Janeiro",
+    "u": "https://conhecimento.fgv.br/concursos/tcerj"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Contas do Estado de Sergipe",
+    "u": "https://conhecimento.fgv.br/concursos/tce-se"
+   },
+   {
+    "t": "Concurso Público para a Câmara Municipal de Caruaru",
+    "u": "https://conhecimento.fgv.br/concursos/camaracaruaru"
+   },
+   {
+    "t": "Concurso Público para a Defensoria Pública do Estado de Rondônia",
+    "u": "https://conhecimento.fgv.br/concursos/dpe-ro"
+   },
+   {
+    "t": "Concurso Público para a Secretaria de Estado de Segurança Pública do Amazonas",
+    "u": "https://conhecimento.fgv.br/concursos/ssp-am"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado de Santa Catarina",
+    "u": "https://conhecimento.fgv.br/concursos/tjsc"
+   },
+   {
+    "t": "Concurso Público para a Defensoria Pública do Estado de Mato Grosso",
+    "u": "https://conhecimento.fgv.br/concursos/dpmt"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado da Bahia",
+    "u": "https://conhecimento.fgv.br/concursos/tjba"
+   },
+   {
+    "t": "Concurso Público para a Procuradoria Geral do Município de Niterói",
+    "u": "https://conhecimento.fgv.br/concursos/pgm"
+   },
+   {
+    "t": "Concurso Público para a Prefeitura do Município de Cuiabá",
+    "u": "https://conhecimento.fgv.br/concursos/prefeituradecuiaba"
+   },
+   {
+    "t": "Concurso Público para o Tribunal de Justiça do Estado do Rio de Janeiro",
+    "u": "https://conhecimento.fgv.br/concursos/tjrj"
+   },
+   {
+    "t": "Primeira página « Primeira",
+    "u": "https://conhecimento.fgv.br/concursos?page=0"
+   },
+   {
+    "t": "Página anterior ‹‹",
+    "u": "https://conhecimento.fgv.br/concursos?page=5"
+   },
+   {
+    "t": "Page 3",
+    "u": "https://conhecimento.fgv.br/concursos?page=2"
+   },
+   {
+    "t": "Page 4",
+    "u": "https://conhecimento.fgv.br/concursos?page=3"
+   },
+   {
+    "t": "Page 5",
+    "u": "https://conhecimento.fgv.br/concursos?page=4"
+   },
+   {
+    "t": "Page 6",
+    "u": "https://conhecimento.fgv.br/concursos?page=5"
+   },
+   {
+    "t": "Página atual 7",
+    "u": "https://conhecimento.fgv.br/concursos?page=6"
+   },
+   {
+    "t": "Page 8",
+    "u": "https://conhecimento.fgv.br/concursos?page=7"
+   },
+   {
+    "t": "Page 9",
+    "u": "https://conhecimento.fgv.br/concursos?page=8"
+   },
+   {
+    "t": "Page 10",
+    "u": "https://conhecimento.fgv.br/concursos?page=9"
+   },
+   {
+    "t": "Page 11",
+    "u": "https://conhecimento.fgv.br/concursos?page=10"
+   },
+   {
+    "t": "Próxima página ››",
+    "u": "https://conhecimento.fgv.br/concursos?page=7"
+   },
+   {
+    "t": "Última página Última »",
+    "u": "https://conhecimento.fgv.br/concursos?page=13"
+   },
+   {
+    "t": "",
+    "u": "https://conhecimento.fgv.br/"
+   },
+   {
+    "t": "CÓDIGO DE ÉTICA",
+    "u": "https://portal.fgv.br/etica-e-conformidade"
+   },
+   {
+    "t": "TERMOS DE USO",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.01.16-termos-de-uso-fgv-conhecimento.pdf"
+   },
+   {
+    "t": "AVISO DE PRIVACIDADE",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.06.24-aviso-de-privacidade-fgv-conhecimento.pdf"
+   },
+   {
+    "t": "ÁREA RESTRITA",
+    "u": "https://fgv159.fgv.br/pls/DCGVC/wgc0000$.PrcIdentifica"
+   },
+   {
+    "t": "demanda.conhecimento@fgv.br",
+    "u": "mailto:demanda.conhecimento@fgv.br"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "https://www.facebook.com/fgv"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "https://www.linkedin.com/school/fgv/"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "http://www.twitter.com/fgv"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "http://instagram.com/fgv.oficial"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "http://www.youtube.com/fgv"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "https://www.tiktok.com/@fgv.oficial"
+   },
+   {
+    "t": "Aviso de Cookies",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.01.27-aviso-de-cookies-fgv-conhecimento.pdf"
+   },
+   {
+    "t": "Aviso de Privacidade",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.06.24-aviso-de-privacidade-fgv-conhecimento.pdf"
+   }
+  ]
+ },
+ {
+  "url": "https://conhecimento.fgv.br/exames/exame-nacional-dos-cartorios-enac",
+  "final": "https://conhecimento.fgv.br/exames/exame-nacional-dos-cartorios-enac",
+  "status": 200,
+  "title": "Exame Nacional dos Cartórios - ENAC | FGV Conhecimento",
+  "text": "FGV\nPular para o conteúdo principal\nNavegação principal\nQUEM SOMOS\nEXAMES\nAVALIAÇÕES\nCONCURSOS\nCERTIFICAÇÕES\nCENTROS DE PESQUISA\nPUBLICAÇÕES\nEVENTOS\nVÍDEOS\nCONTATOS\nExames\nExcelência na organização de exames\nExame de Ordem\nExame Nacional da Magistratura - ENAM\nCFC - Exame de Suficiência\nCFC EQT\nExame Nacional dos Cartórios - ENAC\nOutros Exames\nExame Nacional dos Cartórios - ENAC\n\nInformações sobre o Exame Nacional dos Cartórios - ENAC podem ser obtidas pelo telefone 0800 5913078 e pelo e-mail enac@fgv.br. O Exame visa a habilitação de pessoas examinandas como pré-requisito para a inscrição em concursos públicos de provimento e remoção referentes à titularidade dos serviços notariais e de registro declarados vagos, realizados pelos Tribunais de Justiça dos Estados e do Distrito Federal e dos Territórios, mediante as condições estabelecidas no Edital.\n\nEm andamento\nRealizados\nLista de exames em andamento\nEdital de abertura nº 2/2026\nReceba nossas novidades\nemail\nRodapé\nCÓDIGO DE ÉTICA\nTERMOS DE USO\nAVISO DE PRIVACIDADE\nÁREA RESTRITA\nRio de Janeiro\n\nRua Jornalista Orlando Dantas, 36.\nCEP: 22231-010\n\nSão Paulo\n\nAv. Paulista, 542, 7º andar.\nCEP: 01311-000\n\nContrate-nos\n\n demanda.conhecimento@fgv.br\n + 55 (21) 3799-6066\n\nAtendimento aos candidatos\n\n 0800 2834628\n\nSiga nas redes\n\n           \n\nNosso website coleta informações do seu dispositivo e da sua navegação e utiliza tecnologias como cookies para armazená-las e permitir funcionalidades como: melhorar o funcionamento técnico das páginas, mensurar a audiência do website e oferecer produtos e serviços relevantes por meio de anúncios personalizados. Para mais informações, acesse o nosso Aviso de Cookies e o nosso Aviso de Privacidade.\n\nCiente",
+  "links": [
+   {
+    "t": "FGV",
+    "u": "https://portal.fgv.br/"
+   },
+   {
+    "t": "Pular para o conteúdo principal",
+    "u": "https://conhecimento.fgv.br/exames/exame-nacional-dos-cartorios-enac#main-content"
+   },
+   {
+    "t": "",
+    "u": "https://conhecimento.fgv.br/"
+   },
+   {
+    "t": "QUEM SOMOS",
+    "u": "https://conhecimento.fgv.br/quem-somos"
+   },
+   {
+    "t": "EXAMES",
+    "u": "https://conhecimento.fgv.br/exames"
+   },
+   {
+    "t": "AVALIAÇÕES",
+    "u": "https://conhecimento.fgv.br/avaliacoes-educacionais"
+   },
+   {
+    "t": "CONCURSOS",
+    "u": "https://conhecimento.fgv.br/concursos"
+   },
+   {
+    "t": "Seguros",
+    "u": "https://conhecimento.fgv.br/seguros"
+   },
+   {
+    "t": "CENTROS DE PESQUISA",
+    "u": "https://conhecimento.fgv.br/centro-de-pesquisa"
+   },
+   {
+    "t": "PUBLICAÇÕES",
+    "u": "https://conhecimento.fgv.br/publicacoes"
+   },
+   {
+    "t": "EVENTOS",
+    "u": "https://conhecimento.fgv.br/eventos"
+   },
+   {
+    "t": "VÍDEOS",
+    "u": "https://conhecimento.fgv.br/videos"
+   },
+   {
+    "t": "CONTATOS",
+    "u": "https://conhecimento.fgv.br/contatos"
+   },
+   {
+    "t": "Exame de Ordem",
+    "u": "https://conhecimento.fgv.br/exames#tabs"
+   },
+   {
+    "t": "Exame Nacional da Magistratura - ENAM",
+    "u": "https://conhecimento.fgv.br/exames/exame-nacional-da-magistratura-enam#tabs"
+   },
+   {
+    "t": "CFC - Exame de Suficiência",
+    "u": "https://conhecimento.fgv.br/exames/cfc-exame-de-suficiencia#tabs"
+   },
+   {
+    "t": "CFC EQT",
+    "u": "https://conhecimento.fgv.br/exames/cfc-eqt#tabs"
+   },
+   {
+    "t": "Outros Exames",
+    "u": "https://conhecimento.fgv.br/exames/outros-exames#tabs"
+   },
+   {
+    "t": "enac@fgv.br",
+    "u": "mailto:enac@fgv.br"
+   },
+   {
+    "t": "Em andamento",
+    "u": "https://conhecimento.fgv.br/exames/exame-nacional-dos-cartorios-enac#tab-text-12124-content"
+   },
+   {
+    "t": "Realizados",
+    "u": "https://conhecimento.fgv.br/exames/exame-nacional-dos-cartorios-enac#tab-text-15149-content"
+   },
+   {
+    "t": "Edital de abertura nº 2/2026",
+    "u": "https://conhecimento.fgv.br/exames/enac/4exame"
+   },
+   {
+    "t": "Edital de abertura nº 1/2026",
+    "u": "https://conhecimento.fgv.br/exames/enac/3exame"
+   },
+   {
+    "t": "Edital de abertura nº 2/2025",
+    "u": "https://conhecimento.fgv.br/exames/enac/2exame"
+   },
+   {
+    "t": "Edital de abertura nº 1/2025",
+    "u": "https://conhecimento.fgv.br/exames/enac/1"
+   },
+   {
+    "t": "",
+    "u": "https://conhecimento.fgv.br/"
+   },
+   {
+    "t": "CÓDIGO DE ÉTICA",
+    "u": "https://portal.fgv.br/etica-e-conformidade"
+   },
+   {
+    "t": "TERMOS DE USO",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.01.16-termos-de-uso-fgv-conhecimento.pdf"
+   },
+   {
+    "t": "AVISO DE PRIVACIDADE",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.06.24-aviso-de-privacidade-fgv-conhecimento.pdf"
+   },
+   {
+    "t": "ÁREA RESTRITA",
+    "u": "https://fgv159.fgv.br/pls/DCGVC/wgc0000$.PrcIdentifica"
+   },
+   {
+    "t": "demanda.conhecimento@fgv.br",
+    "u": "mailto:demanda.conhecimento@fgv.br"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "https://www.facebook.com/fgv"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "https://www.linkedin.com/school/fgv/"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "http://www.twitter.com/fgv"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "http://instagram.com/fgv.oficial"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "http://www.youtube.com/fgv"
+   },
+   {
+    "t": "(opens in a new window)",
+    "u": "https://www.tiktok.com/@fgv.oficial"
+   },
+   {
+    "t": "Aviso de Cookies",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.01.27-aviso-de-cookies-fgv-conhecimento.pdf"
+   },
+   {
+    "t": "Aviso de Privacidade",
+    "u": "https://conhecimento.fgv.br/sites/default/files/2026.06.24-aviso-de-privacidade-fgv-conhecimento.pdf"
+   }
+  ]
+ }
+]
