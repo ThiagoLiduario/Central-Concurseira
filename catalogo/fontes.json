@@ -664,21 +664,6 @@
   ]
  },
  {
-  "id": "pcgo-2022-delegado",
-  "orgao": "Polícia Civil de Goiás",
-  "sigla": "PC/GO",
-  "uf": "GO",
-  "area": "policia",
-  "ano": 2022,
-  "banca": "IADES",
-  "url": "https://cdn.direcaoconcursos.com.br/uploads/2022/08/Edital-PC-GO_Delegado.pdf",
-  "cargos": [
-   {
-    "nome": "Delegado de Polícia Substituto"
-   }
-  ]
- },
- {
   "id": "pcpa-2020",
   "orgao": "Polícia Civil do Pará",
   "sigla": "PC/PA",
@@ -688,10 +673,6 @@
   "banca": "Instituto AOCP",
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/35816/pc_pa_2020_edital_n_01-edital.pdf",
   "cargos": [
-   {
-    "nome": "Delegado de Polícia Civil",
-    "re": "DELEGADO"
-   },
    {
     "nome": "Escrivão de Polícia Civil",
     "re": "ESCRIV[AÃ]O"
@@ -1097,20 +1078,8 @@
   "ano": 2024,
   "url": "https://cdn.cebraspe.org.br/concursos/cpnuje_24/arquivos/EDITAL_1_2024_CPNUJE_ABERTURA.PDF",
   "banca": "",
-  "v": 1
- },
- {
-  "id": "trt3-serv-2022",
-  "sigla": "TRT3",
-  "orgao": "Tribunal Regional do Trabalho da 3ª Região",
-  "uf": "MG",
-  "area": "tribunal",
-  "nome": "Analista Judiciário",
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "cargos": [],
-  "ano": 2022,
-  "url": "https://portal.trt3.jus.br/internet/conheca-o-trt/comunicacao/noticias-institucionais/downloads/Edital__Concurso_TRT_3a_Regiao__VERSAO_DEFINITIVA.pdf",
-  "banca": ""
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trf2-serv-2024",
@@ -1118,12 +1087,52 @@
   "orgao": "Tribunal Regional Federal da 2ª Região",
   "uf": "RJ",
   "area": "tribunal",
-  "nome": "Analista Judiciário",
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "cargos": [],
   "ano": 2024,
   "url": "https://www10.trf2.jus.br/portal/wp-content/uploads/sites/28/2024/04/edital-concurso-servidor-trf2-2024-cp-1.pdf",
-  "banca": ""
+  "banca": "",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO II . DOS CONTE",
+       "^402.1 E 402.2 . ANALISTA"
+      ],
+      "ate": "^CONHECIMENTOS GERAIS",
+      "total": 15,
+      "mat": [
+       "Língua Portuguesa",
+       "Raciocínio Lógico e Matemático",
+       "Noções de Sustentabilidade",
+       "Noções de Gestão Estratégica",
+       "Noções de Direitos Humanos e Fundamentais e de Acessibilidade"
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS . N",
+       "^CARGO 402.1 e 402.2"
+      ],
+      "ate": "^CARGO 403",
+      "total": 35,
+      "mat": [
+       "Direito Administrativo",
+       "Direito Constitucional",
+       "Direito Civil",
+       "Direito Processual Civil",
+       "Direito Penal",
+       "Direito Processual Penal",
+       "Direito Tributário",
+       "Direito Previdenciário",
+       "Direito Ambiental"
+      ],
+      "valor": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tjpr-serv-2025",
@@ -1138,20 +1147,6 @@
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/80188/tj_pr_2025_tecnico_judiciario_edital_n_6-edital.pdf",
   "banca": "",
   "v": 2
- },
- {
-  "id": "stf-serv-2024",
-  "sigla": "STF",
-  "orgao": "Supremo Tribunal Federal",
-  "uf": "",
-  "area": "tribunal",
-  "nome": "Analista Judiciário",
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "cargos": [],
-  "ano": 2024,
-  "url": "https://www.stf.jus.br/arquivo/cms/sobreStfConcursoPublico/anexo/EditalAbertura.pdf",
-  "banca": "",
-  "v": 1
  },
  {
   "id": "tjdft-serv-2022",
@@ -1177,7 +1172,8 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://www.acheconcursos.com.br/imagens/anexo/44399/edital-trf-4-2022-juiz-diario-oficial.pdf",
-  "banca": ""
+  "banca": "",
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "tjmt-serv-2024",
@@ -1185,12 +1181,225 @@
   "orgao": "Tribunal de Justiça de Mato Grosso",
   "uf": "MT",
   "area": "tribunal",
-  "nome": "Analista Judiciário",
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "cargos": [],
   "ano": 2024,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-de-edital-tjmt-servidores-retificado-09.10.2024.pdf",
-  "banca": ""
+  "banca": "",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Direito",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^CARGO DE N.VEL SUP",
+       "^CONHECIMENTOS B"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "^\\W*Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática, Raciocínio Lógico e Estatística",
+        10,
+        "^\\W*RACIOC.NIO L.GICO"
+       ],
+       [
+        "Legislação Institucional",
+        10,
+        "^\\W*Legislação\\s+Institucional(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^CARGO DE N.VEL SUP",
+       "^\\W*ANALISTA JUDICI.RIO . DIREITO"
+      ],
+      "ate": "^\\W*ANALISTA JUDICI.RIO . ECON",
+      "mat": [
+       [
+        "Direito Administrativo",
+        6.5,
+        "^\\W*Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        6.5,
+        "^\\W*(DIREITO )?CONSTITUCIONAL:"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "^\\W*Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "^\\W*Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        6.5,
+        "^\\W*Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        6.5,
+        "^\\W*Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^CARGO DE N.VEL SUP",
+       "^CONHECIMENTOS B"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "^\\W*Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática, Raciocínio Lógico e Estatística",
+        10,
+        "^\\W*RACIOC.NIO L.GICO"
+       ],
+       [
+        "Legislação Institucional",
+        10,
+        "^\\W*Legislação\\s+Institucional(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^CARGO DE N.VEL SUP",
+       "^\\W*OFICIAL DE JUSTI.A$"
+      ],
+      "ate": "^ANEXO II",
+      "mat": [
+       [
+        "Direito Administrativo",
+        6.5,
+        "^\\W*Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        6.5,
+        "^\\W*(DIREITO )?CONSTITUCIONAL:"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "^\\W*Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "^\\W*Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        6.5,
+        "^\\W*Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        6.5,
+        "^\\W*Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^CARGO DE N.VEL M",
+       "^CONHECIMENTOS B"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "^\\W*Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática, Raciocínio Lógico e Estatística",
+        10,
+        "^\\W*RACIOC.NIO L.GICO"
+       ],
+       [
+        "Legislação Institucional",
+        10,
+        "^\\W*Legislação\\s+Institucional(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^CARGO DE N.VEL M",
+       "^CONHECIMENTOS ESPEC"
+      ],
+      "ate": "^CARGO DE N.VEL SUP",
+      "mat": [
+       [
+        "Noções de Direito Administrativo",
+        6.5,
+        "^\\W*Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Constitucional",
+        6.5,
+        "^\\W*Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Civil",
+        6.5,
+        "^\\W*Noções\\s+de\\s+Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual Civil",
+        6.5,
+        "^\\W*Noções\\s+de\\s+Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Penal",
+        6.5,
+        "^\\W*Noções\\s+de\\s+Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual Penal",
+        6.5,
+        "^\\W*Noções\\s+de\\s+Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tjrn-serv-2023",
@@ -1198,12 +1407,144 @@
   "orgao": "Tribunal de Justiça do Rio Grande do Norte",
   "uf": "RN",
   "area": "tribunal",
-  "nome": "Analista Judiciário",
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "cargos": [],
   "ano": 2023,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/01-tjrn-edital-analista-e-oficial-de-justica-23.02_0.pdf",
-  "banca": ""
+  "banca": "",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Direito",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA JUDICI.RIO . .REA: JUDICI.RIA . ESPECIALIDADE: DIREITO E",
+       "^(M.DULO I . )?CONHECIMENTOS (GERAIS|B.SICOS)"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        20,
+        "^\\W*Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Legislação Específica",
+        20,
+        "^\\W*LEGISLA..O"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA JUDICI.RIO . .REA: JUDICI.RIA . ESPECIALIDADE: DIREITO E",
+       "^CONHECIMENTOS ESPEC"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5,
+        "^\\W*Direito\\s+Constitucional(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Administrativo",
+        5,
+        "^\\W*Direito\\s+Administrativo(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Civil",
+        5,
+        "^\\W*Direito\\s+Civil(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5,
+        "^\\W*Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Penal",
+        5,
+        "^\\W*Direito\\s+Penal(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5,
+        "^\\W*Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(.]))"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA JUDICI.RIO . .REA: JUDICI.RIA . ESPECIALIDADE: DIREITO E",
+       "^(M.DULO I . )?CONHECIMENTOS (GERAIS|B.SICOS)"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        20,
+        "^\\W*Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Legislação Específica",
+        20,
+        "^\\W*LEGISLA..O"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA JUDICI.RIO . .REA: JUDICI.RIA . ESPECIALIDADE: DIREITO E",
+       "^OFICIAL DE JUSTI.A . .REA"
+      ],
+      "ate": "^ANEXO II",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5,
+        "^\\W*Direito\\s+Constitucional(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Administrativo",
+        5,
+        "^\\W*Direito\\s+Administrativo(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Civil",
+        5,
+        "^\\W*Direito\\s+Civil(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5,
+        "^\\W*Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Penal",
+        5,
+        "^\\W*Direito\\s+Penal(?=\\s*(?::|$|[-–(.]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5,
+        "^\\W*Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(.]))"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "mpgo-serv-2024",
@@ -1284,7 +1625,8 @@
   "ano": 2025,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/trf1-edital-de-abertura.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "mpes-promotor-2025",
@@ -1347,7 +1689,7 @@
   "orgao": "Procuradoria-Geral do Município de Porto Alegre",
   "uf": "RS",
   "area": "municipio",
-  "nome": "Procurador do Município",
+  "nome": "Analista da Procuradoria, Área Jurídica",
   "filtro": "procurador",
   "cargos": [],
   "ano": 2026,
@@ -1361,13 +1703,186 @@
   "orgao": "Ministério Público do Rio de Janeiro",
   "uf": "RJ",
   "area": "mp",
-  "nome": "Analista do Ministério Público",
-  "filtro": "escrevente|analista|oficial de justi",
   "cargos": [],
   "ano": 2025,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-concurso-de-servidores-2025_sjlsadlsl_0.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "guia": [
+   {
+    "nome": "Analista do Ministério Público, Área Processual",
+    "qo": "edital",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA DO MINIST.RIO P.BLICO . .REA PROCESSUAL$",
+       "^(M.DULO I . )?CONHECIMENTOS (GERAIS|B.SICOS)"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        30,
+        "^\\W*LÍNGUA ?PORTUGUESA"
+       ],
+       [
+        "Raciocínio Lógico Matemático",
+        5,
+        "^\\W*RACIOCÍNIO ?LÓGICO ?MATEMÁTICO"
+       ],
+       [
+        "Noções de Informática",
+        5,
+        "^\\W*NOÇÕES ?DE ?INFORMÁTICA"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA DO MINIST.RIO P.BLICO . .REA PROCESSUAL$",
+       "^CONHECIMENTOS ESPEC"
+      ],
+      "ate": "^ANEXO II",
+      "mat": [
+       [
+        "Organização do Ministério Público",
+        5,
+        "^\\W*ORGANIZAÇÃO ?DO ?MINISTÉRIO ?PÚBLICO"
+       ],
+       [
+        "Tutela Coletiva e Direito da Infância e Juventude",
+        5,
+        "^\\W*TUTELA ?COLETIVA ?E ?DIREITO ?DA ?INFÂNCIA ?E ?JUVENTUDE"
+       ],
+       [
+        "Direito Administrativo e Direito Constitucional",
+        10,
+        "^\\W*DIREITO ?ADMINISTRATIVO ?E ?DIREITO ?CONSTITUCIONAL"
+       ],
+       [
+        "Direito Civil e Direito Processual Civil",
+        10,
+        "^\\W*DIREITO ?CIVIL ?E ?DIREITO ?PROCESSUAL ?CIVIL"
+       ],
+       [
+        "Direito Penal e Direito Processual Penal",
+        10,
+        "^\\W*DIREITO ?PENAL ?E ?DIREITO ?PROCESSUAL ?PENAL"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Analista do Ministério Público, Área Administrativa",
+    "qo": "edital",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA DO MINIST.RIO P.BLICO . .REA ADMINISTRATIVA \\(Sem",
+       "^(M.DULO I . )?CONHECIMENTOS (GERAIS|B.SICOS)"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        30,
+        "^\\W*LÍNGUA ?PORTUGUESA"
+       ],
+       [
+        "Raciocínio Lógico Matemático",
+        10,
+        "^\\W*RACIOCÍNIO ?LÓGICO ?MATEMÁTICO"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^ANALISTA DO MINIST.RIO P.BLICO . .REA ADMINISTRATIVA \\(Sem",
+       "^CONHECIMENTOS ESPEC"
+      ],
+      "ate": "^ANALISTA DO MINIST",
+      "mat": [
+       [
+        "Organização do Ministério Público",
+        10,
+        "^\\W*ORGANIZAÇÃO ?DO ?MINISTÉRIO ?PÚBLICO"
+       ],
+       [
+        "Noções de Informática",
+        10,
+        "^\\W*NOÇÕES ?DE ?INFORMÁTICA"
+       ],
+       [
+        "Noções de Direito Administrativo e Constitucional",
+        10,
+        "^\\W*NOÇÕES ?DE ?DIREITO ?ADMINISTRATIVO ?E ?CONSTITUCIONAL"
+       ],
+       [
+        "Administração Geral, Administração Pública e Contabilidade Pública",
+        10,
+        "^\\W*ADMINISTRA..O GERAL/"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Técnico do Ministério Público, Área Administrativa",
+    "qo": "edital",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^T.CNICO DO MINIST.RIO P.BLICO . .REA ADMINISTRATIVA$",
+       "^(M.DULO I . )?CONHECIMENTOS (GERAIS|B.SICOS)"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        30,
+        "^\\W*LÍNGUA ?PORTUGUESA"
+       ],
+       [
+        "Raciocínio Lógico Matemático",
+        10,
+        "^\\W*RACIOCÍNIO ?LÓGICO ?MATEMÁTICO"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^T.CNICO DO MINIST.RIO P.BLICO . .REA ADMINISTRATIVA$",
+       "^CONHECIMENTOS ESPEC"
+      ],
+      "ate": "^T.CNICO DO MINIST",
+      "mat": [
+       [
+        "Organização do Ministério Público",
+        10,
+        "^\\W*ORGANIZAÇÃO ?DO ?MINISTÉRIO ?PÚBLICO"
+       ],
+       [
+        "Noções de Informática",
+        10,
+        "^\\W*NOÇÕES ?DE ?INFORMÁTICA"
+       ],
+       [
+        "Noções de Direito Administrativo e Constitucional",
+        20,
+        "^\\W*NOÇÕES ?DE ?DIREITO ?ADMINISTRATIVO ?E ?CONSTITUCIONAL"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "pgm-goiania-2015",
@@ -1388,24 +1903,11 @@
   "orgao": "Ministério Público de Minas Gerais",
   "uf": "MG",
   "area": "mp",
-  "nome": "Analista do Ministério Público",
-  "filtro": "escrevente|analista|oficial de justi",
+  "nome": "Promotor de Justiça Substituto",
+  "filtro": "promotor",
   "cargos": [],
   "ano": 2022,
   "url": "https://www.mpmg.mp.br/data/files/79/B5/EC/9C/DC4D881025FB8488760849A8/Edital%20do%20LX%20Concurso%20-%20publicado%2017.06.23.pdf",
-  "banca": ""
- },
- {
-  "id": "mppr-serv-2024",
-  "sigla": "MP/PR",
-  "orgao": "Ministério Público do Paraná",
-  "uf": "PR",
-  "area": "mp",
-  "nome": "Analista do Ministério Público",
-  "filtro": "escrevente|analista|oficial de justi",
-  "cargos": [],
-  "ano": 2024,
-  "url": "https://arquivos.qconcursos.com/regulamento/arquivo/79088/mpe_pr_2024_quadro_de_servidores_edital_n_1-edital.pdf",
   "banca": ""
  },
  {
@@ -1537,12 +2039,102 @@
   "orgao": "Tribunal de Justiça de Goiás",
   "uf": "GO",
   "area": "tribunal",
-  "nome": "Analista Judiciário",
-  "filtro": "escrevente|analista|oficial de justi",
   "cargos": [],
   "ano": 2024,
   "url": "https://sistemas.institutoverbena.ufg.br/2024/concurso-tj-go/sistema/arquivos/editais/RL-EDITAL_TJ_ABERTURA_COMPILADO-2024.pdf",
-  "banca": ""
+  "banca": "",
+  "guia": [
+   {
+    "nome": "Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CARGOS COM N.VEL SUP"
+      ],
+      "ate": "^RACIOC.NIO",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "^\\W*Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 2
+     },
+     {
+      "de": [
+       "^CARGOS COM N.VEL SUP"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Raciocínio Lógico e Matemático",
+        5,
+        "^\\W*Raciocínio\\s+Lógico\\s+e\\s+Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Atualidades, História e Geografia de Goiás",
+        5,
+        "^\\W*ATUALIDADES E"
+       ],
+       [
+        "Noções de Informática",
+        5,
+        "^\\W*NO..ES DE INFORM.TICA.*$"
+       ],
+       [
+        "Legislação",
+        5,
+        "^\\W*Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     },
+     {
+      "de": [
+       "^CARGOS COM N.VEL SUP",
+       "^CONHECIMENTOS ESPEC",
+       "^ANALISTA JUDICI.RIO . OFICIAL"
+      ],
+      "ate": "^ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5,
+        "^\\W*Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5,
+        "^\\W*Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5,
+        "^\\W*Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5,
+        "^\\W*Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5,
+        "^\\W*Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5,
+        "^\\W*Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "mpms-promotor-2026",
@@ -1622,7 +2214,7 @@
   "sigla": "DPE/AM",
   "uf": "AM",
   "area": "defensoria",
-  "ano": 2024,
+  "ano": 2025,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpeam224/dpeam224__edital_n0_01_2025_de_abertura_publicar.docx.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpeam224/index.html",
@@ -1645,7 +2237,137 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|defensoria|juridic|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista da Defensoria",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "guia": [
+   {
+    "nome": "Analista Jurídico de Defensoria",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO II$"
+      ],
+      "ate": "^A - ASSISTENTE",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*[.:-])"
+       ],
+       [
+        "Legislação da Defensoria",
+        6.5,
+        "Legislação\\s+da\\s+Defensoria(?=\\s*[.:-])"
+       ],
+       [
+        "Conhecimentos Jurídicos e Institucionais",
+        6.5,
+        "Conhecimentos\\s+Jurídicos\\s+e\\s+Institucionais(?=\\s*[.:-])"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO II$",
+       "^R - ANALISTA JUR"
+      ],
+      "ate": "^ANEXO III$",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5,
+        "Direito\\s+Constitucional(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Administrativo",
+        5,
+        "Direito\\s+Administrativo(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Civil",
+        5,
+        "Direito\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Civil",
+        5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Penal",
+        5,
+        "Direito\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Penal",
+        5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direitos Humanos",
+        5,
+        "Direitos\\s+Humanos(?=\\s*[.:-])"
+       ],
+       [
+        "Criança e Adolescente, Idoso, Pessoa com Deficiência e Mulher",
+        5,
+        "DIREITO DA CRIANÇA E DO ADOLESCENTE, DO IDOSO"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Assistente Técnico Administrativo",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO II$"
+      ],
+      "ate": "^A - ASSISTENTE",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*[.:-])"
+       ],
+       [
+        "Legislação da Defensoria",
+        6.5,
+        "Legislação\\s+da\\s+Defensoria(?=\\s*[.:-])"
+       ],
+       [
+        "Conhecimentos Jurídicos e Institucionais",
+        6.5,
+        "Conhecimentos\\s+Jurídicos\\s+e\\s+Institucionais(?=\\s*[.:-])"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO II$",
+       "^A - ASSISTENTE"
+      ],
+      "ate": "^B - ASSISTENTE",
+      "mat": [
+       [
+        "Noções de Direito Administrativo",
+        13.5
+       ],
+       [
+        "Noções de Direito Constitucional",
+        13.5
+       ],
+       [
+        "Noções de Administração",
+        13.5
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "dpe-ap-membro-2022",
@@ -1684,7 +2406,7 @@
   "sigla": "DPE/CE",
   "uf": "CE",
   "area": "defensoria",
-  "ano": 2021,
+  "ano": 2022,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpece121/edital_de_abertura_dpece_18_02_22.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpece121/index.html",
@@ -1699,7 +2421,7 @@
   "sigla": "DPE/ES",
   "uf": "ES",
   "area": "defensoria",
-  "ano": 2021,
+  "ano": 2023,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpees121/edital_de_abertura_n001_2023_dpees121.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpees121/index.html",
@@ -1714,7 +2436,7 @@
   "sigla": "DPE/GO",
   "uf": "GO",
   "area": "defensoria",
-  "ano": 2019,
+  "ano": 2021,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpego119/edital_de_abertura_versao_1_25_05_2021__dpego119__1__assinado.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpego119/index.html",
@@ -1729,7 +2451,7 @@
   "sigla": "DPE/MA",
   "uf": "MA",
   "area": "defensoria",
-  "ano": 2025,
+  "ano": 2026,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpema125/dpema_125_edital_de_abertura_21_01_26.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpema125/index.html",
@@ -1983,7 +2705,7 @@
   "sigla": "DPE/RR",
   "uf": "RR",
   "area": "defensoria",
-  "ano": 2019,
+  "ano": 2021,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dperr119/edital_de_abertura_retificado_27_08_21_dperr.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dperr119/index.html",
@@ -1998,7 +2720,7 @@
   "sigla": "DPE/RS",
   "uf": "RS",
   "area": "defensoria",
-  "ano": 2024,
+  "ano": 2025,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/dpers124/versao_final-_edital_de_abertura_-_versao_alterada_18-02-2025_-_versao_final__1_.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/dpers124/index.html",
@@ -2126,7 +2848,17 @@
   "filtro": "auditor|tecnico",
   "nome": "Auditor Federal de Finanças e Controle",
   "auto": true,
-  "v": 3
+  "v": 3,
+  "val": [
+   [
+    "^(Fundamentos de|Estado|Sociedade|[ÉE]tica|Administração Pública e Fund)",
+    1
+   ],
+   [
+    "^Informação",
+    2
+   ]
+  ]
  },
  {
   "id": "inss-inss-2022",
@@ -2294,6 +3026,12 @@
      ]
     ]
    }
+  ],
+  "val": [
+   [
+    "Contabilidade|Auditoria|Tribut|Previdenci|Com[ée]rcio|Aduaneira",
+    2
+   ]
   ]
  },
  {
@@ -2364,7 +3102,7 @@
   "sigla": "TJ/CE",
   "uf": "CE",
   "area": "magistratura",
-  "ano": 2017,
+  "ano": 2018,
   "banca": "Cebraspe",
   "url": "https://cdn.cebraspe.org.br/concursos/TJ_CE_18_JUIZ/arquivos/ED_1_TJCE_2017JUIZ_ABERTURA.PDF",
   "pagina": "https://www.cebraspe.org.br/concursos/TJ_CE_18_JUIZ",
@@ -2525,7 +3263,8 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz Federal Substituto",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trf5-juiz-2026",
@@ -2541,7 +3280,8 @@
   "filtro": "juiz",
   "nome": "Juiz Federal Substituto",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "mp-ac-membro-2022",
@@ -2565,15 +3305,185 @@
   "sigla": "MP/AL",
   "uf": "AL",
   "area": "mp",
-  "ano": 2025,
+  "ano": 2026,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/mpeal125/edital_01-2025_-_22_01_26__2_publicar.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/mpeal125/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista do Ministério Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "guia": [
+   {
+    "nome": "Analista do Ministério Público, Área Jurídica",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        15.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Legislação",
+        15.0,
+        "Noções\\s+de\\s+Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^01 . ANALISTA"
+      ],
+      "ate": "^02 . ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.0,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.0,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5.0,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.0,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.0,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 2
+     }
+    ]
+   },
+   {
+    "nome": "Analista do Ministério Público, Gestão Pública",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        15.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Legislação",
+        15.0,
+        "Noções\\s+de\\s+Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^02 . ANALISTA"
+      ],
+      "ate": "^03 . ANALISTA",
+      "mat": [
+       [
+        "Noções de Administração Pública",
+        10.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Gestão de Pessoas",
+        10.0,
+        "Noções\\s+de\\s+Gestão\\s+de\\s+Pessoas(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Administração Financeira e Orçamentária",
+        10.0,
+        "Administração\\s+Financeira\\s+e\\s+Orçamentária(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 2
+     }
+    ]
+   },
+   {
+    "nome": "Técnico do Ministério Público",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        15.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Legislação",
+        15.0,
+        "Noções\\s+de\\s+Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^14 . T.CNICO"
+      ],
+      "ate": "^15 . T.CNICO",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        7.5,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        7.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        7.5,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Orçamento Público",
+        7.5,
+        "Noções\\s+de\\s+Orçamento\\s+Público(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "mp-am-membro-2022",
@@ -2694,10 +3604,62 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpes-edital-atualizado-26.05.2026.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/mpes26",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista do Ministério Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "guia": [
+   {
+    "nome": "Agente de Apoio, Função Administrativa",
+    "qo": "edital",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO II . CONTE",
+       "^CARGO: AGENTE DE APOIO",
+       "^(M.DULO I . )?CONHECIMENTOS (GERAIS|B.SICOS)"
+      ],
+      "ate": "^M.DULO II . CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        15,
+        "^\\W*Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        5,
+        "^\\W*Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO II . CONTE",
+       "^CARGO: AGENTE DE APOIO",
+       "^M.DULO II . CONHECIMENTOS ESPEC"
+      ],
+      "ate": "^CARGO: AGENTE T",
+      "mat": [
+       [
+        "Legislação e Código de Ética do MPES",
+        10,
+        "^\\W*LEGISLA..O E C.DIGO DE .TICA.*$"
+       ],
+       [
+        "Noções de Direito Constitucional e de Direito Administrativo",
+        15,
+        "^\\W*NO..ES DE DIREITO CONSTITUCIONAL E DE"
+       ],
+       [
+        "Noções de Administração e de Administração Pública",
+        15,
+        "^\\W*NO..ES DE ADMINISTRA..O E DE"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "mp-go-serv-2024",
@@ -2750,13 +3712,13 @@
   "sigla": "MP/PE",
   "uf": "PE",
   "area": "mp",
-  "ano": 2021,
+  "ano": 2022,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/mpepe121/edital_de_abertura_-_concurso_2022_-_v._final.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/mpepe121/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista do Ministério Público",
+  "filtro": "promotor",
+  "nome": "Promotor de Justiça",
   "auto": true
  },
  {
@@ -2786,9 +3748,114 @@
   "url": "https://www.concursosfcc.com.br/concursos/mpepi124/edital_01-2024_-_27_03_2025.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/mpepi124/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista do Ministério Público",
-  "auto": true
+  "auto": true,
+  "guia": [
+   {
+    "nome": "Analista Ministerial, Área Processual",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "total": 20,
+      "mat": [
+       "Língua Portuguesa",
+       "Legislação Institucional",
+       "Noções de Informática"
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^8 . ANALISTA"
+      ],
+      "ate": "^9 . ANALISTA",
+      "total": 40,
+      "mat": [
+       "Direito Constitucional",
+       "Direito Administrativo",
+       "Direito Penal",
+       "Direito Processual Penal",
+       "Direito Civil",
+       "Direito Processual Civil"
+      ],
+      "valor": 1
+     }
+    ]
+   },
+   {
+    "nome": "Analista Ministerial, Área Administrativa",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "total": 20,
+      "mat": [
+       "Língua Portuguesa",
+       "Legislação Institucional",
+       "Noções de Informática"
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^1 . ANALISTA"
+      ],
+      "ate": "^2 . ANALISTA",
+      "total": 40,
+      "mat": [
+       "Noções de Direito Constitucional",
+       "Noções de Direito Administrativo",
+       "Noções de Administração Pública",
+       "Noções de Gestão de Pessoas",
+       "Noções de Orçamento Público"
+      ],
+      "valor": 1
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Ministerial, Área Administrativa",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . PARA O CARGO DE T"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "total": 20,
+      "mat": [
+       "Língua Portuguesa",
+       "Legislação Institucional",
+       "Noções de Informática",
+       "Matemática e Raciocínio Lógico"
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . PARA O CARGO DE T",
+       "^CONHECIMENTOS ESPEC.FICOS$"
+      ],
+      "ate": "^ANEXO III",
+      "total": 40,
+      "mat": [
+       "Noções de Direito Constitucional",
+       "Noções de Direito Administrativo",
+       "Noções de Administração Pública"
+      ],
+      "valor": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "mp-rr-membro-2017",
@@ -2862,10 +3929,72 @@
   "url": "https://www.concursosfcc.com.br/concursos/mpese125/minuta_de_edital-versao_defiitiva_para_publicacao-finalizada_as_16h35_de_15-09-2025__1_.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/mpese125/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista do Ministério Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "guia": [
+   {
+    "nome": "Técnico do Ministério Público, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . PARA OS CARGOS DE T"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        5.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática e Raciocínio Lógico",
+        5.0,
+        "Matemática\\s+e\\s+Raciocínio\\s+Lógico(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Legislação",
+        5.0,
+        "Noções\\s+de\\s+Legislação(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Informática",
+        5.0,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . PARA OS CARGOS DE T",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^T.CNICO DO MINIST.RIO P.BLICO . .REA ADMIN"
+      ],
+      "ate": "^T.CNICO DO MINIST",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        10.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.33
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "mp-to-membro-2021",
@@ -3471,36 +4600,6 @@
   "v": 2
  },
  {
-  "id": "pge-am-membro-2021",
-  "orgao": "Procuradoria-Geral do Estado do Amazonas",
-  "sigla": "PGE/AM",
-  "uf": "AM",
-  "area": "procuradoria",
-  "ano": 2021,
-  "banca": "FCC",
-  "url": "https://www.concursosfcc.com.br/concursos/pgeam121/edital_de_abertura.pdf",
-  "pagina": "https://www.concursosfcc.com.br/concursos/pgeam121/index.html",
-  "cargos": [],
-  "filtro": "procurador",
-  "nome": "Procurador do Estado",
-  "auto": true
- },
- {
-  "id": "pge-ba-membro-2013",
-  "orgao": "Procuradoria-Geral do Estado da Bahia",
-  "sigla": "PGE/BA",
-  "uf": "BA",
-  "area": "procuradoria",
-  "ano": 2013,
-  "banca": "FCC",
-  "url": "https://www.concursosfcc.com.br/concursos/govba113/edital_de_abertura_de_inscricoes_publicado_doe_30052013.pdf",
-  "pagina": "https://www.concursosfcc.com.br/concursos/govba113/index.html",
-  "cargos": [],
-  "filtro": "procurador",
-  "nome": "Procurador do Estado",
-  "auto": true
- },
- {
   "id": "pge-ce-membro-2021",
   "orgao": "Procuradoria-Geral do Estado do Ceará",
   "sigla": "PGE/CE",
@@ -3665,7 +4764,7 @@
   "pagina": "https://www.cebraspe.org.br/concursos/PGE_RN_26",
   "cargos": [],
   "filtro": "procurador",
-  "nome": "Procurador do Estado",
+  "nome": "Analista Jurídico",
   "auto": true,
   "v": 2
  },
@@ -3743,7 +4842,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "stm-serv-2017",
@@ -3772,7 +4872,7 @@
   "pagina": "https://www.concursosfcc.com.br/concursos/tjual124/index.html",
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
+  "nome": "Técnico Judiciário, Área Judiciária",
   "auto": true
  },
  {
@@ -3781,14 +4881,79 @@
   "sigla": "TJ/AP",
   "uf": "AP",
   "area": "tribunal",
-  "ano": 2013,
+  "ano": 2014,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/tjuap213/boletim_tjuap213.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tjuap213/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^PARA OS CARGOS DE ANALISTA JUDICI.RIO . .REA JUDICI.RIA",
+       "^CONHECIMENTOS GERAIS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        15.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        15.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^PARA OS CARGOS DE ANALISTA JUDICI.RIO . .REA JUDICI.RIA",
+       "^CONHECIMENTOS ESPEC.FICOS$"
+      ],
+      "ate": "^PARA OS CARGOS",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.0,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.0,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.0,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.0,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5.0,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 3
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tj-ba-serv-2022",
@@ -3796,14 +4961,83 @@
   "sigla": "TJ/BA",
   "uf": "BA",
   "area": "tribunal",
-  "ano": 2022,
+  "ano": 2023,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/tjuba122/edital_n0_01-2023-abertura_das_inscricoes_concurso_publico_de_provas_e_titulos_para_provimento_dos_cargos_de_servidores_efetivos_do_tjba_.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tjuba122/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Subescrivão",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS B.SICOS . PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática e Raciocínio Lógico",
+        6.5,
+        "Matemática\\s+e\\s+Raciocínio\\s+Lógico(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Legislação",
+        6.5,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^A . ANALISTA"
+      ],
+      "ate": "^B . ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        6.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        6.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        6.5,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        6.5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tj-ce-serv-2025",
@@ -3819,7 +5053,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 3
+  "v": 3,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "tj-es-serv-2023",
@@ -3847,9 +5082,243 @@
   "url": "https://www.concursosfcc.com.br/concursos/tjuma119/edital_assinado.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tjuma119/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Direito",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO III$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        4.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        4.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Informática",
+        4.0,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "História e Geografia do Estado do Maranhão",
+        4.0,
+        "História\\s+e\\s+Geografia\\s+do\\s+Estado\\s+do\\s+Maranhão(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Organização Judiciária Estadual",
+        4.0,
+        "Organização\\s+Judiciária\\s+Estadual(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO III$",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^Analista Judici.rio . Direito$"
+      ],
+      "ate": "^Analista Judici.rio .|^Oficial de Justi.a$",
+      "mat": [
+       [
+        "Direito Administrativo",
+        6.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        6.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        6.5,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        6.5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO III$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        4.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        4.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Informática",
+        4.0,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "História e Geografia do Estado do Maranhão",
+        4.0,
+        "História\\s+e\\s+Geografia\\s+do\\s+Estado\\s+do\\s+Maranhão(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Organização Judiciária Estadual",
+        4.0,
+        "Organização\\s+Judiciária\\s+Estadual(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO III$",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^Oficial de Justi.a$"
+      ],
+      "ate": "^CONHECIMENTOS GERAIS",
+      "mat": [
+       [
+        "Direito Administrativo",
+        6.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        6.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        6.5,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        6.5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Apoio Técnico Administrativo",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO III$",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^CONHECIMENTOS GERAIS$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        4.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        4.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Informática",
+        4.0,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "História e Geografia do Estado do Maranhão",
+        4.0,
+        "História\\s+e\\s+Geografia\\s+do\\s+Estado\\s+do\\s+Maranhão(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Organização Judiciária Estadual",
+        4.0,
+        "Organização\\s+Judiciária\\s+Estadual(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO III$",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^T.cnico Judici.rio . Apoio"
+      ],
+      "ate": "^T.cnico Judici.rio . T",
+      "mat": [
+       [
+        "Noções de Administração",
+        8.0,
+        "Noções\\s+de\\s+Administração(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        8.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Financeira e Orçamentária",
+        8.0,
+        "Noções\\s+de\\s+Administração\\s+Financeira\\s+e\\s+Orçamentária(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Constitucional",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tj-mg-serv-2021",
@@ -3912,7 +5381,81 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "guia": [
+   {
+    "nome": "Analista Judiciário",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I – CONTE",
+       "^CARGO: ANALISTA JUR"
+      ],
+      "ate": "^CARGO: ANALISTA CONTAB",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10
+       ],
+       [
+        "Ética e Gestão no Serviço Público",
+        5
+       ],
+       [
+        "Noções de Informática e Proteção de Dados",
+        5
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I – CONTE",
+       "^CARGO: ANALISTA JUDICI"
+      ],
+      "ate": "^CARGO: ANALISTA CONTADOR",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.5,
+        "Direito\\s+Constitucional(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Administrativo",
+        5.5,
+        "Direito\\s+Administrativo(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Civil e Direito do Consumidor",
+        5.5,
+        "Direito\\s+Civil\\s+e\\s+Direito\\s+do\\s+Consumidor(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Civil",
+        5.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Penal",
+        5.5,
+        "Direito\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Penal",
+        5.5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direitos Humanos e Tutela Coletiva",
+        5.5,
+        "Direitos\\s+Humanos\\s+e\\s+Tutela\\s+Coletiva(?=\\s*[.:-])"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "prova": "2027-01-24"
  },
  {
   "id": "tj-pe-serv-2022",
@@ -3935,7 +5478,7 @@
   "sigla": "TJ/PI",
   "uf": "PI",
   "area": "tribunal",
-  "ano": 2014,
+  "ano": 2015,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/tjupi114/boletim_tjupi114.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tjupi114/index.html",
@@ -3965,7 +5508,7 @@
   "sigla": "TJ/RR",
   "uf": "RR",
   "area": "tribunal",
-  "ano": 2014,
+  "ano": 2015,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/tjurr114/boletim_tjurr114.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tjurr114/index.html",
@@ -3985,10 +5528,327 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/tjscservidor26",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "guia": [
+   {
+    "nome": "Analista Jurídico",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS \\(todos os cargos de n.vel superior"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS \\(todos os cargos",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua\\s+Portuguesa\\s*[-–]"
+       ],
+       [
+        "Legislação Institucional do PJSC",
+        6,
+        "Legislação\\s+Institucional\\s+do\\s+PJSC\\s*[-–]"
+       ],
+       [
+        "Ética e Gestão no Serviço Público",
+        4,
+        "Ética\\s+e\\s+Gestão\\s+no\\s+Serviço\\s+Público\\s*[-–]"
+       ],
+       [
+        "Noções de Informática e Proteção de Dados",
+        5,
+        "Noções\\s+de\\s+Informática\\s+e\\s+Proteção\\s+de\\s+Dados\\s*[-–]"
+       ],
+       [
+        "Direitos Humanos e Acesso à Justiça",
+        5,
+        "Direitos\\s+Humanos\\s+e\\s+Acesso\\s+à\\s+Justiça\\s*[-–]"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS \\(todos os cargos",
+       "^ANALISTA JUR.DICO$"
+      ],
+      "ate": "^ANALISTA DE SISTEMAS$",
+      "mat": [
+       [
+        "Direito Constitucional",
+        10,
+        "Direito\\s+Constitucional\\s*[-–]"
+       ],
+       [
+        "Direito Administrativo",
+        10,
+        "Direito\\s+Administrativo\\s*[-–]"
+       ],
+       [
+        "Direito Civil e Direito do Consumidor",
+        8,
+        "Direito\\s+Civil\\s+e\\s+Direito\\s+do\\s+Consumidor\\s*[-–]"
+       ],
+       [
+        "Direito Processual Civil",
+        8,
+        "Direito\\s+Processual\\s+Civil\\s*[-–]"
+       ],
+       [
+        "Direito Penal",
+        5,
+        "Direito\\s+Penal\\s*[-–]"
+       ],
+       [
+        "Direito Processual Penal",
+        5,
+        "Direito\\s+Processual\\s+Penal\\s*[-–]"
+       ],
+       [
+        "Direitos Humanos e Tutela Coletiva",
+        4,
+        "Direitos\\s+Humanos\\s+e\\s+Tutela\\s+Coletiva\\s*[-–]"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Oficial de Justiça e Avaliador",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS \\(todos os cargos de n.vel superior"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS \\(todos os cargos",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua\\s+Portuguesa\\s*[-–]"
+       ],
+       [
+        "Legislação Institucional do PJSC",
+        6,
+        "Legislação\\s+Institucional\\s+do\\s+PJSC\\s*[-–]"
+       ],
+       [
+        "Ética e Gestão no Serviço Público",
+        4,
+        "Ética\\s+e\\s+Gestão\\s+no\\s+Serviço\\s+Público\\s*[-–]"
+       ],
+       [
+        "Noções de Informática e Proteção de Dados",
+        5,
+        "Noções\\s+de\\s+Informática\\s+e\\s+Proteção\\s+de\\s+Dados\\s*[-–]"
+       ],
+       [
+        "Direitos Humanos e Acesso à Justiça",
+        5,
+        "Direitos\\s+Humanos\\s+e\\s+Acesso\\s+à\\s+Justiça\\s*[-–]"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS \\(todos os cargos",
+       "^OFICIAL DE JUSTI.A E AVALIADOR$"
+      ],
+      "ate": "^PSIC.LOGO$",
+      "mat": [
+       [
+        "Direito Constitucional",
+        8,
+        "Direito\\s+Constitucional\\s*[-–]"
+       ],
+       [
+        "Direito Administrativo",
+        6,
+        "Direito\\s+Administrativo\\s*[-–]"
+       ],
+       [
+        "Direito Civil e Direito do Consumidor",
+        10,
+        "Direito\\s+Civil\\s+e\\s+Direito\\s+do\\s+Consumidor\\s*[-–]"
+       ],
+       [
+        "Direito Processual Civil",
+        12,
+        "Direito\\s+Processual\\s+Civil\\s*[-–]"
+       ],
+       [
+        "Direito Penal",
+        5,
+        "Direito\\s+Penal\\s*[-–]"
+       ],
+       [
+        "Direito Processual Penal",
+        5,
+        "Direito\\s+Processual\\s+Penal\\s*[-–]"
+       ],
+       [
+        "Direitos Humanos e Tutela Coletiva",
+        4,
+        "Direitos\\s+Humanos\\s+e\\s+Tutela\\s+Coletiva\\s*[-–]"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Analista Administrativo",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS \\(todos os cargos de n.vel superior"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS \\(todos os cargos",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua\\s+Portuguesa\\s*[-–]"
+       ],
+       [
+        "Legislação Institucional do PJSC",
+        6,
+        "Legislação\\s+Institucional\\s+do\\s+PJSC\\s*[-–]"
+       ],
+       [
+        "Ética e Gestão no Serviço Público",
+        4,
+        "Ética\\s+e\\s+Gestão\\s+no\\s+Serviço\\s+Público\\s*[-–]"
+       ],
+       [
+        "Noções de Informática e Proteção de Dados",
+        5,
+        "Noções\\s+de\\s+Informática\\s+e\\s+Proteção\\s+de\\s+Dados\\s*[-–]"
+       ],
+       [
+        "Direitos Humanos e Acesso à Justiça",
+        5,
+        "Direitos\\s+Humanos\\s+e\\s+Acesso\\s+à\\s+Justiça\\s*[-–]"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS \\(todos os cargos",
+       "^ANALISTA ADMINISTRATIVO$"
+      ],
+      "ate": "^ANALISTA CONT.BIL",
+      "mat": [
+       [
+        "Administração Geral",
+        12,
+        "Administração\\s+Geral\\s*[-–]"
+       ],
+       [
+        "Gestão de Pessoas e Comportamento Organizacional",
+        8,
+        "Gestão\\s+de\\s+Pessoas\\s+e\\s+Comportamento\\s+Organizacional\\s*[-–]"
+       ],
+       [
+        "Administração de Materiais e Logística",
+        6,
+        "Administração\\s+de\\s+Materiais\\s+e\\s+Logística\\s*[-–]"
+       ],
+       [
+        "Administração Pública",
+        10,
+        "Administração\\s+Pública\\s*[-–]"
+       ],
+       [
+        "Administração Financeira e Orçamentária",
+        10,
+        "Administração\\s+Financeira\\s+e\\s+Orçamentária\\s*[-–]"
+       ],
+       [
+        "Transparência e Controle na Administração Pública",
+        4,
+        "Transparência\\s+e\\s+Controle\\s+na\\s+Administração\\s+Pública\\s*[-–]"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário Auxiliar",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS \\(cargo de n.vel m.dio"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua\\s+Portuguesa\\s*[-–]"
+       ],
+       [
+        "Legislação Institucional do PJSC",
+        6,
+        "Legislação\\s+Institucional\\s+do\\s+PJSC\\s*[-–]"
+       ],
+       [
+        "Ética e Gestão no Serviço Público",
+        4,
+        "Ética\\s+e\\s+Gestão\\s+no\\s+Serviço\\s+Público\\s*[-–]"
+       ],
+       [
+        "Noções de Informática e Proteção de Dados",
+        5,
+        "Noções\\s+de\\s+Informática\\s+e\\s+Proteção\\s+de\\s+Dados\\s*[-–]"
+       ],
+       [
+        "Direitos Humanos e Acesso à Justiça",
+        5,
+        "Direitos\\s+Humanos\\s+e\\s+Acesso\\s+à\\s+Justiça\\s*[-–]"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS \\(cargo de n.vel m"
+      ],
+      "ate": "^ANEXO II",
+      "mat": [
+       [
+        "Noções de Direito Administrativo",
+        10,
+        "Noções\\s+de\\s+Direito\\s+Administrativo\\s*[-–]"
+       ],
+       [
+        "Noções de Direito Constitucional",
+        8,
+        "Noções\\s+de\\s+Direito\\s+Constitucional\\s*[-–]"
+       ],
+       [
+        "Noções de Direito Civil",
+        6,
+        "Noções\\s+de\\s+Direito\\s+Civil\\s*[-–]"
+       ],
+       [
+        "Noções de Direito Processual Civil",
+        10,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+Civil\\s*[-–]"
+       ],
+       [
+        "Noções de Direito Penal",
+        6,
+        "Noções\\s+de\\s+Direito\\s+Penal\\s*[-–]"
+       ],
+       [
+        "Noções de Direito Processual Penal",
+        10,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+Penal\\s*[-–]"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tj-se-serv-2014",
@@ -3996,7 +5856,7 @@
   "sigla": "TJ/SE",
   "uf": "SE",
   "area": "tribunal",
-  "ano": 2014,
+  "ano": 2015,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/tjuse114/edital_abertura__public.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tjuse114/index.html",
@@ -4004,37 +5864,6 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true
- },
- {
-  "id": "tj-to-serv-2022",
-  "orgao": "Tribunal de Justiça do Tocantins",
-  "sigla": "TJ/TO",
-  "uf": "TO",
-  "area": "tribunal",
-  "ano": 2022,
-  "banca": "FGV",
-  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjto_-_edital_de_abertura_retificado_007_em_21-11-2022.pdf",
-  "pagina": "https://conhecimento.fgv.br/concursos/tjto22",
-  "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
- },
- {
-  "id": "tre-ap-serv-2015",
-  "orgao": "Tribunal Regional Eleitoral do Amapá",
-  "sigla": "TRE/AP",
-  "uf": "AP",
-  "area": "tribunal",
-  "ano": 2015,
-  "banca": "FCC",
-  "url": "https://www.concursosfcc.com.br/concursos/treap115/treap115_boletim.pdf",
-  "pagina": "https://www.concursosfcc.com.br/concursos/treap115/index.html",
-  "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true,
-  "v": 1
  },
  {
   "id": "tre-ba-serv-2017",
@@ -4049,22 +5878,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
- },
- {
-  "id": "tre-pb-serv-2015",
-  "orgao": "Tribunal Regional Eleitoral da Paraíba",
-  "sigla": "TRE/PB",
-  "uf": "PB",
-  "area": "tribunal",
-  "ano": 2015,
-  "banca": "FCC",
-  "url": "https://www.concursosfcc.com.br/concursos/trepb115/boletim_trepb115.pdf",
-  "pagina": "https://www.concursosfcc.com.br/concursos/trepb115/index.html",
-  "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "tre-pe-serv-2016",
@@ -4079,7 +5894,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "tre-pr-serv-2017",
@@ -4092,25 +5908,141 @@
   "url": "https://www.concursosfcc.com.br/concursos/trepr117/trepr117_boletim_2.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trepr117/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
- },
- {
-  "id": "tre-se-serv-2015",
-  "orgao": "Tribunal Regional Eleitoral de Sergipe",
-  "sigla": "TRE/SE",
-  "uf": "SE",
-  "area": "tribunal",
-  "ano": 2015,
-  "banca": "FCC",
-  "url": "https://www.concursosfcc.com.br/concursos/trese115/boletim_3_trese115.pdf",
-  "pagina": "https://www.concursosfcc.com.br/concursos/trese115/index.html",
-  "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Gramática e interpretação de texto"
+       ],
+       [
+        "Noções de Informática",
+        6.5,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Normas Aplicáveis aos Servidores Públicos Federais",
+        6.5,
+        "Normas\\s+Aplicáveis\\s+aos\\s+Servidores\\s+Públicos\\s+Federais(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^A01 "
+      ],
+      "ate": "^B02",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Eleitoral",
+        5.5,
+        "Direito\\s+Eleitoral(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.5,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5.5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Gramática e interpretação de texto"
+       ],
+       [
+        "Noções de Informática",
+        6.5,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Normas Aplicáveis aos Servidores Públicos Federais",
+        6.5,
+        "Normas\\s+Aplicáveis\\s+aos\\s+Servidores\\s+Públicos\\s+Federais(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^F06 "
+      ],
+      "ate": "^G07",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        13.5,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        13.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Eleitoral",
+        13.5,
+        "Noções\\s+de\\s+Direito\\s+Eleitoral(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tre-sp-serv-2016",
@@ -4123,9 +6055,262 @@
   "url": "https://www.concursosfcc.com.br/concursos/tresp116/boletim_tresp116.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/tresp116/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        4.0,
+        "Gramática e interpretação de texto"
+       ],
+       [
+        "Noções de Informática",
+        4.0,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Normas Aplicáveis aos Servidores Públicos Federais",
+        4.0,
+        "Normas\\s+Aplicáveis\\s+aos\\s+Servidores\\s+Públicos\\s+Federais(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Regimento Interno do TRE-SP",
+        4.0,
+        "Regimento Interno do Tribunal"
+       ],
+       [
+        "Código de Ética do TRE-SP",
+        4.0,
+        "Código de Ética do Tribunal"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^Analista Judici.rio . .rea Judici.ria$"
+      ],
+      "ate": "^Analista",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.0,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Eleitoral",
+        5.0,
+        "Direito\\s+Eleitoral(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.0,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.0,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.0,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5.0,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        5.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        4.0,
+        "Gramática e interpretação de texto"
+       ],
+       [
+        "Noções de Informática",
+        4.0,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Normas Aplicáveis aos Servidores Públicos Federais",
+        4.0,
+        "Normas\\s+Aplicáveis\\s+aos\\s+Servidores\\s+Públicos\\s+Federais(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Regimento Interno do TRE-SP",
+        4.0,
+        "Regimento Interno do Tribunal"
+       ],
+       [
+        "Código de Ética do TRE-SP",
+        4.0,
+        "Código de Ética do Tribunal"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^Analista Judici.rio . .rea Administrativa$"
+      ],
+      "ate": "^Analista",
+      "mat": [
+       [
+        "Administração Pública",
+        4.0,
+        "Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Administração de Recursos Materiais",
+        4.0,
+        "Administração\\s+de\\s+Recursos\\s+Materiais(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Administração Financeira e Orçamentária",
+        4.0,
+        "Administração\\s+Financeira\\s+e\\s+Orçamentária(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        4.0,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        4.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Eleitoral",
+        4.0,
+        "Direito\\s+Eleitoral(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Civil",
+        4.0,
+        "Noções\\s+de\\s+Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual Civil",
+        4.0,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Penal",
+        4.0,
+        "Noções\\s+de\\s+Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual Penal",
+        4.0,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        4.0,
+        "Gramática e interpretação de texto"
+       ],
+       [
+        "Noções de Informática",
+        4.0,
+        "Noções\\s+de\\s+Informática(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Normas Aplicáveis aos Servidores Públicos Federais",
+        4.0,
+        "Normas\\s+Aplicáveis\\s+aos\\s+Servidores\\s+Públicos\\s+Federais(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Regimento Interno do TRE-SP",
+        4.0,
+        "Regimento Interno do Tribunal"
+       ],
+       [
+        "Código de Ética do TRE-SP",
+        4.0,
+        "Código de Ética do Tribunal"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^T.cnico Judici.rio . .rea Administrativa$"
+      ],
+      "ate": "^T.cnico",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        13.5,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        13.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Eleitoral",
+        13.5,
+        "Noções\\s+de\\s+Direito\\s+Eleitoral(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tre-to-serv-0",
@@ -4140,7 +6325,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trf1-serv-2017",
@@ -4155,7 +6341,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trf3-serv-2024",
@@ -4168,9 +6355,158 @@
   "url": "https://www.concursosfcc.com.br/concursos/trf3r124/edital_de_abertura.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trf3r124/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS . PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        6.5,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções sobre o Direito das Pessoas com Deficiência",
+        6.5,
+        "Noções\\s+sobre\\s+o\\s+Direito\\s+das\\s+Pessoas\\s+com\\s+Deficiência(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^01 . ANALISTA"
+      ],
+      "ate": "^02 . T.CNICO",
+      "mat": [
+       [
+        "Direito Civil",
+        5.0,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.0,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        5.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo e Administração Pública",
+        5.0,
+        "DIREITO ADMINISTRATIVO E ADMINISTRA..O P.BLICA"
+       ],
+       [
+        "Direito Penal",
+        5.0,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        5.0,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Tributário",
+        5.0,
+        "Direito\\s+Tributário(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Previdenciário",
+        5.0,
+        "Direito\\s+Previdenciário(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS . PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        6.5,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções sobre o Direito das Pessoas com Deficiência",
+        6.5,
+        "Noções\\s+sobre\\s+o\\s+Direito\\s+das\\s+Pessoas\\s+com\\s+Deficiência(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^02 . T.CNICO"
+      ],
+      "ate": "^ANEXO",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual Civil",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual Penal",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Previdenciário",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Previdenciário(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Tributário",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Tributário(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trf5-serv-2017",
@@ -4183,9 +6519,295 @@
   "url": "https://www.concursosfcc.com.br/concursos/trf5r317/boletim_trf5r317.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trf5r317/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Atos Normativos",
+        6.5,
+        "Atos\\s+Normativos(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . .REA JUDICI.RIA$"
+      ],
+      "ate": "^ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        4.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        4.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        4.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        4.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        4.5,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        4.5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Previdenciário",
+        4.5,
+        "Direito\\s+Previdenciário(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Tributário",
+        4.5,
+        "Direito\\s+Tributário(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Consumidor",
+        4.5,
+        "Direito\\s+do\\s+Consumidor(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Atos Normativos",
+        6.5,
+        "Atos\\s+Normativos(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . OFICIAL"
+      ],
+      "ate": "^ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        6.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        6.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        6.5,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Penal",
+        6.5,
+        "Direito\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Atos Normativos",
+        6.5,
+        "Atos\\s+Normativos(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^ANALISTA",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração",
+        8.0,
+        "Noções\\s+de\\s+Administração(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Administração Financeira e Orçamentária",
+        8.0,
+        "Administração\\s+Financeira\\s+e\\s+Orçamentária(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Gestão de Pessoas",
+        8.0,
+        "Noções\\s+de\\s+Gestão\\s+de\\s+Pessoas(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        6.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Atos Normativos",
+        6.5,
+        "Atos\\s+Normativos(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^T.CNICO JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^T.CNICO|^ANEXO",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração",
+        8.0,
+        "Noções\\s+de\\s+Administração(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Financeira e Orçamentária",
+        8.0,
+        "Noções\\s+de\\s+Administração\\s+Financeira\\s+e\\s+Orçamentária(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Gestão de Pessoas",
+        8.0,
+        "Noções\\s+de\\s+Gestão\\s+de\\s+Pessoas(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trf6-serv-2024",
@@ -4200,7 +6822,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt1-serv-2024",
@@ -4215,7 +6838,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt10-serv-2024",
@@ -4231,7 +6855,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt11-serv-2023",
@@ -4244,9 +6869,212 @@
   "url": "https://www.concursosfcc.com.br/concursos/trt11123/trt11123_edital_de_abertura.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt11123/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS B.SICOS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS$",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua Portuguesa$"
+       ],
+       [
+        "Aspectos Históricos da Região Amazônica",
+        10,
+        "Aspectos Históricos da Região"
+       ],
+       [
+        "Regimento Interno do TRT da 11ª Região",
+        10,
+        "Regimento Interno do TRT"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^B02\\."
+      ],
+      "ate": "^C03\\.",
+      "total": 30,
+      "mat": [
+       "Direito Constitucional",
+       "Direito Administrativo",
+       "Direito do Trabalho",
+       [
+        "Direito Processual do Trabalho",
+        0,
+        "Processual do Trabalho"
+       ],
+       "Direito Civil",
+       "Direito Processual Civil",
+       "Direitos Humanos"
+      ],
+      "valor": 3
+     }
+    ],
+    "qo": "igual"
+   },
+   {
+    "nome": "Analista Judiciário, Oficial de Justiça",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS B.SICOS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS$",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua Portuguesa$"
+       ],
+       [
+        "Aspectos Históricos da Região Amazônica",
+        10,
+        "Aspectos Históricos da Região"
+       ],
+       [
+        "Regimento Interno do TRT da 11ª Região",
+        10,
+        "Regimento Interno do TRT"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^C03\\."
+      ],
+      "ate": "^D04\\.",
+      "total": 30,
+      "mat": [
+       "Direito Constitucional",
+       "Direito Administrativo",
+       "Direito do Trabalho",
+       [
+        "Direito Processual do Trabalho",
+        0,
+        "Processual do Trabalho"
+       ],
+       "Direito Civil",
+       "Direito Processual Civil",
+       "Direitos Humanos"
+      ],
+      "valor": 3
+     }
+    ],
+    "qo": "igual"
+   },
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS B.SICOS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS$",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua Portuguesa$"
+       ],
+       [
+        "Aspectos Históricos da Região Amazônica",
+        10,
+        "Aspectos Históricos da Região"
+       ],
+       [
+        "Regimento Interno do TRT da 11ª Região",
+        10,
+        "Regimento Interno do TRT"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^A01\\."
+      ],
+      "ate": "^B02\\.",
+      "total": 30,
+      "mat": [
+       "Administração Pública",
+       "Gestão de Pessoas",
+       "Noções de Direito Constitucional",
+       "Noções de Direito do Trabalho",
+       "Noções de Direito Administrativo",
+       "Noções de Direitos Humanos",
+       "Noções de Contabilidade Pública",
+       "Noções de Orçamento Público"
+      ],
+      "valor": 3
+     }
+    ],
+    "qo": "igual"
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS B.SICOS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS$",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua Portuguesa$"
+       ],
+       [
+        "Aspectos Históricos da Região Amazônica",
+        10,
+        "Aspectos Históricos da Região"
+       ],
+       [
+        "Regimento Interno do TRT da 11ª Região",
+        10,
+        "Regimento Interno do TRT"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^R18\\."
+      ],
+      "ate": "^S19\\.",
+      "total": 30,
+      "mat": [
+       "Noções de Direito Constitucional",
+       "Noções de Direito Administrativo",
+       "Noções de Administração Pública",
+       "Noções de Direito do Trabalho",
+       "Noções de Direitos Humanos"
+      ],
+      "valor": 3
+     }
+    ],
+    "qo": "igual"
+   }
+  ]
  },
  {
   "id": "trt12-serv-2023",
@@ -4259,9 +7087,155 @@
   "url": "https://www.concursosfcc.com.br/concursos/trt12123/trt12123_edital_de_abertura_completo_retificado.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt12123/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . Para todos os cargos"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "total": 20,
+      "mat": [
+       "Língua Portuguesa",
+       "Matemática e Raciocínio Lógico",
+       "Legislação"
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . .REA JUDICI.RIA$"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO . .REA JUDICI.RIA . ESP",
+      "total": 40,
+      "mat": [
+       "Direito Constitucional",
+       "Direito Administrativo",
+       "Direito do Trabalho",
+       "Direito Processual do Trabalho",
+       "Direito Civil",
+       "Direito Processual Civil"
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Oficial de Justiça",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . Para todos os cargos"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "total": 20,
+      "mat": [
+       "Língua Portuguesa",
+       "Matemática e Raciocínio Lógico",
+       "Legislação"
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . .REA JUDICI.RIA . ESP"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO . .REA ADMIN",
+      "total": 40,
+      "mat": [
+       "Direito Constitucional",
+       "Direito Administrativo",
+       "Direito do Trabalho",
+       "Direito Processual do Trabalho",
+       "Direito Civil",
+       "Direito Processual Civil"
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . Para todos os cargos"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "total": 20,
+      "mat": [
+       "Língua Portuguesa",
+       "Matemática e Raciocínio Lógico",
+       "Legislação"
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO . .REA ADMINISTRATIVA . ESP",
+      "total": 40,
+      "mat": [
+       "Noções de Direito Constitucional",
+       "Noções de Direito Administrativo",
+       "Noções de Administração Pública",
+       "Noções de Orçamento Público",
+       "Gestão de Pessoas"
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "partes": [
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS GERAIS . Para todos os cargos"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "total": 20,
+      "mat": [
+       "Língua Portuguesa",
+       "Matemática e Raciocínio Lógico",
+       "Legislação"
+      ]
+     },
+     {
+      "de": [
+       "^CONTE.DO PROGRAM",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^T.CNICO JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^T.CNICO JUDICI.RIO . .REA ADMINISTRATIVA . ESP",
+      "total": 40,
+      "mat": [
+       "Noções de Direito Constitucional",
+       "Noções de Direito Administrativo",
+       "Noções de Administração Pública",
+       "Noções de Direito do Trabalho",
+       [
+        "Noções de Direito Processual do Trabalho",
+        0,
+        "NOÇÕES DE DIREITO PROCESSUAL D[EO] TRABALHO"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trt13-serv-0",
@@ -4274,9 +7248,189 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_trt-13_retificado_09.01.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/trt13",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "bloco",
+    "partes": [
+     {
+      "de": [
+       "^Analista Judici.rio . .rea Judici.ria . Oficial"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO ?/",
+      "mat": [
+       [
+        "Atualidades",
+        5.0,
+        "ATUALIDADES"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANALISTA JUDICI.RIO /.REA JUDICI.RIA E",
+       "^CONHECIMENTOS B"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico Matemático",
+        10.0,
+        "Racioc.nio L.gico Matem.tico"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC",
+       "^ANALISTA JUDICI.RIO /.REA JUDICI.RIA$"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO/.REA JUDICI.RIA/OF",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.0,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.0,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.0,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Trabalho",
+        5.0,
+        "Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        5.0,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Empresarial",
+        5.0,
+        "Direito\\s+Empresarial(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.0,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Tributário",
+        5.0,
+        "Direito\\s+Tributário(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Oficial de Justiça",
+    "qo": "bloco",
+    "partes": [
+     {
+      "de": [
+       "^Analista Judici.rio . .rea Judici.ria . Oficial"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO ?/",
+      "mat": [
+       [
+        "Atualidades",
+        5.0,
+        "ATUALIDADES"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANALISTA JUDICI.RIO /.REA JUDICI.RIA E",
+       "^CONHECIMENTOS B"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico Matemático",
+        10.0,
+        "Racioc.nio L.gico Matem.tico"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC",
+       "^ANALISTA JUDICI.RIO/.REA JUDICI.RIA/OF"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO/.REA ADM",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Trabalho",
+        5.5,
+        "Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        5.5,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Empresarial",
+        5.5,
+        "Direito\\s+Empresarial(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.5,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trt14-serv-2022",
@@ -4289,9 +7443,207 @@
   "url": "https://www.concursosfcc.com.br/concursos/trt14122/edital_de_abertura_trt14122_26_09_22.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt14122/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária e Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática e Raciocínio Lógico",
+        6.5,
+        "Matemática e Raciocínio.L.gico"
+       ],
+       [
+        "Legislação",
+        6.5,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS . N.VEL SUP",
+       "^ANALISTA JUDICI.RIO . .REA JUDICI.RIA . ESP"
+      ],
+      "ate": "^ANALISTA|^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Direito Constitucional",
+        6.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        6.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Trabalho",
+        6.5,
+        "Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        6.5,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática e Raciocínio Lógico",
+        6.5,
+        "Matemática e Raciocínio.L.gico"
+       ],
+       [
+        "Legislação",
+        6.5,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS . N.VEL SUP",
+       "^ANALISTA JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^ANALISTA",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        8.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Orçamento Público",
+        8.0,
+        "Noções\\s+de\\s+Orçamento\\s+Público(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Gestão de Pessoas",
+        8.0,
+        "Noções\\s+de\\s+Gestão\\s+de\\s+Pessoas(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Matemática e Raciocínio Lógico",
+        6.5,
+        "Matemática e Raciocínio.L.gico"
+       ],
+       [
+        "Legislação",
+        6.5,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS . N.VEL T",
+       "^T.CNICO JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^T.CNICO|^ANEXO",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        8.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito do Trabalho",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual do Trabalho",
+        8.0,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trt15-serv-2024",
@@ -4304,9 +7656,171 @@
   "url": "https://www.concursosfcc.com.br/concursos/trt15124/edital_01-2024_-_versao_final_03-12-2024.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt15124/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária e Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS . PARA TODOS OS CARGOS$"
+      ],
+      "ate": "^CONHECIMENTOS GERAIS",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        5.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        5.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Regimento Interno do TRT da 15ª Região",
+        5.0,
+        "REGIMENTO INTERNO DO TRT"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS . APENAS"
+      ],
+      "ate": "^CONHECIMENTOS",
+      "mat": [
+       [
+        "Noções de Administração Pública",
+        5.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS . Cargos de ANAL",
+       "^2 . Analista Judici.rio . .REA JUD"
+      ],
+      "ate": "^4 . ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        5.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Trabalho",
+        5.5,
+        "Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        5.5,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Previdenciário",
+        5.5,
+        "Direito\\s+Previdenciário(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS . PARA TODOS OS CARGOS$"
+      ],
+      "ate": "^CONHECIMENTOS GERAIS",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        6.5,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Regimento Interno do TRT da 15ª Região",
+        6.5,
+        "REGIMENTO INTERNO DO TRT"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.FICOS . Cargos de ANAL",
+       "^1 . Analista"
+      ],
+      "ate": "^2 . Analista",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        5.5,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        5.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        5.5,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Gestão de Pessoas",
+        5.5,
+        "Noções\\s+de\\s+Gestão\\s+de\\s+Pessoas(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Orçamento Público",
+        5.5,
+        "Noções\\s+de\\s+Orçamento\\s+Público(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito do Trabalho",
+        5.5,
+        "Noções\\s+de\\s+Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual do Trabalho",
+        5.5,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trt16-serv-2022",
@@ -4319,10 +7833,191 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_trt_ma_05.08.2022_ultima_versao.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/trt16",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "bloco",
+    "partes": [
+     {
+      "de": [
+       "^ANALISTA JUDICI.RIO \\(N",
+       "^Conhecimentos B"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico Matemático",
+        10.0,
+        "Racioc.nio L.gico Matem.tico"
+       ],
+       [
+        "Atualidades",
+        10.0,
+        "Atualidades(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANALISTA JUDICI.RIO \\(N",
+       "^CONHECIMENTOS ESPEC",
+       "^ANALISTA JUDICI.RIO /.REA JUDICI.RIA \\("
+      ],
+      "ate": "^ANALISTA JUDICI.RIO /.REA JUDICI.RIA/",
+      "mat": [
+       [
+        "Legislação",
+        5.0,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        5.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.0,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.0,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.0,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Trabalho",
+        5.0,
+        "Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        5.0,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Empresarial",
+        5.0,
+        "Direito\\s+Empresarial(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Previdenciário",
+        5.0,
+        "Direito\\s+Previdenciário(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.0,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Oficial de Justiça",
+    "qo": "bloco",
+    "partes": [
+     {
+      "de": [
+       "^ANALISTA JUDICI.RIO \\(N",
+       "^Conhecimentos B"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico Matemático",
+        10.0,
+        "Racioc.nio L.gico Matem.tico"
+       ],
+       [
+        "Atualidades",
+        10.0,
+        "Atualidades(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANALISTA JUDICI.RIO \\(N",
+       "^CONHECIMENTOS ESPEC",
+       "^ANALISTA JUDICI.RIO /.REA JUDICI.RIA/"
+      ],
+      "ate": "^ANALISTA JUDICI.RIO /.REA ADM",
+      "mat": [
+       [
+        "Legislação",
+        5.0,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Constitucional",
+        5.0,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        5.0,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        5.0,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        5.0,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Trabalho",
+        5.0,
+        "Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        5.0,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Empresarial",
+        5.0,
+        "Direito\\s+Empresarial(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Previdenciário",
+        5.0,
+        "Direito\\s+Previdenciário(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal",
+        5.0,
+        "Direito\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trt17-serv-2022",
@@ -4338,7 +8033,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt18-serv-2022",
@@ -4354,23 +8050,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
- },
- {
-  "id": "trt19-serv-2022",
-  "orgao": "Tribunal Regional do Trabalho da 19ª Região",
-  "sigla": "TRT19",
-  "uf": "",
-  "area": "tribunal",
-  "ano": 2022,
-  "banca": "FCC",
-  "url": "https://www.concursosfcc.com.br/concursos/trt19122/edital_de_abertura_trt19_09_06_2022_versao_publicacao.pdf",
-  "pagina": "https://www.concursosfcc.com.br/concursos/trt19122/index.html",
-  "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true,
-  "v": 1
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt2-serv-2024",
@@ -4385,7 +8066,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt20-serv-2024",
@@ -4400,7 +8082,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt21-serv-2022",
@@ -4408,7 +8091,7 @@
   "sigla": "TRT21",
   "uf": "",
   "area": "tribunal",
-  "ano": 2022,
+  "ano": 2023,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/trt21122/trt21122_edital_de_abertura_final.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt21122/index.html",
@@ -4416,7 +8099,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt22-serv-2021",
@@ -4424,7 +8108,7 @@
   "sigla": "TRT22",
   "uf": "",
   "area": "tribunal",
-  "ano": 2021,
+  "ano": 2022,
   "banca": "FCC",
   "url": "https://www.concursosfcc.com.br/concursos/trt22121/minuta_do_edital_-_final_retificado.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt22121/index.html",
@@ -4432,7 +8116,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt23-serv-2026",
@@ -4575,10 +8260,184 @@
   "url": "https://www.concursosfcc.com.br/concursos/trt24116/boletim_trt24116.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt24116/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária e Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO II$",
+       "^CONHECIMENTOS GERAIS$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        10.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO II$",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . .REA JUDICI.RIA . ESP"
+      ],
+      "ate": "^ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        6.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        6.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito do Trabalho",
+        6.5,
+        "Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        6.5,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil",
+        6.5,
+        "Direito\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Processual Civil",
+        6.5,
+        "Direito\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO II$",
+       "^CONHECIMENTOS GERAIS$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        10.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO II$",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^ANALISTA JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^ANALISTA",
+      "mat": [
+       [
+        "Direito Constitucional",
+        13.5,
+        "Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        13.5,
+        "Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        13.5,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO II$",
+       "^CONHECIMENTOS GERAIS$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10.0,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        10.0,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO II$",
+       "^CONHECIMENTOS ESPEC.FICOS$",
+       "^T.CNICO JUDICI.RIO . .REA ADMINISTRATIVA$"
+      ],
+      "ate": "^T.CNICO",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito do Trabalho",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Processual do Trabalho",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trt4-serv-2025",
@@ -4742,9 +8601,143 @@
   "url": "https://www.concursosfcc.com.br/concursos/trt5r122/edital_de_abertura_trt5_versao_final_ok.pdf",
   "pagina": "https://www.concursosfcc.com.br/concursos/trt5r122/index.html",
   "cargos": [],
-  "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
-  "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS B.SICOS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        6.5,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Legislação",
+        6.5,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.*SUPERIOR",
+       "^A01\\."
+      ],
+      "ate": "^B02\\.",
+      "mat": [
+       [
+        "Administração Pública",
+        5.5,
+        "Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Gestão de Pessoas",
+        5.5,
+        "Gestão\\s+de\\s+Pessoas(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Constitucional",
+        5.5,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito do Trabalho",
+        5.5,
+        "Noções\\s+de\\s+Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        5.5,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Contabilidade Pública",
+        5.5,
+        "Noções\\s+de\\s+Contabilidade\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Orçamento Público",
+        5.5,
+        "Noções\\s+de\\s+Orçamento\\s+Público(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     }
+    ]
+   },
+   {
+    "nome": "Técnico Judiciário, Área Administrativa",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS B.SICOS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6.5,
+        "Língua\\s+Portuguesa(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        6.5,
+        "Raciocínio\\s+Lógico-Matemático(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Legislação",
+        6.5,
+        "Legislação(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS ESPEC.*SUPERIOR",
+       "^Q17\\."
+      ],
+      "ate": "^R18\\.",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito Administrativo",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Administração Pública",
+        10.0,
+        "Noções\\s+de\\s+Administração\\s+Pública(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Noções de Direito do Trabalho",
+        10.0,
+        "Noções\\s+de\\s+Direito\\s+do\\s+Trabalho(?=\\s*(?::|$|[-–(]))"
+       ]
+      ],
+      "valor": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trt6-serv-2024",
@@ -4759,7 +8752,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt7-serv-2024",
@@ -4774,7 +8768,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trt8-serv-2026",
@@ -4940,7 +8935,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "tst-serv-2023",
@@ -4955,7 +8951,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "pc-to-26-perito-2027",
@@ -4992,7 +8989,7 @@
  {
   "id": "fcc-governo-do-estado-da-bahia-secretaria-da-administrac",
   "orgao": "Procuradoria Geral do Estado da Bahia",
-  "sigla": "",
+  "sigla": "PGE/BA",
   "uf": "BA",
   "area": "procuradoria",
   "ano": 2026,
@@ -5003,6 +9000,94 @@
   "cargos": [],
   "so": [
    "Analista de Procuradoria"
+  ],
+  "prova": "2027-04-25",
+  "guia": [
+   {
+    "nome": "Analista de Procuradoria, Apoio Jurídico",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        13.5
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        13.5
+       ],
+       [
+        "Relações Étnico-Raciais, Igualdade Racial e de Gênero",
+        13.5,
+        "Noções de Relações Étnico-Raciais, Igualdade Racial e de Gênero"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^CONHECIMENTOS GERAIS PARA TODOS",
+       "^Cargo: Analista de Procuradoria – .rea de Apoio Jur"
+      ],
+      "ate": "^Cargo: Assistente",
+      "mat": [
+       [
+        "Direito Constitucional",
+        6,
+        "Direito\\s+Constitucional(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Administrativo",
+        6,
+        "Direito\\s+Administrativo(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Civil",
+        6,
+        "Direito\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Civil",
+        6,
+        "Direito\\s+Processual\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Tributário",
+        6,
+        "Direito\\s+Tributário(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Empresarial",
+        6,
+        "Direito\\s+Empresarial(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Financeiro e Econômico",
+        6,
+        "Direito\\s+Financeiro\\s+e\\s+Econômico(?=\\s*[.:-])"
+       ],
+       [
+        "Direito do Trabalho",
+        6,
+        "Direito\\s+do\\s+Trabalho(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        6,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Digital e Inteligência Artificial Aplicada à Atividade Jurídica",
+        6
+       ]
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -5101,7 +9186,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/trf3juiz",
   "cargos": [],
   "nome": "Juiz Federal Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "trf6-juiz-2025",
@@ -5115,7 +9201,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/trf6",
   "cargos": [],
   "nome": "Juiz Federal Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "enam-2026-2",
@@ -5236,8 +9323,94 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_de_abertura_retificado_2_sefaz-es.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/sefazes21",
   "cargos": [],
-  "nome": "Auditor-Fiscal da Receita Estadual",
-  "filtro": "auditor"
+  "guia": [
+   {
+    "nome": "Auditor-Fiscal da Receita Estadual",
+    "partes": [
+     {
+      "de": [
+       "^(ANEXO|CONTE.DO).*",
+       "^\\s*CONHECIMENTOS (GERAIS|B.SICOS)$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS$",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "\\W*L.NGUA PORTUGUESA"
+       ],
+       [
+        "Raciocínio Lógico e Matemática Financeira",
+        6,
+        "\\W*Raciocínio\\s+Lógico\\s+e\\s+Matemática\\s+Financeira(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Direito Empresarial",
+        6,
+        "\\W*Direito\\s+Empresarial(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Direito Constitucional",
+        6,
+        "\\W*Direito\\s+Constitucional(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Direito Administrativo",
+        6,
+        "\\W*Direito\\s+Administrativo(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Direito Civil e Penal",
+        6,
+        "\\W*Direito\\s+Civil\\s+e\\s+Penal(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Contabilidade Geral",
+        10,
+        "\\W*Contabilidade\\s+Geral(?=\\s*(?:[:–-]|$))"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^(ANEXO|CONTE.DO).*",
+       "^\\s*CONHECIMENTOS (GERAIS|B.SICOS)$",
+       "^CONHECIMENTOS ESPEC.FICOS$"
+      ],
+      "ate": "^ANEXO",
+      "valor": 2,
+      "mat": [
+       [
+        "Direito Tributário",
+        15,
+        "\\W*Direito\\s+Tributário(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Legislação Tributária do Espírito Santo",
+        15,
+        "\\W*Legislação\\s+Tributária\\s+do\\s+Espírito\\s+Santo(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Contabilidade Avançada e de Custos",
+        10,
+        "\\W*Contabilidade\\s+Avançada\\s+e\\s+de\\s+Custos(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Tecnologia da Informação Aplicada à Auditoria Tributária",
+        10,
+        "\\W*TECNOLOGIA DA INFORMA..O APLICADA"
+       ],
+       [
+        "Auditoria Tributária",
+        10,
+        "\\W*Auditoria\\s+Tributária(?=\\s*(?:[:–-]|$))"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "corta": "^\\s*(GOVERNO DO ESTADO DO ESP|SECRETARIA DE ESTADO DA FAZENDA DO ESP|EDITAL N° 01, DE 26).*$"
  },
  {
   "id": "sefa-pr-2025",
@@ -5370,6 +9543,202 @@
     "nome": "Técnico do MPU, Administração",
     "re": "(?:cargo.{0,12})?tecnico do mpu.{0,20}administracao"
    }
+  ],
+  "guia": [
+   {
+    "nome": "Analista do MPU, Direito",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I – CONTE"
+      ],
+      "ate": "^M.DULO II$",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        15,
+        "LÍNGUA PORTUGUESA \\(PARA TODOS OS CARGOS\\)"
+       ],
+       [
+        "Noções de Sustentabilidade",
+        5,
+        "NOÇÕES DE SUSTENTABILIDADE \\(PARA TODOS OS CARGOS\\)"
+       ],
+       [
+        "Direitos Humanos, Fundamentais e Acessibilidade",
+        5,
+        "NOÇÕES DE DIREITOS HUMANOS E FUNDAMENTAIS E DE ACESSIBILIDADE \\(PARA TODOS OS CARGOS\\)"
+       ],
+       [
+        "Noções de Administração Pública",
+        5,
+        "NOÇÕES DE ADMINISTRAÇÃO PÚBLICA \\(PARA TODOS OS CARGOS.*"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I – CONTE",
+       "^M.DULO II$"
+      ],
+      "ate": "^NOÇÕES DE DIREITO ADMIN",
+      "mat": [
+       [
+        "Legislação Institucional",
+        5,
+        "LEGISLAÇÃO INSTITUCIONAL \\(PARA TODOS OS CARGOS\\)"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I – CONTE",
+       "^CARGO: A07"
+      ],
+      "ate": "^CARGO: A08",
+      "mat": [
+       [
+        "Direito Constitucional",
+        4,
+        "Direito\\s+Constitucional(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Administrativo",
+        4,
+        "Direito\\s+Administrativo(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Civil",
+        4,
+        "Direito\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Civil",
+        4,
+        "Direito\\s+Processual\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Penal",
+        4,
+        "Direito\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Penal",
+        4,
+        "Direito\\s+Processual\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Ambiental",
+        4,
+        "Direito\\s+Ambiental(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Penal Militar",
+        4,
+        "Direito\\s+Penal\\s+Militar(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Penal Militar",
+        4,
+        "Direito\\s+Processual\\s+Penal\\s+Militar(?=\\s*[.:-])"
+       ],
+       [
+        "Direito do Trabalho",
+        4,
+        "Direito\\s+do\\s+Trabalho(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual do Trabalho",
+        4,
+        "Direito\\s+Processual\\s+do\\s+Trabalho(?=\\s*[.:-])"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Técnico do MPU, Administração",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I – CONTE"
+      ],
+      "ate": "^NOÇÕES DE ADMINISTRAÇÃO P",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        20,
+        "LÍNGUA PORTUGUESA \\(PARA TODOS OS CARGOS\\)"
+       ],
+       [
+        "Noções de Sustentabilidade",
+        5,
+        "NOÇÕES DE SUSTENTABILIDADE \\(PARA TODOS OS CARGOS\\)"
+       ],
+       [
+        "Direitos Humanos, Fundamentais e Acessibilidade",
+        5,
+        "NOÇÕES DE DIREITOS HUMANOS E FUNDAMENTAIS E DE ACESSIBILIDADE \\(PARA TODOS OS CARGOS\\)"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I – CONTE",
+       "^M.DULO II$"
+      ],
+      "ate": "^NOÇÕES DE DIREITO ADMIN",
+      "mat": [
+       [
+        "Legislação Institucional",
+        5,
+        "LEGISLAÇÃO INSTITUCIONAL \\(PARA TODOS OS CARGOS\\)"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO I – CONTE",
+       "^CARGO: T01"
+      ],
+      "ate": "^CARGO: T02",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        7.5,
+        "Noções\\s+de\\s+Direito\\s+Constitucional(?=\\s*[.:-])"
+       ],
+       [
+        "Teoria Geral do Processo",
+        7.5,
+        "Teoria\\s+Geral\\s+do\\s+Processo(?=\\s*[.:-])"
+       ],
+       [
+        "Noções de Direito Penal",
+        7.5,
+        "Noções\\s+de\\s+Direito\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Administrativo",
+        7.5,
+        "Direito\\s+Administrativo(?=\\s*[.:-])"
+       ],
+       [
+        "Administração Pública",
+        7.5,
+        "Administração\\s+Pública(?=\\s*[.:-])"
+       ],
+       [
+        "Administração Financeira e Orçamentária",
+        7.5,
+        "Administração\\s+Financeira\\s+e\\s+Orçamentária(?=\\s*[.:-])"
+       ]
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -5426,7 +9795,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/trt24",
   "cargos": [],
   "nome": "Analista Judiciário, Área Judiciária",
-  "filtro": "analista"
+  "filtro": "analista",
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "tjam-juiz-2024",
@@ -5481,8 +9851,68 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-publicado-aleam.retificado-em-13.10.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/aleam25",
   "cargos": [],
-  "nome": "Procurador da Assembleia Legislativa",
-  "filtro": "procurador"
+  "guia": [
+   {
+    "nome": "Procurador da Assembleia Legislativa",
+    "qo": "edital",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO I . CONTE",
+       "^PROCURADOR$"
+      ],
+      "ate": "^ASSESSOR JUR",
+      "mat": [
+       [
+        "Direito Constitucional",
+        20,
+        "^\\W*Direito\\s+Constitucional(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Administrativo",
+        20,
+        "^\\W*Direito\\s+Administrativo(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Civil e Processual Civil",
+        15,
+        "^\\W*Direito\\s+Civil\\s+e\\s+Processual\\s+Civil(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Tributário e Financeiro",
+        15,
+        "^\\W*Direito\\s+Tributário\\s+e\\s+Financeiro(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Previdenciário",
+        5,
+        "^\\W*Direito\\s+Previdenciário(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Eleitoral",
+        5,
+        "^\\W*Direito\\s+Eleitoral(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Ambiental",
+        5,
+        "^\\W*Direito\\s+Ambiental(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Direito Penal e Processual Penal",
+        5,
+        "^\\W*Direito\\s+Penal\\s+e\\s+Processual\\s+Penal(?=\\s*(?::|$|[-–(]))"
+       ],
+       [
+        "Legislação do Estado do Amazonas",
+        10,
+        "^\\W*Legislação\\s+do\\s+Estado\\s+do\\s+Amazonas(?=\\s*(?::|$|[-–(]))"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "tjpe-cartorio-2024",
@@ -5581,12 +10011,113 @@
   "orgao": "Secretaria da Fazenda de Goiás",
   "uf": "GO",
   "area": "fiscal",
-  "nome": "Auditor-Fiscal da Receita Estadual",
-  "filtro": "auditor|fiscal",
   "cargos": [],
   "ano": 2025,
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2025/12/edital-Sefaz-GO.pdf",
-  "banca": ""
+  "banca": "",
+  "guia": [
+   {
+    "nome": "Auditor-Fiscal da Receita Estadual",
+    "partes": [
+     {
+      "de": [
+       "^(ANEXO|CONTE.DO).*",
+       "^\\s*CONHECIMENTOS (GERAIS|B.SICOS)$"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC.FICOS$",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        10,
+        "Língua\\s+Portuguesa(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Raciocínio Lógico, Matemática Financeira e Estatística",
+        10,
+        "RACIOC.NIO L.GICO, MATEM.TICA FINANCEIRA"
+       ],
+       [
+        "Direito Constitucional",
+        10,
+        "Direito\\s+Constitucional(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Direito Administrativo",
+        10,
+        "Direito\\s+Administrativo(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Direito Financeiro",
+        5,
+        "Direito\\s+Financeiro(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Direito Civil, Penal e Empresarial",
+        10,
+        "DIREITO CIVIL, PENAL"
+       ],
+       [
+        "Economia",
+        10,
+        "Economia(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Contabilidade Geral",
+        10,
+        "CONTABILI[A-Z]+ GERAL"
+       ],
+       [
+        "Realidade de Goiás",
+        5,
+        "REALI[DF]A[DF]E"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^(ANEXO|CONTE.DO).*",
+       "^\\s*CONHECIMENTOS (GERAIS|B.SICOS)$",
+       "^CONHECIMENTOS ESPEC.FICOS$"
+      ],
+      "ate": "^ANEXO",
+      "valor": 2,
+      "mat": [
+       [
+        "Tecnologia da Informação",
+        12,
+        "TECNOLOGIAS? [DF]A INFORMA..O"
+       ],
+       [
+        "Auditoria",
+        12,
+        "Auditoria(?=\\s*(?:[:–-]|$))"
+       ],
+       [
+        "Contabilidade Avançada e de Custos",
+        12,
+        "CONTABILIDADE AVAN.ADA E"
+       ],
+       [
+        "Direito Tributário I",
+        12,
+        "DIREITO TRIBUT.RIO I:"
+       ],
+       [
+        "Direito Tributário II: Reforma Tributária",
+        12,
+        "DIREITO TRIBUT.RIO II"
+       ],
+       [
+        "Legislação Tributária Estadual",
+        20,
+        "LEGISLA..O TRIBUT.RIA:"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "corta": "^JUSTIFICATIVA:[\\s\\S]*?(?=\\n\\s*(?:[A-ZÀ-Ý][A-ZÀ-Ý ,–-]{5,}(?: e [A-ZÀ-Ý ]+)?:|CONHECIMENTOS ESPEC|ANEXO))|^(DIARIO OFICIAL DO|DIÁRIO OFICIAL|Diário Oficial|GOIÂNIA, SEXTA|ANO 189).*$"
  },
  {
   "id": "tjrj-juiz-2024",
@@ -5664,19 +10195,6 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://portalfadesp.org.br/wp-content/uploads/2022/01/EDITAL-No-03_2022-SEPLAD_SEFA_DOE-34.841_2o-RETIFICACAO-DO-EDITAL-DE-ABERTURA.pdf",
-  "banca": ""
- },
- {
-  "id": "tce-rj-2025",
-  "sigla": "TCE/RJ",
-  "orgao": "Tribunal de Contas de Rio de Janeiro",
-  "uf": "RJ",
-  "area": "fiscal",
-  "nome": "Auditor de Controle Externo",
-  "filtro": "auditor|controle externo",
-  "cargos": [],
-  "ano": 2025,
-  "url": "https://cdn.direcaoconcursos.com.br/uploads/2025/07/edital-tce-rj-1.pdf",
   "banca": ""
  },
  {
@@ -5963,7 +10481,188 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://www.acheconcursos.com.br/imagens/anexo/64946/edital-trf-3-2026-vunesp.pdf",
-  "banca": ""
+  "banca": "Vunesp",
+  "guia": [
+   {
+    "nome": "Analista Judiciário, Área Judiciária",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO VI ",
+       "^CONHECIMENTOS GERAIS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        5,
+        "Língua Portuguesa e Raciocínio Analítico"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        5
+       ],
+       [
+        "Ética no Serviço Público e Integridade",
+        4.5
+       ],
+       [
+        "Noções de Direitos Humanos e Fundamentais e de Acessibilidade",
+        4.5
+       ],
+       [
+        "Informática, Inteligência Artificial e Inovação",
+        5
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO VI ",
+       "^Analista Judici.rio – .rea JUDICI.RIA – JFMS$"
+      ],
+      "ate": "^T.cnico Judici",
+      "mat": [
+       [
+        "Direito Civil",
+        4,
+        "Direito\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Civil",
+        4,
+        "Direito\\s+Processual\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Constitucional",
+        4,
+        "Direito\\s+Constitucional(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Administrativo e Administração Pública",
+        4
+       ],
+       [
+        "Direito Penal",
+        4,
+        "Direito\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Penal",
+        4,
+        "Direito\\s+Processual\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Tributário",
+        4,
+        "Direito\\s+Tributário(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Previdenciário",
+        4,
+        "Direito\\s+Previdenciário(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Ambiental",
+        4,
+        "Direito\\s+Ambiental(?=\\s*[.:-])"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Analista Judiciário, Oficial de Justiça",
+    "qo": "igual",
+    "partes": [
+     {
+      "de": [
+       "^ANEXO VI ",
+       "^CONHECIMENTOS GERAIS"
+      ],
+      "ate": "^CONHECIMENTOS ESPEC",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        5,
+        "Língua Portuguesa e Raciocínio Analítico"
+       ],
+       [
+        "Raciocínio Lógico-Matemático",
+        5
+       ],
+       [
+        "Ética no Serviço Público e Integridade",
+        4.5
+       ],
+       [
+        "Noções de Direitos Humanos e Fundamentais e de Acessibilidade",
+        4.5
+       ],
+       [
+        "Informática, Inteligência Artificial e Inovação",
+        5
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^ANEXO VI ",
+       "^CONHECIMENTOS ESPEC"
+      ],
+      "ate": "^Analista Judici.rio – .rea JUDICI.RIA – JFMS$",
+      "mat": [
+       [
+        "Direito Civil",
+        4,
+        "Direito\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Civil",
+        4,
+        "Direito\\s+Processual\\s+Civil(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Constitucional",
+        4,
+        "Direito\\s+Constitucional(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Administrativo e Administração Pública",
+        4
+       ],
+       [
+        "Direito Penal",
+        4,
+        "Direito\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Processual Penal",
+        4,
+        "Direito\\s+Processual\\s+Penal(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Tributário",
+        4,
+        "Direito\\s+Tributário(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Previdenciário",
+        4,
+        "Direito\\s+Previdenciário(?=\\s*[.:-])"
+       ],
+       [
+        "Direito Ambiental",
+        4,
+        "Direito\\s+Ambiental(?=\\s*[.:-])"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "prova": "2027-01-31"
  },
  {
   "id": "tce-sp-2023",
@@ -6109,25 +10808,12 @@
   "banca": ""
  },
  {
-  "id": "tst-2023-2023",
-  "sigla": "TST",
-  "orgao": "Tribunal Superior do Trabalho",
-  "uf": "",
-  "area": "tribunal",
-  "nome": "Analista Judiciário, Área Judiciária",
-  "filtro": "analista|tecnico",
-  "cargos": [],
-  "ano": 2023,
-  "url": "https://cdn.cebraspe.org.br/concursos/TST_23/arquivos/ED_1_2023_TST_SERVIDOR_ABERTURA.PDF",
-  "banca": ""
- },
- {
   "id": "tce-go-2024",
   "sigla": "TCE/GO",
   "orgao": "Tribunal de Contas de Goiás",
   "uf": "GO",
   "area": "fiscal",
-  "nome": "Auditor de Controle Externo",
+  "nome": "Analista de Controle Externo",
   "filtro": "auditor|controle externo",
   "cargos": [],
   "ano": 2024,
@@ -6171,7 +10857,8 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://cj.estrategia.com/portal/wp-content/uploads/2023/01/05235914/Ediral-Magistratura-do-trabalho-2023.pdf",
-  "banca": ""
+  "banca": "",
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
  },
  {
   "id": "tce-mg-2025",
@@ -6210,7 +10897,8 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://cdn6.campograndenews.com.br/uploads/noticias/2025/08/17/63440303495e410fe5a180e8872ff7c4115f2b58.pdf",
-  "banca": ""
+  "banca": "",
+  "tira": "Tecnologia da Informação"
  },
  {
   "id": "tce-mt-2025",
@@ -6234,21 +10922,8 @@
   "nome": "Promotor de Justiça Substituto",
   "filtro": "promotor",
   "cargos": [],
-  "ano": 2020,
+  "ano": 2018,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/16463/mpe_pb_2018_promotor_de_justica-edital.pdf",
-  "banca": ""
- },
- {
-  "id": "sefaz-pb-2022",
-  "sigla": "SEFAZ/PB",
-  "orgao": "Secretaria da Fazenda de Paraíba",
-  "uf": "PB",
-  "area": "fiscal",
-  "nome": "Auditor-Fiscal da Receita Estadual",
-  "filtro": "auditor|fiscal",
-  "cargos": [],
-  "ano": 2022,
-  "url": "https://cdn.direcaoconcursos.com.br/uploads/2022/01/Sefaz-PB.pdf",
   "banca": ""
  },
  {
