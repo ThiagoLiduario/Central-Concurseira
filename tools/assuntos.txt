@@ -1,0 +1,433 @@
+# Assuntos cobrados, por matéria. Linha: Nome | expressões fortes (;) | expressões fracas (;)
+# Texto comparado sem acento e em minúsculas. Serve para o enunciado das provas e para o texto dos editais.
+## con|Direito Constitucional
+Teoria da Constituição e classificação|classificac\w+ das? constituic;constitucionalismo;neoconstitucional;constituicao (rigida|dirigente|semantica|nominal|garantia|material|formal|cesarista|outorgada);teoria da constituicao;ferdinand lassalle;konrad hesse;konstitutionalisierung|preambulo;conceito de constituicao;sentido (sociologico|politico|juridico)
+Hermenêutica e métodos de interpretação|hermeneutic;metodos? de interpretac;principios? d[ea] (interpretac|unidade da constituic|concordancia pratica|maxima efetividade|conformidade funcional);interpretac\w+ constituc;mutac\w+ constituc;ponderac\w+ de|interpretac\w+ conforme;proporcionalidade
+Aplicabilidade e eficácia das normas|eficacia (plena|contida|limitada);aplicabilidade das normas;norma\w* (programatic|de eficacia)|aplicabilidade;aplicacao imediata
+Poder constituinte e reforma|poder constituinte;constituinte (originario|derivado|decorrente);emendas? a constituicao;clausulas? petre;reforma (da )?constituc;recepc\w+ (da|de) norma;repristinac|emenda constitucional;desconstitucionalizac
+Princípios fundamentais (arts. 1º a 4º)|principios fundamentais;fundamentos da republica;objetivos fundamentais;relacoes internacionais (do brasil|rege);pluralismo politico|dignidade da pessoa humana;soberania
+Direitos e deveres individuais e coletivos (art. 5º)|direitos e deveres individuais;direitos e garantias fundamentais;direitos individuais;inviolabilidade d;liberdade de (expressao|reuniao|crenca|associac|imprensa|manifestac);direito (de|a) (propriedade|reuniao|intimidade|imagem|privacidade);sigilo (bancario|das comunicac|de correspond);biografia;discurso de odio;devido processo legal;art(igo|\.) 5|direitos fundamentais;garantias fundamentais;eficacia horizontal;liberdade religiosa
+Remédios constitucionais|remedios? constituc;habeas data;mandado de injunc;acao popular;mandado de seguranc;direito liquido e certo|habeas corpus;impetr
+Direitos sociais|direitos sociais;reserva do possivel;minimo existencial;direitos dos trabalhadores urbanos;licenca.maternidade;liberdade sindical|direito a (saude|educacao|moradia);politicas publicas;creche
+Nacionalidade|nacionalidade;brasileiro\w* nat;naturalizad;extradic|estrangeiro;apatrid;polipatrid
+Direitos políticos e partidos|direitos politicos;partidos? politic;inelegibil;sufragio;capacidade eleitoral;elegib;fidelidade partidaria|plebiscito;referendo;iniciativa popular;alistamento
+Organização do Estado e repartição de competências|repartic\w+ de compet;competencia (privativa|concorrente|comum|exclusiva|legislativa|material)( d|;|,|$);organizac\w+ (politico.administrativa|do estado|dos poderes);federalism;pacto federativo;forma federativa;bens da uniao;legislar (sobre|privativamente|concorrentemente);norma geral federal|municipi\w+ (pode|compet|legisl);competencia da uniao;lei estadual que;lei municipal que;autonomia d(o|os) (estado|municip);regiao metropolitana;distrito federal
+Intervenção federal e estadual|intervenc\w+ (federal|estadual|d[ao] uniao|n[oa]s? (estado|municip))|principios constitucionais sensiveis;decretar? a intervenc
+Administração pública e servidores (arts. 37 a 41)|administracao publica;art(igo|\.) 37;acumulac\w+ (de|remunerad);teto (remuneratorio|constitucional);servidor\w* public;concurso publico;estabilidade;regime proprio de previd|cargo em comissao;aposentadori;subsidio
+Poder Legislativo e CPI|poder legislativo;congresso nacional;camara dos deputados;senado federal;comiss\w+ parlament\w+ de inquer;\bcpi\b;imunidade\w* parlament;estatuto dos congressistas;prerrogativa de foro|deputad;senador;vereador;parlamentar
+Processo legislativo|processo legislativo;medida\w* provisori;iniciativa (privativa|reservada|parlamentar|legislativa);veto;lei (delegada|complementar e|ordinaria);sancao presid;vicio (formal|de iniciativa);contrabando legislativo|projeto de lei;lei complementar;tramitac
+Tribunal de Contas e fiscalização|tribuna\w+ de contas;\btcu\b;controle externo;fiscalizac\w+ contabil;parecer previo;julga\w* as contas|sustacao;contas do (prefeito|governador|presidente)
+Poder Executivo|poder executivo;presidente da republica;crime\w* de responsabilidade;impeachment;ministro\w* de estado;decreto autonomo;vice.presidente;conselho d[ae] (republica|defesa nacional);poder regulamentar|governador;indulto;chefe do poder executivo
+Poder Judiciário, STF, STJ e CNJ|poder judiciario;conselho nacional de justica;\bcnj\b;sumula\w* vinculant;quinto constitucional;repercussao geral;justica (federal|eleitoral|militar|do trabalho) (compet|process)|supremo tribunal federal compet;competencia (originaria )?do (supremo|stf|stj|superior);reclamac;vitaliciedade;magistratura;precatori
+Funções essenciais à Justiça|funcoes essenciais;ministerio publico (e|tem|possui|pode|compet|instituic);\bcnmp\b;advocacia (publica|geral da uniao|privada);defensoria publica|promotor;procuradoria.geral;autonomia funcional
+Controle de constitucionalidade|controle (de|da|abstrato|concentrado|difuso|incidental|preventivo|repressivo|jurisdicional de) ?constituc?;controle (abstrato|concentrado|difuso|preventivo de);acao direta de inconst;acao declaratoria de const;\badi\b;\badc\b;\badpf\b;\bado\b;arguic\w+ de descumpr;modulac\w+ (d|temporal);reserva de plenario;amicus curiae;clausula de reserva;inconstitucionalidade por (omissao|arrast);representac\w+ de inconst|inconstitucional;efeito\w* (vinculant|erga omnes|ex tunc|ex nunc);inconstitucionalidade
+Defesa do Estado e segurança pública|seguranca publica;estado de (defesa|sitio);forcas armadas;art(igo|\.) 144;guarda\w* municip;policia (federal|civil|militar|penal|rodoviaria) (compet|destina|incumb|exerc);defesa do estado|orgaos? de seguranca;policia\w* (civil|militar)
+Ordem econômica e financeira|ordem economica;sistema financeiro nacional;livre iniciativa;livre concorrencia;monopolio;politica (urbana|agricola);reforma agraria;exploracao direta de atividade econom|funcao social da propriedade;intervencao no dominio economico
+Ordem social (saúde, educação, família, índios)|ordem social;seguridade social;sistema unico de saude;\bsus\b;indigen\w+;terras tradicionalmente;marco temporal;comunicacao social;cultura;desporto;ciencia e tecnologia|educacao;saude;assistencia social;medicament;familia, crianc;idoso
+Tributação e finanças na Constituição|sistema tributario nacional;financas publicas;orcamento impositivo;emendas? parlament|orcamento
+## adm|Direito Administrativo
+Princípios e regime jurídico administrativo|principios? (da|que regem a|explicit|implicit|basicos da) admin;regime juridico.administrativo;principio da (autotutela|impessoalidade|supremacia|eficiencia|publicidade|moralidade|seguranca juridica|razoabilidade|motivacao|continuidade);nepotismo;protec\w+ a confianc|legalidade;impessoalidade;moralidade
+Organização administrativa|organizac\w+ (da )?administ;administracao (publica )?(direta|indireta);autarqui;fundac\w+ public;desconcentrac;descentralizac;orgaos? publicos?;agencia\w* (reguladora|executiva)|entidades? administ;contrato de gestao
+Empresas estatais (Lei 13.303)|empresas? (publica|estata);sociedade\w* de economia mista;13\.?303;estatut\w+ juridico das? empresas|estata(l|is)
+Terceiro setor e parcerias (OS, OSCIP, Lei 13.019)|terceiro setor;organizac\w+ (social|da sociedade civil);\boscips?\b;13\.?019;termo de (colaborac|fomento|parceria);servicos? socia\w+ autonom;entidades? paraestata;consorcios? public|convenio
+Poderes administrativos|pode\w+ (administrativ|hierarquic|disciplinar|regulamentar|discricionari|vinculad|normativ);abuso de poder;desvio de (poder|finalidade);excesso de poder|discricionariedade;delegac\w+ de compet;avocac
+Poder de polícia|poder de policia;policia administrativa;13\.?874;autoexecutoriedade;ciclo de policia|alvara;fiscalizac;interdic;multa administ
+Atos administrativos|atos? administrativ;atributos? do ato;elementos? do ato;convalidac;presuncao de legitimidade;anulac\w+ (d[eo]s? )?ato;revogac\w+ (d[eo]s? )?ato;motivos determinantes;merito administrativo;vicio de (compet|forma|motivo)|anulac;revogac;cassac;caducidade
+Agentes públicos e regime dos servidores|agentes? public;servidor\w* (public|estav|efetiv|ocupant|temporari);8\.?112;estagio probatorio;remoc\w+ (de|a pedido);readaptac;reintegrac;vacancia;cargo\w* (public|efetiv|em comissao);concurso publico;acumulac\w+ de cargo;estatuto dos servidores|servidor;nomeac;posse;exonerac;remuneracao;vantagens;licenc
+Processo administrativo disciplinar|processo administrativo disciplinar;\bpad\b;sindicancia;penalidade\w* (disciplinar|de demissao);demissao (do|de) servidor;infrac\w+ disciplinar|demissao;suspensao de ate;comissao processante
+Processo administrativo (Lei 9.784)|9\.?784;processo administrativo( federal|,|\.|$);recurso administrativo;decadencia administrativa;pedido de reconsiderac|instruc\w+ do processo;interessado;prazo de (cinco|5) anos para anular
+Licitações: modalidades e fases (Lei 14.133)|licitac;14\.?133;8\.?666;pregao;dialogo competitivo;concorrencia publica;leilao;julgamento das propostas;habilitac\w+ (juridica|do licitante|tecnica);criterio\w* de julgamento;estudo tecnico preliminar;registro de precos;credenciamento;agente de contratac|licitante;edital;proposta;certame
+Contratação direta (dispensa e inexigibilidade)|contratac\w+ direta;dispensa de licit;inexigibilidade;inexigivel;licitac\w+ dispens;notoria especializac|singular
+Contratos administrativos|contratos? administrativ;clausulas? exorbit;equilibrio economico;reajust;repactuac;reequilibrio;extinc\w+ do contrato;garantia contratual;matriz de risco;alterac\w+ unilateral;duracao dos contratos;fato do principe;sanc\w+ administ\w+ (ao|do) contratad|contratad[oa];aditivo;inexecuc
+Serviços públicos, concessões e PPP|servicos? public;concess\w+ (de servico|comum|patrocinad|administrativ);8\.?987;11\.?079;parceri\w+ publico.privad;\bppps?\b;concessionari;permissionari;encampac;caducidade da concess;tarif|usuari\w+ (de|do) servico;13\.?460;permiss
+Responsabilidade civil do Estado|responsabilidade (civil |extracontratual |objetiva |subjetiva )*(do estado|d[ae]s? (administ|pessoas? juridic));risco administrativo;risco integral;faute du service;culpa administrativa;responsabilidade civil;ac\w+ de regresso;omissao (estatal|do estado)|danos? causad\w+ (a|por) (terceiro|seus agent);regressiv;indeniz
+Improbidade administrativa|improbidade;8\.?429;14\.?230;enriquecimento ilicito;lesao ao erario;atentam contra os principios;ato\w* de improb|agente improbo;dolo especifico;indisponibilidade de bens
+Lei Anticorrupção (Lei 12.846)|anticorrupc;12\.?846;acordo de leniencia;responsabilizac\w+ (administrativa e civil )?d[ae]s? pessoas? juridic;programa de integridade|leniencia;compliance
+Controle da administração|controle (da|interno|externo|judicial|legislativo|administrativo|social|jurisdicional) ?(da|d[eo]s?|,|e|$)?;controle da admin;prescric\w+ administ;recomendac\w+ do tribunal|tribunal de contas
+Bens públicos|bens? (public|de uso (comum|especial)|dominica|dominial);afetac;desafetac;autorizac\w+ de uso;concess\w+ (de uso|de direito real);terras? devolut;terrenos? de marinha|imprescrit;inalienab;bem public
+Intervenção do Estado na propriedade e desapropriação|desapropriac;tombament;servid\w+ administ;requisic\w+ administ;ocupac\w+ temporari;limitac\w+ administ;intervenc\w+ (do estado )?na propriedade;retrocess[ãa]o;3\.?365;tredestinac|expropri;indenizac\w+ previa
+Acesso à informação e LGPD|acesso a informac;12\.?527;\blgpd\b;13\.?709;protec\w+ de dados;dados pessoais;transparencia (ativa|passiva)|sigilo;informac\w+ (sigilosa|classificada)
+LINDB no direito público e segurança jurídica|13\.?655;consequencias praticas;termo de compromisso;erro grosseiro;lindb;4\.?657|compensac\w+ por benefici
+## pen|Direito Penal
+Princípios do Direito Penal|principio d[ao] (insignific|intervenc|legalidade penal|lesividade|ofensiv|adequac|fragment|subsidiar|culpabil|anteriorid|taxativ|humanid|alterid);bagatela;direito penal minimo;garantismo;direito penal do inimigo;principios? (constitucionais )?(penais|do direito penal)|insignificanc;fontes do direito penal
+Lei penal no tempo e no espaço|lei penal (no tempo|no espaco|mais|poster|em branco|temporari|benefica);abolitio criminis;novatio legis;ultra.?ativ;retroativ;extraterritor;territorialidade;tempo do crime;lugar do crime;teoria da (atividade|ubiquidade);aplicac\w+ da lei penal;lei excepcional|combinac\w+ de leis;sumula 711
+Conflito aparente de normas|conflito aparente;principio d[ao] (consunc|especialidade|subsidiaried|absorc);progressao criminosa;pos.fato impun|consunc;absorvid
+Teoria do crime, conduta e nexo causal|teoria (do crime|geral do crime|do delito|finalista|causal);fato tipico;tipicidade;nexo (causal|de causalidade);imputac\w+ objetiva;relac\w+ de causalidade;concausa;crime\w* (omissiv|comissiv|de mera|formal|materia|permanente|instantane|de perigo);garantidor;posicao de garant;omissao (impropria|penalmente)|conduta;resultado natural;bem juridico;elementos do tipo
+Dolo, culpa e preterdolo|dolo (direto|eventual|generic|geral|de segundo);culpa (consciente|inconsciente|impropria);preterdol;cegueira deliberada;negligencia, impruden;crime culposo|dolo;culpa;imprudenc;previsib
+Consumação, tentativa, desistência e arrependimento|tentativa;desistencia voluntaria;arrependimento (eficaz|posterior);crime impossivel;iter criminis;consumac;atos? (preparat|executor)|tentad[oa];consumad
+Erro de tipo, erro de proibição e erro na execução|erro (de tipo|de proibic|sobre|na execuc|determinad|quanto|evitavel|inevitavel);aberratio;descriminante\w* putativ|putativ
+Ilicitude e excludentes|ilicitude;antijuridic;legitima defesa;estado de necessidade;exercicio regular;estrito cumprimento;excludente\w* de (ilicit|antijur);consentimento do ofendido|excesso (doloso|culposo|punivel);repel
+Culpabilidade e imputabilidade|culpabilidade;imputab;embriaguez;coac\w+ (moral )?irresist;obediencia hierarquica;exigibilidade de conduta;potencial consciencia|inimputave;emoc\w+ e a paix;menoridade penal
+Concurso de pessoas|concurso de (pessoas|agentes);coautor;autoria (mediata|colateral|incerta|intelectual);dominio do fato;participac\w+ de menor;cooperac\w+ dolosamente;teoria monista|participe;partícipe;coautoria
+Concurso de crimes|concurso (de crimes|material|formal);crime\w* continuad;continuidade delitiv;cumulo material|exasperac
+Penas: espécies e regimes|especies de pena;pena\w* (privativ|restritiv|de multa|alternativ);regime (inicial|fechado|semiaberto|aberto);substituic\w+ da pena;prestac\w+ de servicos a comunidade|reclusao;detenc;dias.multa
+Aplicação da pena (dosimetria, reincidência)|dosimetria;pena.base;circunstanc\w+ (judicia|agravant|atenuant);reinciden;aplicac\w+ da pena;agravante;atenuante;causa\w* de (aumento|diminuic);maus antecedentes;fixac\w+ da pena;segunda fase|confissao espontanea;antecedent
+Sursis, livramento condicional e efeitos da condenação|sursis;suspensao condicional da (pena|execuc);livramento condicional;efeitos? (da|extrapenai|secundar\w+ da) condenac;reabilitac;confisco alargado|perda do cargo
+Medidas de segurança|medida\w* de seguranca;internac\w+ em hospital de custod;tratamento ambulatorial;cessac\w+ (de|da) periculos|periculosidade
+Ação penal no Código Penal|ac\w+ penal (publica|privada|condicionad|incondic)( no codigo penal)?;representac\w+ do ofendid|queixa.crime;representac
+Extinção da punibilidade e prescrição|extinc\w+ da punibilidade;prescric\w+ (da pretens|penal|retroativ|intercorrent|executor|punitiv)?;perdao judicial;prescriciona;decadencia do direito de|prescrev;anistia, graca;indulto
+Crimes contra a vida|homicidio;feminicid;infanticid;aborto;induzimento,? (ou )?instigac\w+ ou auxilio;crimes? contra a (vida|pessoa)|matar;vicaric;qualificadora\w* (do|subjetiv|objetiv)
+Lesão corporal, perigo, maus-tratos e rixa|les\w+ corpora;rixa;maus.tratos;omissao de socorro;abandono de incapaz;periclitac;perigo (para|de contag)|ofensa a integridade
+Crimes contra a honra|crimes? contra a honra;calunia;difamac;injuria|excecao da verdade;retratac
+Crimes contra a liberdade individual|constrangimento ilegal;ameaca;sequestro (e|ou) carcere;carcere privado;reducao a condicao;trafico de pessoas;violac\w+ de (domicilio|corresp);perseguic;stalking;violencia psicolog;invas\w+ de dispositivo;bullying;liberdade individual|intimidac
+Furto e roubo|furto;roubo;latrocinio;subtra\w+ (coisa|para si)|arma de (fogo|brinquedo|branca);grave ameaca;repouso noturno
+Extorsão, estelionato, receptação e outros patrimoniais|extorsao;estelionat;receptac;apropriac\w+ indebita;dano qualificad;crimes? contra o patrimonio;fraude eletronica;escusa\w* absolut;usurpac;duplicata simulada|fraude;vantagem ilicita;patrimonio
+Crimes contra a dignidade sexual|dignidade sexual;estupro;importunac\w+ sexual;assedio sexual;registro nao autorizado;exploracao sexual;violac\w+ sexual mediante;lenocinio;rufianism|ato libidinoso;conjunc\w+ carnal;vulneravel
+Crimes contra a família, a organização do trabalho e o sentimento religioso|crimes? contra a (familia|organizac\w+ do trabalho|assistencia);bigamia;abandono (material|intelectual);sentimento religioso;vilipendio;paralisac\w+ de trabalho|cadaver
+Crimes contra a incolumidade e a paz pública|incolumidade publica;paz publica;associac\w+ criminosa;incendio;milicia (privada|particular);constituic\w+ de milicia;incitac\w+ ao crime;apologia;epidemia;saude publica|explos;medicament\w+ falsific
+Crimes contra a fé pública|fe publica;falsidade (ideologic|materia|document);falsific;moeda falsa;uso de documento falso;falsa identidade;adulterac\w+ de sinal;fraude\w* em certames;documento (publico|particular) fals|documento falso
+Crimes funcionais contra a administração|peculato;corrupc\w+ (passiva|ativa);concuss;prevaricac;condescendencia criminosa;advocacia administrativa;facilitac\w+ de contrabando;insercao de dados falsos;funcionario publico;crimes? (praticados por funcion|contra a administrac);excesso de exac;violac\w+ de sigilo funcional|vantagem indevida;administracao publica
+Crimes de particular contra a administração|resistencia;desobedien;desacato;trafico de influencia;contrabando;descaminho;usurpac\w+ de func;inutilizac\w+ de edital|servidor publico no exercicio
+Crimes contra a administração da Justiça|administracao da justica;denunciac\w+ caluniosa;falso testemunho;comunicac\w+ falsa;coac\w+ no curso;exercicio arbitrario;favorecimento (pessoal|real);fraude processual;autoacusac;patrocinio infiel;explorac\w+ de prestigio;motim;evasao mediante|fuga de pess
+Crimes contra licitações e finanças públicas|crimes? (em|contra as?|de) (licitac|financas);337.e;frustrac\w+ (do carater )?competitiv;contratac\w+ direta ilegal;assunc\w+ de obrigac\w+ no ultimo|ordenac\w+ de despesa
+Crimes contra o Estado Democrático de Direito|estado democratico de direito;golpe de estado;abolic\w+ violent;atentado a soberania;359|instituic\w+ democratic
+@leg
+## leg|Legislação Penal Especial
+Lei de Drogas (Lei 11.343)|lei (de|antidrog)\w* ?drogas;11\.?343;entorpecente;trafico (privilegiad|de drogas|ilicito|de entorp);porte de drogas;associac\w+ para o trafico;substancia\w* entorp|droga;maconha;cocaina;trafic
+Crimes hediondos (Lei 8.072)|hediond;8\.?072|equiparad\w+ a hedion
+Estatuto do Desarmamento (Lei 10.826)|desarmament;10\.?826;(porte|posse) (ilegal |irregular )?de arma;arma\w* de fogo de uso;disparo de arma;registro de arma|arma de fogo;munic\w+ de;sinarm
+Lei Maria da Penha (Lei 11.340)|maria da penha;11\.?340;violencia domestica;medida\w* protetiv\w*( de urgencia)?;13\.?984|ofendida;genero feminin
+Organizações criminosas (Lei 12.850) e Antifacção|organizac\w+ criminos;12\.?850;colaborac\w+ premiad;infiltrac\w+ (de|policia);acao controlada;acordo de colaborac;15\.?358;antifacc;delac\w+ premiad|colaborador
+Abuso de autoridade (Lei 13.869)|abuso de autoridade;13\.?869|agente publico que
+Tortura (Lei 9.455)|tortura;9\.?455|sofrimento fisico ou mental
+Interceptação telefônica (Lei 9.296)|interceptac\w+ (telefon|d[ae]s? comunic|telemat|ambient);9\.?296;captac\w+ ambiental;quebra de sigilo telef|interceptac
+Lavagem de dinheiro (Lei 9.613)|lavagem;9\.?613;ocultac\w+ de bens;infrac\w+ penal antecedent;\bcoaf\b|branqueament
+Crimes de trânsito (CTB)|transito;9\.?503;\bctb\b;codigo de transito;embriaguez ao volante;direc\w+ de veiculo;veiculo automotor na direc|direcao;capacidade psicomotora
+Crimes ambientais (Lei 9.605)|crimes? (ambienta|contra (a fauna|a flora|o meio amb));9\.?605;maus.tratos a animais;responsabilidade penal da pessoa jurid|fauna;flora;poluic
+ECA: crimes e apuração de ato infracional|8\.?069;ato infracional;medida\w* socioeducativ;estatuto da crianca;pornografia infant;corrupc\w+ de menor;internac\w+ provisoria;crimes? (previstos )?no eca|adolescente;crianca
+Racismo e injúria racial (Lei 7.716)|racismo;7\.?716;injuria racial;preconceito de raca;homofobia;transfobia|discriminac
+Contravenções penais|contravenc\w+ pen;3\.?688;jogo (do bicho|de azar)|contravenc
+Juizado Especial Criminal (Lei 9.099)|9\.?099;menor potencial ofensiv;transac\w+ penal;termo circunstanciado;composic\w+ (civil|dos danos);suspensao condicional do processo;juizado\w* especia\w+ criminal|sursis processual
+Crimes contra a ordem tributária e o sistema financeiro|8\.?137;ordem tributaria;7\.?492;sistema financeiro naciona;gestao (temeraria|fraudulent);evasao de divisas;sonegac;colarinho branco;crimes? contra (a economia|o consumidor)|sumula vinculante 24;1\.?521
+Investigação criminal conduzida pelo delegado (Lei 12.830)|12\.?830;investigac\w+ criminal conduzida|indiciamento
+Identificação criminal (Lei 12.037)|12\.?037;identificac\w+ criminal;perfil genetic;civilmente identificad|datiloscop
+Terrorismo (Lei 13.260)|terroris;13\.?260|
+Prisão temporária (Lei 7.960)|7\.?960;prisao temporaria|temporaria
+Proteção a vítimas, testemunhas e Lei Henry Borel|9\.?807;protec\w+ a (vitimas|testemunh);14\.?344;henry borel;13\.?431;escuta especializada;depoimento especial;tortura e outros trat|testemunha protegid
+Estatuto da Pessoa Idosa e da PCD: crimes|crimes? (contra|previstos no estatuto d[ao]) (pessoa )?(idos|com defici|o idoso);10\.?741;abandono de idoso|idoso;idosa
+Execução penal (LEP)|7\.?210;execuc\w+ penal;progressao de regime;falta grave;remic\w+ d;saida temporaria;regime disciplinar;monitorac\w+ eletron;estabeleciment\w+ pena(l|is)|apenad;preso;detrac
+## pp|Direito Processual Penal
+Princípios, sistemas e lei processual no tempo e espaço|sistemas? process(o|ua);sistema (acusatorio|inquisit|misto);principios? (do processo penal|processua|d[ao] (presunc|verdade|contradit|identidade|nao autoinc|favor));nemo tenetur;lei processual (penal )?no (tempo|espac);tempus regit|presunc\w+ de inocencia;contraditorio;autoincriminac
+Inquérito policial e investigação|inquerito policial;indiciament;notitia criminis;arquivamento d;investigac\w+ (preliminar|criminal|policial);delegado de policia;diligenc\w+ investig;denuncia anonima;autoridade policial;persecuc\w+ penal|inquerito;procedimento investigatorio
+Acordo de não persecução penal|nao persecuc;\banpp\b;28.a|confissao formal
+Ação penal, denúncia e queixa|ac\w+ penal;denuncia;queixa.?crime;justa causa;aditamento;perempc;renuncia;perdao do ofendid;condic\w+ da ac;indivisib;obrigatoried\w+ da ac;ac\w+ civil ex delicto|oferec\w+ (a )?denuncia;representac\w+
+Jurisdição, competência, conexão e foro|competenc;conexao;continencia;foro (por prerrogativa|privilegiad|especial);jurisdic;prevenc\w+;conflito de (compet|jurisd);justica federal|lugar da infrac;desaforament
+Questões e processos incidentes|questoes? prejudicia;excec\w+ de (suspeic|incompet|litisp|ilegit|coisa);restituic\w+ de coisas;medidas? assecuratori;sequestro de bens;hipoteca legal;arresto;insanidade mental;incidente\w* de (falsid|insan)|suspeic;impediment
+Provas em geral e ilicitude|prova\w* (ilicit|derivad|emprestad|cautelar|irrepet);frutos da arvore;fonte independente;descoberta inevitavel;onus da prova;cadeia de custodia;exame de corpo de delito;pericia;perito\w* ofic;livre convenciment;teoria geral da prova;indicio|prova;laudo
+Provas em espécie: busca, reconhecimento, interrogatório, testemunhas|busca (e apreens|pessoal|domicil|veicular);reconhecimento (de pess|fotograf);interrogatori;testemunh;acareac;declarac\w+ do ofendid;fundada suspeita;confissao|mandado de busca;depoiment
+Prisão em flagrante e audiência de custódia|flagrante;audiencia de custodia;auto de prisao;nota de culpa;(flagrante )?(preparad|esperad|forjad|presumid|improp)|24 horas;condutor
+Prisão preventiva e temporária|prisao preventiva;prisao temporaria;garantia da ordem publica;reavaliac\w+ (d|a cada);periculum libertatis;fumus comissi;prisao domiciliar;prisao cautelar|contemporane;preventiva
+Medidas cautelares diversas, liberdade provisória e fiança|cautelares? (divers|pessoa|alternativ);liberdade provisoria;fianca;medida\w* cautelar;monitoramento eletronico;319|relaxament
+Juiz das garantias|juiz d[ae]s? garantias|
+Sujeitos do processo|sujeitos (do processo|process);assistente (de|da) acusac;defensor (dativo|constituid|ad hoc);curador;ministerio publico no processo|acusado;ofendid
+Citações, intimações e prazos|citac;intimac;revelia;carta (rogator|precat);suspensao do (processo e|prazo presc);366;hora certa|edital
+Procedimentos comum, sumário e especiais|procedimento (comum|ordinario|sumari|especia);resposta a acusac;absolvic\w+ sumaria;rito;audiencia de instruc;mutatio;emendatio;recebimento da denuncia|instruc\w+ e julgamento
+Tribunal do Júri|\bjuri\b;pronuncia;impronuncia;desclassificac;jurad;quesit;plenario do;desaforamento;conselho de sentenca|crimes dolosos contra a vida
+Sentença e coisa julgada|sentenc;coisa julgada;correlac\w+;reparac\w+ (minim|dos dan);efeitos da sentenc|fundamentac
+Nulidades|nulidad;pas de nullit;prejuizo demonstrad;nul[oa]s?\b|anulac
+Recursos|recurso;apelac;agravo (em|de) execuc;embargos (infring|de declar|de diverg);carta testemunh;reformatio in pejus;recurso em sentido estrito;efeito (devolut|extensiv|suspens)|tempestiv;prazo recursal
+Habeas corpus, revisão criminal e mandado de segurança|habeas corpus;revisao criminal;mandado de seguranca;\bhc\b|constrangimento ilegal;impetr
+Execução penal (LEP)|execuc\w+ penal;7\.?210;progressao;falta grave;remic;saida temporaria;juizo da execuc;livramento|apenad;preso
+Cooperação internacional e tribunal penal internacional|cooperac\w+ (juridica )?internac;extradic;tribunal penal intern;carta rogatoria|transferenc\w+ de cond
+@leg
+## civ|Direito Civil
+LINDB e aplicação das leis|lindb;introduc\w+ as normas;4\.?657;vacatio legis;repristin;antinomi;lei\w* (no tempo|em vigor);direito adquirido;ato juridico perfeito|vigencia;lacuna
+Pessoas naturais e capacidade|pessoas? natura;capacidade (civil|de fato|de direito|relativa|plena);incapaz;incapacidade;emancipac;nascituro;tomada de decisao apoiada;curatela;morte presumida;comorienc|curador;interdic
+Direitos da personalidade|direitos? da personalidade;direito (ao nome|a imagem|ao esquecimento|ao proprio corpo);nome social|imagem;honra;intimidade
+Ausência e sucessão do ausente|ausenc\w+;ausente|
+Pessoas jurídicas e desconsideração|pessoas? juridic;desconsiderac;associac\w+;fundac\w+ (privad|de direito);disregard;abuso da personalidade;confus\w+ patrimonial|estatuto social
+Domicílio|domicili|
+Bens|bens? (imove|move|public|reciproc|fungiv|divisiv|principa|acessor|consumi);pertenc;benfeitori;frutos e produtos;bem de familia|classificac\w+ dos bens
+Negócio jurídico: elementos e invalidade|negocio\w* juridic;fatos? juridic;atos? juridic;nulidade;anulabil;simulac;condic\w+,? termo;encargo;invalidade;reserva mental;escada ponteana;representac;elementos acidentais|declarac\w+ de vontade;forma prescrita
+Defeitos do negócio jurídico|defeitos? d[oe]s? neg;vicios? (de|do) consent;erro substanc;dolo (acident|essenc);coac\w+;estado de perigo;lesao;fraude contra credor;acao pauliana|premente necessidade
+Prescrição e decadência|prescric;decadenc;prazo prescric;pretens\w+ (de|indeniz|a repar)|interrompe;suspens\w+ d[oa] prazo
+Obrigações: modalidades e transmissão|obrigac\w+ (de dar|de fazer|de nao|solidari|alternativ|divisiv|indivis|natura|propter);solidariedade;cessao de credito;assunc\w+ de divida;modalidades das? obrig;transmissao das? obrig;direito das obrig|obrigac;credor;devedor
+Adimplemento e extinção das obrigações|adimplement\w+;pagamento (em consig|com sub|indevid|direto);compensac;novac;dac\w+ em pagamento;confusao;remissao;imputac\w+ do pag;extinc\w+ das obrig|quitac;consignac
+Inadimplemento, mora, juros e cláusula penal|inadimplement;\bmora\b;clausula penal;perdas e danos;juros (de mora|morator|compens|legais);arras;purgac;caso fortuito;forca maior;violac\w+ positiva|atualizac\w+ monet;14\.?905
+Teoria geral dos contratos|teoria geral dos contrat;formac\w+ dos? contrat;boa.fe objetiva;func\w+ social do contrat;vicios? redibitori;evicc;onerosidade excessiva;teoria da imprevis;excec\w+ de contrato;contrato (prelimin|de adesao|aleator|com pessoa);estipulac\w+ em favor;resoluc\w+ do contrat;distrat;supressio;surrectio;venire contra;proposta e aceit;revisao contratual|contratos em geral;contratante
+Contratos em espécie: compra e venda, doação, locação|compra e venda;doac;locac;8\.?245;comodat;mutu[oa];permuta;venda com reserva;retrovenda;inquilin;locat|imovel urbano
+Contratos em espécie: mandato, seguro, fiança, transporte e outros|mandat[oá];segur[oa]d?;fianca;fiador;transporte;empreitada;prestac\w+ de servico;deposito;corretag;comissao;agencia e distrib;transac;contratos? em especie;alienac\w+ fiduciari;leasing;arrendament;gestao de neg;plano de saude|indenizac\w+ securit
+Enriquecimento sem causa e atos unilaterais|enriquecimento sem causa;atos? unilatera;promessa de recomp;pagamento indevid|
+Responsabilidade civil|responsabilidade civil;dano\w* (mora|materia|estetic|em ricochete|emerg|existenc);ato ilicito;abuso de direito;lucro\w* cessant;perda de uma chance;responsabilidade (objetiva|subjetiva)|indenizac;repar\w+ o dano;reparac
+Posse|posse;possess;esbulho;turbac;interdito;benfeitorias? (uteis|necess|volup)|possuidor;reintegrac
+Propriedade e usucapião|propriedade;usucapi;acess[ãa]o;registro (do titulo|imobili);ocupac;propriedade (fiduciar|resoluv);aluvi|proprietari;dominio
+Condomínio, vizinhança e incorporação|condomini;direitos? de vizinhanc;passagem forcad;multipropriedade;incorporac\w+ imobil;4\.?591;loteament|condomin;assembleia
+Direitos reais sobre coisas alheias e garantia|direitos? rea(l|is)( sobre| de| \(|$|,|;);superficie;servid\w+ (predial|de passag|$);usufruto;habitac;penhor;hipoteca;anticrese;promitente comprad;laje;concessao de direito real;adjudicac\w+ compulsor|garantia real
+Direito de família: casamento e regimes|casamento;regime\w* (de|da) (bens|comunh|separac|partic);pacto antenup;impedimentos? matrim;divorcio;direito (de|da) famil;separac\w+ (judicial|de fato)|conjug;familia
+União estável, parentesco, guarda e alimentos|uniao estavel;companheir;parentesco;filiac;guarda (compart|unilat);alimentos;aliment;poder familiar;adoc;alienac\w+ parental;investigac\w+ de patern;multiparental;reconhecimento de filh;visitac;tutela e curat|pensao;genitor
+Sucessões|sucess\w+;heranc;herdeir;testament;legitima;colac;invent[aá]ri;legatari;deserdac;indignid;sonegad;vocac\w+ heredit;partilha;codicil|falecid;espolio;meac
+Registros públicos e notas|registros? public;6\.?015;registro (civil|de imove);matricul;oficial de registro;tabeli|averbac
+## pc|Direito Processual Civil
+Normas fundamentais e aplicação da lei processual|normas fundamenta;principios? (do processo|processua|da cooperac|do contradit|da primazia|da nao surpresa);aplicac\w+ das normas process;decis\w+ surpresa;cooperac\w+ entre;boa.fe process;negocio\w* juridic\w* process;direito intertemporal|contraditorio;durac\w+ razoave;ordem cronologica
+Jurisdição, ação e elementos|jurisdic;condic\w+ da ac;elementos da ac;interesse de agir;legitimidade (ad caus|ativa|passiva|extraord);substituic\w+ process;arbitrag;causa de pedir|direito de ac
+Competência e cooperação|competenc;incompetenc;conexao;continenc;prevenc;cooperac\w+ (nacional|internac|judic);perpetuac\w+;foro de eleic|juizo;foro
+Partes, procuradores, despesas e honorários|honorari;gratuidade;justica gratuita;litigancia de ma;despesas process;sucumb;capacidade process;curador especial;ato atentator;procurador\w*;mandato judic;beneficio de prazo;deveres das partes|custas;advogado
+Litisconsórcio e intervenção de terceiros|litiscons;intervenc\w+ de terceir;assistencia (simples|litis);denunciac\w+ da lide;chamamento ao process;incidente de desconsid;amicus curiae;oposic\w+|terceiro
+Juiz, auxiliares, MP e Defensoria no processo|poderes,? (os )?dever\w* e;impediment;suspeic;auxiliares da just;conciliador;mediador;ministerio publico (como|intervir|atua|no processo);fiscal da ordem;defensoria publica|perito;oficial de justica;poderes do juiz
+Atos processuais, prazos e comunicação|atos? processua;prazo\w* (process|em dobro|peremp|dilat);contagem d;citac;intimac;carta (precat|de ordem|rogat|arbitr);processo eletronico;11\.?419;nulidade\w* (process|dos atos);preclus;distribuic;valor da causa;tempo e lugar|dias uteis;forma dos atos
+Formação, suspensão e extinção do processo|suspens\w+ do process;extinc\w+ do process;formac\w+(, d[ao] suspens|,? suspens| do process);prescric\w+ intercorr;sem resolucao d[eo] merito;abandono da caus;desistencia da ac|resolucao do merito
+Tutela provisória|tutela\w* (provis|de urgenc|antecipad|da evid|cautelar|antecedente|de evid);estabilizac\w+ da|perigo de dano;probabilidade do dir;liminar
+Petição inicial, audiência de conciliação e pedidos|peticao inicial;pedido (generic|certo|subsid|altern|suces);cumulac\w+ de ped;emenda (a|da) (peti|inicial);indeferiment\w+ da (peti|inicial);improcedencia liminar;audiencia de concil;mediac;procedimento comum|autor
+Contestação, reconvenção e revelia|contestac;reconvenc;reveli;preliminar;impugnac\w+ (especif|ao valor);resposta do reu;replica;onus da impugn|reu
+Saneamento, julgamento antecipado e audiência de instrução|saneament;julgamento (antecipad|conforme|parcial);audiencia de instruc;providencias prelim;estabilizac\w+ da demanda|pontos controvert
+Provas|prova\w* (documental|testem|pericia|oral|emprest|do direito)?;ata notarial;onus da prova;depoimento pess;inspec\w+ jud;exibic\w+ de docum;distribuic\w+ dinamic;producao antecipada|testemunh;perici;confiss
+Sentença, remessa necessária e coisa julgada|sentenc;coisa julgada;remessa necess;reexame necess;limites (objetiv|subjetiv);fundamentac\w+ (da|das) dec;liquidac\w+ de sentenc;extra petita;ultra petita|transito em julgado;relativizac
+Cumprimento de sentença|cumprimento (de|da|provis) ?sentenc?;cumprimento provis;impugnac\w+ ao cumpr;multa de (dez|10);astreint;obrigac\w+ de pagar quantia;execuc\w+ (contra a|em face da) fazenda;prisao civil;protesto da dec|precatori;requisic\w+ de pequen
+Execução de título extrajudicial|execuc\w+ (de titulo|por quantia|para entrega|extraj|forcad|em geral);titulo\w* executiv\w+ extraj;penhora;impenhorab;embargos (a|do) execuc?;excec\w+ de pre;fraude (a|de) execuc;expropriac;adjudicac;arremat;leilao jud;parcelamento;medidas executivas atip|exequente;executad
+Execução fiscal e Fazenda Pública em juízo|execuc\w+ fisca;6\.?830;fazenda publica em juizo;certidao de divida;prerrogativas da fazenda;suspens\w+ de (liminar|seguranc|tutela);12\.?153;9\.?494;10\.?259|fazenda publica
+Procedimentos especiais|procedimentos? especia;consignac\w+ em pag;ac\w+ (monitor|possess|de exigir|de demarc|de dissol|de divis);inventario e part;embargos de terceir;habilitac\w+;restaurac\w+ de aut;jurisdic\w+ volunt;ac\w+ de famil;homologac\w+ do penhor|interdito;monitori
+Precedentes, IRDR, IAC e reclamação|precedent;\birdr\b;demandas repetitiv;assunc\w+ de compet;\biac\b;reclamac\w+;recursos? repetit;distinguish;overrul;sumula;jurisprudenc\w+ estavel;julgamento de casos|tese juridic
+Ação rescisória e ordem dos processos nos tribunais|rescisori;ordem dos? process\w+ no;julgamento ampliad;942;incidente de arguic;homologac\w+ de (dec|sentenc);tecnica de julgament;poderes do relator|relator
+Teoria geral dos recursos|teoria (geral )?dos recurs;pressupost\w+ recurs;efeito\w* (devol|susp|transl|regress|dos recurs);tempestiv;preparo;desercao;recurso adesiv;fungibil;unirrecorr;disposic\w+ gerais (dos|sobre) recurs|juizo de admiss;interesse recursal
+Apelação e agravos|apelac;agravo (de instrum|intern);taxatividade mitig;1\.?015|decis\w+ interloc
+Embargos de declaração, RE, REsp e embargos de divergência|embargos? de (declar|diverg);recurso\w* (especia|extraord|ordinar);prequestion;repercussao geral;agravo em recurso|sumula 7;tribunais superiores
+Juizados Especiais|juizado\w* especia;9\.?099;turma recurs;recurso inominad;12\.?153;10\.?259|pequenas causas
+Ação civil pública e processo coletivo|ac\w+ civil public;7\.?347;process\w* coletiv;acoes? coletiv;interess\w+ (difus|coletiv|individuais homog);coisa julgada colet;legitimados? colet;termo de ajust;direitos? (difus|transind)|legitimidade ativa concorr
+Mandado de segurança, ação popular e habeas data|mandado de seguranc;12\.?016;acao popular;4\.?717;habeas data;mandado de injunc|autoridade coatora;direito liquido
+## trib|Direito Tributário
+Competência tributária e repartição de receitas|competenc\w+ (tribut|para institu|residual);capacidade tributaria;repartic\w+ d[ae]s? receit;sistema tributario|bitribut;parafiscal
+Espécies tributárias|especies? (de )?tribut;conceito de tributo;natureza juridic\w+ (do|especifica);taxa\w*;contribuic\w+ de melhor;emprestimo compuls;contribuic\w+ (especia|social|de interv|para o custeio);tributos? vinculad;tarifa|impostos?;contribuic
+Princípios tributários|anteriorid;noventen;legalidade tribut;irretroativ;isonomia tribut;nao.?confisc;capacidade contrib;principios? (constituc\w+ )?tribut;limitac\w+ (constitucionais )?ao poder;uniformidade geog;liberdade de trafeg|majorac;aliquota
+Imunidades|imunidad;imune;templos? de qualq;livros?, jorna|entidades? religios;partidos politicos
+Legislação tributária: vigência, aplicação e interpretação|legislac\w+ tributaria;vigencia (e aplic|da legis);interpretac\w+ (e integr|da legis|literal);integrac;normas? complementar\w* (da|em mat)|lei complementar;tratados? internac
+Obrigação tributária, fato gerador e sujeitos|obrigac\w+ tribut;fato\w* gerador;hipotese de incid;sujeito (ativo|passivo);solidaried;domicilio tribut;capacidade passiva;obrigac\w+ acessor;elisao;planejamento tribut|contribuinte
+Responsabilidade tributária|responsab\w+ (tribut|dos? suc|de terceir|do socio|por infrac|por subst|pessoal);substituic\w+ tribut;denuncia espontan;dissoluc\w+ irregul;sucess\w+ (empres|tribut);redirecion|respons[aá]v
+Crédito tributário e lançamento|credito tribut;lancament;constituic\w+ do cred;homologac|revisao do lanc;auto de infrac
+Suspensão da exigibilidade|suspens\w+ d[ao]s? (exigib|credito);moratori;parcelament;deposito (do montante|integral);certidao positiva com|exigibilidade
+Extinção do crédito, prescrição e decadência|extinc\w+ d[oe]s? cred;prescric;decadenc;repetic\w+ (de|do) indeb;compensac\w+ tribut;restituic;remiss[ãa]o;pagamento indev;dac\w+ em pag;transac\w+ (tribut|na)|indebito
+Exclusão do crédito: isenção e anistia|exclus\w+ d[oe]s? cred;isenc;anistia;beneficio\w* fisca|incentivos? fisca;remissao
+Garantias, privilégios e administração tributária|garantias? e privil;privilegi;administrac\w+ tribut;divida ativa;fiscalizac;sigilo fisc;certid\w+ negat;fraude a execuc\w+ fisc;indisponib\w+ de bens|concurso de credor
+ICMS|\bicms\b;circulac\w+ de mercad;lei kandir;lc 87;diferencial de aliq;guerra fiscal;confaz|substituicao tributaria;mercadori
+ISS, IPTU e ITBI|\biss(qn)?\b;\biptu\b;\bitbi\b;lc 116;116/;impostos? municip;imposto sobre servic;predial e territorial;transmissao (de bens|onerosa)|municipi
+IPVA e ITCMD|\bipva\b;\bitcmd\b;causa mortis;veiculos automot;impostos? estad|doac
+Impostos federais e contribuições|\bipi\b;\birp[fj]\b;imposto (de|sobre a) renda;\biof\b;\bitr\b;\bcofins\b;\bpis\b;\bcsll\b;impostos? federa;imposto de (import|export);grandes fort;contribuic\w+ (previd|sobre o lucro)|importac
+Reforma tributária: IBS, CBS e Imposto Seletivo|\bibs\b;\bcbs\b;imposto seletivo;reforma tribut;ec 132;emenda constitucional n?o? ?132;comite gestor;214/2025;lc 214;cashback;bens e servicos;simples nacional;split payment|nao cumulativ
+Processo tributário judicial e administrativo|execuc\w+ fisc;6\.?830;ac\w+ (anulator|declarat|cautelar fisc);medida cautelar fisc;8\.?397;process\w+ (administ\w+ )?(fisc|tribut);embargos (a|do) execuc;excecao de pre;mandado de seguranc;protesto da cda|\bcda\b;\bcarf\b
+## emp|Direito Empresarial
+Empresário, registro e estabelecimento|empresari[oa]( individual|,|$| rural| casad);estabelecimento (empres|comerc)?;trespasse;nome empres;registro (de empres|empres|public\w+ de empres|mercant);junta comerc;livros? empres;escriturac;teoria da empresa;atividade empres;aviamento;ponto comerc;microempresa;123/2006|clientela;empresa
+Sociedades: teoria geral e tipos menores|sociedade\w* (em comum|simples|em conta|em nome|em comand|cooperat|coligad|personific|nao person);teoria geral d[oa]s? (direito )?socied;dissoluc\w+ (parcial|da socied|total);retirada de socio;apuracao de haver;affectio;sociedade limitada unip;desconsiderac|socio;sociedade
+Sociedade limitada|limitada;administrador d[ae] socied;quotas?;exclusao de socio;conselho fiscal|contrato social
+Sociedade anônima e mercado de capitais|sociedade\w* (anonima|por ac);6\.?404;\bs/?a\b;companhia;ac\w+ (ordinar|preferenc);debentur;acionista;poder de controle;valores mobil;\bcvm\b;governanca corp;acordo de acion;assembleia.geral;saf\b;anonima do futebol|dividend;capital social
+Operações societárias|incorporac;fus[ãa]o;cis[ãa]o;transformac\w+ (da|de|societ);operac\w+ societ;reorganizac|
+Títulos de crédito|titulos? de cred;letra de cambio;nota promiss;cheque;duplicata;endoss;aval;protesto;cedula de credito;cartula;abstrac;warrant;saque|sacad;emitente
+Falência|falenc;falid;massa falid;ac\w+ revocat;11\.?101;quadro.geral;classificac\w+ dos cred;pedido de restit;credores? concurs|administrador judicial
+Recuperação judicial e extrajudicial|recuperac\w+ (jud|extraj|de empres);plano de recuperac;assembleia.?(geral )?de cred;stay period;cram down;credito\w* (extraconc|sujeit)|14\.?112
+Propriedade industrial e concorrência|propriedade (indust|intelect);marca\w*;patente;desenho indust;9\.?279;\binpi\b;indicac\w+ geogr;concorrencia desleal;trade dress;software;direitos? autora;9\.?610;cade;12\.?529;ordem economica|modelo de util
+Contratos empresariais e bancários|contratos? (empres|mercant|bancar|de (franqui|factor|leasing|cart|represent|distrib|concess));franquia;arrendamento merc;alienac\w+ fiduc;factoring;faturiz;representac\w+ comerc;cartao de cred;faturizac;joint|contrato
+## dh|Direitos Humanos
+Teoria geral e evolução histórica|teoria (geral )?dos direitos humanos;gerac\w+ d[eo]s? direit;dimens\w+ d[eo]s? direit;universalis;relativismo cult;fundamentac\w+ dos direit;evoluc\w+ histor;caracteristicas dos direitos hum;direito humanitar;direito dos refugiad|historic;indivisib;interdepend
+Declaração Universal e sistema global (ONU)|declarac\w+ universal;nacoes unidas;\bonu\b;pacto (internacional|de direitos civis);conselho de direitos hum;comite d;sistema (global|onusiano);revisao periodica;alto comissariad;(pidcp|pidesc);relator\w+ especia
+Convenções especiais (mulher, criança, PCD, raça, tortura)|convenc\w+ (sobre|contra|internac|relativa|interamericana (para|contra|sobre));\bcedaw\b;belem do para;pessoas? com defici\w+;discriminac\w+ racia;contra a tortura;169 da oit;oit;regras de (mandela|bangkok|toquio|beijing);protocolo de (istambul|palermo|san salv);yogyakarta;estatuto dos refug|protocolo facult
+Sistema interamericano e Pacto de São José|interamerican;convenc\w+ americana;pacto de (san|sao) jose;corte idh;comiss\w+ interam;\bcidh\b;controle de convencional;medidas? provisorias da corte;opini\w+ consult;condenac\w+ do brasil;caso (ximenes|gomes lund|favela|barbosa|herzog|fazenda|maria da penha|povo)|corte;peticao individual;esgotamento
+Incorporação de tratados e hierarquia|incorporac\w+ d[eo]s? trat;hierarquia d[oe]s? trat;supralegal;status (de emenda|constitucional|supra);bloco de constitucional;tratados? (internac\w+ )?(de|sobre) direitos;incidente de desloc;federalizac|tratad
+Tribunal Penal Internacional e outros sistemas|tribunal penal intern;estatuto de roma;sistema (europeu|africano);corte (europeia|africana);crimes? contra a human;genocid|justica de transic;anistia
+Grupos vulneráveis e igualdade|igualdade racia;12\.?288;grupos? vulnera;lgbt\w*;identidade de genero;orientac\w+ sexual;povos? (indigen|tradic);quilombol;populac\w+ (em situac\w+ de rua|lgbt|carcer|negr);migrac;13\.?445;refugiad;mulher;ac\w+ afirmativ;cotas;racismo (estrut|instit|religi);interseccional;pessoa idosa;13\.?146|discriminac;vulnerab;minorias
+Direitos humanos, polícia e sistema prisional|uso (progressivo |diferenciado )?da forc;estado de coisas;sistema (prision|penitenc|carcer);presos?;encarceram;seguranca publica;letalidade;mecanismo (nacional )?de prevenc;pessoas? privad|policia
+Política nacional: PNDH, conselhos e memória|\bpndh;programa nacional de direitos;conselho nacional (de|dos) direitos;comissao (nacional )?da verdade;ouvidori;educac\w+ em direitos hum;14\.?811|politica nacional
+Empresas e direitos humanos, trabalho escravo e meio ambiente|empresas e direitos hum;trabalho (escravo|infantil|analog);trafico de pess;direito ao desenvolv;principios orientadores|
+## trab|Direito do Trabalho
+Princípios, fontes e aplicação da CLT|principios? (do direito )?d[oe] trab;fontes? do direito do trab;primazia da realid;norma mais favor;irrenunciab;direito intertemp|principio
+Relação de emprego e terceirização|relac\w+ de (emprego|trab);vinculo (de emprego|empreg);terceiriz;trabalho (temporar|autonom|avuls|eventual|intermitent);cooperativ;estagi;requisitos? d[ao] (relac|emprego);subordinac;pejotiz|empregado
+Empregador, grupo econômico e sucessão|empregador;grupo econom;sucess\w+ (trab|de empreg);poder (diret|empreg|discipl);socio retirant;teletrab;dono da obra|empresa
+Contrato de trabalho: formação, alteração e suspensão|contrato (individual )?(de|do) trab;contrato por prazo;experienc;alterac\w+ contrat;suspens\w+ e? ?interrup;interrup\w+;transferenc\w+ do empreg;jus variandi;414|contrat
+Jornada, intervalos e horas extras|jornada;horas? (extra|in itiner|suplement);banco de hor;intervalo;compensac\w+ de (jorn|hor);sobreaviso;prontidao;trabalho noturn;turno\w* inint;12 ?x ?36;repouso seman;descanso seman;bancari|noturn
+Férias|ferias|periodo aquisit
+Remuneração, salário e equiparação|remunerac;salari;equiparac;gorjet;comiss\w+;adicional de (insal|pericul|transf|notur);13.? sal;gratificac;participac\w+ nos luc;desconto|piso
+Segurança e saúde do trabalho|seguranca e (saude|medicin);insalub;periculos;acident\w+ (de|do) trab;\bcipa\b;\bepi\b;norma\w* regulament;doenca ocupac;meio ambiente do trab|\bnr\b
+Rescisão, aviso prévio, justa causa e estabilidade|rescis;aviso.previo;justa causa;estabilid;garantia (provis|de emprego);dispensa;verbas resc;477;distrato;extinc\w+ do contrat;multa do art|demiss
+FGTS, prescrição e danos extrapatrimoniais|\bfgts\b;8\.?036;prescric;extrapatrimon;dano moral;seguro.?desemp|deposito
+Trabalho da mulher, do menor, doméstico e aprendiz|trabalho (da mulher|do menor|domest|rural);domestic;150/2015;aprendiz;gestante;protec\w+ (a|ao trabalho d);menor|maternid
+Direito coletivo: sindicatos, normas coletivas e greve|coletiv\w+;sindica;convenc\w+ colet;acordo colet;greve;7\.?783;negociad;contribuic\w+ (sindical|assist);unicidade;categoria;dissidio|lockout
+## ptrab|Direito Processual do Trabalho
+Organização e competência da Justiça do Trabalho|competenc;organizac\w+ da justica do trab;justica do trabalho;varas? do trab;tribuna\w+ regiona;tribunal superior do trab;ministerio publico do trab|jurisdic
+Partes, procuradores, custas e honorários|partes e proc;jus postul;honorari;custas;justica gratuita;litigancia;preposto;substituic\w+ process|procurador
+Atos, prazos, nulidades e audiência|atos,? termos;prazos?;nulidad;audienc;notificac;citac;reveli;arquivament;distribuic|conciliac
+Dissídio individual: petição, defesa e rito sumaríssimo|reclamac\w+ trab;dissidio\w* indiv;sumarissim;contestac;excec\w+;reconvenc;peticao inicial;acordo extraj;jurisdic\w+ volunt|pedido
+Provas|prova;testemunh;perici;onus|confiss
+Recursos trabalhistas|recurso;agravo;embargos (de decl|a sdi|no tst)?;deposito recursal;transcend;revista;ordinari|preparo
+Liquidação e execução trabalhista|execuc;liquidac;penhora;embargos a execuc;desconsiderac;fraude a execuc;expropriac;cumprimento de sent|exequent
+Dissídio coletivo, ação rescisória e ações especiais|dissidio\w* colet;sentenca normat;rescisori;inquerito para apur;mandado de seguranc;ac\w+ (civil public|de cumpr);consignac|
+## x:direito do consumidor|Direito do Consumidor
+Relação de consumo: consumidor e fornecedor|relac\w+ (juridica )?de consumo;conceito de (consum|fornec);consumidor por equip;bystander;teoria (finalist|maximal);finalismo;vulnerabilid|destinatario final;fornecedor
+Princípios e direitos básicos|direitos? basic;inversao do onus;politica nacional (das|de) relac;principios? (gerais )?(do|da|de) (cdc|direito do cons|relac)|facilitac\w+ da defesa
+Responsabilidade pelo fato do produto e do serviço|fato d[oe] (prod|serv);acidente de consumo;defeito\w*;responsabilid\w+ (civil|objetiv|pelo fato|solidar)|dano
+Vício do produto e do serviço, garantia e prazos|vicio\w* (d[oe]|ocult|aparent|de qualid);garantia (legal|contrat);decadenc;prescric;trinta dias|substituic\w+ do prod
+Práticas comerciais: oferta, publicidade e práticas abusivas|oferta;publicid\w+;pratica\w* abus;cobranca de div;repetic\w+ (em dobro|do indeb);venda casada;propaganda|abusiv
+Bancos de dados e cadastros|banco\w* de dados;cadastro\w* (de|negat|restrit|posit);negativac;inscric\w+ indev;sumula 385|\bspc\b;serasa
+Proteção contratual e cláusulas abusivas|clausula\w* abus;protec\w+ contrat;contrato\w* (de adesao|bancar);direito de arrepend;plano\w* de saude;revisao|nula de pleno
+Superendividamento|superendiv;14\.?181;minimo existenc;repactuac|
+Defesa em juízo e ações coletivas|defesa (do consumidor )?em juizo;ac\w+ colet;coisa julgad;legitimad;interesses? difus;liquidac|coletiv
+Sanções, crimes e SNDC|sanc\w+ administ;procon;crimes? contra (as relac|o consum);sistema nacional de def;sndc;infrac\w+ pen|multa
+## x:direito da crianca e do adolescente|Direito da Criança e do Adolescente
+Direitos fundamentais e princípios|direitos? fundament;protec\w+ integral;prioridade absol;melhor interess;doutrina;crianca\w* (e|ou) adolesc\w+ (tem|goz);direito (a|ao) (vida|respeito|educac|conviv)|principio
+Convivência familiar, guarda, tutela e adoção|convivencia famil;familia (substitut|extens|natural);guarda;tutela;adoc;acolhiment;apadrinh;perda do poder;poder familiar;entrega (volunt|legal)|adotan
+Prevenção e autorização para viajar|prevenc\w+;viaj;autorizac\w+ (de|para) viag;hospedag;espetacul|diversoes
+Política de atendimento e medidas de proteção|politica de atend;entidades? de atend;medida\w* (de protec|especific|protet);rede de protec;pertinentes aos pais|
+Ato infracional e medidas socioeducativas|ato\w* infrac;socioeducat;internac;semiliberd;liberdade assist;remissao;\bsinase\b;12\.?594|adolescente
+Conselho Tutelar e CMDCA|conselho\w* tutel;conselheiro;conselho\w* (municip|de direit)|
+Justiça da Infância, procedimentos e recursos|justica da inf;juiz\w* da inf;procediment;recurs;ac\w+ civil;ministerio publico;destituic;competenc|
+Crimes, infrações administrativas e proteção de vítimas|crimes?;infrac\w+ administ;14\.?344;henry borel;13\.?431;escuta espec;depoimento espec;primeira infanc;13\.?257;pornograf;eca digital;15\.?211|
+## x:direito ambiental|Direito Ambiental
+Princípios e meio ambiente na Constituição|principios?;art(igo|\.) 225;meio ambiente (na const|ecologic);poluidor.pagad;precauc;prevenc;vedac\w+ (ao|do) retroc|constituic
+Competências ambientais e SISNAMA|competenc;140/2011;sisnama;conama;politica nacional do meio;6\.?938;ibama|
+Licenciamento e estudo de impacto|licenciam;licenca (previa|de|ambient);\beia\b;rima;impacto amb;15\.?190|
+Responsabilidade civil, administrativa e penal ambiental|responsabilid;dano amb;reparac;9\.?605;infrac\w+ (administ|amb);propter rem;crimes?|imprescrit
+Código Florestal, APP e reserva legal|florest\w+;12\.?651;preservac\w+ perman;reserva leg;\bcar\b;desmat;supress|
+Unidades de conservação e biodiversidade|unidade\w* de conserv;9\.?985;\bsnuc\b;mata atl;bioma;biodivers;patrimonio genet;espacos? (territ|espec)|
+Recursos hídricos, resíduos, saneamento e clima|hidric;9\.?433;residuos;12\.?305;saneament;11\.?445;clima;agrotox;mudancas? clim;carbon;agua|
+Direito urbanístico e Estatuto da Cidade|estatuto da cidade;10\.?257;plano diret;urbanist;parcelament\w+ do solo;6\.?766;regularizac\w+ fund;13\.?465;outorga onerosa;metropole|zoneament
+## x:direito eleitoral|Direito Eleitoral
+Justiça Eleitoral e MP Eleitoral|justica eleit;tribuna\w+ (superior|region\w+) eleit;\btse\b;\btre\b;juiz\w* eleit;junta\w* eleit;ministerio publico eleit;organizac\w+ da just|competenc
+Alistamento, elegibilidade e inelegibilidades|alistament;elegibil;inelegib;64/90;ficha limpa;domicilio eleit;quitac;filiac;desincompat|condic\w+ de eleg
+Partidos políticos, federações e convenções|partido\w* pol;9\.?096;federac\w+ (de|partid);convenc\w+ partid;coligac;fundo (partid|espec);cota de genero;fidelid|registro de candid
+Registro de candidatura e pesquisas|registro (de|da) cand;impugnac\w+ (d[eo]|ao) reg;\baird?r?c\b;pesquisas? eleit;substituic\w+ de cand|candidat
+Propaganda eleitoral e direito de resposta|propaganda;direito de respost;horario (eleit|gratuit);desinformac;impulsionam;inteligenc\w+ artif;debate|internet
+Financiamento e prestação de contas|arrecad;prestac\w+ de cont;financiament;gastos? de camp;doac|contas
+Abuso de poder, condutas vedadas e ações eleitorais|abuso d[eo] pod;conduta\w* ved;captac\w+ ilic;\baije\b;\baime\b;\brced\b;41.a;acoes? eleit;cassac;investigac\w+ judicial;recurso\w* eleit;fraude a cota|ilicit
+Votação, apuração, diplomação e crimes eleitorais|votac;apurac;diplomac;urna;crimes? eleit;corrupc\w+ eleit;quociente;sistema\w* (eleit|proporc|majorit);9\.?504|voto
+## x:direito financeiro|Direito Financeiro
+Normas gerais, competência e princípios orçamentários|principio\w* orcament;direito financ;competenc;normas? gera;atividade financ|unidade;anualid
+Leis orçamentárias: PPA, LDO e LOA|\bppa\b;\bldo\b;\bloa\b;plano pluri;diretrizes orc;lei\w* orcament;emendas? (parlam|impos);orcamento (impos|public);ciclo orc;creditos? (adic|suplem|espec|extraord)|orcament
+Receita e despesa públicas|receita\w* (public|corrent|orc);despesa\w* (public|corrent|orc|com pess);4\.?320;empenho;liquidac;restos a pag;renuncia de rec;vinculac|estagios
+Lei de Responsabilidade Fiscal|101/2000;responsabilidade fisc;\blrf\b;limite\w* (de|com) (desp|pess);transferenc\w+ volunt;regime fisc;200/2023;arcabouco;recuperac\w+ fisc|
+Dívida pública, crédito e precatórios|divida (public|consol|fund|flut);operac\w+ de cred;precatori;requisic\w+ de peq;garantia;aval|endivid
+Controle e tribunais de contas|tribuna\w+ de cont;controle (extern|intern|da exec);fiscalizac;julgament\w+ de cont|contas
+## x:direito previdenciario|Direito Previdenciário
+Seguridade social, princípios e custeio|seguridade;principios?;custeio;contribuic;8\.?212;financiament|salario.de.contrib
+Beneficiários, filiação e carência|beneficiari;segurad\w+;dependent;filiac;inscric;carenc;qualidade de seg;periodo de graca|
+Benefícios por incapacidade e assistência (BPC)|incapacid;auxilio.(doenc|acident|reclus);\bbpc\b;\bloas\b;8\.?742;assistenc|invalidez
+Aposentadorias e regras de transição|aposentador;tempo de contrib;regra\w* de trans;103/2019;fator prev;especial;rural|idade minima
+Pensão por morte e outros benefícios|pensao;salario.(matern|famil);acumulac;8\.?213;benefic|dependent
+Regimes próprios e complementar|regime\w* (propr|complem|geral);\brpps\b;\brgps\b;40;militar;109/2001|servidor
+Processo previdenciário e decadência|decadenc;prescric;process\w+ (administ|previd|judic);revisao;tema \d+;prova|requeriment
+## x:direito internacional|Direito Internacional
+Fontes, tratados e Convenção de Viena|tratad;viena;fontes?;costume;jus cogens;ratificac;reserva|convenc
+Estados, imunidades e organizações internacionais|imunidad;estado\w* (estrang|e sua|soberan);organizac\w+ internac;onu;oea;mercosul;sucess|diplomat;consul
+Nacionalidade, migração, refúgio e extradição|nacionalid;estrangeir;migrac;13\.?445;refug;9\.?474;asilo;extradic;deportac;expuls|
+Direito internacional privado e LINDB|lindb;internacional privad;elementos? de conex;lei (aplic|estrang);domicil;competenc\w+ internac;homologac;ordem publica;haia;carta rogat|contratos? internac
+Cooperação, direito penal e soluções de conflitos|cooperac;transferenc;soluc\w+ (pacif|de contr);corte internac;arbitr;tribunal penal;direito (do mar|humanit|comunit)|
+## x:nocoes gerais de direito e formacao humanistica|Noções Gerais de Direito e Formação Humanística
+Sociologia do Direito e da administração judiciária|sociolog;administrac\w+ judic;controle social;opiniao publica;anomia;durkheim;weber;acesso a justica;cappelletti|social
+Psicologia judiciária|psicolog;assedio;testemunho;relacionament\w+ interp;meios? (alternat|adeq);falsas memor;autotutela|conflito
+Ética e Estatuto da Magistratura|etica;estatuto da magist;loman;35/79;codigo de etica;bangalore;deveres (do|dos) (mag|juiz);corregedor;regime discipl;135/2011;redes sociais|magistrad;juiz
+Filosofia do Direito|filosof;kelsen;dworkin;hart;positivism;jusnatural;justica como;rawls;alexy;aristotel;kant;reale;norma fundamental;hermeneut;conceito de justic|moral
+Teoria geral do Direito e da Política|teoria (geral )?do direit;direito objetiv;antinom;formas? de (govern|estado);contratual;ideolog;hobbes;rousseau;locke;montesq;fontes? do dir;sumula|estado
+Direito digital|digital;inteligencia artif;algoritm;blockchain;lgpd;marco civil;criptog;persecuc\w+ penal e novas|internet
+Pragmatismo, análise econômica e economia comportamental|pragmatism;analise econom;economia comport;custos de transac;coase;nudge;heuristic;vies;eficienc|racional
+Direito da antidiscriminação e protocolos do CNJ|antidiscrim;protocolo (para|de) julg;perspectiva de genero;racial;discriminac\w+ (ind|dir|estrut);agenda 2030;ods|
+## x:direito notarial e registral|Direito Notarial e Registral
+Lei dos Notários e Registradores (Lei 8.935)|8\.?935;atividade notarial;ingresso na ativ;preposto;responsabilidade (civil|adminis|disciplin)\w* d[oe]s? (not|tab|ofic);infrac\w+ discipl;delegac;interin;incompatib|titular;tabeli\w+
+Emolumentos e gratuidade|emolument;gratuid;10\.?169|
+Corregedoria e Código Nacional de Normas do CNJ|corregedoria;codigo nacional de normas;provimento;149/2023;fiscalizac;correic|cnj
+Registro civil: nascimento, filiação e nome|nasciment;filiac;reconhecimento de patern;prenome;nome social;alterac\w+ d[eo] (nome|pren);registro tardio;gemeos|pessoas naturais
+Registro civil: casamento, união estável, óbito e averbações|habilitac;casament;uniao estavel;obito;natimort;averbac\w+ (d[eo] divor|no reg)|conversao
+Registro de imóveis: princípios, matrícula e títulos|matricul;prenotac;principio d[ao] (continuid|especialid|priorid|instanc|concentr);titulos? (registr|admit);qualificac\w+ regist;suscitac\w+ de duv;nota devolut|registro de imoveis
+Registro de imóveis: retificação, georreferenciamento e parcelamento|retificac;georref;desmembr;loteament;6\.?766;incorporac;condomin;regularizac\w+ fund;13\.?465;unificac|remembr
+Usucapião e adjudicação compulsória extrajudiciais|usucapi;adjudicac\w+ compuls;216|
+Alienação fiduciária, hipoteca e garantias|alienac\w+ fiduc;9\.?514;hipotec;consolidac\w+ da propr;leilao;14\.?711;cedula|garantia
+Imóvel rural, estrangeiro e terras|imovel rural;estrangeir;5\.?709;\bincra\b;\bccir\b;terra\w* (devol|indig)|rural
+Tabelionato de notas: escrituras, atas e procurações|escritur;ata notar;procurac;testament;reconhecimento de firm;autenticac;e.notariado;ato\w* notar\w+ eletr|tabelionato de not
+Inventário, partilha, divórcio e separação extrajudiciais|inventari;partilh;divorci;separac;35/2007|consensua
+Protesto de títulos|protest;9\.?492;cancelament|cda
+Registro de títulos e documentos e pessoas jurídicas|titulos e document;pessoas? juridic;notificac\w+ extraj|
+Registro eletrônico, dados e prevenção à lavagem|eletronic;\bserp\b;14\.?382;lgpd;lavagem;\bcoaf\b;central nac|digital
+Mediação, conciliação e desjudicialização|mediac;conciliac;desjudic;apostil|
+## x:filosofia do direito|Filosofia do Direito
+Justiça e filosofia moral|justic;aristotel;kant;rawls;utilitar;moral;etica;nozick;sandel|
+Positivismo e jusnaturalismo|positivism;kelsen;hart;jusnatural;norma fundamental;tomas de aq;radbruch|
+Pós-positivismo e argumentação|dworkin;alexy;pos.positiv;argumentac;ponderac;viehweg;toulmin;perelman|
+Hermenêutica|hermeneut;interpretac;gadamer;savigny|
+Sociologia e poder|weber;foucault;marx;habermas;durkheim;bobbio|
+## ml|Medicina Legal
+Perícia, documentos médico-legais e identificação|perici;documento\w* (medico|medic);laudo;identificac;antropolog;datiloscop;corpo de delit;perito|atestad
+Tanatologia|tanatolog;morte;cadaver;rigidez;livor;putrefac;cronotanat;necropsia;autops;exumac;saponific;mumific|obito
+Traumatologia: energias mecânicas e lesões|traumatolog;instrument\w+ (perf|cort|contund);ferid;escoriac;equimos;hematom;lesao;lesoes|contus
+Balística e feridas por arma de fogo|balistic;projet;arma de fogo;tiro;orificio;zona de (tatu|esfum|cham);camara de mina|calibre
+Asfixiologia|asfix;enforcam;estrangul;esganad;afogam;sufocac;soterram;sulco|
+Sexologia forense|sexolog;estupro;himen;conjunc;gravid;aborto;infantic;docimas|puerper
+Toxicologia e embriaguez|toxicolog;alcool;embriag;droga;venen;intoxic|
+Energias físicas e químicas|energia\w* (fisic|quimic);queimad;eletric;eletropless;fulgur;temperat;caustic;termic|
+Psicopatologia e imputabilidade|psicopat;psiquiat;imputab;transtorn;doenca mental;esquizof|simulac
+## cri|Criminologia
+Conceito, objeto, método e funções|conceito;objeto;metodo;interdiscip;empiric;func\w+ da crim|criminolog
+Escolas e história do pensamento criminológico|escola\w* (class|posit|de|soc|crim);lombroso;ferri;garofalo;beccaria;iluminis;positivis|historic
+Teorias sociológicas do crime|teoria\w* (soc|d[aeo]|crim|estrut|ecol);anomia;chicago;associac\w+ diferenc;subcult;labell?ing;etiquetament;janelas quebr;desorganiz;merton;sutherland;becker|conflito
+Vitimologia|vitim;sobrevitim;revitimiz;iter victim|
+Prevenção e controle social|prevenc;controle soc;tolerancia zero;reac\w+ (soc|ao del);resso;justica restaur|politica crimin
+Criminologia crítica e temas atuais|critic;abolicion;minimal;seletivid;cultural;feminis;queer;cifra;crime organiz;midia;encarceram|colarinho
+## port|Língua Portuguesa
+Interpretação e compreensão de textos|interpretac;compreens;inferir;depreende;infere;ideia\w* (central|princip|do texto);tese|do texto;autor;leitor;text[oa]
+Tipologia e gêneros textuais|tipolog;genero\w* text;narrativ;dissertat;argumentat;descritiv;injuntiv;cronica|exposit
+Semântica e sentido das palavras|semantic;sinonim;antonim;sentido (d|figur|conotat|denotat);polissem;vocabul;ambiguid;figura\w* de ling;metafor|significad
+Coesão, referência e conectivos|coes[ãa]o;coerenc;refer\w+ (a|ao|-se);retom;conectiv;conjunc;conector;anafor;operador\w* argument|relacao de (causa|oposic|conclus)
+Reescrita e correção gramatical|reescr;correc\w+ gramat;substituid\w+;substituic;manteri\w+ a correc;prejuizo (do|para)|norma.padr;reescrit
+Pontuação|pontuac;virgul;travess;dois.pontos;ponto e virg;aspas|parentes
+Concordância verbal e nominal|concordanc;flexion|
+Regência e crase|regenc;crase;acento indicat|preposic
+Classes de palavras e emprego de pronomes|classe\w* (de|gram);pronom;adverbi;adjetiv;substantiv;morfolog;colocac\w+ pronom;artigo|
+Verbos: tempos, modos e vozes|verb\w+;voz (passiv|ativ);tempo\w* verb;modo (subj|indic);correlac|
+Sintaxe do período|sintax;sintatic;orac;period;sujeito;predicad;objeto (diret|indir);subordin;coorden;termo\w* da|complemento
+Ortografia, acentuação e formação de palavras|ortograf;acentua;hifen;formac\w+ de pal;derivac;prefix;sufix|grafia
+Redação oficial|redacao ofic;correspond;manual de red;padrao oficio;memorando;vocativo;pronome\w* de trat|expediente
+## rlm|Raciocínio Lógico e Matemática
+Proposições, conectivos e tabela-verdade|proposic;conectiv;tabela.verd;valor logic;tautolog;contradic|logic
+Equivalências e negações|equivalen;negac|
+Argumentação e quantificadores|argument;silogism;todo\w* .* algum;validade;quantific;premiss|conclus
+Raciocínio analítico: associações, verdades e mentiras|mentir;verdade;associac;cada um|sentad
+Sequências e padrões|sequenc;padr[ãa]o|termo
+Conjuntos|conjunto;diagrama;venn;interse|
+Porcentagem, razão e proporção|porcent;%;razao;proporc;regra de tres|desconto
+Contagem: arranjo, combinação e permutação|contagem;combinac;arranj;permut;maneiras (dist|dif);quantos modos|comiss
+Probabilidade|probabil;aleator|sorte
+Estatística básica|media;mediana;desvio;varianc;grafic;estatist|
+Equações, funções e problemas aritméticos|equac;func;problem;aritmet;mmc|numero
+Geometria e medidas|geometr;area;volume;triang;medida|metro
+Matemática financeira|juros;financeir;amortiz;capitaliz|taxa
+## inf|Informática
+Segurança da informação e malware|seguranc;malware;virus;phish;ransom;firewall;criptograf;certificad;backup;autentic|ataque
+Redes e internet|rede\w*;internet;protocol;tcp;http;navegad;cookie;wi.?fi;\bvpn\b|web
+Editores de texto e apresentação|word;writer;editor;powerpoint;impress;libreoffice|documento
+Planilhas|excel;planilh;calc;celula;formula|
+Sistemas operacionais e arquivos|windows;linux;sistema\w* operac;arquivo;pasta|explorador
+Hardware e conceitos básicos|hardware;memoria;processad;dispositiv|
+Computação em nuvem e correio|nuvem;cloud;e.?mail;correio;teams|
+Banco de dados, ciência de dados e IA|banco\w* de dad;sql;big data;mineracao;aprendizado;inteligencia artif;python;metadad|dados
+Investigação digital|dark ?web;deep ?web;osint;forens;crimes? cibern;redes sociais|
+## afo|AFO e Finanças Públicas
+Orçamento: princípios e ciclo|princip;ciclo;orcamento (public|progr)|orcament
+PPA, LDO e LOA|\bppa\b;\bldo\b;\bloa\b;pluri;diretriz|
+Receita pública|receita|
+Despesa pública e estágios|despes;empenh;restos a pag;liquidac;suprimento|
+Créditos adicionais|credito\w* (adic|supl|espec|extra)|
+Lei de Responsabilidade Fiscal|101;responsabilidade fisc;\blrf\b;limite|
+Lei 4.320 e classificações|4\.?320;classificac|
+Execução financeira e transferências|descentraliz;siafi;transferenc;convenio;programac|
+## cont|Contabilidade
+Balanço patrimonial e patrimônio|balanco;patrimon;ativo;passivo|
+Estoques, imobilizado e intangível|estoque;\bcpc 16\b;imobiliz;intangiv;impairment;recuperavel|deprec
+Demonstração do resultado e receitas|resultado;\bdre\b;receita;lucro|
+Demonstração dos fluxos de caixa e DVA|fluxo\w* de caix;\bdfc\b;\bdva\b;valor adic|
+Escrituração, lançamentos e plano de contas|escritur;lancament;debit;credit;razao|conta
+Estrutura conceitual e normas (CPC)|estrutura conceit;\bcpc\b;pronunciam;mensurac|
+Investimentos, consolidação e combinação|equivalenc\w+ patr;consolid;combinac\w+ de neg;coligad;investiment|
+Análise das demonstrações|analise;indice;liquidez;rentab|
+Contabilidade de custos|custo;rateio;absorc;margem de contr;ponto de equil|
+Contabilidade pública|public;\bmcasp\b;\bpcasp\b;nbc tsp|
+Provisões, tributos e instrumentos financeiros|provis;conting;tribut\w+ sobre;instrument\w+ financ;arrendam|
+## admg|Administração Geral e Pública
+Planejamento, estratégia e indicadores|planejament;estrateg;indicad;balanced;swot;metas|
+Organização, estrutura e departamentalização|organizac;estrutur;departament;centraliz|
+Gestão de pessoas e liderança|pessoas;lideranc;motivac;clima;competenc;desempenh;recrut|
+Gestão de processos, qualidade e projetos|processo;qualidade;pdca;projeto;bpm;pmbok|
+Administração pública: modelos e reformas|patrimonial;burocrat;gerencial;reforma;nova gest;governanc|
+Governança, controle interno e riscos|governan;risco;controle;coso;integridade;accountab|
+Políticas públicas|politic\w+ public;agenda;avaliac|
+## oab|Ética Profissional e Estatuto da OAB
+Atividade de advocacia e inscrição|atividade\w* (de|da|priv);inscric;estagi;advocacia|8\.?906
+Direitos e prerrogativas do advogado|direitos? do adv;prerrogat;inviolab;sigilo|
+Sociedade de advogados e advogado empregado|sociedade;advogado empreg;associad|
+Honorários|honorari|
+Incompatibilidades e impedimentos|incompatib;impediment|
+Ética, publicidade e relação com o cliente|etica;publicid;client;sigilo prof;marketing;205|mandato
+Infrações e sanções disciplinares|infrac;sanc;censura;exclus|discipl
+Processo disciplinar e órgãos da OAB|process\w+ (discipl|na oab);tribunal de etic;conselho;eleic;subsec;caixa|

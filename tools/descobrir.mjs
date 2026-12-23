@@ -5,7 +5,8 @@ import fs from 'node:fs';
 
 const BANCAS = {
   cebraspe: { seeds: ['https://www.cebraspe.org.br/concursos/encerrado', 'https://www.cebraspe.org.br/concursos/inscricoes-abertas', 'https://www.cebraspe.org.br/concursos/em-andamento', 'https://www.cebraspe.org.br/concursos'], conc: /cebraspe\.org\.br\/concursos\/[A-Za-z0-9_]+$/i },
-  fgv: { seeds: ['https://conhecimento.fgv.br/concursos', 'https://conhecimento.fgv.br/concursos/encerrados', 'https://conhecimento.fgv.br/concursos?page=1', 'https://conhecimento.fgv.br/concursos?page=2', 'https://conhecimento.fgv.br/concursos/encerrados?page=1', 'https://conhecimento.fgv.br/concursos/encerrados?page=2', 'https://conhecimento.fgv.br/concursos/encerrados?page=3', 'https://conhecimento.fgv.br/concursos/encerrados?page=4', 'https://conhecimento.fgv.br/concursos/encerrados?page=5'], conc: /conhecimento\.fgv\.br\/concursos\/[a-z0-9-]+$/i },
+  fgv: { seeds: [...Array(9)].map((_, i) => 'https://conhecimento.fgv.br/concursos?page=' + i), conc: /conhecimento\.fgv\.br\/concursos\/[a-z0-9-]+$/i },
+  exames: { seeds: [], fixos: ['enam/2exame', 'enam/3exame', 'enam/4exame', 'enam/5exame', 'enam/6exame', 'enam/enam', 'enac/1exame', 'enac/2exame', 'enac/3exame', 'enac/4exame', 'exame-nacional-dos-cartorios-enac', 'exame-nacional-da-magistratura-enam', 'enam-2024-1', 'enam-2024-2'].map(x => 'https://conhecimento.fgv.br/exames/' + x).concat([...Array(16)].map((_, i) => 'https://oab.fgv.br/home.aspx?key=' + (636 + i))), conc: /^$/ },
   fcc: { seeds: ['https://www.concursosfcc.com.br/concursoOutraSituacao.html', 'https://www.concursosfcc.com.br/concursoAndamento.html', 'https://www.concursosfcc.com.br/concursoInscricaoAberta.html', 'https://www.concursosfcc.com.br/concursoNovo.html'], conc: /concursosfcc\.com\.br\/concursos\/[a-z0-9]+\/index\.html$/i },
   vunesp: { seeds: ['https://www.vunesp.com.br/', 'https://www.vunesp.com.br/busca'], conc: /vunesp\.com\.br\/[A-Z0-9]{4,}$/ },
   aocp: { seeds: ['https://www.institutoaocp.org.br/concursos', 'https://www.institutoaocp.org.br/concursos/encerrados'], conc: /institutoaocp\.org\.br\/concursos\/\d+/i },
@@ -21,7 +22,7 @@ const BANCAS = {
   fumarc: { seeds: ['https://www.fumarc.com.br/concursos', 'https://www.fumarc.com.br/concursos/encerrados'], conc: /fumarc\.com\.br\/concursos\/[a-z0-9-]+/i },
   iades: { seeds: ['https://www.iades.com.br/inscricao/', 'https://www.iades.com.br/inscricao/encerrados.aspx'], conc: /iades\.com\.br\/inscricao\/[^?#]*ProcessoSeletivo/i },
 };
-const INTERESSE = /pol[ií]cia civil|\bpc[\s_-]?[a-z]{2}\b|delegad|escriv|investigador|inspetor de pol|agente de pol|oficial (investigador|de pol)|tribunal|\btj[\s_-]?[a-z]{2}\b|\btrf|\btrt|\btre[\s_-]?[a-z]{2}|\btse\b|\bstj\b|\bstf\b|\btst\b|\bstm\b|minist[eé]rio p[uú]blico|\bmp[\s_-]?[a-z]{2}\b|\bmpu\b|\bmpf\b|promotor|defensoria|\bdp[eu][\s_-]?[a-z]{0,2}\b|defensor|procuradoria|\bpge[\s_-]?[a-z]{2}|procurador|magistratura|juiz|juiz substituto|prefeitura (de|do|da) (s[aã]o paulo|rio de janeiro|belo horizonte|salvador|fortaleza|recife|curitiba|porto alegre|manaus|bel[eé]m|goi[aâ]nia|bras[ií]lia|campinas|florian[oó]polis|vit[oó]ria|natal|jo[aã]o pessoa|macei[oó]|aracaju|teresina|s[aã]o lu[ií]s|cuiab[aá]|campo grande|porto velho|rio branco|macap[aá]|boa vista|palmas)|unificado|\bcnu\b|pol[ií]cia federal|\bpf\b|\bprf\b|receita federal|\binss\b|\bagu\b|\bcgu\b|\btcu\b|tribunal de contas/i;
+const INTERESSE = /enam|enac|fiscal|fazenda|sefaz|receita (federal|estadual)|\brfb|tribunal de contas|\btc[eum]|controladoria|\bcg[eu]|cart[oó]rio|notari|\bnot[aá]ri|serventia|delega[cç][aã]o de|\biss\b|auditor|c[aâ]mara|senado|assembleia|legislativ|pol[ií]cia|pol[ií]cia civil|\bpc[\s_-]?[a-z]{2}\b|delegad|escriv|investigador|inspetor de pol|agente de pol|oficial (investigador|de pol)|tribunal|\btj[\s_-]?[a-z]{2}\b|\btrf|\btrt|\btre[\s_-]?[a-z]{2}|\btse\b|\bstj\b|\bstf\b|\btst\b|\bstm\b|minist[eé]rio p[uú]blico|\bmp[\s_-]?[a-z]{2}\b|\bmpu\b|\bmpf\b|promotor|defensoria|\bdp[eu][\s_-]?[a-z]{0,2}\b|defensor|procuradoria|\bpge[\s_-]?[a-z]{2}|procurador|magistratura|juiz|juiz substituto|prefeitura (de|do|da) (s[aã]o paulo|rio de janeiro|belo horizonte|salvador|fortaleza|recife|curitiba|porto alegre|manaus|bel[eé]m|goi[aâ]nia|bras[ií]lia|campinas|florian[oó]polis|vit[oó]ria|natal|jo[aã]o pessoa|macei[oó]|aracaju|teresina|s[aã]o lu[ií]s|cuiab[aá]|campo grande|porto velho|rio branco|macap[aá]|boa vista|palmas)|unificado|\bcnu\b|pol[ií]cia federal|\bpf\b|\bprf\b|receita federal|\binss\b|\bagu\b|\bcgu\b|\btcu\b|tribunal de contas/i;
 const isPdf = u => /\.pdf(\?|$)/i.test(u) || /cdn\.cebraspe\.org\.br\/.+\/arquivos\//i.test(u);
 const sel = (process.argv[2] || '').split(',').filter(Boolean);
 
@@ -41,7 +42,7 @@ const out = [];
 for (const [b, B] of Object.entries(BANCAS)) {
   if (sel.length && !sel.includes(b)) continue;
   console.log('== ' + b);
-  const conc = new Map();
+  const conc = new Map(); (B.fixos || []).forEach(u => conc.set(u, { u, t: 'exame tribunal', c: '' }));
   for (const s of B.seeds) {
     const L = await links(s);
     console.log(`  ${s}: ${L.length} links`);

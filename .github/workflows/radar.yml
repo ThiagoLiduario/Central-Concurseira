@@ -48,5 +48,5 @@ jobs:
           git add catalogo/editais catalogo/index.json catalogo/fontes.json catalogo/radar.json
           if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
           git commit -m "Radar de concursos: atualização automática"
-          git pull --rebase -X theirs -q origin main
+          git pull --rebase -X theirs -q origin ${{ github.ref_name }}
           git push

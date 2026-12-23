@@ -12,6 +12,8 @@ const OUT = path.join(ROOT, 'catalogo');
 const TXT = path.join(ROOT, 'catalogo-textos'); // vai como artefato, não para o repositório
 const args = process.argv.slice(2);
 const FORCE = args.includes('--force');
+// --textos=pasta: relê textos já extraídos (de uma rodada anterior) em vez de baixar os PDFs de novo
+const TX = (args.find(a => a.startsWith('--textos=')) || '').slice(9);
 const ONLY = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 fs.mkdirSync(path.join(OUT, 'editais'), { recursive: true });
 fs.mkdirSync(TXT, { recursive: true });
@@ -73,23 +75,28 @@ for (const F of fontes) {
   if (ONLY.length && !ONLY.includes(F.id)) { continue; }
   const dest = path.join(OUT, 'editais', F.id + '.json');
   let urls = [].concat(F.url || []);
-  const sig = hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.pagina || '', F.v || 0, LEITOR]));
+  const sig = hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.pagina || '', F.v || 0, ...(F.guia ? [F.guia] : []), ...(F.qs || F.tira ? [F.qs || 0, F.tira || 0] : []), LEITOR]));
   if (!FORCE && fs.existsSync(dest)) {
     try { const old = JSON.parse(fs.readFileSync(dest, 'utf8')); if (old.sig === sig) { continue; } } catch {}
   }
   process.stdout.write(`• ${F.id} … `);
   try {
-    if (!urls.length && F.pagina) urls = [await pdfDaPagina(F.pagina)];
-    if (!urls.length) throw new Error('sem endereço');
     let texto = '';
-    for (const u of urls) {
-      const pdf = await baixar(u);
-      texto += await page.evaluate(async b64 => {
-        const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-        return await window.__cc.pdfText(bin);
-      }, pdf.toString('base64'));
-      texto += '\n';
-      await sleep(1500);
+    const local = TX && path.join(TX, F.id + '.txt');
+    if (local && !fs.existsSync(local)) { console.log('sem texto local'); continue; }
+    if (local) { texto = fs.readFileSync(local, 'utf8'); if (!urls.length) try { urls = [].concat(JSON.parse(fs.readFileSync(dest, 'utf8')).fonte || []); } catch {} }
+    else {
+      if (!urls.length && F.pagina) urls = [await pdfDaPagina(F.pagina)];
+      if (!urls.length) throw new Error('sem endereço');
+      for (const u of urls) {
+        const pdf = await baixar(u);
+        texto += await page.evaluate(async b64 => {
+          const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+          return await window.__cc.pdfText(bin);
+        }, pdf.toString('base64'));
+        texto += '\n';
+        await sleep(1500);
+      }
     }
     fs.writeFileSync(path.join(TXT, F.id + '.txt'), texto);
     if (texto.replace(/\s/g, '').length < 2000) throw new Error('PDF sem texto (escaneado?)');
@@ -98,10 +105,25 @@ for (const F of fontes) {
     const mj = ini.match(/ju[ií]z(a)?\s+(de\s+direito\s+|federal\s+|do\s+trabalho\s+)?substitut/i);
     if (mj && area === 'tribunal') { area = 'magistratura'; filtro = 'juiz'; nome = /federal/i.test(mj[0]) ? 'Juiz Federal Substituto' : /trabalho/i.test(mj[0]) ? 'Juiz do Trabalho Substituto' : 'Juiz de Direito Substituto'; }
     const ano = F.ano || +((ini.match(/edital\s+n[º°o.]*\s*\d+\s*\/\s*(20[12]\d)/i) || ini.match(/\b(20[12]\d)\b/) || [])[1] || 0);
-    const res = F.radar ? await page.evaluate(([t, so]) => { const r = window.__cc.lerEdital(t); const c = r.cargos.filter(x => so.includes(x.nome)); return { banca: r.banca, cargos: c.length ? c : r.cargos.slice(0, 1) }; }, [texto, F.so || []]) : await page.evaluate(([t, cargos, o]) => window.__cc.lerCatalogo(t, cargos, o), [texto, F.cargos || [], { filtro, nome }]);
+    // leitura guiada: fontes.json diz onde começa e termina cada cargo e quais são as matérias (com o número de questões do quadro)
+    const limpo = F.guia && await page.evaluate(t => window.__cc.cpClean(t), texto);
+    const guiada = F.guia && F.guia.map(G => { const D = [];
+      for (const Pt of G.partes || [G]) { // de: um ou mais trechos procurados em sequência; total: questões do bloco, divididas por igual
+        let i0 = -1; for (const r of [].concat(Pt.de)) { i0 = limpo.findIndex((l, i) => i > i0 && new RegExp(r, 'i').test(l)); if (i0 < 0) throw new Error('guia: não achei ' + r); }
+        const i1 = Pt.ate ? limpo.findIndex((l, i) => i > i0 + 5 && new RegExp(Pt.ate, 'i').test(l)) : -1, T = limpo.slice(i0, i1 > 0 ? i1 : limpo.length), P = []; let k = 0;
+        for (const m of Pt.mat) { const [n, q, re] = [].concat(m), r = new RegExp('^\\s*' + (re || n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')) + (Pt.total ? '\\s*:\\s*' : '\\s*[:.–-]?\\s*'), 'i'), j = T.findIndex((l, i) => i >= k && r.test(l)); if (j < 0) throw new Error('guia: não achei ' + n); P.push([n, q, j, r]); k = j + 1; }
+        P.forEach(([n, q, j, r], i) => D.push({ nome: n, q: q || (Pt.total ? Math.round(2 * Pt.total / P.length) / 2 : 0), corpo: T.slice(j, i + 1 < P.length ? P[i + 1][2] : T.length).join('\n').replace(r, '') }));
+      }
+      return { nome: G.nome, qo: G.partes && G.partes.some(p => p.total) ? 'igual' : D.every(d => d.q) ? 'edital' : '', discs: D }; });
+    const res = guiada ? { banca: F.banca, cargos: await page.evaluate(C => C.map(c => ({ nome: c.nome, qo: c.qo, discs: c.discs.map(d => ({ nome: d.nome, q: d.q || 10, topicos: window.__cc.cpTopics(window.__cc.cpClean(d.corpo).join('\n')) })) })), guiada) } : F.radar ? await page.evaluate(([t, so]) => { const r = window.__cc.lerEdital(t); const c = r.cargos.filter(x => so.includes(x.nome)); return { banca: r.banca, cargos: c.length ? c : r.cargos.slice(0, 1) }; }, [texto, F.so || []]) : await page.evaluate(([t, cargos, o]) => window.__cc.lerCatalogo(t, cargos, o), [texto, F.cargos || [], { filtro, nome }]);
     // leitura fraca: tenta de novo com o outro leitor e fica com a melhor
-    if (res.cargos.length === 1) res.cargos[0].discs = await page.evaluate(([t, d, tit]) => tit ? window.__cc.lerTit(t) : window.__cc.edMelhor(t, d), [texto, res.cargos[0].discs, !!F.tit]); // tit: escolhido à mão
-    for (const c of res.cargos) { c.discs = await page.evaluate(d => window.__cc.edLimpa(d), c.discs); if (await page.evaluate(d => window.__cc.edRuim(d), c.discs)) { const alt = await page.evaluate(([t, n]) => { const r = window.__cc.lerEdital(t, n).cargos[0], p = window.__cc.edLimpa(window.__cc.parseEdital(t).discs); return [r ? r.discs : [], p].sort((a, b) => window.__cc.edNota(b) - window.__cc.edNota(a))[0]; }, [texto, c.nome]); if (await page.evaluate(([a, b]) => window.__cc.edNota(a) > window.__cc.edNota(b) && !window.__cc.edRuim(a), [alt, c.discs])) c.discs = alt; } }
+    if (!guiada && res.cargos.length === 1) res.cargos[0].discs = await page.evaluate(([t, d, tit]) => tit ? window.__cc.lerTit(t) : window.__cc.edMelhor(t, d), [texto, res.cargos[0].discs, !!F.tit]); // tit: escolhido à mão
+    if (!guiada) for (const c of res.cargos) { c.discs = await page.evaluate(d => window.__cc.edLimpa(d), c.discs); if (await page.evaluate(d => window.__cc.edRuim(d), c.discs)) { const alt = await page.evaluate(([t, n]) => { const r = window.__cc.lerEdital(t, n).cargos[0], p = window.__cc.edLimpa(window.__cc.parseEdital(t).discs); return [r ? r.discs : [], p].sort((a, b) => window.__cc.edNota(b) - window.__cc.edNota(a))[0]; }, [texto, c.nome]); if (await page.evaluate(([a, b]) => window.__cc.edNota(a) > window.__cc.edNota(b) && !window.__cc.edRuim(a), [alt, c.discs])) c.discs = alt; } }
+    if (F.tira) res.cargos = res.cargos.filter(c => !new RegExp(F.tira, 'i').test(c.nome));
+    // qs: números conferidos à mão no quadro do edital, [cargo, origem, [[matéria, questões], ...]]
+    for (const c of res.cargos) { const Q = (F.qs || []).find(q => new RegExp(q[0], 'i').test(c.nome)); if (!Q) continue; c.discs.forEach(d => { const m = Q[2].find(x => new RegExp(x[0], 'i').test(d.nome)); if (!m) throw new Error('qs: faltou ' + d.nome); d.q = m[1]; }); c.qo = Q[1]; }
+    // número de questões por matéria: quadro do edital, ou o que foi conferido à mão em fontes.json (qs)
+    for (const c of res.cargos) { if (c.qo) continue; const r = await page.evaluate(([t, d, n, b, a]) => { const o = window.__cc.edPesos(t, d, n, b, a); return [o, d]; }, [texto, c.discs, c.nome, F.banca || res.banca, area]); c.discs = r[1]; if (r[0]) c.qo = r[0]; }
     if (!res.cargos.length || res.cargos.every(c => c.discs.length < 2)) throw new Error('nenhum cargo de interesse ou conteúdo programático não reconhecido');
     res.cargos = res.cargos.filter(c => c.discs.length >= 2);
     const dt = await page.evaluate(t => window.__cc.edDatas(t), texto);
@@ -122,7 +144,7 @@ for (const f of fs.readdirSync(path.join(OUT, 'editais')).filter(f => f.endsWith
   try {
     const e = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'));
     if (!fontes.some(F => F.id === e.id)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
-    const lim = await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos);
+    const lim = fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos);
     if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e)); }
     idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
   } catch {}

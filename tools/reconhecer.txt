@@ -1,8 +1,6 @@
-https://html.duckduckgo.com/html/?q=edital+abertura+concurso+pol%C3%ADcia+civil+par%C3%A1+escriv%C3%A3o+filetype%3Apdf
-https://www.bing.com/search?q=edital+abertura+concurso+pol%C3%ADcia+civil+goi%C3%A1s+agente+escriv%C3%A3o+pdf
-https://search.yahoo.com/search?p=edital+abertura+concurso+policia+civil+amapa+pdf
-https://www.concursosfcc.com.br/concursoOutraSituacao.html
-https://www.concursosfcc.com.br/concursoAndamento.html
-https://www.concursosfcc.com.br/concursos/trt1r124/index.html
-https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico
-https://www.pciconcursos.com.br/concursos/norte/
+https://cdn.cebraspe.org.br/robots.txt
+https://oab.fgv.br/robots.txt
+https://oab.fgv.br/home.aspx?key=650
+https://www.estrategiaconcursos.com.br/robots.txt
+https://conhecimento.fgv.br/concursos?page=6
+https://conhecimento.fgv.br/exames/exame-nacional-dos-cartorios-enac

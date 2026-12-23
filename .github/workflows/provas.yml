@@ -1,0 +1,32 @@
+name: Medir o que cai nas provas
+# Baixa os cadernos publicados pelas bancas e guarda só contagens por matéria e assunto. O texto das questões não é publicado.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: provas
+  cancel-in-progress: true
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: provas2-${{ hashFiles('tools/provas.json') }}-${{ github.run_id }}
+          restore-keys: |
+            provas2-${{ hashFiles('tools/provas.json') }}-
+            provas2-
+      - run: |
+          pip install -q scikit-learn numpy pymupdf
+      - run: python tools/provas.py tools/provas.json saida | tee saida.log
+      - name: Guardar as contagens
+        if: always()
+        env:
+          TK: ${{ github.token }}
+        run: |
+          rm -rf /tmp/b && mkdir -p /tmp/b && cp -r saida saida.log /tmp/b/
+          cd /tmp/b && git init -q && git checkout -q -b bastidores-provas && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm "contagens" && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-provas

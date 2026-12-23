@@ -1,0 +1,2558 @@
+{
+"port": {
+"Semântica e sentido das palavras": [
+"indireto livre",
+"discurso direto",
+"denotacao conotacao",
+"palavras expressoes",
+"indireto indireto",
+"direto indireto",
+"sentido proprio figurado",
+"sentido proprio",
+"proprio figurado",
+"discurso",
+"denotacao",
+"conotacao"
+],
+"Sintaxe do período": [
+"ordem direta inversa",
+"ordem direta",
+"direta inversa",
+"morfossintatica"
+],
+"Reescrita e correção gramatical": [
+"niveis",
+"significacao das palavras",
+"formalidade"
+],
+"Redação oficial": [
+"conforme"
+],
+"Interpretação e compreensão de textos": [
+"relacao",
+"historico"
+],
+"Ortografia, acentuação e formação de palavras": [
+"estruturais"
+],
+"Pontuação": [
+"problemas estruturais",
+"estruturais das frases"
+]
+},
+"rlm": {
+"Proposições, conectivos e tabela-verdade": [
+"estrutura",
+"relacoes",
+"pessoas",
+"simples compostas",
+"compostas",
+"objetos",
+"eventos",
+"direitos",
+"informacoes",
+"niveis",
+"condicoes",
+"deficiencia",
+"avaliar",
+"potencia",
+"fornecidas"
+],
+"Conjuntos": [
+"processo",
+"partir",
+"discriminacao elementos"
+],
+"Estatística básica": [
+"regressao",
+"estimacao",
+"interpretacao",
+"testes hipoteses",
+"intervalos confianca",
+"descritiva",
+"propriedades",
+"inferencia",
+"estimadores",
+"exploratoria dados",
+"exploratoria",
+"suficiencia",
+"pontual metodos",
+"pontual",
+"modelos",
+"modelo",
+"series",
+"criterios",
+"temporais",
+"intervalos",
+"confianca",
+"apresentacao dados"
+],
+"Probabilidade": [
+"tecnicas",
+"independencia",
+"conglomerados",
+"condicional",
+"amostragem",
+"definicoes",
+"teorema bayes",
+"linguagem programacao",
+"distribuicoes especiais"
+],
+"Argumentação e quantificadores": [
+"inferencias"
+],
+"Porcentagem, razão e proporção": [
+"tres simples",
+"regras tres"
+]
+},
+"trab": {
+"Princípios, fontes e aplicação da CLT": [
+"constitucionais",
+"constituicao federal 1988",
+"fontes",
+"cf/1988",
+"processo trabalhista",
+"moral sexual",
+"constituicao",
+"interpretacao"
+],
+"Empregador, grupo econômico e sucessão": [
+"sucessao",
+"solidaria subsidiaria",
+"solidaria"
+],
+"Jornada, intervalos e horas extras": [
+"periodos descanso",
+"periodos",
+"duracao trabalho",
+"descanso",
+"trabalho trabalho"
+],
+"Remuneração, salário e equiparação": [
+"composicao",
+"pagamento",
+"funcao"
+],
+"Trabalho da mulher, do menor, doméstico e aprendiz": [
+"crianca adolescente",
+"mulher"
+],
+"Direito coletivo: sindicatos, normas coletivas e greve": [
+"organizacao",
+"procedimentos",
+"partes procuradores",
+"instrucao julgamento",
+"convencoes",
+"convencao",
+"varas trabalho",
+"sumarissimo",
+"tribunais regionais"
+],
+"FGTS, prescrição e danos extrapatrimoniais": [
+"jurisprudencia",
+"tribunal superior trabalho",
+"tribunal superior",
+"superior trabalho",
+"sumulas orientacoes",
+"uniformizada tribunal",
+"tempo servico",
+"fundo garantia",
+"garantia tempo",
+"trabalho sumulas",
+"sumulas",
+"tribunal",
+"vinculantes",
+"orientacoes",
+"jurisprudenciais",
+"superior",
+"precedentes"
+],
+"Relação de emprego e terceirização": [
+"relacao"
+],
+"Segurança e saúde do trabalho": [
+"medicina",
+"saude trabalho",
+"saude trabalhador",
+"ocupacionais",
+"atividades",
+"seguranca"
+],
+"Contrato de trabalho: formação, alteração e suspensão": [
+"poderes"
+],
+"Rescisão, aviso prévio, justa causa e estabilidade": [
+"reintegracao",
+"despedida",
+"reciproca"
+]
+},
+"ptrab": {
+"Organização e competência da Justiça do Trabalho": [
+"processual trabalho",
+"sumulas",
+"tribunal",
+"orientacoes",
+"jurisprudenciais",
+"tutela",
+"organizacao",
+"judiciaria trabalho",
+"publico",
+"tribunais",
+"trabalhista aplicacao subsidiaria",
+"trabalhista aplicacao",
+"superior",
+"fontes direito processual",
+"materia",
+"distribuidores",
+"oficiais justica avaliadores",
+"oficiais justica",
+"oficiais",
+"justica avaliadores",
+"avaliadores"
+],
+"Atos, prazos, nulidades e audiência": [
+"processo judicial",
+"prescricao",
+"judicial eletronico",
+"decadencia",
+"arguicao",
+"intercorrente",
+"processo civil",
+"aplicaveis processo",
+"preclusao",
+"normas",
+"reforma trabalhista",
+"reforma"
+],
+"Partes, procuradores, custas e honorários": [
+"representacao",
+"assistencia"
+],
+"Liquidação e execução trabalhista": [
+"massa falida",
+"falida",
+"precatorios",
+"contra",
+"recuperacao"
+]
+},
+"civ": {
+"LINDB e aplicação das leis": [
+"normas",
+"aplicacao",
+"interpretacao integracao",
+"coisa julgada",
+"tempo espaco",
+"hierarquia",
+"introducao",
+"espaco",
+"remuneratorios moratorios",
+"juros remuneratorios"
+],
+"Pessoas jurídicas e desconsideração": [
+"sociedades",
+"juridicas",
+"grupos",
+"fundacoes",
+"socios",
+"nome empresarial prepostos",
+"empresarial prepostos",
+"elementos caracterizadores",
+"caracterizadores",
+"transformacao",
+"incorporacao fusao",
+"dissolucao liquidacao",
+"subsidiaria integral"
+],
+"Negócio jurídico: elementos e invalidade": [
+"juridico",
+"relacoes juridicas",
+"privada",
+"validade",
+"vontade autonomia",
+"modificacao extincao situacoes",
+"extincao situacoes juridicas",
+"extincao situacoes",
+"ilicitos abuso",
+"condicao",
+"limitada sociedade anonima",
+"direitos subjetivos",
+"juridicos",
+"contratos falido",
+"processo falimentar"
+],
+"Bens": [
+"diferentes classes",
+"classes bens",
+"bens diferentes",
+"fungiveis consumiveis",
+"fungiveis",
+"consumiveis",
+"considerados",
+"particulares",
+"comercio",
+"patrimonio"
+],
+"Responsabilidade civil": [
+"relacoes consumo",
+"funcoes",
+"aplicabilidade",
+"evolucao historica",
+"produtos",
+"excludentes",
+"ilicito",
+"ambiente",
+"responsabilidade por fato",
+"subjetiva objetiva",
+"subjetiva",
+"extracontratual",
+"modalidades abuso",
+"relacoes contratuais",
+"fato coisa"
+],
+"Teoria geral dos contratos": [
+"resolucao",
+"formacao",
+"aleatorios",
+"regulados codigo civil",
+"regulados",
+"extincao dos contratos",
+"contratos adesao",
+"fato terceiro",
+"principio equivalencia material",
+"principio equivalencia",
+"equivalencia material",
+"resolutiva",
+"extincao especies contratos",
+"autonomia vontade",
+"intervencao estado",
+"contratos contrato"
+],
+"Posse": [
+"aquisicao efeitos",
+"efeitos perda"
+],
+"Propriedade e usucapião": [
+"direitos reais",
+"habitacao",
+"promitente comprador",
+"promitente",
+"comprador",
+"servidoes",
+"coisa alheia",
+"alheia",
+"reais sobre coisa",
+"constitucional",
+"economica lei 13.874/2019",
+"disciplina",
+"superficie",
+"moradia",
+"especial para fins",
+"constitucionalizacao direito civil",
+"concessao uso especial",
+"venda compra",
+"compulsoria",
+"compromisso venda",
+"adjudicacao"
+],
+"Direito de família: casamento e regimes": [
+"direitos deveres",
+"habilitacao",
+"planejamento",
+"filhos menores",
+"entidades",
+"aplicaveis",
+"administracao dos bens",
+"separacao",
+"pessoas mesmo sexo",
+"pessoas mesmo",
+"parcial",
+"mesmo sexo"
+],
+"Sucessões": [
+"finais transitorias",
+"transitorias codigo civil",
+"peticao",
+"judiciais",
+"anulacao",
+"legados",
+"civil brasileiro artigos",
+"artigos 2.028 2.046",
+"artigos 2.028",
+"2.028 2.046",
+"consumidor lei 8.078/90",
+"exclusao",
+"finais",
+"transitorias"
+],
+"Registros públicos e notas": [
+"procedimento",
+"inscricao",
+"legislacao especial",
+"sujeitos registro",
+"duvida",
+"atos sujeitos",
+"registros",
+"empresa empresario"
+],
+"Obrigações: modalidades e transmissão": [
+"simples",
+"execucao",
+"recuperacao extrajudicial",
+"falencia recuperacao",
+"principais",
+"sociedade nome coletivo",
+"sociedade nome",
+"sociedade empresaria",
+"nome coletivo",
+"empresaria",
+"sociedade personificada",
+"personificada sociedade",
+"personalizacao sociedade"
+],
+"Contratos em espécie: compra e venda, doação, locação": [
+"urbanos",
+"estimatorio"
+],
+"Ausência e sucessão do ausente": [
+"involuntaria",
+"internacao"
+],
+"Adimplemento e extinção das obrigações": [
+"lugar tempo"
+],
+"Inadimplemento, mora, juros e cláusula penal": [
+"correcao",
+"monetaria",
+"fortuito"
+],
+"Contratos em espécie: mandato, seguro, fiança, transporte e outros": [
+"promissoria duplicata",
+"distribuicao",
+"mercantil",
+"assistencia",
+"emprestimo consignado",
+"elementos contrato",
+"contratos atipicos",
+"consignado",
+"nota promissoria"
+],
+"Enriquecimento sem causa e atos unilaterais": [
+"enriquecimento"
+],
+"União estável, parentesco, guarda e alimentos": [
+"aspectos",
+"informativos",
+"genetica",
+"reproducao assistida",
+"relativos",
+"investigacao",
+"convivencia",
+"compartilhada",
+"paternidade"
+],
+"Pessoas naturais e capacidade": [
+"deficiencia lei 13.146/15"
+]
+},
+"pc": {
+"Normas fundamentais e aplicação da lei processual": [
+"processuais civis",
+"fundamentais",
+"processual intertemporal",
+"intertemporal",
+"normas direito processual",
+"interpretacao direito processual",
+"civil aplicacao",
+"garantia",
+"civil direito processual",
+"fontes",
+"processual civil",
+"constitucionalizacao processo",
+"aplicacao interpretacao",
+"eficacia aplicacao",
+"crianca adolescente",
+"crianca",
+"adolescente",
+"normas processuais",
+"violencia domestica",
+"estatuto idoso",
+"estatuto das cidades",
+"defesa aos consumidores"
+],
+"Jurisdição, ação e elementos": [
+"constituicao processo",
+"condicoes",
+"social",
+"acao teorias",
+"conteudo juridico",
+"processo conteudo",
+"funcao",
+"caracteristica",
+"transformacao",
+"teorias classificacao elementos",
+"teorias pressupostos processuais",
+"teorias pressupostos"
+],
+"Competência e cooperação": [
+"requisitos necessarios",
+"modificacoes",
+"determinadores",
+"funcional",
+"escopos"
+],
+"Partes, procuradores, despesas e honorários": [
+"sujeitos processo",
+"capacidade",
+"processo partes",
+"dignidade justica",
+"dignidade",
+"sucessao das partes",
+"dano processual",
+"responsabilidade por dano"
+],
+"Juiz, auxiliares, MP e Defensoria no processo": [
+"advocacia publica",
+"deveres responsabilidade",
+"regime processual",
+"auxiliares",
+"poderes deveres",
+"publico advocacia",
+"privada",
+"funcoes essenciais justica",
+"funcoes essenciais",
+"essenciais",
+"defensoria"
+],
+"Litisconsórcio e intervenção de terceiros": [
+"assistencia",
+"intervencao",
+"personalidade"
+],
+"Atos processuais, prazos e comunicação": [
+"prazos",
+"invalidades processuais",
+"nulidades",
+"eletronico",
+"processo judicial",
+"processuais processo",
+"comunicacoes",
+"atos das partes",
+"atos juiz",
+"processuais atos",
+"virtualizacao justica",
+"processo tecnologico",
+"tempo lugar",
+"pronunciamentos juiz",
+"pronunciamentos",
+"372/2021 385/2021",
+"inteligencia artificial",
+"cartas"
+],
+"Provas": [
+"teoria geral prova",
+"valoracao",
+"exibicao",
+"standards",
+"independem prova",
+"fatos que independem",
+"producao",
+"probatorios",
+"prova onus",
+"meios prova",
+"falsidade",
+"documentos eletronicos",
+"arresto sequestro"
+],
+"Sentença, remessa necessária e coisa julgada": [
+"material",
+"acoes relativas",
+"relativas prestacoes fazer",
+"relativas prestacoes",
+"prestacoes fazer",
+"julgamento das acoes",
+"relacoes",
+"conciliacao instrucao julgamento",
+"conciliacao instrucao",
+"remessa",
+"principio deduzido dedutivel",
+"principio deduzido",
+"deduzido dedutivel",
+"deduzido",
+"integracao"
+],
+"Cumprimento de sentença": [
+"titulos executivos judiciais",
+"executivos judiciais",
+"obrigacao",
+"provisorio",
+"definitivo",
+"exigibilidade",
+"execucao provisoria",
+"impugnacao execucao"
+],
+"Execução de título extrajudicial": [
+"responsabilidade patrimonial",
+"avaliacao",
+"titulo",
+"diversas especies execucao",
+"familia lei 8.009/1990",
+"execucao execucao",
+"execucao para entrega",
+"entrega coisa",
+"entrega",
+"embargos execucao",
+"execucao das obrigacoes",
+"diversas"
+],
+"Procedimentos especiais": [
+"inventario",
+"partilha",
+"alienacao judicial",
+"sociedade",
+"procedimento procedimentos",
+"notificacao interpelacao alienacao",
+"interpelacao alienacao",
+"divisao",
+"acao desapropriacao",
+"terras",
+"dissolucao",
+"contas",
+"consignacao",
+"comum procedimentos"
+],
+"Mandado de segurança, ação popular e habeas data": [
+"controle constitucionalidade",
+"acoes constitucionais",
+"corpus",
+"habeas",
+"sistemas controle",
+"civil nos sistemas",
+"descumprimento preceito",
+"preceito fundamental",
+"arguicao descumprimento",
+"sistemas"
+],
+"Formação, suspensão e extinção do processo": [
+"processo processo"
+],
+"Contestação, reconvenção e revelia": [
+"objeto processo"
+],
+"Teoria geral dos recursos": [
+"efetividade",
+"eficiencia",
+"protesto notificacao interpelacao",
+"protesto notificacao",
+"lesao ameaca",
+"justica lesao",
+"processual constituicao"
+],
+"Embargos de declaração, RE, REsp e embargos de divergência": [
+"recurso",
+"divergencia",
+"tutela merito",
+"efeitos tutela",
+"antecipacao dos efeitos"
+],
+"Juizados Especiais": [
+"juizados",
+"civeis"
+],
+"Tutela provisória": [
+"tutela especifica",
+"formas tutela"
+],
+"Ação civil pública e processo coletivo": [
+"tutela coletiva",
+"protecao",
+"inquerito civil",
+"inquerito",
+"processo civil coletivo",
+"civil coletivo",
+"microssistema tutela",
+"incluindo atos normativos",
+"incluindo atos",
+"ajustamento",
+"conduta",
+"cnmp sobre tema",
+"tutela dos interesses",
+"interesses transindividuais",
+"respectivos procedimentos",
+"processuais respectivos",
+"mecanismos processuais",
+"interesses",
+"extrajudicial ministerio publico",
+"extrajudicial ministerio",
+"direitos coletivos"
+],
+"Ação rescisória e ordem dos processos nos tribunais": [
+"inconstitucionalidade acao",
+"deliberacao colegiada",
+"colegiada nos tribunais"
+],
+"Precedentes, IRDR, IAC e reclamação": [
+"modulacao",
+"controle concentrado",
+"concentrado",
+"ratio decidendi",
+"dictum",
+"decidendi",
+"acoes autonomas",
+"superacao",
+"autonomas impugnacao",
+"atuacao ministerio publico",
+"atuacao ministerio",
+"constitucionalidade acao",
+"autonomas"
+],
+"Petição inicial, audiência de conciliação e pedidos": [
+"meios adequados",
+"resolucao dos litigios",
+"resolucao conflitos",
+"negociacao",
+"demanda",
+"alternativos solucao conflitos"
+],
+"Execução fiscal e Fazenda Pública em juízo": [
+"separacao",
+"uniao estavel",
+"vida postuma",
+"postuma",
+"regime bens",
+"alteracao regime"
+]
+},
+"con": {
+"Controle de constitucionalidade": [
+"controle",
+"constitucionalidade",
+"direta",
+"efeitos",
+"incidental",
+"supremacia constitucional",
+"declaracao",
+"publicas consultas publicas",
+"publicas consultas",
+"consultas publicas",
+"audiencias publicas",
+"preceitos fundamentais",
+"concreto",
+"sistemas gerais sistema",
+"decisoes",
+"funcoes estado",
+"valores constituicao",
+"preceitos",
+"fins funcoes"
+],
+"Direitos e deveres individuais e coletivos (art. 5º)": [
+"direitos deveres",
+"coletivos",
+"individuais",
+"tratados internacionais",
+"direitos garantias",
+"fundamentais direitos",
+"deveres garantias",
+"resistencia",
+"protecao dados",
+"processos constitucionais",
+"tratados",
+"liberdade igualdade",
+"protecao dos direitos"
+],
+"Organização do Estado e repartição de competências": [
+"administrativa",
+"politico",
+"federados",
+"organizacao politica",
+"organizacao autonomia",
+"competencias organizacao",
+"estado municipios",
+"territorios",
+"federacao brasileira componentes",
+"espacial poder",
+"divisao espacial",
+"componentes",
+"surgimento",
+"estado estado",
+"competencias autonomia",
+"capacidade",
+"organizacao seus limites",
+"auto organizacao",
+"divisao",
+"competencias bens",
+"uniao estados municipios",
+"uniao estados",
+"sociologico",
+"bens competencias"
+],
+"Administração pública e servidores (arts. 37 a 41)": [
+"administracao",
+"responsabilidade civil",
+"publicos",
+"civil estado",
+"servidores",
+"civis militares",
+"regimes juridicos",
+"publico estado",
+"concurso"
+],
+"Poder Executivo": [
+"sistema governo",
+"chefia estado",
+"chefia",
+"responsabilidades",
+"forma sistema",
+"estado governo"
+],
+"Tribunal de Contas e fiscalização": [
+"estadual fiscalizacao",
+"financeira orcamentaria",
+"legislativo executivo"
+],
+"Poder Judiciário, STF, STJ e CNJ": [
+"superior",
+"tribunal justica",
+"tribunais regionais",
+"tribunais juizes",
+"supremo",
+"organizacao competencia",
+"regionais federais",
+"juizes federais",
+"justica tribunais",
+"sentencas internacionais",
+"resolucoes recomendacoes",
+"provimentos resolucoes",
+"organizacao judiciaria",
+"judiciario",
+"juizes",
+"regionais",
+"recurso especial"
+],
+"Funções essenciais à Justiça": [
+"ministerio publico",
+"ministerio",
+"justica trabalho",
+"superior justica",
+"conselho superior",
+"advocacia",
+"essenciais",
+"institucionais funcionais",
+"estrutura funcoes",
+"garantias estrutura",
+"funcoes constitucionais",
+"defensoria",
+"trabalho organizacao competencia",
+"trabalho organizacao"
+],
+"Ordem econômica e financeira": [
+"economica",
+"atividade",
+"dominio economico",
+"urbana",
+"povos das comunidades",
+"direitos dos povos",
+"intervencao estado",
+"economico"
+],
+"Ordem social (saúde, educação, família, índios)": [
+"meio ambiente",
+"ambiente",
+"social",
+"crianca",
+"adolescente",
+"indios",
+"pessoa idosa",
+"familia",
+"tecnologia",
+"ciencia",
+"assistencia",
+"jovem pessoa",
+"pessoas com deficiencia",
+"instrumentos constitucionais",
+"diretrizes instrumentos",
+"bases diretrizes"
+],
+"Remédios constitucionais": [
+"individual",
+"civil publica",
+"acao civil"
+],
+"Poder constituinte e reforma": [
+"reforma revisao",
+"revisao constitucional",
+"revisao constitucionais",
+"poder revisao",
+"modificacao constituicao",
+"legitimidade",
+"formacao modificacao",
+"constituinte",
+"intertemporal"
+],
+"Defesa do Estado e segurança pública": [
+"democraticas",
+"constitucionais policia",
+"atribuicoes constitucionais",
+"policia judiciaria"
+],
+"Aplicabilidade e eficácia das normas": [
+"interpretacao das normas",
+"eficacia das normas",
+"vigencia",
+"normas constitucionais normas",
+"constitucionais normas",
+"tempo espaco",
+"logica",
+"eficacia"
+],
+"Intervenção federal e estadual": [
+"limites controle",
+"1988 intervencao"
+],
+"Poder Legislativo e CPI": [
+"camara"
+],
+"Tributação e finanças na Constituição": [
+"poder tributar",
+"tributario",
+"execucao orcamentaria",
+"reparticao das receitas",
+"impostos uniao",
+"impostos",
+"limitacoes poder",
+"constitucionais tributarios"
+],
+"Direitos políticos e partidos": [
+"direitos coletivos",
+"garantias constitucionais individuais",
+"constitucionais individuais",
+"sociais politicos",
+"garantias dos direitos",
+"coletivos sociais",
+"politicos direitos",
+"individuais garantias",
+"cidadania"
+],
+"Teoria da Constituição e classificação": [
+"constituicao conceito objeto",
+"objeto elementos",
+"sociologico politico juridico",
+"sociologico politico",
+"politico juridico",
+"formas estado",
+"governo formas",
+"constituicao direito constitucional"
+],
+"Processo legislativo": [
+"constitucionais federais"
+],
+"Hermenêutica e métodos de interpretação": [
+"constitucional teoria"
+]
+},
+"adm": {
+"Atos administrativos": [
+"elementos",
+"validade",
+"eficacia",
+"atributos",
+"atos administracao",
+"simples",
+"perfeicao",
+"nulidades",
+"silencio",
+"publica atos",
+"formacao efeitos",
+"publica fatos administrativos",
+"publica fatos",
+"inexistentes",
+"governo administracao",
+"estado governo",
+"fatos administrativos",
+"fatos administracao publica",
+"fatos administracao",
+"vinculados",
+"individuais",
+"conversao",
+"administrativo prescricao decadencia",
+"administrativo prescricao"
+],
+"Agentes públicos e regime dos servidores": [
+"provimento",
+"investidura",
+"exercicio afastamentos",
+"cargos",
+"emprego funcao",
+"cargo emprego",
+"constituicao federal 1988",
+"previdencia",
+"civil criminal",
+"regime juridico constitucional",
+"juridico constitucional",
+"empregos",
+"funcional",
+"organizacao regime juridico",
+"responsabilidade administrativa civil",
+"funcao publica",
+"politicos",
+"funcionario publico",
+"funcionario",
+"civis estado",
+"publicos civis",
+"estabilidade"
+],
+"Serviços públicos, concessões e PPP": [
+"prestacao",
+"servicos",
+"servico",
+"usuarios",
+"regulamentacao controle",
+"reversao",
+"extincao concessao",
+"patrocinadas administrativas",
+"usuario",
+"pressupostos constitucionais",
+"publica dever",
+"concessoes"
+],
+"Princípios e regime jurídico administrativo": [
+"introducao direito administrativo",
+"fontes direito administrativo",
+"expressos",
+"implicitos administracao publica",
+"implicitos administracao",
+"regime juridico administrativo",
+"juridico administrativo",
+"indisponibilidade",
+"interesses",
+"supremacia",
+"publico sobre privado",
+"constitucionais legais",
+"organizacao modelos",
+"explicitos implicitos",
+"constitucionais direito administrativo",
+"legais administracao publica",
+"legais administracao",
+"publico privado",
+"modelos regime juridico",
+"modelos regime",
+"privado administracao publica",
+"privado administracao"
+],
+"Organização administrativa": [
+"publica administracao",
+"administrativa estado",
+"reguladoras executivas",
+"reguladoras",
+"orgaos entidades",
+"organizacao administracao",
+"executivas",
+"concentracao"
+],
+"Poderes administrativos": [
+"poderes deveres",
+"deveres administracao",
+"abuso poder",
+"administradores publicos",
+"deveres dos administradores",
+"publicos uso abuso",
+"regulamentar",
+"hierarquico",
+"policia uso abuso",
+"omissoes administrativas",
+"acoes omissoes",
+"regulamentos administrativos",
+"publica principios basicos",
+"justica ministerio publico",
+"justica ministerio",
+"disciplinar regime disciplinar",
+"disciplinar regime",
+"tratados internacionais"
+],
+"Intervenção do Estado na propriedade e desapropriação": [
+"intervencao estado",
+"propriedade",
+"ocupacao",
+"funcao social",
+"temporaria",
+"limitacoes",
+"fundamentos requisitos",
+"limitacao",
+"formas intervencao",
+"destinacao dos bens"
+],
+"Controle da administração": [
+"sistemas",
+"tribunais contas",
+"controle legislativo",
+"publica jurisprudencia aplicada",
+"publica jurisprudencia",
+"jurisdicional",
+"reclamacao",
+"parlamentar",
+"politico",
+"interno",
+"conforme",
+"poder legislativo",
+"exercido",
+"legislativo pelos tribunais",
+"legislativo",
+"controles",
+"controle administrativo",
+"atividade financeira",
+"inexigencia esgotamento",
+"esgotamento via administrativa"
+],
+"Bens públicos": [
+"terras",
+"dominio publico",
+"aquisicao",
+"utilizacao",
+"terrenos",
+"devolutas",
+"alienacao",
+"particular",
+"dominio estado",
+"vias publicas cemiterios",
+"vias publicas",
+"publicos portos",
+"publicas cemiterios publicos",
+"publicas cemiterios",
+"ilhas aguas publicas",
+"ilhas aguas",
+"aguas publicas"
+],
+"Responsabilidade civil do Estado": [
+"reparacao",
+"regresso",
+"causas",
+"responsabilidade objetiva",
+"responsabilizacao administracao",
+"historica",
+"teorias",
+"excludentes",
+"regime emprego publico",
+"regime emprego",
+"patrimonial",
+"omissao",
+"atenuantes",
+"demonstracao",
+"regime previdenciario responsabilidade",
+"previdenciario responsabilidade",
+"civil estado",
+"atos legislativos",
+"atos judiciais",
+"objetiva",
+"subjetiva",
+"exclusao"
+],
+"Contratos administrativos": [
+"prorrogacao",
+"duracao",
+"alteracao",
+"renovacao",
+"alternativos",
+"formalizacao",
+"sancao administrativa",
+"resolucao controversias",
+"imprevisao",
+"solucao"
+],
+"Licitações: modalidades e fases (Lei 14.133)": [
+"habilitacao",
+"regime diferenciado contratacoes",
+"eletronico",
+"diferenciado contratacoes",
+"correlatos",
+"instrumentos auxiliares",
+"objeto finalidade",
+"finalidade principios basicos",
+"7.892/2013"
+],
+"Acesso à informação e LGPD": [
+"informacoes"
+],
+"Empresas estatais (Lei 13.303)": [
+"empresas",
+"sociedades",
+"economica pelo estado",
+"economia",
+"monopolio",
+"formas atuacao estado",
+"formas atuacao"
+],
+"Improbidade administrativa": [
+"tomadas contas",
+"procedimentos tomadas"
+],
+"Contratação direta (dispensa e inexigibilidade)": [
+"julgamento homologacao adjudicacao",
+"julgamento homologacao",
+"homologacao adjudicacao",
+"obrigatoriedade"
+],
+"Terceiro setor e parcerias (OS, OSCIP, Lei 13.019)": [
+"sociedade",
+"organizacoes",
+"cooperacao",
+"civil interesse publico",
+"civil interesse"
+],
+"Poder de polícia": [
+"setores",
+"meios atuacao",
+"publicas poder",
+"possibilidade delegacao",
+"financeira orcamentaria",
+"exercicio poder",
+"direitos fundamentais"
+],
+"Processo administrativo (Lei 9.784)": [
+"tratamento constitucional infraconstitucional",
+"constitucional infraconstitucional",
+"deveres das partes",
+"processo administrativo tratamento",
+"administrativos processo",
+"administrativo tratamento constitucional",
+"administrativo tratamento",
+"tipologia fases",
+"excludentes infracao"
+],
+"LINDB no direito público e segurança jurídica": [
+"introducao normas",
+"administrativos implicitos",
+"aplicacao administracao publica",
+"aplicacao administracao",
+"implicitos lei introducao"
+],
+"Processo administrativo disciplinar": [
+"sujeitos relacao processual",
+"sujeitos relacao",
+"relacao processual administrativa",
+"relacao processual",
+"processual administrativa",
+"processo sumario",
+"sumario"
+],
+"Lei Anticorrupção (Lei 12.846)": [
+"pratica atos contra",
+"civil pessoas juridicas",
+"civil pessoas"
+]
+},
+"pen": {
+"Princípios do Direito Penal": [
+"fontes",
+"autor direito penal",
+"legislacao penal",
+"historica legislacao",
+"dinamica historica",
+"minima",
+"humanidade",
+"adequacao",
+"interpretacao integracao",
+"penal historia",
+"programacao criminalizante",
+"historia programacao"
+],
+"Conflito aparente de normas": [
+"conflito",
+"penal analogia irretroatividade",
+"normas penais",
+"analogia irretroatividade",
+"aparente normas"
+],
+"Sursis, livramento condicional e efeitos da condenação": [
+"livramento",
+"periodo prova"
+],
+"Medidas de segurança": [
+"medidas",
+"tratamento psiquiatrico",
+"saude mental",
+"hospital custodia tratamento",
+"hospital custodia",
+"custodia tratamento",
+"duracao",
+"seguranca",
+"custodia"
+],
+"Crimes funcionais contra a administração": [
+"contra administracao"
+],
+"Crimes ambientais (Lei 9.605)": [
+"mato grosso",
+"responsabilidade penal",
+"ambiente",
+"ambientais"
+],
+"Crimes contra a fé pública": [
+"documento"
+],
+"Prisão temporária (Lei 7.960)": [
+"prisao",
+"prisao flagrante"
+],
+"Lei penal no tempo e no espaço": [
+"estrangeira",
+"eficacia sentenca",
+"contagem prazo",
+"estrangeiro",
+"pena cumprida",
+"fracoes nao computaveis",
+"fracoes",
+"cumprida",
+"computaveis pena",
+"computaveis",
+"tempo espaco",
+"penal irretroatividade",
+"espaco",
+"relacao pessoas",
+"imunidade",
+"eficacia",
+"temporal",
+"tempo lugar",
+"penal interpretacao",
+"penal contagem",
+"penal branco",
+"lugar delito"
+],
+"Teoria do crime, conduta e nexo causal": [
+"funcao",
+"agravacao pelo resultado",
+"imputacao",
+"juridico penal",
+"tipo crimes",
+"causalidade",
+"teoria acao",
+"comissivos omissivos",
+"crime teoria",
+"crime agravacao",
+"excluem acao",
+"estrutura tipo",
+"delito tipos",
+"delito teoria",
+"superveniencia causa",
+"independente",
+"tipos dos crimes",
+"causas que excluem"
+],
+"Penas: espécies e regimes": [
+"penas especie",
+"execucao das penas",
+"pena pena",
+"pecuniaria",
+"extincao pena",
+"regimes pena",
+"conversao",
+"servicos",
+"privativas liberdade",
+"privativas",
+"cumprimento pena"
+],
+"Crimes contra o Estado Democrático de Direito": [
+"constituicao direito penal",
+"penal estado"
+],
+"Crimes contra a ordem tributária e o sistema financeiro": [
+"relacoes",
+"ordem economica",
+"economica",
+"crimes contra ordem",
+"contra ordem",
+"consumo",
+"8.176/1991",
+"tributaria",
+"sistema financeiro",
+"popular",
+"financeiro",
+"crimes tributarios"
+],
+"Ilicitude e excludentes": [
+"justificacao",
+"injusto penal"
+],
+"Culpabilidade e imputabilidade": [
+"conteudo",
+"pessoa humana",
+"humana principio",
+"dignidade pessoa",
+"principio dignidade",
+"fato direito penal",
+"exculpacao",
+"inexigibilidade hipoteses legais",
+"inexigibilidade hipoteses",
+"inexigibilidade",
+"hipoteses legais supralegais",
+"hipoteses legais"
+],
+"Concurso de crimes": [
+"historica especies aplicacao"
+],
+"Aplicação da pena (dosimetria, reincidência)": [
+"teorias pena",
+"calculo pena",
+"judiciais"
+],
+"Organizações criminosas (Lei 12.850) e Antifacção": [
+"crime organizado",
+"personalidade exame criminologico",
+"personalidade exame",
+"exame personalidade",
+"exame criminologico",
+"condenados exame"
+],
+"Estatuto da Pessoa Idosa e da PCD: crimes": [
+"pessoa com deficiencia",
+"deficiencia"
+],
+"Concurso de pessoas": [
+"elementares circunstancias",
+"participacao"
+],
+"Execução penal (LEP)": [
+"conselho",
+"procedimento",
+"defensoria publica",
+"defensoria",
+"recursos",
+"prisional",
+"sancoes",
+"penal principio",
+"penitenciaria",
+"tempo remido",
+"pena principio",
+"pena execucao",
+"trabalho trabalho interno",
+"trabalho trabalho",
+"ministerio publico",
+"penitenciario"
+],
+"Juizado Especial Criminal (Lei 9.099)": [
+"criminais"
+],
+"Extinção da punibilidade e prescrição": [
+"causas extincao",
+"prescricao",
+"punibilidade conceito causas",
+"ocorrencia",
+"momentos",
+"excesso desvio",
+"especificas"
+],
+"Tortura (Lei 9.455)": [
+"interamericana"
+],
+"Extorsão, estelionato, receptação e outros patrimoniais": [
+"punibilidade definicao"
+],
+"Consumação, tentativa, desistência e arrependimento": [
+"relevancia omissao"
+],
+"Racismo e injúria racial (Lei 7.716)": [
+"controle social"
+],
+"Proteção a vítimas, testemunhas e Lei Henry Borel": [
+"intelectual programa",
+"testemunhas"
+]
+},
+"pp": {
+"Princípios, sistemas e lei processual no tempo e espaço": [
+"relacao",
+"aplicacao",
+"preliminares",
+"fontes direito processual",
+"penal lei processual",
+"interpretacao integracao",
+"integracao lei processual",
+"norma processual penal",
+"norma processual",
+"formas procedimento"
+],
+"Inquérito policial e investigação": [
+"partes",
+"interpretacao lei processual",
+"policia judiciaria",
+"policial",
+"valor probatorio",
+"fase pre processual"
+],
+"Ação penal, denúncia e queixa": [
+"acao civil",
+"garantias processo penal",
+"garantias processo",
+"delicto",
+"conteudo"
+],
+"Juizado Especial Criminal (Lei 9.099)": [
+"processuais forma lugar",
+"juizados especiais civeis",
+"especiais civeis criminais",
+"especiais civeis",
+"civeis criminais",
+"civeis",
+"procedimentos processo comum",
+"procedimentos processo"
+],
+"Provas em geral e ilicitude": [
+"garantias aplicaveis",
+"teoria geral admissibilidade",
+"probatorio",
+"producao",
+"limitacoes",
+"avaliacao",
+"aplicaveis",
+"convencoes",
+"direitos garantias",
+"processo penal constituicao",
+"penal constituicao",
+"ratificados"
+],
+"Citações, intimações e prazos": [
+"tempo dos atos",
+"notificacao",
+"fatos atos processuais",
+"fatos atos"
+],
+"Lavagem de dinheiro (Lei 9.613)": [
+"valores"
+],
+"Provas em espécie: busca, reconhecimento, interrogatório, testemunhas": [
+"tecnica",
+"autodefesa",
+"busca apreensao"
+],
+"Jurisdição, competência, conexão e foro": [
+"punitiva",
+"pretensao",
+"tipos processo penal",
+"tipos processo",
+"criterios",
+"crimes calunia injuria",
+"crimes calunia",
+"calunia injuria"
+],
+"Sujeitos do processo": [
+"auxiliares",
+"terceiros"
+],
+"Procedimentos comum, sumário e especiais": [
+"sumario",
+"ordinario",
+"sumarissimo",
+"processo procedimento pressupostos",
+"procedimento pressupostos processuais",
+"procedimento pressupostos",
+"comum instrucao criminal",
+"comum instrucao"
+],
+"Tribunal do Júri": [
+"procedimentos especiais",
+"relativo",
+"especiais procedimento"
+],
+"Habeas corpus, revisão criminal e mandado de segurança": [
+"mandado"
+],
+"Execução penal (LEP)": [
+"privativas liberdade",
+"penas especie",
+"incidentes execucao",
+"penas privativas",
+"execucao pena",
+"privativas"
+],
+"Crimes contra a ordem tributária e o sistema financeiro": [
+"crimes contra ordem",
+"contra ordem",
+"tributaria"
+],
+"Cooperação internacional e tribunal penal internacional": [
+"cooperacao"
+],
+"Medidas cautelares diversas, liberdade provisória e fiança": [
+"cautelares reais"
+],
+"Sentença e coisa julgada": [
+"despachos decisoes interlocutorias",
+"despachos decisoes"
+],
+"Recursos": [
+"previstos codigo processo",
+"pressupostos recursais"
+],
+"Proteção a vítimas, testemunhas e Lei Henry Borel": [
+"protecao vitimas",
+"programa"
+],
+"Estatuto da Pessoa Idosa e da PCD: crimes": [
+"crimes falimentares"
+]
+},
+"x:direito eleitoral": {
+"Justiça Eleitoral e MP Eleitoral": [
+"ministerio publico",
+"ministerio",
+"processual",
+"criminal eleitoral",
+"acao penal",
+"atribuicoes",
+"decisoes",
+"justica",
+"nulidade atos eleitorais",
+"nulidade atos",
+"invalidacao nulidade",
+"atos eleitorais"
+],
+"Alistamento, elegibilidade e inelegibilidades": [
+"4.737/1965",
+"exclusao",
+"inscricao",
+"eleitor",
+"cancelamento",
+"transferencia encerramento",
+"transferencia",
+"procedimento eletivo",
+"eletivo suas diferentes",
+"diferentes fases",
+"revisao correicao",
+"revisao",
+"capacidade eleitoral"
+],
+"Partidos políticos, federações e convenções": [
+"extincao",
+"incorporacao",
+"criacao"
+],
+"Votação, apuração, diplomação e crimes eleitorais": [
+"principio",
+"crimes",
+"violencia",
+"perda suspensao",
+"penais",
+"eleitorais extravagantes",
+"tipos previstos legislacao",
+"tipos previstos",
+"sistema",
+"previstos legislacao eleitoral",
+"previstos legislacao",
+"previstos",
+"democratico"
+],
+"Abuso de poder, condutas vedadas e ações eleitorais": [
+"captacao"
+]
+},
+"emp": {
+"Empresário, registro e estabelecimento": [
+"estabelecimento",
+"prepostos",
+"origem",
+"institutos complementares registro",
+"institutos complementares",
+"historica",
+"fontes",
+"evolucao",
+"complementares registro",
+"complementares",
+"complementar",
+"autonomia",
+"comercio"
+],
+"Títulos de crédito": [
+"titulos",
+"cambio",
+"imobiliario"
+],
+"Contratos empresariais e bancários": [
+"compra venda",
+"mercantil",
+"bancarios",
+"comerciais",
+"concessao",
+"compra"
+],
+"Sociedades: teoria geral e tipos menores": [
+"personalidade",
+"participacao"
+],
+"Propriedade industrial e concorrência": [
+"protecao",
+"direitos obrigacoes",
+"fornecimento bens servicos",
+"fornecimento bens",
+"bens servicos",
+"titularidade pedido registro",
+"titularidade pedido",
+"pedido registro",
+"nulidade extincao registro",
+"nulidade extincao",
+"legal nulidade",
+"industriais titularidade",
+"extincao registro",
+"desenhos industriais"
+],
+"Recuperação judicial e extrajudicial": [
+"intervencao liquidacao"
+],
+"Falência": [
+"devedor",
+"realizacao ativo",
+"acao cambial",
+"embargos"
+]
+},
+"trib": {
+"Competência tributária e repartição de receitas": [
+"receitas tributarias",
+"competencia legislativa",
+"exercicio",
+"tributario nacional normas",
+"rendas tributarias",
+"discriminacao constitucional",
+"diretos indiretos",
+"constitucional das rendas",
+"reparticao",
+"discriminacao",
+"legislativa",
+"competencias federacao"
+],
+"Legislação tributária: vigência, aplicação e interpretação": [
+"fontes",
+"normas complementares",
+"responsabilidade fiscal",
+"tratados",
+"internacionais",
+"vigencia",
+"resolucoes administrativas",
+"interpretacao",
+"hierarquia das normas",
+"aplicacao",
+"decretos",
+"complementares"
+],
+"Obrigação tributária, fato gerador e sujeitos": [
+"hipotese",
+"deveres",
+"principal acessoria",
+"principal",
+"imposicao tributaria",
+"acessoria",
+"regra matriz incidencia",
+"regra matriz",
+"matriz incidencia",
+"matriz"
+],
+"Responsabilidade tributária": [
+"tributario ilicito",
+"penal tributario",
+"ilicito administrativo tributario",
+"ilicito administrativo",
+"ilicito penal",
+"responsabilidade",
+"infracoes",
+"contra",
+"crimes",
+"ordem tributaria",
+"8.137/1990",
+"ilicito tributario",
+"ilicito"
+],
+"Crédito tributário e lançamento": [
+"tributario constituicao",
+"modalidades"
+],
+"Garantias, privilégios e administração tributária": [
+"controle",
+"credito publico",
+"divida",
+"limites",
+"certidoes",
+"preferencias",
+"garantias",
+"forca publica",
+"prestacao",
+"interno externo"
+],
+"Espécies tributárias": [
+"publicos",
+"emprestimos",
+"classificacoes",
+"operacoes credito",
+"especiais",
+"sociais",
+"produtos",
+"precos",
+"dominio economico"
+],
+"IPVA e ITCMD": [
+"direitos"
+],
+"ISS, IPTU e ITBI": [
+"urbana"
+],
+"Processo tributário judicial e administrativo": [
+"processo",
+"judicial tributario",
+"administrativo",
+"tributario acao",
+"acao consignacao pagamento",
+"acao consignacao",
+"execucao",
+"superior",
+"penais",
+"cautelar",
+"urgencia evidencia",
+"tutelas urgencia",
+"representacao fiscal",
+"representacao",
+"judicial",
+"civil publica",
+"acao civil",
+"julgamento"
+],
+"Reforma tributária: IBS, CBS e Imposto Seletivo": [
+"regime juridico",
+"reforma",
+"emenda",
+"simples"
+],
+"Impostos federais e contribuições": [
+"seguridade social",
+"federais estaduais"
+],
+"Extinção do crédito, prescrição e decadência": [
+"compensacao"
+],
+"Exclusão do crédito: isenção e anistia": [
+"mercosul",
+"aspectos tributarios",
+"aladi alca"
+],
+"Princípios tributários": [
+"constitucionais poder tributar",
+"constitucionais poder"
+]
+},
+"dh": {
+"Teoria geral e evolução histórica": [
+"fundamentos",
+"teoria",
+"filosoficos",
+"pessoa humana",
+"humanitario",
+"critica dos direitos",
+"afirmacao",
+"terminologia",
+"humanos fontes",
+"estrutura normativa",
+"geracoes",
+"fundamentacao"
+],
+"Incorporação de tratados e hierarquia": [
+"internacionais",
+"constituicao",
+"responsabilidade internacional",
+"conflitos",
+"republica",
+"interpretacao",
+"protecao direitos",
+"incorporacao",
+"resolucoes",
+"colisao",
+"obrigacoes assumidas",
+"reservas",
+"humanos obrigacoes",
+"federativa",
+"responsabilidade",
+"eficacia das normas",
+"reparacao sancoes",
+"formas reparacao",
+"direitos humanos ordenamento",
+"humanos direito interno"
+],
+"Declaração Universal e sistema global (ONU)": [
+"sistema internacional",
+"internacional protecao",
+"convencionais extraconvencionais",
+"orgaos convencionais",
+"agenda 2030",
+"mecanismos convencionais",
+"vitimas testemunhas",
+"universal",
+"protecao vitimas",
+"internacional direitos",
+"direitos civis politicos",
+"direitos civis",
+"civis politicos",
+"comites"
+],
+"Tribunal Penal Internacional e outros sistemas": [
+"tribunal",
+"crimes internacionais"
+],
+"Grupos vulneráveis e igualdade": [
+"politicas publicas",
+"violencia",
+"grupos",
+"manifestacao",
+"defesa dos direitos",
+"comunidades",
+"igualdade",
+"socioambientais",
+"situacao",
+"especie",
+"vulneraveis",
+"indigenas",
+"modalidades",
+"jurisprudencia internacional",
+"ambientais",
+"relacao entre direitos"
+],
+"Direitos humanos, polícia e sistema prisional": [
+"seguranca"
+],
+"Sistema interamericano e Pacto de São José": [
+"materia",
+"direitos deveres",
+"deveres",
+"americana",
+"cautelares",
+"regional",
+"portadoras",
+"recursos",
+"internos",
+"dialogo",
+"expressao",
+"composicao",
+"subsidiariedade seus desdobramentos",
+"principio subsidiariedade",
+"casos contenciosos"
+],
+"Convenções especiais (mulher, criança, PCD, raça, tortura)": [
+"crianca",
+"protocolos opcionais convencao",
+"protocolos opcionais",
+"opcionais convencao",
+"direitos das pessoas",
+"convencao dos direitos",
+"natural",
+"familias",
+"membros"
+],
+"Política nacional: PNDH, conselhos e memória": [
+"educacao",
+"audiencias publicas",
+"participacao social"
+]
+},
+"admg": {
+"Gestão de processos, qualidade e projetos": [
+"contratos",
+"software",
+"disciplinar",
+"ciclo vida",
+"edicao",
+"modelagem",
+"problemas",
+"cobit 2019",
+"administrativos",
+"poder regulamentar",
+"poder policia",
+"licitacoes",
+"14.133/2021",
+"metodologias ageis",
+"hierarquico"
+],
+"Governança, controle interno e riscos": [
+"acesso",
+"inteligencia artificial",
+"contas",
+"solucoes",
+"transparencia",
+"funcoes administracao",
+"governo eletronico",
+"inteligencia",
+"12.527/2011"
+],
+"Organização, estrutura e departamentalização": [
+"publica gestao",
+"poderes",
+"finalidades",
+"basicas",
+"analise dos ambientes",
+"ambientes interno externo",
+"ambientes interno",
+"inovacao",
+"direta indireta",
+"administracao direta",
+"pareceres tecnicos",
+"interesse publico",
+"concreto armado",
+"diagnostico",
+"ambientes",
+"abuso poder",
+"indireta",
+"direta"
+],
+"Planejamento, estratégia e indicadores": [
+"operacional",
+"ferramentas analise",
+"cenario interno externo",
+"cenario interno",
+"analise cenario"
+],
+"Gestão de pessoas e liderança": [
+"cargos",
+"gerenciamento conflitos",
+"servidor publico",
+"analise descricao",
+"modelos gestao",
+"fatores condicionantes cada",
+"fatores condicionantes",
+"condicionantes cada modelo",
+"condicionantes cada",
+"condicionantes",
+"cada modelo"
+],
+"Políticas públicas": [
+"publica desburocratizacao",
+"programa nacional gestao",
+"desburocratizacao",
+"coordenacao"
+],
+"Administração pública: modelos e reformas": [
+"evolucao administracao"
+]
+},
+"afo": {
+"Orçamento: princípios e ciclo": [
+"tecnicas",
+"publico",
+"elaboracao",
+"edicao",
+"procedimentos",
+"manual",
+"contabeis",
+"aplicada",
+"constitucionais",
+"aprovacao",
+"publicas formas dimensoes",
+"publicas formas",
+"proposta",
+"programa",
+"avaliacao",
+"instrumentos",
+"aplicadas",
+"estudo",
+"papel estado atuacao",
+"papel estado",
+"intervencao administracao economia",
+"intervencao administracao",
+"governo nas financas",
+"formas dimensoes intervencao",
+"formas dimensoes",
+"estado atuacao governo"
+],
+"Lei de Responsabilidade Fiscal": [
+"fiscal",
+"responsabilidade",
+"complementar"
+],
+"Lei 4.320 e classificações": [
+"fontes",
+"institucional"
+],
+"Despesa pública e estágios": [
+"exercicios anteriores",
+"exercicios",
+"anteriores",
+"publico relatorio gestao",
+"publico relatorio",
+"pessoal"
+]
+},
+"inf": {
+"Sistemas operacionais e arquivos": [
+"sistema",
+"transferencia",
+"permissoes",
+"audio video"
+],
+"Redes e internet": [
+"padroes ieee",
+"google chrome",
+"firefox",
+"chrome"
+],
+"Hardware e conceitos básicos": [
+"perifericos",
+"componentes"
+],
+"Banco de dados, ciência de dados e IA": [
+"programacao",
+"linguagens",
+"modelagem",
+"linguagem",
+"business intelligence",
+"normalizacao",
+"objetos"
+],
+"Segurança da informação e malware": [
+"disponibilidade",
+"iso/iec 27001",
+"iso/iec 27002",
+"certificacao digital",
+"certificacao",
+"gestao riscos",
+"iso/iec"
+]
+},
+"cont": {
+"Escrituração, lançamentos e plano de contas": [
+"complementar 101/2000",
+"recursos",
+"aplicacoes",
+"balancete",
+"verificacao",
+"etica profissional",
+"competencia",
+"funcao",
+"conselho",
+"acompanhamento",
+"profissional",
+"modelos",
+"medicoes"
+],
+"Estrutura conceitual e normas (CPC)": [
+"necessidades"
+],
+"Demonstração do resultado e receitas": [
+"basica"
+],
+"Contabilidade pública": [
+"edicao",
+"aplicadas",
+"aplicada",
+"sistema informacao",
+"planejamento orcamento",
+"financas",
+"manual",
+"estrutura composicao"
+],
+"Balanço patrimonial e patrimônio": [
+"representacao",
+"grafica"
+],
+"Análise das demonstrações": [
+"vertical"
+]
+},
+"leg": {
+"Crimes contra a ordem tributária e o sistema financeiro": [
+"relacoes",
+"economica",
+"crimes contra ordem",
+"contra ordem",
+"consumo",
+"8.176/1991"
+],
+"Estatuto da Pessoa Idosa e da PCD: crimes": [
+"pessoa"
+],
+"Proteção a vítimas, testemunhas e Lei Henry Borel": [
+"protecao"
+],
+"Execução penal (LEP)": [
+"execucao",
+"unidas para tratamento",
+"nacoes unidas",
+"seguranca",
+"medidas",
+"privativas liberdade",
+"privativas"
+],
+"Juizado Especial Criminal (Lei 9.099)": [
+"especiais"
+],
+"Racismo e injúria racial (Lei 7.716)": [
+"sistema penal"
+],
+"Investigação criminal conduzida pelo delegado (Lei 12.830)": [
+"investigacao"
+]
+},
+"ml": {
+"Perícia, documentos médico-legais e identificação": [
+"medicina legal",
+"medicina",
+"documentos"
+],
+"Sexologia forense": [
+"contra",
+"sexual",
+"crimes"
+],
+"Traumatologia: energias mecânicas e lesões": [
+"tratos",
+"idosos"
+]
+},
+"cri": {
+"Teorias sociológicas do crime": [
+"teorias"
+],
+"Prevenção e controle social": [
+"estado"
+],
+"Conceito, objeto, método e funções": [
+"reacao crime",
+"modelos reacao"
+]
+},
+"x:direito da crianca e do adolescente": {
+"Política de atendimento e medidas de proteção": [
+"politica organizacao atendimento",
+"politica organizacao",
+"organizacao atendimento",
+"linhas acao",
+"linhas",
+"atendimento entidades",
+"especificas"
+],
+"Justiça da Infância, procedimentos e recursos": [
+"ministerio",
+"acesso",
+"publico",
+"justica defesa",
+"interesses individuais coletivos",
+"individuais coletivos difusos",
+"individuais coletivos",
+"defesa dos interesses",
+"coletivos difusos"
+],
+"Crimes, infrações administrativas e proteção de vítimas": [
+"administrativa",
+"enfrentamento violencia"
+],
+"Ato infracional e medidas socioeducativas": [
+"trabalho",
+"atencao",
+"participacao",
+"conselho nacional justica",
+"decorrente",
+"convencao",
+"declaracao",
+"tribunal justica",
+"tribunal",
+"integral saude",
+"protecao judicial",
+"garantias",
+"responsabilidade",
+"protecao dos direitos",
+"infantil",
+"jurisprudencia",
+"infancia adolescencia",
+"cumprimento",
+"etaria",
+"direitos individuais",
+"condicao"
+],
+"Conselho Tutelar e CMDCA": [
+"conselhos",
+"231/2022"
+],
+"Direitos fundamentais e princípios": [
+"diretrizes bases educacao",
+"diretrizes bases",
+"bases educacao",
+"protecao nascituro",
+"nascituro",
+"inclusiva"
+],
+"Convivência familiar, guarda, tutela e adoção": [
+"resolucao cnj 485/2023",
+"conjunta"
+]
+},
+"x:direito do consumidor": {
+"Relação de consumo: consumidor e fornecedor": [
+"servico publico",
+"objeto",
+"relacao"
+],
+"Princípios e direitos básicos": [
+"onus prova",
+"objetivos",
+"consumidor dos direitos"
+],
+"Proteção contratual e cláusulas abusivas": [
+"contratos",
+"clausulas",
+"basilares"
+],
+"Sanções, crimes e SNDC": [
+"protecao consumidor",
+"sistema",
+"pessoa",
+"ministerio",
+"informacoes defesa consumidor",
+"informacoes defesa",
+"judicial pena",
+"individualizacao fixacao judicial",
+"individualizacao fixacao",
+"individualizacao",
+"fixacao judicial",
+"fixacao",
+"responsabilidade penal",
+"penal subsidiaria",
+"assistencia",
+"justica",
+"politica direito consumidor",
+"instituto brasileiro politica",
+"instituto brasileiro defesa",
+"instituto",
+"infracoes",
+"administrativas",
+"publica",
+"contra",
+"sujeitos",
+"juridico",
+"defensoria",
+"crimes"
+],
+"Defesa em juízo e ações coletivas": [
+"teoria",
+"sentenca",
+"legitimidade",
+"cumprimento",
+"fonte suas regras",
+"consumidor natureza fonte",
+"constitucional",
+"competencia legislativa"
+],
+"Práticas comerciais: oferta, publicidade e práticas abusivas": [
+"praticas",
+"comerciais"
+],
+"Vício do produto e do serviço, garantia e prazos": [
+"garantia"
+]
+},
+"x:direito financeiro": {
+"Normas gerais, competência e princípios orçamentários": [
+"financeiro",
+"normas",
+"financas publicas",
+"constituicao",
+"atividade"
+],
+"Leis orçamentárias: PPA, LDO e LOA": [
+"tramitacao legislativa",
+"tramitacao"
+],
+"Receita e despesa públicas": [
+"receitas",
+"despesa",
+"tributarias",
+"fundos especiais"
+],
+"Lei de Responsabilidade Fiscal": [
+"complementar",
+"recursos",
+"transferencias",
+"setor privado",
+"privado",
+"estados distrito",
+"destinacao",
+"voluntarias",
+"responsabilidade",
+"finais"
+],
+"Dívida pública, crédito e precatórios": [
+"tributaria nao tributaria",
+"emprestimos publicos",
+"emprestimos",
+"operacoes"
+],
+"Controle e tribunais de contas": [
+"tribunais"
+]
+},
+"x:direito previdenciario": {
+"Seguridade social, princípios e custeio": [
+"organizacao"
+],
+"Regimes próprios e complementar": [
+"previdencia complementar",
+"estado",
+"complementar estadual",
+"complementar lei complementar",
+"acidente trabalho",
+"regime previdencia",
+"reparticao constitucional",
+"materia previdenciaria",
+"materia",
+"justificacao",
+"judiciais",
+"disciplina constitucional",
+"constitucional competencias",
+"publicos",
+"normas constitucionais",
+"fechadas previdencia",
+"estadual",
+"competencias"
+],
+"Aposentadorias e regras de transição": [
+"contagem",
+"compensacao",
+"reciproca",
+"financeira"
+]
+},
+"x:direito ambiental": {
+"Unidades de conservação e biodiversidade": [
+"aspectos",
+"instrumentos protecao",
+"protecao internacional",
+"politica nacional protecao",
+"principais instrumentos",
+"conhecimento tradicional"
+],
+"Princípios e meio ambiente na Constituição": [
+"deveres ambientais",
+"deveres",
+"economica",
+"fontes",
+"ambiental meio ambiente",
+"ambiental meio",
+"meio ambiente teoria",
+"ambiente teoria",
+"participacao",
+"ambiental conceito objeto",
+"informacao",
+"politica ambiental constitucional",
+"politica ambiental"
+],
+"Recursos hídricos, resíduos, saneamento e clima": [
+"naturais",
+"politica estadual",
+"servicos ambientais",
+"fundamento constitucional",
+"setoriais",
+"pagamento por servicos",
+"gerenciamento",
+"bens ambientais",
+"servicos"
+],
+"Código Florestal, APP e reserva legal": [
+"significado"
+],
+"Direito urbanístico e Estatuto da Cidade": [
+"propriedade",
+"social",
+"civil publica",
+"acao popular",
+"acao civil",
+"urbana",
+"desapropriacao",
+"ambiente natural",
+"industrial",
+"cidade",
+"ajustamento conduta",
+"regularizacao",
+"estatuto",
+"termo ajustamento",
+"constitucional funcao",
+"judicial",
+"mandado seguranca",
+"mandado",
+"legitimidade ativa",
+"natural",
+"conduta",
+"ajustamento",
+"ocupacao",
+"trabalho",
+"solo urbano",
+"parcelamento",
+"fundiaria",
+"audiencias publicas"
+],
+"Responsabilidade civil, administrativa e penal ambiental": [
+"policia",
+"tribunais",
+"penais",
+"ministerio publico",
+"tutela processual",
+"processual",
+"sancoes administrativas ambientais",
+"procedimentos",
+"administrativas ambientais",
+"jurisprudencia"
+],
+"Competências ambientais e SISNAMA": [
+"protecao patrimonio",
+"materia ambiental",
+"jurisdicional materia",
+"conselho",
+"normas cooperacao",
+"sistema nacional meio",
+"superior",
+"reparticao"
+],
+"Licenciamento e estudo de impacto": [
+"estudo impacto",
+"estudo",
+"ambiental regime juridico",
+"ambiental regime",
+"ambiental estadual"
+]
+},
+"x:nocoes gerais de direito e formacao humanistica": {
+"Sociologia do Direito e da administração judiciária": [
+"pessoas",
+"juridicas",
+"gestao",
+"sociais relacoes",
+"relacoes sociais",
+"relacoes",
+"judiciaria administracao economia",
+"judiciaria administracao",
+"gerenciais atividade judiciaria",
+"gerenciais atividade",
+"gerenciais",
+"atividade judiciaria",
+"atividade",
+"aspectos",
+"introducao"
+],
+"Psicologia judiciária": [
+"litigios",
+"sistemas nao judiciais",
+"judiciais composicao",
+"judiciais",
+"composicao"
+],
+"Filosofia do Direito": [
+"justica como valor"
+],
+"Teoria geral do Direito e da Política": [
+"estadual",
+"pernambuco",
+"tribunal justica"
+]
+},
+"x:direito internacional": {
+"Fontes, tratados e Convenção de Viena": [
+"internacional publico",
+"publico"
+],
+"Estados, imunidades e organizações internacionais": [
+"jurisdicao",
+"estado"
+]
+}
+}
