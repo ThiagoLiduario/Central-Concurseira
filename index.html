@@ -1049,7 +1049,7 @@ const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1
 const today=()=>ymd(new Date());
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=41;/* igual ao número do cache em sw.js */
+const VS=42;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -1546,11 +1546,13 @@ const STEPS=['Prova','Rotina','Plano','Conta'];
 /* escolhas rápidas: carreira → área da biblioteca e modelo usado quando ainda não há edital */
 const CARR=[['oab','OAB',''],['policia','Polícia','pol'],['magistratura','Magistratura','jur'],['mp','Ministério Público','jur'],['defensoria','Defensoria','jur'],['procuradoria','Procuradorias','jur'],['tribunal','Tribunais','trib'],['municipio','Municípios','jur'],['fiscal','Fisco e controle','fis'],['cartorio','Cartórios','jur'],['federal','Federais','fis']];
 function modeloEd(k){const M=MODC[k];if(M)return{id:uid(),nome:'Modelo · '+M[1]+(M[2]&&M[0]!=='fis'?' ('+M[2]+')':''),banca:'',cargo:M[1],on:true,discs:Object.entries(M[4]).map(([dk,q])=>({nome:LIB[dk].n,q,topicos:LIB[dk].t.map(t=>t.n)}))};const A=AREAS[k];return{id:uid(),nome:'Modelo · '+A[0],banca:'',cargo:'',on:true,discs:Object.entries(A[1]).map(([dk,q])=>({nome:LIB[dk].n,q,topicos:LIB[dk].t.map(t=>t.n)}))}}
-let iniQ='',iniA='';
+let iniQ='',iniA='',iniCg=false;
+/* o que a pessoa digitou na apresentação vem junto */
+try{iniQ=(sessionStorage.getItem('cc-busca')||'').slice(0,80);iniCg=sessionStorage.getItem('cc-cargo')==='1';sessionStorage.removeItem('cc-busca');sessionStorage.removeItem('cc-cargo')}catch(e){}
 function iniUsa(e,E){const c=S.cfg;edCompleta(e.discs);S.editais.push(e);if(!c.banca&&e.banca)c.banca=e.banca;if(!c.prova&&e.data>=today())c.prova=e.data;if(E)c.area=E;iniQ='';iniA='';rebuild();c.step=1;save();scrollTo(0,0)}
 /* quem chega pela página pública de um edital já entra com a prova escolhida */
 let iniPag=false;
-async function provaUrl(){const q=new URLSearchParams(location.search),id=q.get('prova')||'';if(!/^[a-z0-9-]{3,90}$/.test(id))return;const n=Math.min(99,Math.max(0,parseInt(q.get('cargo'),10)||0));iniPag=true;history.replaceState(null,'',location.pathname+(S.cfg.onb?'#edital/editais':'#inicio'));render();toast('Carregando a prova…');
+async function provaUrl(){const q=new URLSearchParams(location.search),id=q.get('prova')||'';if(!/^[a-z0-9-]{3,90}$/.test(id))return;const n=Math.min(99,Math.max(0,parseInt(q.get('cargo'),10)||0));iniPag=true;history.replaceState(null,'',location.pathname+(S.cfg.onb?'#edital/editais':'#inicio'));render();if(id==='oab'){if(S.editais.some(e=>e.oab)&&S.cfg.onb){irSub('edital','editais');toast('A OAB já está no seu plano')}else oabModal({f:n===2?2:1,ini:S.cfg.onb?0:1});return}toast('Carregando a prova…');
  try{const e=await bibPega(id,n);if(S.cfg.onb){if(S.editais.some(x=>x.nome===e.nome)){irSub('edital','verticalizado');toast('Este edital já está no seu plano')}else reviewEdital(e);return}
   S.editais=S.editais.filter(x=>x.manual);S.cfg.banca='';S.cfg.prova='';iniUsa({...e,id:uid(),on:true},'')}catch(x){toast('Não consegui carregar esta prova. Procure pelo nome.')}}
 function vInicio(m){const c=S.cfg,s=Math.min(STEPS.length-1,Math.max(0,c.step||0));ctMx=Math.max(ctMx,s);const eds=S.editais.filter(e=>!e.manual),go=n=>{c.step=n;save();scrollTo(0,0)};
@@ -3099,7 +3101,7 @@ const VIEWS={inicio:vInicio,agora:vAgora,cronograma:vCron,edital:vEdital,lei:vLe
 window.addEventListener('error',()=>toast('Algo deu errado nesta ação. Seus dados continuam salvos.'));
 let nvH='';if(NVON&&/(^#|&)(access_token|error_code|error)=/.test(location.hash)){nvH=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search+'#agora')}
 render();if(S.cfg.onb)persistStore();
-infoBusca();setInterval(infoBusca,6*36e5);chegou();provaUrl();
+infoBusca();setInterval(infoBusca,6*36e5);chegou();provaUrl();if(iniCg&&!S.cfg.onb)setTimeout(()=>{const b=$('#wmod')||$('#wmo2');if(b)b.click()},350);
 {const q=location.search;if(NVON&&/[?&](code|error)=/.test(q)){history.replaceState(null,'',location.pathname+location.hash);nvVolta(q.slice(1))}else if(nvH)nvLink(nvH);else{nvAgenda(1200);ctaTenta(3)}}
 /* entrou em outra aba deste navegador (link do e-mail): esta acompanha */
 addEventListener('storage',e=>{if(e.key===KEY){if(outraAba())telaNova();return}
