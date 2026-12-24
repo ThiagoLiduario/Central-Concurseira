@@ -1,14 +1,14 @@
 // Confere se a prova ou a inscrição dos concursos abertos mudou de dia.
 // Abre a página oficial de cada concurso com data pela frente, lê os arquivos novos com cara de retificação ou de novo cronograma
 // e grava a mudança em catalogo/retificacoes.json. O catalogo.mjs leva para o edital, e o app avisa quem tem aquele concurso no plano.
-// Uso (no GitHub Actions): node tools/datas.mjs [--ver] [--tudo]   --ver só mostra; --tudo relê arquivos já vistos
+// Uso (no GitHub Actions): node tools/datas.mjs [--ver] [--tudo] [--so=id,id]   --ver só mostra; --tudo relê arquivos já vistos; --so limita aos concursos citados
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), CAT = path.join(ROOT, 'catalogo'), VER = process.argv.includes('--ver'), TUDO = process.argv.includes('--tudo');
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), CAT = path.join(ROOT, 'catalogo'), VER = process.argv.includes('--ver'), TUDO = process.argv.includes('--tudo'), SO = ((process.argv.find(a => a.startsWith('--so=')) || '').slice(5) || '').split(',').filter(Boolean);
 const J = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(CAT, f), 'utf8')); } catch { return d; } };
 const HOJE = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date()), dias = (a, b) => Math.round((new Date(b + 'T12:00Z') - new Date(a + 'T12:00Z')) / 864e5);
 const low = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10);
@@ -23,10 +23,10 @@ await app.goto('http://127.0.0.1:8796/index.html'); await app.waitForFunction(()
 const baixar = async (u, de) => { try { return await baixa1(u); } catch (x) { if (!de) throw x; await new Promise(r => setTimeout(r, 2500)); const r = await pg.context().request.get(u, { headers: { Referer: de, Accept: 'application/pdf,*/*' }, timeout: 60000 }), b = await r.body(); if (b.slice(0, 5).toString() !== '%PDF-') throw new Error('não é PDF: ' + r.status() + ' ' + b.slice(0, 60).toString().replace(/\s+/g, ' ')); return b; } };
 const baixa1 = async u => { const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/pdf,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const b = Buffer.from(await r.arrayBuffer()); if (b.slice(0, 5).toString() !== '%PDF-') throw new Error('não é PDF'); if (b.length > 15e6) throw new Error('grande demais'); return b; };
 // alguns comunicados da Cebraspe são uma página comum, e não um PDF
-const pagTexto = async (u, de) => { const r = await pg.context().request.get(u, { headers: { Referer: de, Accept: 'text/html' }, timeout: 60000 }); if (!r.ok()) throw new Error('HTTP ' + r.status()); const h = await r.text(); return h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&([a-z])(acute|grave|circ|tilde|cedil);/gi, (_, c, k) => (c + { acute: '\u0301', grave: '\u0300', circ: '\u0302', tilde: '\u0303', cedil: '\u0327' }[k.toLowerCase()]).normalize('NFC')).replace(/&ordm;/g, 'º').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)); };
+const pagTexto = async (u, de) => { let h = ''; try { const r = await fetch(u, { headers: { 'User-Agent': UA, Referer: de, Accept: 'text/html' }, signal: AbortSignal.timeout(60000) }); if (r.ok) h = await r.text(); } catch {} if (!/inscri|edital|concurso/i.test(h)) { const p = await pg.context().newPage(); try { await p.goto(u, { waitUntil: 'commit', timeout: 45000 }).catch(() => 0); await p.waitForTimeout(3000); h = await p.content(); } finally { await p.close(); } } return h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&([a-z])(acute|grave|circ|tilde|cedil);/gi, (_, c, k) => (c + { acute: '\u0301', grave: '\u0300', circ: '\u0302', tilde: '\u0303', cedil: '\u0327' }[k.toLowerCase()]).normalize('NFC')).replace(/&ordm;/g, 'º').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)); };
 const eHtml = u => /\/arquivos\/[^?]+\.html?(\?|$)/i.test(u);
 // o pedaço do documento em que a data aparece, para dar para conferir no registro
-const trecho = (t, iso) => { const d = low(t).replace(/\s+/g, ' '), [y, m, x] = iso.split('-'), re = new RegExp(`(?<!\\d)0?${+x}[ºo°]?(?: ?[/.] ?0?${+m}(?: ?[/.] ?(?:20)?${y.slice(2)})?|(?: de)? ${MES[+m - 1]})`, 'g'); let b = ''; for (const h of d.matchAll(re)) { const p = d.slice(Math.max(0, h.index - 170), h.index + 90); if (!b || (/inscri/.test(p) && !/inscri/.test(b))) b = p; } return b; };
+const trecho = (t, iso) => { const d = low(t).replace(/\s+/g, ' '), [y, m, x] = iso.split('-'), re = new RegExp(`(?<!\\d)0?${+x}[ºo°]?(?: ?[/.] ?0?${+m}(?!\\d)(?: ?[/.] ?(?:20)?${y.slice(2)})?|(?: de)? ${MES[+m - 1]})`, 'g'); let b = ''; for (const h of d.matchAll(re)) { const p = d.slice(Math.max(0, h.index - 170), h.index + 90); if (!b || (/inscri/.test(p) && !/inscri/.test(b))) b = p; } return b; };
 const ler = b => app.evaluate(async b64 => window.__cc.pdfText(Uint8Array.from(atob(b64), c => c.charCodeAt(0))), b.toString('base64'));
 const MES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 // dia em que o documento foi assinado: a data por extenso mais recente que já passou, no começo ou no fim
@@ -36,7 +36,7 @@ const prorroga = t => { const d = low(t).replace(/\s+/g, ' '); let m = ''; for (
 const SIM = /retific|retifica|prorrog|reabert|cronograma|altera|adia|novas? datas?|edital n|comunicado|aditivo|aviso/, NAO = /resultado|gabarito|locais? de prova|homolog|convoca|relacao|lista|justificativa|impugna|heteroident|isencao|demanda|libras|espelho|padrao|recurso|ensalamento|conteudo/;
 const L = []; const diz = (...a) => { const t = a.join(' '); console.log(t); L.push(t); };
 
-for (const { F, e } of abertos) {
+for (const { F, e } of abertos.filter(x => !SO.length || SO.includes(x.F.id))) {
   const url = F.pagina || e.pagina, V = new Set(ret.visto[F.id] || []), at = { prova: e.prova || '', insc: e.insc || '' };
   try {
     await pg.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }); await pg.waitForTimeout(2200); for (let i = 0; i < 6; i++) { await pg.mouse.wheel(0, 4000); await pg.waitForTimeout(250); }
