@@ -124,7 +124,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .lead{color:var(--mut);margin:0 0 16px;max-width:72ch}
 .hello{margin:0 0 14px;font-size:17px}
 .note{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--amb) 13%,var(--card));margin:0 0 14px;font-size:15.5px}
-.agh>div{flex:1;min-width:0}.agh>a{flex:none}.agh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}.agh h2{font-size:clamp(23px,3.4vw,28px);margin:0 0 3px;letter-spacing:-.01em}.agh p{margin:0;color:var(--mut);font-size:15.5px}.fdl{all:unset;box-sizing:border-box;display:block;max-width:46ch;padding:2px 0 3px;font-size:16.5px;line-height:1.38;color:var(--ink);cursor:pointer;text-wrap:pretty}.sgl label{flex:1 1 auto}.sgl span{padding:0 12px}.fdl:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}.agh a{color:inherit;text-decoration:none;border-radius:50%}.agh .ring{width:64px;height:64px;display:block}
+.agh>div{flex:1;min-width:0}.agh>a{flex:none}.agh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}.agh h2{font-size:clamp(23px,3.4vw,28px);margin:0 0 3px;letter-spacing:-.01em}.agh p{margin:0;color:var(--mut);font-size:15.5px}.fdl{all:unset;box-sizing:border-box;display:block;max-width:46ch;padding:2px 0 3px;font-size:16.5px;line-height:1.38;color:var(--ink);cursor:pointer;text-wrap:pretty}.sgl.seg,.sgl .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:620px){.sgl.seg,.sgl .seg{grid-template-columns:repeat(4,minmax(0,1fr))}}.fdl:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}.agh a{color:inherit;text-decoration:none;border-radius:50%}.agh .ring{width:64px;height:64px;display:block}
 .av{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 12px;align-items:start;border-radius:14px;padding:12px 14px;margin:0 0 12px;background:color-mix(in srgb,var(--c,var(--acc)) 9%,var(--card));font-size:15.5px}.av>svg{width:22px;height:22px;margin-top:1px;fill:none;stroke:light-dark(color-mix(in srgb,var(--c,var(--acc)) 80%,#000),color-mix(in srgb,var(--c,var(--acc)) 55%,#fff));stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.av p{margin:0}.av .row{grid-column:2;margin-top:8px}.av b{font-weight:600}
 .hero{position:relative;background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:var(--sb),0 10px 30px light-dark(rgb(60 50 25/.07),rgb(0 0 0/.22))}
 .hero::before{content:'';position:absolute;left:0;top:clamp(20px,3vw,30px);width:7px;height:58px;border-radius:0 5px 5px 0;background:var(--c,var(--acc))}
@@ -1049,7 +1049,7 @@ const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1
 const today=()=>ymd(new Date());
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=43;/* igual ao número do cache em sw.js */
+const VS=44;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -1941,45 +1941,70 @@ function agoraItem(){const t=today(),its=planFor(t).filter(o=>!o.leve),dn=doneBl
  const C=pickNow();return C.length?{o:C[0],i:dn,tot:dn,extra:true}:null}
 /* ================= FRASE DO DIA =================
  Uma linha embaixo da saudação, sempre tirada de um fato do histórico. Sem fato que valha, a linha da data volta.
- O tom muda a escrita, nunca o número. Cobra a ação, não a pessoa. */
-const FDT={direto:'Direto',leve:'Descontraído',duro:'Duro'},fdTom=()=>FDT[S.cfg.fdTom]?S.cfg.fdTom:'direto';
+ O tom muda a escrita, nunca o número. Cobra a ação, não a pessoa.
+ O Tóxico também usa os fatos ruins (tipos que começam com x) e mostra a consequência de não estudar. */
+const FDT={direto:'Direto',leve:'Descontraído',duro:'Duro',toxico:'Tóxico'},fdTom=()=>FDT[S.cfg.fdTom]?S.cfg.fdTom:'direto';
 /* {x} vem do fato; [texto, campo] só entra se o campo existir */
 const FDX={
  comeco:{direto:['São {tot} assuntos no edital. Para hoje, {hj}.','O plano está pronto. Falta só o primeiro bloco.','O primeiro bloco tem {min} minutos. Comece por ele.'],
   leve:['{tot} assuntos no edital. Para hoje, {hj}. Dá para encarar.','O edital assusta inteiro. Em blocos de {min} minutos, nem tanto.','Todo mundo teve um primeiro bloco. O seu está logo abaixo.'],
-  duro:['{tot} assuntos no edital. O primeiro é hoje.','O plano está pronto. Agora é com você.','O edital não diminui sozinho. Comece.']},
+  duro:['{tot} assuntos no edital. O primeiro é hoje.','O plano está pronto. Agora é com você.','O edital não diminui sozinho. Comece.'],
+  toxico:['Plano pronto, zero minuto estudado. Plano não faz prova.','{tot} assuntos, nenhum estudado. Hoje seria reprovação.','Cada dia sem começar deixa a posse um dia mais longe.']},
  acima:{direto:['{disc} foi de {de}% para {para}% de acerto. Está funcionando.','{disc}: {para}% de acerto em 30 dias. Antes eram {de}%.','Seu acerto em {disc} subiu {dif} pontos no último mês.'],
   leve:['{disc} foi de {de}% para {para}%. O examinador já está preocupado.','Você subiu {dif} pontos em {disc}. Pode se gabar um pouco.','{disc}: de {de}% para {para}%. Quem te viu, quem te vê.'],
-  duro:[['{disc} foi de {de}% para {para}%. {f80} para 80%.','f80'],['{disc} foi de {de}% para {para}%. Agora é não deixar cair.','ok80'],'{dif} pontos a mais em {disc}. Foi treino, então treine hoje.']},
+  duro:[['{disc} foi de {de}% para {para}%. {f80} para 80%.','f80'],['{disc} foi de {de}% para {para}%. Agora é não deixar cair.','ok80'],'{dif} pontos a mais em {disc}. Foi treino, então treine hoje.'],
+  toxico:['{disc} foi de {de}% para {para}%. Parou, volta para {de}%.',['{disc}: {para}% de acerto. Melhorou, e ainda não passa.','f70'],'Mais {dif} pontos em {disc}. Foi hora sentada, não foi sorte.']},
  melhor:{direto:['A semana passada foi a sua melhor: {h}.','{h} na semana passada, o seu recorde até aqui.'],
   leve:['{h} na semana passada, o seu recorde. A cadeira pediu férias.','Semana passada foi recorde: {h}. O edital sentiu o golpe.'],
-  duro:['{h} na semana passada, o seu recorde. Agora você sabe que cabe.','Recorde de {h} na semana passada. Vá buscar de novo.']},
+  duro:['{h} na semana passada, o seu recorde. Agora você sabe que cabe.','Recorde de {h} na semana passada. Vá buscar de novo.'],
+  toxico:['{h} na semana passada, recorde. Uma semana boa não aprova.','Semana passada: {h}, recorde. Tem gente que faz isso sempre.']},
  recorde:{direto:['Ontem foi o seu maior dia de estudo: {h}.','{h} ontem, o seu recorde em um dia.'],
   leve:['{h} ontem, o seu recorde. Hoje pode ser um dia normal.','Ontem foi recorde: {h}. Até o café ficou impressionado.'],
-  duro:['{h} ontem, o seu recorde. Hoje, volte e faça o básico.','Ontem você provou que consegue {h}. Hoje, mantenha.']},
+  duro:['{h} ontem, o seu recorde. Hoje, volte e faça o básico.','Ontem você provou que consegue {h}. Hoje, mantenha.'],
+  toxico:['{h} ontem, o seu recorde. Se hoje for zero, foi fogo de palha.','Ontem: {h}, o seu recorde. A vaga quer isso repetido.']},
  seguidas:{direto:['{n} semanas seguidas com estudo. É assim que vira hábito.','Já são {n} semanas seguidas estudando.'],
   leve:['{n} semanas seguidas. Isso já é relacionamento sério.','{n} semanas sem abandonar o edital. Ele está emocionado.'],
-  duro:['{n} semanas seguidas. Não é hoje que vai quebrar.','Constância vale mais que maratona. Já são {n} semanas.']},
+  duro:['{n} semanas seguidas. Não é hoje que vai quebrar.','Constância vale mais que maratona. Já são {n} semanas.'],
+  toxico:['{n} semanas seguidas. Pare agora e entregue tudo de graça.','Já são {n} semanas. Muita gente parou antes e ficou no caminho.']},
  dias:{direto:['Você estudou em {n} dos últimos 14 dias.','{n} dias de estudo em duas semanas. Bom ritmo.'],
   leve:['{n} dos últimos 14 dias com estudo. O sofá sente a sua falta.',['Você estudou em {n} dos últimos 14 dias. As séries que esperem.','resto']],
-  duro:['{n} dos últimos 14 dias com estudo. Faça valer mais um.','{n} dias em duas semanas. Continue, sem negociar.']},
- questoes:{direto:['Você já resolveu mais de {n} questões.'],leve:['Mais de {n} questões resolvidas. A banca já sabe o seu nome.'],duro:['Mais de {n} questões resolvidas. A próxima marca é {prox}.']},
- horas:{direto:['Você passou de {n} horas de estudo.'],leve:['Mais de {n} horas de estudo. Davam uns {fil} filmes.'],duro:['Mais de {n} horas de estudo. A próxima marca é {prox}.']},
- materia:{direto:['{disc}: todos os assuntos concluídos.'],leve:['{disc}: todos os assuntos concluídos. Quem é a próxima?'],duro:['{disc}: todos os assuntos concluídos. Agora é não esquecer.']},
+  duro:['{n} dos últimos 14 dias com estudo. Faça valer mais um.','{n} dias em duas semanas. Continue, sem negociar.'],
+  toxico:['{n} dos últimos 14 dias com estudo. Seu concorrente fez igual.','{n} de 14 dias. Quem afrouxa agora assiste à posse dos outros.']},
+ questoes:{direto:['Você já resolveu mais de {n} questões.'],leve:['Mais de {n} questões resolvidas. A banca já sabe o seu nome.'],duro:['Mais de {n} questões resolvidas. A próxima marca é {prox}.'],
+  toxico:['Mais de {n} questões feitas. Tem candidato com o dobro.']},
+ horas:{direto:['Você passou de {n} horas de estudo.'],leve:['Mais de {n} horas de estudo. Davam uns {fil} filmes.'],duro:['Mais de {n} horas de estudo. A próxima marca é {prox}.'],
+  toxico:['Mais de {n} horas de estudo. Pare, e elas se perdem.']},
+ materia:{direto:['{disc}: todos os assuntos concluídos.'],leve:['{disc}: todos os assuntos concluídos. Quem é a próxima?'],duro:['{disc}: todos os assuntos concluídos. Agora é não esquecer.'],
+  toxico:['{disc}: tudo concluído. Sem revisar, vira branco na prova.']},
  assuntos:{direto:['{ok} de {tot} assuntos do edital concluídos.','{n} assuntos concluídos nos últimos 30 dias.'],
   leve:['{n} assuntos concluídos em 30 dias. O edital está encolhendo.','{ok} assuntos a menos entre você e a prova.'],
-  duro:['{ok} de {tot} assuntos concluídos. Os outros não vão sozinhos.','{n} assuntos concluídos em 30 dias. Mantenha a conta subindo.']},
+  duro:['{ok} de {tot} assuntos concluídos. Os outros não vão sozinhos.','{n} assuntos concluídos em 30 dias. Mantenha a conta subindo.'],
+  toxico:['{ok} de {tot} assuntos concluídos. A banca cobra os outros {r}.','{n} assuntos em 30 dias. Faltam {r}, e ninguém estuda por você.']},
  semana:{direto:['{n} assuntos estudados nesta semana.','Nesta semana você já passou por {n} assuntos.'],
   leve:['{n} assuntos nesta semana. Ela começou com zero.','{n} assuntos nesta semana. De pouco em pouco, o edital cede.'],
-  duro:['{n} assuntos nesta semana. Ainda cabe mais.','{n} assuntos nesta semana. Termine o que começou.']},
+  duro:['{n} assuntos nesta semana. Ainda cabe mais.','{n} assuntos nesta semana. Termine o que começou.'],
+  toxico:['{n} assuntos nesta semana. Se parar aqui, você esquece.','{n} assuntos nesta semana. Meia semana não aprova ninguém.']},
  ontem:{direto:[['Ontem foram {h} de estudo e {q} questões.','q'],'Ontem você estudou {h}. Hoje, siga daí.'],
   leve:['Ontem rendeu {h}. Hoje é só repetir a dose.',['{q} questões ontem. Seu eu do futuro agradece.','q'],'Ontem foram {h}. O você de ontem deixou tudo encaminhado.'],
-  duro:['Ontem foram {h}. Hoje a conta recomeça.','{h} ontem. Não deixe esfriar.']},
+  duro:['Ontem foram {h}. Hoje a conta recomeça.','{h} ontem. Não deixe esfriar.'],
+  toxico:['Ontem foram {h}. Se hoje for zero, a média cai pela metade.','{h} ontem não compram a folga de hoje.']},
  voltou:{direto:['{d} dias sem registro. Você já voltou depois de {g}.','Você já ficou {g} dias sem estudar e voltou. Desta vez são {d}.'],
   leve:['{d} dias sem registro. Da outra vez foram {g}, e você voltou.','O edital não guardou mágoa destes {d} dias. Pode voltar.'],
-  duro:['{d} dias sem estudar. Você já voltou depois de {g}, volte hoje.','Foram {d} dias sem estudo. Hoje acaba essa conta.']}};
+  duro:['{d} dias sem estudar. Você já voltou depois de {g}, volte hoje.','Foram {d} dias sem estudo. Hoje acaba essa conta.'],
+  toxico:['{d} dias sem estudar. Da outra vez foram {g}. Vai repetir?']},
+ /* só no Tóxico */
+ xparado:{toxico:['{d} dias sem estudar. Quem vai ficar com a vaga não parou.','Você não perdeu {d} dias. Deu {d} dias ao concorrente.','Faz {d} dias que você não estuda. É assim que se reprova.','{d} dias sem estudo. O que você já sabia está indo embora.',['{d} dias sem estudar. A vaga não espera, ela vai para outro.','longo']]},
+ xontem:{toxico:['Ontem: zero minuto. A prova não vai perguntar o motivo.','Ontem você não estudou. O seu concorrente estudou.','Ontem foi zero. Reprovação é isso, repetido.']},
+ xsemana:{toxico:['{f} de {m} até ontem. Querer passar não soma hora.','Você fez {f} dos {m} previstos. Reprovação se constrói assim.','Eram {m} até ontem, você fez {f}. A diferença aparece na prova.']},
+ xdias:{toxico:['Em 14 dias, {n} com estudo. Nos outros {o}, a fila andou.','Você estudou em {n} dos últimos 14 dias. Isso é visita.']},
+ xritmo:{toxico:['Em 4 semanas, você cumpriu {p}% do plano. {p}% não aprova.','Só {p}% do plano em 4 semanas. A nota vai ter esse tamanho.']},
+ xfim:{toxico:[['Neste ritmo, o edital acaba em {fim}. A prova é em {pv}.','pv'],['Neste ritmo, você termina o edital em {fim}. Aguenta esperar?','sem']]},
+ xprova:{toxico:['{dte} dias e {r} assuntos sem ver. São {pd} por dia, sem falhar.','Faltam {dte} dias. {r} assuntos você ainda nem abriu.']},
+ xacerto:{toxico:['{disc}: {p}% de acerto. Com essa nota, ninguém é chamado.','{disc}: {e} erros a cada 10. Cada erro é gente na sua frente.']},
+ xrev:{toxico:['{n} revisões atrasadas. Você estudou para esquecer.','{n} revisões atrasadas. Logo vai ser estudar tudo de novo.']},
+ xcob:{toxico:['Você ainda não viu {r} dos {tot} assuntos. Na prova, é chute.','Se a prova fosse hoje, {r} assuntos seriam chute.']}};
 /* prioridade, dias até o mesmo tipo voltar, e se o fato vale uma vez só */
-const FDR={recorde:[1,3,1],questoes:[1,2,1],horas:[1,2,1],materia:[1,1,1],acima:[2,7],melhor:[2,7,1],voltou:[2,3],seguidas:[3,7],dias:[4,7],assuntos:[4,6],semana:[5,5],ontem:[6,2],comeco:[9,0]};
+const FDR={recorde:[1,3,1],questoes:[1,2,1],horas:[1,2,1],materia:[1,1,1],acima:[2,7],melhor:[2,7,1],voltou:[2,3],seguidas:[3,7],dias:[4,7],assuntos:[4,6],semana:[5,5],ontem:[6,2],comeco:[9,0],xparado:[0,0],xontem:[0,0],xsemana:[1,3],xdias:[1,6],xfim:[1,8],xritmo:[1,9],xprova:[2,5],xrev:[2,6],xacerto:[2,6],xcob:[3,7]};
 const fdDisc=n=>n.replace(/^Direito Processual (?!d[aoe]s? )/,'Processo ').replace(/^Direito (?!d[aoe]s? |e )/,'').replace(/^Língua Portuguesa$/,'Português').replace(/^Raciocínio Lógico e Matemática$/,'Raciocínio Lógico'),fdN=n=>n.toLocaleString('pt-BR');
 const FDQ=[50,100,250,500,750,1000,1500,2000,3000,4000,5000,7500,10000,15000,20000,30000],FDH=[10,25,50,100,150,200,300,400,500,750,1000,1500,2000,3000];
 function fdFatos(){return memo('fd',()=>{const t=today(),F=[],SS=S.sess.filter(s=>s.data<=t),M=minDias(),dd=Object.keys(M).filter(d=>M[d]>0&&d<=t).sort(),on=addD(t,-1),livre=!budget0(t),w0=wk(t),dow=diff(w0,t),add=(k,id,v)=>F.push({k,id:k+':'+id,v}),som=(f,g)=>SS.filter(f).reduce((a,s)=>a+(+g(s)||0),0);
@@ -1990,33 +2015,49 @@ function fdFatos(){return memo('fd',()=>{const t=today(),F=[],SS=S.sess.filter(s
  const ant=dd.filter(d=>d<on);if(M[on]>=90&&ant.length>=5&&ant.every(d=>M[d]<M[on]))add('recorde',on,{h:fh(M[on])});
  /* acerto dos últimos 30 dias contra os 90 anteriores, com pelo menos 20 questões de cada lado */
  const d30=addD(t,-29),d120=addD(t,-119);let mb=null;S.discs.forEach(D=>{const c=(a,b)=>{const L=SS.filter(s=>s.disc===D.id&&+s.q>0&&s.data>=a&&s.data<=b),n=L.reduce((x,s)=>x+ +s.q,0);return n>=20?Math.round(L.reduce((x,s)=>x+(+s.ac||0),0)/n*100):null},de=c(d120,addD(d30,-1)),pa=c(d30,t);if(de!=null&&pa!=null&&pa-de>=5&&(!mb||pa-de>mb.dif))mb={D,de,pa,dif:pa-de}});
- if(mb){const f=80-mb.pa;add('acima',mb.D.key,{disc:fdDisc(mb.D.nome),de:mb.de,para:mb.pa,dif:mb.dif,f80:f>0?(f===1?'Falta 1 ponto':'Faltam '+f+' pontos'):null,ok80:f<=0?1:null})}
+ if(mb){const f=80-mb.pa;add('acima',mb.D.key,{disc:fdDisc(mb.D.nome),de:mb.de,para:mb.pa,dif:mb.dif,f80:f>0?(f===1?'Falta 1 ponto':'Faltam '+f+' pontos'):null,ok80:f<=0?1:null,f70:mb.pa<70?1:null})}
  const W={},WD={};dd.forEach(d=>{const w=wk(d);W[w]=(W[w]||0)+M[d];WD[w]=(WD[w]||0)+1});const lw=addD(w0,-7),ou=Object.keys(W).filter(w=>w!==w0&&w!==lw);
  if(dow<=2&&W[lw]&&ou.length>=2&&ou.every(w=>W[w]<W[lw]))add('melhor',lw,{h:fh(W[lw])});
  let n=0;for(let w=lw;(WD[w]||0)>=2;w=addD(w,-7))n++;if(n>=2)add('seguidas',lw,{n});
  const n14=dd.filter(d=>d>=addD(t,-14)&&d<t).length;if(n14>=8)add('dias',t,{n:n14,resto:n14<14?1:null});
- const ok=S.topicos.filter(x=>x.est).length,o30=S.topicos.filter(x=>x.est&&x.est>=d30).length;if(o30>=3&&ok<S.topicos.length)add('assuntos',t,{n:o30,ok,tot:S.topicos.length});
+ const ok=S.topicos.filter(x=>x.est).length,o30=S.topicos.filter(x=>x.est&&x.est>=d30).length;if(o30>=3&&ok<S.topicos.length)add('assuntos',t,{n:o30,ok,tot:S.topicos.length,r:S.topicos.length-ok});
  S.discs.forEach(D=>{const L=S.topicos.filter(x=>x.disc===D.id);if(L.length>=3&&L.every(x=>x.est)&&L.some(x=>x.est>=addD(t,-6)))add('materia',D.key,{disc:fdDisc(D.nome)})});
  const nt=new Set(SS.filter(s=>s.data>=w0&&s.top).map(s=>s.top)).size;if(dow>=2&&nt>=2)add('semana',w0,{n:nt});
  if(M[on]>=30&&!livre){const x=som(s=>s.data===on,s=>s.q);add('ontem',on,{h:fh(M[on]),q:x>=5?fdN(x):null})}
  const ul=dd[dd.length-1],d=diff(ul,t)-1;if(d>=2&&d<=6&&!livre){let g=0;for(let i=1;i<dd.length;i++)g=Math.max(g,diff(dd[i-1],dd[i])-1);if(g>=4&&g>d)add('voltou',ul,{d,g})}
  return F})}
+/* o Tóxico descansa em dia de folga, no Natal, no Ano-Novo e nos 3 dias antes da prova: ali, cobrar não ajuda mais */
+const FDN=/-(12-25|01-01)$/,fdLivre=()=>!budget0(today())||FDN.test(today()),fdVesp=()=>{const d=daysToExam();return d!=null&&d<=3},fdTox=()=>fdTom()==='toxico'&&!fdLivre()&&!fdVesp();
+function fdDuros(){return memo('fdx',()=>{const t=today(),F=[],M=minDias(),dd=Object.keys(M).filter(d=>M[d]>0&&d<=t).sort(),on=addD(t,-1),w0=wk(t),dow=diff(w0,t),add=(k,v)=>F.push({k,id:k+':'+t,v});if(!dd.length){if(S.topicos.length>=20)add('comeco',{tot:S.topicos.length});return F}
+ const ini=dd[0],ul=dd[dd.length-1],d=diff(ul,t)-1,soma=(a,b,f)=>{let s=0;for(let x=a<ini?ini:a;x<=b;x=addD(x,1))s+=f(x);return s},fez=x=>M[x]||0,dte=daysToExam();
+ if(d>=2&&soma(addD(ul,1),on,budget0)>0)add('xparado',{d,longo:d>=10?1:null});else if(d===1&&dd.length>=3&&budget0(on)>0&&!FDN.test(on))add('xontem',{});
+ if(dow>=3){const m=soma(w0,on,budget0),f=soma(w0,on,fez);if(m>=120&&f<m*.5)add('xsemana',{m:fh(m),f:fh(f)})}
+ if(ini<=addD(t,-14)){const a=addD(t,-14),np=soma(a,on,x=>budget0(x)>0?1:0),n=soma(a,on,x=>fez(x)?1:0);if(np>=8&&n>=1&&n<=np/2)add('xdias',{n,o:14-n})}
+ if(ini<=addD(t,-21)){const a=addD(t,-28),m=soma(a,on,budget0),f=soma(a,on,fez),W=weekMin(),sem=diff(ini>a?ini:a,t)/7,md=f/sem,p=m?Math.round(f/m*100):100;
+  /* fim do edital no ritmo que a pessoa teve, e não no que planejou */
+  if(md>=20&&md<W*.9){const P=projecao(S.cfg.modo),n=P?P.sem*W/md:0,fim=addD(t,Math.round(Math.min(n,1500)*7)),mz=x=>MES[+x.slice(5,7)-1].slice(0,3)+'/'+x.slice(0,4);if(n&&(dte!=null?diff(S.cfg.prova,fim)>30:n>60))add('xfim',{fim:mz(fim),pv:dte!=null?mz(S.cfg.prova):null,sem:dte!=null?null:1})}
+  if(p<50&&p>0)add('xritmo',{p})}
+ const nv=S.topicos.filter(x=>!x.est&&!x.teo).length,tot=S.topicos.length;if(dte!=null&&dte>3&&dte<=365&&nv>=10){const q=nv/dte;add('xprova',{dte,r:nv,pd:q>=1?(q>=10?String(Math.ceil(q)):q.toFixed(1).replace(/\.0$/,'').replace('.',',')):null})}
+ const rv=revAll().length;if(rv>=15)add('xrev',{n:rv});
+ const d30=addD(t,-29);let pi=null;S.discs.forEach(D=>{const L=S.sess.filter(s=>s.disc===D.id&&+s.q>0&&s.data>=d30&&s.data<=t),n=L.reduce((x,s)=>x+ +s.q,0);if(n<20)return;const p=Math.round(L.reduce((x,s)=>x+(+s.ac||0),0)/n*100);if(p<60&&(!pi||p<pi.p))pi={D,p}});if(pi)add('xacerto',{disc:fdDisc(pi.D.nome),p:pi.p,e:Math.round((100-pi.p)/10)});
+ if(dd.length>=5&&tot>=20&&nv>=tot*.3)add('xcob',{r:nv,tot});return F})}
 const fdLe=()=>{try{const x=JSON.parse(localStorage.getItem('cc-fd'));return Array.isArray(x)?x:[]}catch(e){return[]}};
-function fdTx(f,i,tom){const L=FDX[f.k][tom].filter(x=>typeof x==='string'||f.v[x[1]]!=null).map(x=>typeof x==='string'?x:x[0]).filter(x=>[...x.matchAll(/\{(\w+)\}/g)].every(m=>f.v[m[1]]!=null)),T=L.length?L:[FDX[f.k].direto[0]];return T[i%T.length].replace(/\{(\w+)\}/g,(m,k)=>f.v[k])}
+function fdTx(f,i,tom){const L=(FDX[f.k][tom]||FDX[f.k].direto).filter(x=>typeof x==='string'||f.v[x[1]]!=null).map(x=>typeof x==='string'?x:x[0]).filter(x=>[...x.matchAll(/\{(\w+)\}/g)].every(m=>f.v[m[1]]!=null)),T=L.length?L:[(FDX[f.k].direto||FDX[f.k].toxico)[0]];return T[i%T.length].replace(/\{(\w+)\}/g,(m,k)=>f.v[k])}
 /* a mesma frase o dia todo; se o fato deixar de valer (sessão corrigida), escolhe outro */
-function fdHoje(){if(!fn('frase'))return null;const F=fdFatos();if(!F.length)return null;const t=today(),H=fdLe().filter(x=>x&&x.d<=t),h=H.find(x=>x.d===t),V=H.filter(x=>x.d!==t);let f=h&&F.find(x=>x.id===h.id);
- if(!f){f=F.filter(x=>!V.some(y=>y.id===x.id&&FDR[x.k][2]||y.k===x.k&&diff(y.d,t)<FDR[x.k][1])).sort((a,b)=>FDR[a.k][0]-FDR[b.k][0])[0];if(!f)return null;try{localStorage.setItem('cc-fd',JSON.stringify([...V.slice(-60),{d:t,k:f.k,id:f.id}]))}catch(e){}}
- /* em dia de folga, o tom duro descansa */
- const i=V.filter(y=>y.k===f.k).length,tom=fdTom();return{f,i,tx:fdTx(f,i,tom==='duro'&&!budget0(t)?'direto':tom)}}
-function fdAmostra(){const f=S.cfg.onb&&S.discs.length?fdHoje():null;return f?'Hoje: '+f.tx:'Exemplo: '+fdTx({k:'acima',v:{disc:'Penal',de:58,para:71,dif:13,f80:'Faltam 9 pontos'}},0,fdTom())}
+function fdHoje(){if(!fn('frase'))return null;const tx=fdTox(),F=tx?[...fdDuros(),...fdFatos().filter(f=>f.k!=='voltou')]:fdFatos();if(!F.length)return null;const t=today(),H=fdLe().filter(x=>x&&x.d<=t),h=H.find(x=>x.d===t),V=H.filter(x=>x.d!==t);let f=h&&!!h.x===tx&&F.find(x=>x.id===h.id);
+ if(!f){f=F.filter(x=>!V.some(y=>y.id===x.id&&FDR[x.k][2]||y.k===x.k&&diff(y.d,t)<FDR[x.k][1])).sort((a,b)=>FDR[a.k][0]-FDR[b.k][0])[0];if(!f)return null;try{localStorage.setItem('cc-fd',JSON.stringify([...V.slice(-60),{d:t,k:f.k,id:f.id,...(tx?{x:1}:{})}]))}catch(e){}}
+ /* em dia de folga, os tons duros descansam */
+ const i=V.filter(y=>y.k===f.k).length,tom=fdTom();return{f,i,tx:fdTx(f,i,tom==='toxico'&&!tx||tom==='duro'&&fdLivre()?'direto':tom)}}
+function fdAmostra(){const z=fdTom(),f=S.cfg.onb&&S.discs.length&&!(z==='toxico'&&!fdTox()||z==='duro'&&fdLivre())?fdHoje():null;return f?'Hoje: '+f.tx:'Exemplo: '+fdTx(z==='toxico'?{k:'xdias',v:{n:4,o:10}}:{k:'acima',v:{disc:'Penal',de:58,para:71,dif:13,f80:'Faltam 9 pontos'}},0,z)}
+const fdNota=()=>fdTom()==='toxico'?'<p class="mut" style="margin:10px 0 0">Sem filtro: mostra a conta de não estudar. Cobra o estudo, nunca você. Se começar a pesar em vez de ajudar, troque o tom.</p>':'';
 function fdDesenha(cv,tx){const W=1080,H=1920,P=90,c=cv.getContext('2d'),cor=S.cfg.acc||(PALS[S.cfg.pal]||PALS.azul)[1],K=rtTema('marca',cor),fam='"CC Digitos","Atkinson Hyperlegible Next",system-ui,sans-serif';cv.width=W;cv.height=H;c.fillStyle=K.bg;c.fillRect(0,0,W,H);
  c.save();c.fillStyle=rgba(K.ink,.09);const R=W*1.15/64;c.translate(W-R*47,-R*3);c.scale(R,R);SIMB.forEach(d=>c.fill(new Path2D(d)));c.restore();
  const ws=tx.split(' ');let s=132,L;for(;s>=64;s-=4){c.font=`800 ${s}px ${fam}`;L=[];let l=[];for(const w of ws){if(l.length&&c.measureText([...l,w].join(' ')).width>W-2*P){L.push(l);l=[w]}else l.push(w)}L.push(l);if(L.length<=7&&ws.every(w=>c.measureText(w).width<=W-2*P))break}
  const lh=s*1.14,sp=c.measureText(' ').width;let y=(H-L.length*lh)/2+s*.8-40;c.textAlign='left';c.textBaseline='alphabetic';L.forEach(l=>{let x=P;l.forEach(w=>{c.fillStyle=/\d/.test(w)?K.acc:K.ink;c.fillText(w,x,y);x+=c.measureText(w).width+sp});y+=lh});
  const fy=H-270;c.save();c.translate(P,fy-46);c.scale(1,1);c.fillStyle=K.ink;c.fill(new Path2D(SIMB[0]));c.fillStyle=lum(K.bg)>165?K.ink:'#ffd23f';c.fill(new Path2D(SIMB[1]));c.restore();c.fillStyle=K.ink;c.font=`700 38px ${fam}`;c.fillText('Central Concurseira',P+80,fy-16);c.fillStyle=K.mut;c.font=`600 31px ${fam}`;c.fillText('centralconcurseira.com.br',P+80,fy+24);return cv}
-function fdAbre(){let F=fdHoje();if(!F)return;let oc=false;modal(`<h2>Frase do dia</h2><div class="rtp"><canvas id="fdc" role="img" style="max-height:46vh"></canvas></div><div class="rtact" style="margin-top:14px"><button class="btn p" id="fdsh">Compartilhar</button><button class="btn" id="fdsv">Salvar imagem</button></div><h3 style="margin-top:18px">Tom da frase</h3><div class="seg sgl">${Object.entries(FDT).map(([k,l])=>`<label><input type="radio" name="fdt2" value="${k}"${fdTom()===k?' checked':''}><span>${l}</span></label>`).join('')}</div><p class="mut" style="margin-bottom:0">Sai do que você registrou e muda todo dia. Para desligar, vá em <a href="#ajustes/funcoes" id="fdaj">Ajustes</a>.</p>`,null,null);
+function fdAbre(){let F=fdHoje();if(!F)return;let oc=false;modal(`<h2>Frase do dia</h2><div class="rtp"><canvas id="fdc" role="img" style="max-height:40vh"></canvas></div><div class="rtact" style="margin-top:14px"><button class="btn p" id="fdsh">Compartilhar</button><button class="btn" id="fdsv">Salvar imagem</button></div><h3 style="margin-top:18px">Tom da frase</h3><div class="seg sgl">${Object.entries(FDT).map(([k,l])=>`<label><input type="radio" name="fdt2" value="${k}"${fdTom()===k?' checked':''}><span>${l}</span></label>`).join('')}</div><div id="fdnt">${fdNota()}</div><p class="mut" style="margin-bottom:0">Sai do que você registrou e muda todo dia. Para desligar, vá em <a href="#ajustes/funcoes" id="fdaj">Ajustes</a>.</p>`,null,null);
  const cv=$('#fdc'),draw=()=>{F=fdHoje();if(!F||!$('#fdc'))return;fdDesenha(cv,F.tx);cv.setAttribute('aria-label',F.tx)};draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
- $$('[name=fdt2]').forEach(i=>i.onchange=()=>{S.cfg.fdTom=i.value;save();draw()});$('#fdaj').onclick=()=>closeM();const go=h=>async()=>{if(oc)return;oc=true;try{await h([{n:'frase-do-dia-'+today()+'.png',b:await rtBlob(cv)}])}catch(e){toast('Não foi possível gerar a imagem')}oc=false};$('#fdsh').onclick=go(rtEnviar);$('#fdsv').onclick=go(rtSalvar)}
+ $$('[name=fdt2]').forEach(i=>i.onchange=()=>{S.cfg.fdTom=i.value;save();$('#fdnt').innerHTML=fdNota();draw()});$('#fdaj').onclick=()=>closeM();const go=h=>async()=>{if(oc)return;oc=true;try{await h([{n:'frase-do-dia-'+today()+'.png',b:await rtBlob(cv)}])}catch(e){toast('Não foi possível gerar a imagem')}oc=false};$('#fdsh').onclick=go(rtEnviar);$('#fdsv').onclick=go(rtSalvar)}
 
 function vAgora(m){const t=today(),c=S.cfg,T0=S.timer;
  if(!S.discs.length){m.innerHTML=`<div class="band"><div class="emptyc"><h2>Falta o edital</h2><p class="mut">Escolha um da biblioteca, envie o PDF ou comece sem edital, só com o cargo. O app monta os blocos de estudo a partir dele.</p><div class="row"><a class="btn p" href="#edital">Escolher edital</a></div></div></div>`;return}
@@ -2057,7 +2098,7 @@ function vAgora(m){const t=today(),c=S.cfg,T0=S.timer;
  const anot=pad.length&&!run?`<div class="card"><h3>Anotado durante o foco</h3><ul class="dl" style="gap:6px">${pad.map(x=>`<li style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.txt)}</span><button class="reg" style="margin:0" data-pdx="${x.id}" aria-label="Marcar como feito">${ico('okc')}</button></li>`).join('')}</ul></div>`:'';
  const rec=(()=>{const r=meta-budget0(t);return r>=10?', com '+fh(r)+' para recuperar a semana':r<=-10&&budget0(t)?', você está adiantado na semana':''})();
  const avisos=`${late&&!run?`<div class="av" style="--c:#6b5bd0">${ico('lua')}<p><b>Perto da hora de dormir.</b> Prefira uma revisão leve e durma no horário: é no sono que a memória se consolida.</p></div>`:''}${LVH&&!run?`<div class="av">${ico('chuva')}<p>${LVH.min?'Hoje a meta é só o mínimo: um bloco de 25 minutos já conta.':'Recomeço leve: metade da meta até '+dlab(LVH.fim)+'.'} <button class="tl" id="agDx">Voltar à meta normal</button></p></div>`:''}${RCC}${!run&&!S.sess.some(x=>x.data===t)?combTxt():''}`;
- const prz=dte!=null?(dte?pl(dte,'dia','dias')+(oabX()&&oabX().data===c.prova?' para a '+oabX().oab.f+'ª fase, etapa '+oabEt().nome.toLowerCase():' para a prova'):'A prova é hoje')+(oabX()&&oabX().data===c.prova?'':ph===2?', revisão final':ph===1?', reta final':''):'',fr=run||pz||avisos||dte===0?null:fdHoje();
+ const prz=dte!=null?(dte?pl(dte,'dia','dias')+(oabX()&&oabX().data===c.prova?' para a '+oabX().oab.f+'ª fase, etapa '+oabEt().nome.toLowerCase():' para a prova'):'A prova é hoje')+(oabX()&&oabX().data===c.prova?'':ph===2?', revisão final':ph===1?', reta final':''):'',fr=run||pz||dte===0||(fdTox()?late||LVH:avisos)?null:fdHoje();
  const topo=run?'':`<header class="agh"><div><h2>${greet()}${c.nome?', '+esc(c.nome):''}</h2>${fr?`<button class="fdl" id="agFd" title="Ver e compartilhar">${esc(fr.tx)}</button>${prz?`<p>${prz}</p>`:''}`:`<p>${dlab(t)}${prz?'. '+prz:''}${c.banca?'. Foco '+esc(c.banca):''}</p>`}</div><a href="#hoje" id="agAnel" aria-label="Ver o dia">${ring(meta?feito/meta:0,meta?pc(Math.min(1,feito/meta)):'—','Progresso de hoje')}</a></header>`;
  const resto=`<div class="band two" style="padding-top:0"><div id="agHoje"><div class="dayh2"><h3>Hoje</h3><a href="#cronograma">Ver cronograma</a></div><p class="mut" style="margin:0 0 6px">${fh(feito)} de ${fh(meta)}, ${pl(nDone,'bloco feito','blocos feitos')}${rec}</p>${S.sess.some(s=>s.data===t)?doneList(t):''}<ol class="blks">${dayRows(t,its,run?null:A)}</ol>${run||pz||!o?`<div class="row"><button class="btn" id="agOut">${ico('soma')}Registrar outra sessão</button></div>`:''}</div><aside class="stk">${pv?`<div class="pv">${pv}</div>`:''}${anot}${semana}</aside></div>`;
  m.innerHTML=`<div class="band">${topo}${avisos}${hero}</div>${run?`<details class="rest"${vAgora.rest?' open':''}><summary>Ver o resto do dia ${ico('seta').replace('<svg','<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"')}</summary>${resto}</details>`:resto}`;
@@ -2511,7 +2552,7 @@ function vAj(m){const c=S.cfg,N=nfCfg(),X=oabX(),G=ajGrupos(),K=G.flatMap(g=>g[1
   +cx('Widgets disponíveis',`<ul class="wdl">${[['agora','Agora: próximo bloco','O que estudar agora, com botão para começar'],['okc','Hoje: progresso do dia','Quanto da meta já foi feito e quantos blocos faltam'],['revisoes','Revisões de hoje','Quantas estão pendentes'],['cronograma','Semana por matéria','Horas da semana e as matérias mais atrasadas'],['alvo','Dias para a prova',c.prova?'Contagem até '+dm(c.prova):'Antes, marque a data em <a href="#ajustes/prova">Prova</a>']].map(([i,t,d])=>`<li>${ico(i)}<span><b>${t}</b><span class="mut">${d}</span></span></li>`).join('')}</ul>`),
  funcoes:()=>'<p class="lead">Deixe só o que ajuda você. Desligar não apaga nada.</p>'
   +cx('Simples ou completa',`<p class="mut" style="margin-top:0">A versão simples mostra menos telas no menu e menos informações na tela. Depois, você ajusta item por item.</p><div class="row"><button class="btn s" data-modo="s">Versão simples</button><button class="btn s" data-modo="c">Versão completa</button></div>`)
-  +cx(FNP[0][0],`<div class="fnl">${f1('porque')}${f1('ritmo')}${dep('ritmo',`<label>Duração, em minutos<input type="number" id="jrm" min="5" max="25" value="${c.ritmoMin||10}"></label>`)}${f1('combinado')}${dep('combinado',`<button class="btn s" id="jcb">${c.comb&&c.comb.q?'Mudar meu combinado':'Criar meu combinado'}</button>`)}${f1('recomeco')}${f1('metaReal')}${f1('gamif')}${dep('gamif',`<label>Dias com a meta cumprida para ganhar uma folga<input type="number" id="jrn" min="3" max="60" value="${c.recN}"></label>`)}${f1('frase')}${dep('frase',`<span class="mut" style="font-weight:600">Tom da frase</span><div class="sgl">${seg('fdtom',fdTom(),Object.entries(FDT))}</div><p class="mut" style="margin:10px 0 0">${esc(fdAmostra())}</p>`)}</div>`)
+  +cx(FNP[0][0],`<div class="fnl">${f1('porque')}${f1('ritmo')}${dep('ritmo',`<label>Duração, em minutos<input type="number" id="jrm" min="5" max="25" value="${c.ritmoMin||10}"></label>`)}${f1('combinado')}${dep('combinado',`<button class="btn s" id="jcb">${c.comb&&c.comb.q?'Mudar meu combinado':'Criar meu combinado'}</button>`)}${f1('recomeco')}${f1('metaReal')}${f1('gamif')}${dep('gamif',`<label>Dias com a meta cumprida para ganhar uma folga<input type="number" id="jrn" min="3" max="60" value="${c.recN}"></label>`)}${f1('frase')}${dep('frase',`<span class="mut" style="font-weight:600">Tom da frase</span><div class="sgl">${seg('fdtom',fdTom(),Object.entries(FDT))}</div><p class="mut" style="margin:10px 0 0">${esc(fdAmostra())}</p>${fdNota()}`)}</div>`)
   +cx(FNP[1][0],`<div class="fnl">${FNP[1][1].map(f1).join('')}</div>`)
   +cx('Retrospectiva',`<p class="mut" style="margin-top:0">Seu resumo em imagem, pronto para salvar ou compartilhar. Aparece automaticamente no fim:</p><div class="fnl">${[['sem','Da semana'],['mes','Do mês'],['ano','Do ano']].map(([k,l])=>ck(`data-rta="${k}"`,rtC().auto[k],l)).join('')}</div><div class="row"><button class="btn s" id="jrto">Ver retrospectiva</button></div>`),
  menu:()=>cx('Telas no menu',`<p class="mut" style="margin-top:0">Ficam sempre: Agora, Apps e links, Ajustes.</p>${NAVG.map(([g,ks])=>`<p class="mut mng">${g}</p><div class="fnl">${ks.filter(k=>!FIXT.has(k)).map(k=>ck(`data-tab="${k}"`,!c.tabs.off[k],PT[k],{treino:'Treinos e testes físicos, como o TAF',leituras:'Livros e ritmo de leitura'}[k])).join('')}</div>`).join('')}`)
@@ -2733,7 +2774,7 @@ const ultSess=()=>S.sess.reduce((a,s)=>s.data>a?s.data:a,'');
 /* espalha o que passou do limite diário, do mais antigo para o mais novo */
 function espalhaRev(max){const t=today(),L=revAll();L.forEach((x,i)=>{const d=addD(t,Math.floor(i/max));if(x.k==='e')x.o.due=d;else x.o.rev.due=d});return Math.ceil(L.length/max)}
 function recCartao(){if(!fn('recomeco')||S.timer)return'';const n=parado(),u=ultSess();if(n<3||S.cfg.recZ===u||S.sess.some(s=>s.data===today()))return'';const rv=revAll().length;
- return`<div class="av" id="recC">${ico('aceno')}<p><b>Que bom te ver de volta.</b> Foram ${n} dias de plano sem estudo registrado. Não há nada para compensar: o cronograma já foi refeito a partir de hoje.${rv>15?' As '+rv+' revisões atrasadas podem ser espalhadas em '+Math.ceil(rv/12)+' dias.':''}</p><div class="row"><button class="btn s p" id="recL">Recomeçar leve</button><button class="btn s" id="recN">Meta normal</button></div></div>`}
+ return`<div class="av" id="recC">${ico('aceno')}<p>${fn('frase')&&fdTox()?'<b>O cronograma já foi refeito a partir de hoje.</b> Escolha como voltar.':`<b>Que bom te ver de volta.</b> Foram ${n} dias de plano sem estudo registrado. Não há nada para compensar: o cronograma já foi refeito a partir de hoje.`}${rv>15?' As '+rv+' revisões atrasadas podem ser espalhadas em '+Math.ceil(rv/12)+' dias.':''}</p><div class="row"><button class="btn s p" id="recL">Recomeçar leve</button><button class="btn s" id="recN">Meta normal</button></div></div>`}
 function bindRecC(){const f=x=>{S.cfg.recZ=ultSess();if(x){const t=today();S.leves=(S.leves||[]).filter(l=>l.fim<t).concat({id:uid(),ini:t,fim:addD(t,2),f:.5});if(revAll().length>15)espalhaRev(12)}save();toast(x?'Metade da meta por 3 dias. Um bloco já conta.':'Plano mantido')};if($('#recL'))$('#recL').onclick=()=>f(1);if($('#recN'))$('#recN').onclick=()=>f(0)}
 function infCartao(){if(!fn('inf')||!S.inf)return'';const l=['stf','stj'].map(k=>[k,infFalta(k)]).filter(x=>x[1]);return l.length?`<div class="pvi">${ico('jornal')}<div><b>Informativos</b><span class="mut">${l.map(([k,n])=>k.toUpperCase()+': '+pl(n,'para ler','para ler')).join(', ')}</span></div><a class="btn s" href="#lei">Ver</a></div>`:''}
 function metaSug(){return memo('msg',()=>{const t=today(),w0=wk(t),W=weekMin(),M=minDias(),i0=iniSess();if(!fn('metaReal')||W<=0||(S.cfg.metaZ&&S.cfg.metaZ>t))return null;const v=[];for(let k=1;k<=4;k++){const a=addD(w0,-7*k);if(a<wk(i0))break;let s=0;for(let i=0;i<7;i++)s+=M[addD(a,i)]||0;v.push(s)}
@@ -3205,6 +3246,6 @@ try{if(sessionStorage.getItem('cc-ver')===String(VS)){sessionStorage.removeItem(
 setTimeout(verNova,1500);setInterval(()=>{if(document.visibilityState==='visible')verNova()},9e5);
 let lastDay=today(),lastB=Math.floor(nowMin()/5);setInterval(()=>{if(today()!==lastDay){lastDay=today();VER++;if($('#ov').hidden)render();return}const b=Math.floor(nowMin()/5);if(b!==lastB&&cur()==='agora'&&$('#ov').hidden&&!S.timer&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!$('details.more[open]')){lastB=b;render()}},60000);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__cc={FDX,fdFatos,fdHoje,fdTx,vtPub,edFraco,cpTopics,cpClean,edQuest,edPesos,edValor,foco,cobK,cobMap,cobPf,cobInc,cobTaxa,pesosEst,norm,get COBW(){return COBW},outraAba,verNova,nvTok,nvFora,VS,irSub,subv,ajGrupos,AJT,ctaTenta,ctaQuer,ctaLivre,ctaAbre,set ctaV(v){ctaV=v},ctTipos,ctEnvia,ctPode,get CT(){return CT},set CT(v){CT=v},nTh,oabX,oabEt,oabProv,oabAplica,oabModal,oabInc,incOf,chanceEd,shares,LIB,lerTit,edMelhor,edLimpa,edRuim,edNota,tour,bibFiltra,bibPega,lerEdital,edDatas,edCargo,edTitulos,canon,merge3,nvJunta,nvSync,nvCopia,NUV,receber,revDue,revAll,espalhaRev,dueBal,parado,metaSug,provDe,leiMarca,linkFor,assCurto,mixMove,openMix,openRetro,rtPer,rtDados,rtDevida,rtDesenha,mixV,mixFeito,parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,pdfText:b=>pdfBytesText(b),lerCatalogo:(t,c,o)=>lerCatalogo(t,c,o),lerCP:(t,c)=>lerCP(t,c),nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
+window.__cc={FDX,fdDuros,fdFatos,fdHoje,fdTx,vtPub,edFraco,cpTopics,cpClean,edQuest,edPesos,edValor,foco,cobK,cobMap,cobPf,cobInc,cobTaxa,pesosEst,norm,get COBW(){return COBW},outraAba,verNova,nvTok,nvFora,VS,irSub,subv,ajGrupos,AJT,ctaTenta,ctaQuer,ctaLivre,ctaAbre,set ctaV(v){ctaV=v},ctTipos,ctEnvia,ctPode,get CT(){return CT},set CT(v){CT=v},nTh,oabX,oabEt,oabProv,oabAplica,oabModal,oabInc,incOf,chanceEd,shares,LIB,lerTit,edMelhor,edLimpa,edRuim,edNota,tour,bibFiltra,bibPega,lerEdital,edDatas,edCargo,edTitulos,canon,merge3,nvJunta,nvSync,nvCopia,NUV,receber,revDue,revAll,espalhaRev,dueBal,parado,metaSug,provDe,leiMarca,linkFor,assCurto,mixMove,openMix,openRetro,rtPer,rtDados,rtDevida,rtDesenha,mixV,mixFeito,parseEdital,get S(){return S},planFor,projecao,rebuild,save,agoraItem,pickNow,budget,budget0,topStats,pdfText:b=>pdfBytesText(b),lerCatalogo:(t,c,o)=>lerCatalogo(t,c,o),lerCP:(t,c)=>lerCP(t,c),nfSchedule:()=>nfSchedule(),nfPreview:L=>nfPreview(L),especial:d=>especial(d),pascoa:y=>pascoa(y)};
 }
 </script></body></html>
