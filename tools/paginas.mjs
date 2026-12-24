@@ -22,7 +22,7 @@ await pg.route(/supabase|cdnjs/, r => r.abort());
 await pg.goto('http://127.0.0.1:8798/index.html#inicio'); await pg.waitForFunction(() => window.__cc && window.__cc.vtPub);
 
 const topo = (d = '') => `<header class="w topo"><a class="m" href="/conheca.html">${LOGO}Central Concurseira</a><a class="b s" href="${d || '/'}">${d ? 'Ver outros' : 'Abrir o app'}</a></header>`;
-const pe = `<footer class="w pe"><a href="/concursos-abertos/">Concursos com prova marcada</a><a href="/edital-verticalizado/">Editais verticalizados</a><a href="/cronograma-de-estudos/">Cronogramas por carreira</a><a href="/conheca.html">Conheça a Central</a><a href="/metodo.html">Método</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></footer>`;
+const pe = `<footer class="w pe"><a href="/concursos-abertos/">Concursos com prova marcada</a><a href="/edital-verticalizado/">Editais verticalizados</a><a href="/cronograma-de-estudos/">Cronogramas por carreira</a><a href="/cronograma-de-estudos/para-imprimir/">Cronograma para imprimir</a><a href="/conheca.html">Conheça a Central</a><a href="/metodo.html">Método</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></footer>`;
 const cabeca = (t, d, url, extra = '') => `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title><meta name="description" content="${esc(d)}"><link rel="canonical" href="${url}"><meta name="theme-color" content="#101b3b">

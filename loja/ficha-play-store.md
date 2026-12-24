@@ -39,6 +39,49 @@ Sem anúncios e sem rastreamento. Sem conta, seus registros ficam no aparelho. V
 
 A Central Concurseira é independente. Não tem vínculo com bancas, tribunais, órgãos públicos ou cursinhos, e não garante aprovação. Confira sempre o edital e o texto oficial da lei. Fontes oficiais abertas pelo app: planalto.gov.br, portal.stf.jus.br e stj.jus.br.
 
+## Proposta de atualização (24/12/2026)
+
+Para colar no Play Console quando a produção for liberada. O texto acima é o que está na ficha hoje.
+
+**Descrição curta (78 de 80):** Cronograma de estudos para concurso: o que estudar hoje, no tempo que você tem
+
+**Descrição completa:**
+
+Diga o cargo e o estado. Em 1 minuto, o seu cronograma de estudos está pronto.
+
+A Central Concurseira lê o edital e diz o que estudar a cada dia, no tempo que sobra na sua semana. Ela não vende aula nem banco de questões: abre, na hora certa, o curso, as questões e a lei que você já usa.
+
+PARA QUEM ESTUDA E TRABALHA
+Expediente, escala, filhos e academia entram primeiro. O estudo ocupa o que sobra. Só tem 10 minutos? Há um bloco para isso.
+
+O QUE ESTUDAR AGORA
+Abra o app e veja o próximo bloco, com o motivo da escolha. Primeiro vem o que mais cai na sua prova.
+
+JÁ TEM UM CRONOGRAMA?
+Cole o seu, da planilha, do Notion ou do WhatsApp. A Central segue as suas matérias, por dia da semana ou em ciclo, e encaixa os assuntos. Marque também o que já estudou.
+
+PERDEU UNS DIAS?
+Nada fica acumulado para domingo. A meta volta menor, e as revisões atrasadas se espalham.
+
+A PROVA MUDOU DE DATA?
+A Central avisa e refaz o plano com os dias que você ganhou ou perdeu. Também lembra do fim da inscrição.
+
+TAMBÉM TEM
+• Revisão espaçada do que você estudou e do que errou
+• Lei seca por artigos, com o ponto em que você parou
+• Edital verticalizado em planilha e PDF
+• A semana em uma folha A4, para imprimir e marcar à mão
+• Mais de um concurso no mesmo plano, sem estudar duas vezes
+• OAB, 1ª e 2ª fase
+• Cronômetro de foco, widgets e lembretes que você escolhe
+• Texto maior com um toque
+• Funciona sem internet
+
+SEUS DADOS
+Sem anúncios e sem rastreamento. Sem conta, seus registros ficam no aparelho. Com conta, uma cópia vai para a nuvem e aparece nos seus outros aparelhos.
+
+A Central Concurseira é independente. Não tem vínculo com bancas, tribunais, órgãos públicos ou cursinhos, e não garante aprovação. Confira sempre o edital e o texto oficial da lei. Fontes oficiais abertas pelo app: planalto.gov.br, portal.stf.jus.br e stj.jus.br.
+
 ## Classificação
 - Categoria: Educação
 - Etiquetas: Educação, Produtividade

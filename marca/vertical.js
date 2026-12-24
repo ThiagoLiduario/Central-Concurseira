@@ -58,6 +58,13 @@ function win(s){let o='';for(const c0 of String(s==null?'':s).normalize('NFC'))f
 const larg=(s,t,b)=>{const T=b?LB:LN;let w=0;for(let i=0;i<s.length;i++){const k=s.charCodeAt(i);w+=k<127?T[k-32]:LW[k]||T[(String.fromCharCode(k).normalize('NFD').charCodeAt(0)||110)-32]||556}return w*t/1000};
 function quebra(s,t,b,m){const O=[];let l='';for(let p of win(s).split(' ')){while(larg(p,t,b)>m){let i=p.length;while(i>1&&larg(p.slice(0,i),t,b)>m)i--;if(l){O.push(l);l=''}O.push(p.slice(0,i));p=p.slice(i)}const n=l?l+' '+p:p;if(larg(n,t,b)>m){O.push(l);l=p}else l=n}if(l)O.push(l);return O.length?O:['']}
 const rgb=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(3)).join(' '),es=s=>s.replace(/[\\()]/g,'\\$&'),N=v=>(Math.round(v*100)/100).toString();
+/* junta as páginas já desenhadas num PDF: fontes do leitor, conteúdo comprimido e o endereço do rodapé clicável */
+async function fecha(P,A,B,ML,lk,tit){const O=[],put=s=>(O.push(s),O.length),w1=larg('Central Concurseira',8.5,1),w2=larg(SITE,8.5,0);put('');put('');put('<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');put('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');const K=[];
+ for(const o of P){const by=Uint8Array.from(o.join('\n'),c=>c.charCodeAt(0)),z=await comprime(by,'deflate'),b=z||by;let bs='';for(let k=0;k<b.length;k+=8192)bs+=String.fromCharCode.apply(null,b.subarray(k,k+8192));
+  const c=put(`<</Length ${b.length}${z?'/Filter/FlateDecode':''}>>\nstream\n${bs}\nendstream`),a=put(`<</Type/Annot/Subtype/Link/Rect[${N(ML)} 18 ${N(ML+w1+8+w2)} 36]/Border[0 0 0]/A<</S/URI/URI(${es(win(lk))})>>>>`);K.push(put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${A} ${B}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${c} 0 R/Annots[${a} 0 R]>>`))}
+ O[0]='<</Type/Catalog/Pages 2 0 R/Lang(pt-BR)/ViewerPreferences<</DisplayDocTitle true>>>>';O[1]=`<</Type/Pages/Kids[${K.map(k=>k+' 0 R').join(' ')}]/Count ${K.length}>>`;const inf=put(`<</Title(${es(win(tit))})/Author(Central Concurseira)/Producer(Central Concurseira)>>`);
+ let s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const of=O.map((v,i)=>{const p=s.length;s+=`${i+1} 0 obj\n${v}\nendobj\n`;return p}),xr=s.length;s+=`xref\n0 ${O.length+1}\n0000000000 65535 f \n${of.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${O.length+1}/Root 1 0 R/Info ${inf} 0 R>>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:'application/pdf'})}
 async function pdf(d){const A=595.28,B=841.89,ML=34,MR=34,PE=46,LG=A-ML-MR,TI='#101b3b',CZ='#5a6070',FI='#e2ded3',AZ='#2440a0';
  const P=[];let o,y;const txt=(s,X,Y,t,b,c)=>{o.push(`BT /F${b?2:1} ${t} Tf ${rgb(c||TI)} rg ${N(X)} ${N(Y)} Td (${es(s)}) Tj ET`)},meio=(s,X,w,Y,t,b,c)=>txt(s,X+(w-larg(s,t,b))/2,Y,t,b,c),ret=(X,Y,w,h,c)=>o.push(`${rgb(c)} rg ${N(X)} ${N(Y)} ${N(w)} ${N(h)} re f`),fio=(X,Y,X2,c,e)=>o.push(`${rgb(c)} RG ${e||.6} w ${N(X)} ${N(Y)} m ${N(X2)} ${N(Y)} l S`);
  const cx=(X,Y,on)=>{o.push(`${rgb(on?AZ:'#9aa0ae')} RG .8 w ${N(X)} ${N(Y)} 9 9 re S`);if(on)o.push(`${rgb(AZ)} RG 1.4 w ${N(X+2)} ${N(Y+4.5)} m ${N(X+4)} ${N(Y+2.2)} l ${N(X+7.2)} ${N(Y+7)} l S`)};
@@ -77,16 +84,39 @@ async function pdf(d){const A=595.28,B=841.89,ML=34,MR=34,PE=46,LG=A-ML-MR,TI='#
    if(t.q){meio(String(t.q),col[2][0],col[2][1],z-3.2,9,0);meio(Math.round(t.ac/t.q*100)+'%',col[3][0],col[3][1],z-3.2,9,1,t.ac/t.q>=.8?'#19774a':t.ac/t.q>=.65?'#875a00':'#b9301f')}else[2,3].forEach(c=>fio(col[c][0]+8,z-5,col[c][0]+col[c][1]-8,'#b9bdc8',.6));
    if(t.rev)meio(t.rev.slice(8,10)+'/'+t.rev.slice(5,7),col[4][0],col[4][1],z-3.2,9,0);else[0,1,2].forEach(k=>cx(col[4][0]+7+k*16,z-4.5,false));
    y-=h;fio(ML,y,A-MR,FI,.5)})});
- const lk=linkDe(d),O=[],put=s=>(O.push(s),O.length);put('');put('');put('<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');put('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');const K=[];
- for(let i=0;i<P.length;i++){o=P[i];const s1='Central Concurseira',s2=SITE,w1=larg(s1,8.5,1),w2=larg(s2,8.5,0),pg='Página '+(i+1)+' de '+P.length;txt(s1,ML,24,8.5,1,CZ);txt(s2,ML+w1+8,24,8.5,0,AZ);txt(win(pg),A-MR-larg(win(pg),8.5,0),24,8.5,0,CZ);
-  const by=Uint8Array.from(o.join('\n'),c=>c.charCodeAt(0)),z=await comprime(by,'deflate'),b=z||by;let bs='';for(let k=0;k<b.length;k+=8192)bs+=String.fromCharCode.apply(null,b.subarray(k,k+8192));
-  const c=put(`<</Length ${b.length}${z?'/Filter/FlateDecode':''}>>\nstream\n${bs}\nendstream`),a=put(`<</Type/Annot/Subtype/Link/Rect[${N(ML)} 18 ${N(ML+w1+8+w2)} 36]/Border[0 0 0]/A<</S/URI/URI(${es(win(lk))})>>>>`);K.push(put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${A} ${B}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${c} 0 R/Annots[${a} 0 R]>>`))}
- O[0]='<</Type/Catalog/Pages 2 0 R/Lang(pt-BR)/ViewerPreferences<</DisplayDocTitle true>>>>';O[1]=`<</Type/Pages/Kids[${K.map(k=>k+' 0 R').join(' ')}]/Count ${K.length}>>`;const inf=put(`<</Title(${es(win('Edital verticalizado: '+d.t))})/Author(Central Concurseira)/Producer(Central Concurseira)>>`);
- let s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const of=O.map((v,i)=>{const p=s.length;s+=`${i+1} 0 obj\n${v}\nendobj\n`;return p}),xr=s.length;s+=`xref\n0 ${O.length+1}\n0000000000 65535 f \n${of.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${O.length+1}/Root 1 0 R/Info ${inf} 0 R>>\nstartxref\n${xr}\n%%EOF`;
- const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:'application/pdf'})}
+ for(let i=0;i<P.length;i++){o=P[i];const s1='Central Concurseira',s2=SITE,w1=larg(s1,8.5,1),pg='Página '+(i+1)+' de '+P.length;txt(s1,ML,24,8.5,1,CZ);txt(s2,ML+w1+8,24,8.5,0,AZ);txt(win(pg),A-MR-larg(win(pg),8.5,0),24,8.5,0,CZ)}
+ return fecha(P,A,B,ML,linkDe(d),'Edital verticalizado: '+d.t)}
+
+/* ---------- SEMANA PARA IMPRIMIR (A4 deitado, uma folha) ----------
+   {t:título, s:subtítulo, nota:texto do rodapé, dias:[{n:'Segunda', d:'28/12', h:'2h30', vz:texto do dia sem bloco, bl:[{h:'19:00 às 19:50', m:matéria, c:cor, k:'Teoria', t:assunto, ok:já feito} ou {br:1} para preencher à mão]}]} */
+async function semana(d){const A=841.89,B=595.28,ML=28,G=6,CW=(A-2*ML-6*G)/7,TI='#101b3b',CZ='#5a6070',FI='#c9ccd6',AZ='#2440a0',o=[];
+ const txt=(s,X,Y,t,b,c)=>o.push(`BT /F${b?2:1} ${N(t)} Tf ${rgb(c||TI)} rg ${N(X)} ${N(Y)} Td (${es(s)}) Tj ET`),dir=(s,X,Y,t,b,c)=>txt(s,X-larg(s,t,b),Y,t,b,c),ret=(X,Y,w,h,c)=>o.push(`${rgb(c)} rg ${N(X)} ${N(Y)} ${N(w)} ${N(h)} re f`),fio=(X,Y,X2,c,e)=>o.push(`${rgb(c)} RG ${e||.6} w ${N(X)} ${N(Y)} m ${N(X2)} ${N(Y)} l S`),caixa=(X,Y,w,h,c)=>o.push(`${rgb(c)} RG .6 w ${N(X)} ${N(Y)} ${N(w)} ${N(h)} re S`);
+ const cx=(X,Y,z,on)=>{o.push(`${rgb(on?AZ:'#7d8496')} RG .9 w ${N(X)} ${N(Y)} ${N(z)} ${N(z)} re S`);if(on)o.push(`${rgb(AZ)} RG 1.4 w ${N(X+z*.2)} ${N(Y+z*.5)} m ${N(X+z*.43)} ${N(Y+z*.24)} l ${N(X+z*.82)} ${N(Y+z*.8)} l S`)};
+ /* corta no fim da última linha que cabe, com reticências */
+ const corta=(s,t,b,w,n)=>{const L=quebra(s,t,b,w);if(L.length<=n)return L;const R=L.slice(0,n);let u=R[n-1];while(u&&larg(u+'\x85',t,b)>w)u=u.slice(0,-1);R[n-1]=u.replace(/[\s,;:.(]+$/,'')+'\x85';return R};
+ /* dia com muitos blocos: uma linha por bloco, com o nome da matéria abreviado */
+ const curta=(h,m,t,w)=>{let u=win(h+m);if(larg(u,t,1)>w)u=win(h+m.replace(/^Direitos? (?=\S)/,'D. ').replace(/^Legislação /,'Leg. ').replace(/^Noções de /,''));if(larg(u,t,1)<=w)return u;while(u&&larg(u+'\x85',t,1)>w)u=u.slice(0,-1);return u.trim()+'\x85'};
+ let y=B-30;const tt=quebra(d.t,17,1,A-2*ML-150)[0];txt(tt,ML,y-10,17,1);if(d.s){txt(corta(d.s,9.5,0,A-2*ML,1)[0],ML,y-26,9.5,0,CZ);y-=14}y-=26;
+ const PB=62,HC=d.dias.some(x=>x.h)?32:20,TOP=y-HC-5,ALT=TOP-PB,W=CW-15;
+ const mede=(b,k,n)=>{if(b.br)return{h:b.alt};if(n<0)return{cp:1,m:[curta(String(b.h||'').split(' ')[0]+'  ',String(b.m),7.8*k,CW-24)],h:13.5*k-1.5};const m=corta(b.m,9*k,1,W-(b.h?0:12),k>1?3:2),s=[b.k,b.t].filter(Boolean).join(': '),t=n&&s?corta(s,7.8*k,0,W,n):[];return{m,t,h:6+(b.h?9.5*k:0)+m.length*10.4*k+t.length*9.2*k+4}};
+ let k=1,n=3;const vao=()=>n<0?1.5:4,soma=L=>L.reduce((a,b)=>a+mede(b,k,n).h+vao(),0);for([k,n]of[[1.3,5],[1.15,4],[1,3],[1,2],[.93,2],[.93,1],[.85,1],[.77,1],[.7,1],[.7,0],[1.15,-1],[1,-1],[.85,-1],[.7,-1]])if(d.dias.every(x=>soma(x.bl)<=ALT))break;
+ d.dias.forEach((x,i)=>{const X=ML+i*(CW+G);ret(X,y-HC,CW,HC,'#eef1fa');txt(win(x.n),X+7,y-13,10.5,1);if(x.d)dir(win(x.d),X+CW-7,y-13,8.5,0,CZ);if(x.h)txt(win(x.h),X+7,y-25,8.5,0,CZ);
+  let Y=TOP;if(!x.bl.length)txt(win(x.vz||'Livre'),X+7,Y-16,9,0,CZ);
+  for(const b of x.bl){const q=mede(b,k,n);if(Y-q.h<PB-2)break;caixa(X,Y-q.h,CW,q.h,FI);
+   if(b.br){cx(X+CW-14,Y-14,8,false);txt('Hora',X+6,Y-12,6.8,0,CZ);fio(X+6+larg('Hora',6.8,0)+3,Y-14,X+CW-22,FI,.6);const p=(b.alt-16)/2;['Matéria','Assunto'].forEach((r,j)=>{const z=Y-16-p*(j+1)+4;txt(win(r),X+6,z+2,6.8,0,CZ);fio(X+6+larg(win(r),6.8,0)+3,z,X+CW-6,FI,.6)});Y-=q.h+4;continue}
+   if(q.cp){const z=6.6*k;ret(X,Y-q.h,3,q.h,/^#[0-9a-f]{6}$/i.test(b.c||'')?b.c:AZ);txt(q.m[0],X+7,Y-q.h/2-2.7*k,7.8*k,1,b.ok?'#7d8496':TI);cx(X+CW-z-4,Y-q.h/2-z/2,z,!!b.ok);Y-=q.h+vao();continue}
+   ret(X,Y-q.h,3,q.h,/^#[0-9a-f]{6}$/i.test(b.c||'')?b.c:AZ);const z=8*Math.min(1.15,Math.max(k,.75)),cor=b.ok?'#7d8496':TI;let v=Y-5;cx(X+CW-z-5,Y-z-5,z,!!b.ok);
+   if(b.h){v-=7.4*k;txt(win(b.h),X+8,v,7.4*k,0,CZ);v-=2.1*k}for(const l of q.m){v-=9*k;txt(l,X+8,v,9*k,1,cor);v-=1.4*k}for(const l of q.t){v-=7.8*k;txt(l,X+8,v,7.8*k,0,b.ok?'#7d8496':'#333a4d');v-=1.4*k}
+   Y-=q.h+4}
+  fio(X,PB-6,X+CW,FI,.6);[['Questões',4,CW*.56],['Certas',CW*.56+4,CW-3]].forEach(([r,a,f])=>{const w=win(r);txt(w,X+a,PB-19,7.2,0,CZ);fio(X+a+larg(w,7.2,0)+3,PB-20,X+f-2,'#9aa0ae',.6)})});
+ const s1='Central Concurseira',w1=larg(s1,8.5,1);txt(s1,ML,24,8.5,1,CZ);txt(SITE,ML+w1+8,24,8.5,0,AZ);if(d.nota)dir(corta(d.nota,8,0,430,1)[0],A-ML,24,8,0,CZ);
+ return fecha([o],A,B,ML,d.url||'https://'+SITE+'/',d.t)}
+const DSM=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+/* folha em branco, para preencher à mão */
+const semVazia=n=>({t:'Minha semana de estudos',s:'Semana de ____/____ a ____/____          Prova: ______________________________          Meta de horas: ________',nota:'Marque o quadradinho quando terminar o bloco. Errou uma questão? Anote e volte nela em 7 dias.',dias:DSM.map(x=>({n:x,h:'',bl:[...Array(n||7)].map(()=>({br:1,alt:Math.floor(430/(n||7))-4}))}))});
 
 /* ---------- CSV (app Android antigo, que só salva texto) ---------- */
 function csv(d){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',D=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';return'\ufeff'+[['Matéria','Nº','Assunto','Incidência','Teoria','Questões','Acertos','Próxima revisão','Concluído'],...d.mats.flatMap(m=>m.t.map((t,i)=>[m.n,i+1,t.n,String(t.i).replace('.',','),t.teo?'Sim':'',t.q||'',t.q?t.ac:'',D(t.rev),t.est?'Sim':'']))].map(l=>l.map(q).join(';')).join('\r\n')}
 const nome=(d,e)=>'edital-verticalizado-'+String(d.t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'')+'.'+e;
-window.CCVert={planilha,pdf,csv,nome};
+window.CCVert={planilha,pdf,csv,nome,semana,semVazia,DSM};
 })();

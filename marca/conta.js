@@ -1,4 +1,4 @@
-/* Contador anônimo do site. Uma vez por dia por aparelho, soma 1 no total de visitas ("site" é a apresentação, "pag" é edital ou cronograma pronto).
+/* Contador anônimo do site. Uma vez por dia por aparelho, soma 1 no total de visitas ("site" é a apresentação, "pag" é edital ou cronograma pronto, "pdf" é quem baixou um PDF ou planilha).
    Só na primeira visita, soma também o canal por onde o aparelho chegou: Instagram, busca, link de amigo ("v-ig", "v-gg", "v-am").
    Vai apenas o nome do tipo, sem identificador, e o servidor guarda apenas o total do dia. Detalhes em /privacidade.html#contagem */
 (function(){
@@ -22,12 +22,12 @@ function canal(){try{
  :h||m?'ou':/[?&]prova=/.test(s)?'am':'di';
  l.setItem('cc-de',c);return c}catch(e){return''}}
 function conta(t){try{
- var n=(w.CC_CONFIG||{}).nuvem||{},l=localStorage,k=t==='site'?'cc-cts':'cc-pag',d=new Date().toLocaleDateString('sv-SE'),c=l.getItem('cc-de'),L=[t];
+ var n=(w.CC_CONFIG||{}).nuvem||{},l=localStorage,k={site:'cc-cts',pdf:'cc-pdf'}[t]||'cc-pag',d=new Date().toLocaleDateString('sv-SE'),c=l.getItem('cc-de'),L=[t];
  if(!n.url||!(/(^|\.)centralconcurseira\.com\.br$/.test(location.hostname)||w.CC_TESTE_CT)||/CCNative/.test(navigator.userAgent)||l.getItem(k)===d)return;
  try{if((JSON.parse(l.getItem('central-concurseira-v1'))||{cfg:{}}).cfg.semCont)return}catch(e){}
  if(c&&!l.getItem('cc-dv'))L.push('v-'+c);
  fetch(n.url+'/rest/v1/rpc/contar',{method:'POST',headers:{apikey:n.chave,'Content-Type':'application/json'},body:JSON.stringify({t:L}),keepalive:true}).then(function(r){if(r.ok){l.setItem(k,d);if(L[1])l.setItem('cc-dv','1')}}).catch(function(){})}catch(e){}}
-canal();
+w.ccConta=conta;canal();
 /* tira do endereço o que as redes acrescentam, para não ir junto quando alguém copia o link */
 try{if(/[?&](de|fbclid|igsh|utm_\w+)=/.test(location.search)&&!/[?&](prova|modelo|recebido|code|error|pago)=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.hash)}catch(e){}
 var e=document.currentScript,t=e&&e.getAttribute('data-conta');if(t)conta(t);
