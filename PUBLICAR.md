@@ -65,14 +65,25 @@ Feito em 22/12/2026: envio pelo Resend, com o remetente conta@centralconcurseira
 
 Deixe para depois da Play Store. Pede Mac com Xcode, US$ 99 por ano e recursos nativos, porque a Apple recusa apps que são só um site embrulhado (regra 4.2). Até lá, no iPhone: abrir o site no Safari › Compartilhar › Adicionar à Tela de Início.
 
-## 4. Cobrança
+## 4. Assinatura
 
-O app já sabe separar o grátis do completo, mas `assinatura:false` em `config.js` deixa tudo liberado. Só mude depois de:
-- cobrança funcionando e gravando na tabela `assinaturas`;
-- termos de uso com preço, renovação e cancelamento;
-- conferir as regras do seu cargo sobre atividade remunerada.
+Está pronta e desligada. Com `assinatura:false` em `config.js`, tudo fica liberado e nenhuma tela fala de plano. A conta do dono vê a prévia em Ajustes › Administração › Prévia da assinatura.
 
-Dentro do app da Play Store, a venda de assinatura digital segue as regras de pagamento do Google.
+**Como funciona.** Quem cria conta usa tudo por 30 dias, sem cartão. Depois, o estudo do dia continua grátis, e o completo libera vários concursos no mesmo cronograma, leis e caderno sem limite, simulado marcado, proporção livre e previsão. O pagamento é único (1 ano ou 3 meses, por Pix ou cartão) e não renova sozinho. O que passa do limite é pausado, nunca apagado, e volta quando a pessoa assina.
+
+Antes de ligar, nesta ordem:
+
+1. **Cargo e empresa.** Resposta por escrito de advogado sobre atividade remunerada no seu cargo, e em nome de quem a cobrança será feita.
+2. **Marca.** Consulta sobre o nome antes de vender.
+3. **Banco.** No Supabase, SQL Editor, rode `nuvem/assinatura.sql`. Nada muda para ninguém enquanto `plano_config` estiver vazia.
+4. **Pagamento.** Conta no Mercado Pago, aplicação com Checkout Pro e webhook de "Pagamentos" apontando para `https://qusztxsvuvtdfhfsyjal.supabase.co/functions/v1/pagamento/aviso`. No Supabase, Edge Functions, publique `nuvem/funcoes/pagamento` com "Verify JWT" desligado (a função confere quem pede) e cadastre os segredos `MP_TOKEN` e `MP_SEGREDO`. Esses valores nunca entram no repositório.
+5. **Teste com dinheiro de verdade.** Uma compra por Pix, uma por cartão e uma devolução, com uma conta sua que não seja a de dono.
+6. **Textos.** Termos (preço, prazo, sem renovação automática, devolução em 7 dias), privacidade (Mercado Pago como operador) e a pergunta "É grátis mesmo?" da apresentação.
+7. **Quem chegou antes.** Cupons para testadores e prêmios, criados na tabela `cupons`.
+8. **Aviso.** Pelo menos 30 dias antes, mensagem no app e por e-mail para quem já tem conta.
+9. **Ligar.** Data em `plano_config` e o mesmo objeto em `config.js`. Para desligar, volte `assinatura:false`: tudo fica liberado de novo na hora.
+
+No app da Play Store, a compra digital passa pelo Google Play (hoje 15% nas assinaturas no Brasil), e o app não pode mandar a pessoa pagar no site. Pede uma versão nova do app Android com a cobrança do Google e os produtos cadastrados no Play Console. Até lá, quem assinou pelo site usa o completo também no app, porque o plano fica na conta.
 
 ## 5. Manutenção
 
