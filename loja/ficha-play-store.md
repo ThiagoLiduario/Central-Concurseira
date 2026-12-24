@@ -60,6 +60,9 @@ Abra o app e veja o próximo bloco, com o motivo da escolha. Primeiro vem o que 
 JÁ TEM UM CRONOGRAMA?
 Cole o seu, da planilha, do Notion ou do WhatsApp. A Central segue as suas matérias, por dia da semana ou em ciclo, e encaixa os assuntos. Marque também o que já estudou.
 
+SUA PROVA É DE OUTRA ÁREA?
+Envie o PDF do edital ou marque as matérias que caem. Português, Informática, Raciocínio Lógico e as de Direito já vêm com os assuntos. As outras seguem a ordem do seu material.
+
 PERDEU UNS DIAS?
 Nada fica acumulado para domingo. A meta volta menor, e as revisões atrasadas se espalham.
 
