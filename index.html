@@ -1091,7 +1091,7 @@ let VIRA=0;const viraD=()=>{const n=new Date();if(VIRA&&n.getHours()*60+n.getMin
 function viraSet(){const a=tmin(S.cfg.acorda),z=tmin(S.cfg.dorme);VIRA=z>0&&z<a-60?Math.min(z+60,a-60):0}
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=55;/* igual ao número do cache em sw.js */
+const VS=56;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -1525,8 +1525,10 @@ function startTimer(o){S.timer={mode:'foco',alvo:+S.cfg.bloco||50,...o,t0:Date.n
 function pauseTimer(){const T=S.timer;if(!T)return;if(T.pz){T.t0=Date.now();T.pz=false}else{T.acc+=Date.now()-T.t0;T.pz=true}save()}
 function beep(){if(!S.cfg.som)return;try{const A=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.25,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+t+.3);o.start(A.currentTime+t);o.stop(A.currentTime+t+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
 function notify(t){try{if('Notification'in window&&Notification.permission==='granted')new Notification('Central Concurseira',{body:t,icon:'icons/icon-192.png'})}catch(e){}}
-function stopTimer(){const T=S.timer;if(!T)return;const min=Math.max(1,Math.round(tel()/60000));if(T.mode==='pausa'){S.timer=null;save();return}
- openSess({data:today(),disc:T.disc,top:T.top,tipo:T.tipo||'Teoria',min,plan:T.plan,fromTimer:1,aq:T.aq?1:0,lei:T.lei,prim:T.prim?1:0});
+/* passou muito do tempo do bloco sem pausa: quase sempre é cronômetro esquecido, e cinco horas em um bloco de 25 minutos estragariam a meta e o histórico */
+const tEsq=T=>!!T&&T.mode!=='pausa'&&!T.pz&&!T.ok&&tel()/60000>(T.mode==='livre'?240:Math.max(T.alvo*2,T.alvo+60));
+function stopTimer(){const T=S.timer;if(!T)return;const E=tEsq(T),el=Math.max(1,Math.round(tel()/60000)),min=E?(T.mode==='livre'?60:T.alvo):el,d0=ymd(new Date(T.t0));if(T.mode==='pausa'){S.timer=null;save();return}
+ openSess({data:E&&d0<today()?d0:today(),esq:E?el:0,disc:T.disc,top:T.top,tipo:T.tipo||'Teoria',min,plan:T.plan,fromTimer:1,aq:T.aq?1:0,lei:T.lei,prim:T.prim?1:0});
  /* no primeiro bloco, o cronômetro já sabe tudo: registra sem perguntar nada */
  if(T.prim&&min>2&&min<61&&!/Quest|Simulado/.test(T.tipo))$('#mdok').click()}
 let WL=null;function wake(on){try{if(on&&!WL&&'wakeLock'in navigator&&document.visibilityState==='visible'){WL=1;navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{if(WL===l)WL=null})}).catch(()=>{WL=null})}else if(!on&&WL){if(WL.release)WL.release().catch(()=>{});WL=null}}catch(e){}}
@@ -1535,7 +1537,7 @@ function tick(){const T=S.timer,p=$('#tpill'),v=cur(),base=(v==='inicio'?'':(PT[
  p.hidden=v==='agora';p.classList.toggle('pz',T.mode==='pausa');p.textContent=(T.pz?'⏸ ':'⏱ ')+show+(T.mode==='pausa'?' · pausa':T.disc?' · '+dname(T.disc):'');
  document.title=(T.pz?'⏸ ':'')+show+' · '+(T.mode==='pausa'?'Pausa':dname(T.disc));
  $$('[data-tm]').forEach(e=>{e.textContent=show;e.classList.toggle('ot',T.mode!=='livre'&&rem<0)});$$('[data-tb]').forEach(e=>e.style.width=Math.min(100,el/(T.alvo*60000)*100)+'%');
- wake(!T.pz&&T.mode!=='pausa');
+ wake(!T.pz&&T.mode!=='pausa'&&!tEsq(T));if(cur()==='agora'&&tEsq(T)&&!$('#tok')&&$('#ov').hidden&&!digitando())render();
  if(T.mode!=='livre'&&rem<=0&&!T.al){T.al=true;save(true);beep();if(T.mode==='pausa'){notify('Pausa encerrada. Hora do próximo bloco.');S.timer=null;save()}else{notify(T.prim?'Você cumpriu os 10 minutos.':'Bloco concluído! Registre a sessão.');toast(T.prim?'Você cumpriu os 10 minutos':'Tempo do bloco concluído');if(cur()==='agora')render()}}}
 setInterval(tick,1000);
 
@@ -1600,7 +1602,7 @@ function openSess(v){const T=topOf(v.top);
  cMin=`<label>Minutos estudados<input type="number" name="min" min="0" max="900" inputmode="numeric" value="${v.min||''}"></label>`,cQ='<label>Questões feitas<input type="number" name="q" min="0" inputmode="numeric"></label>',cA='<label>Acertos<input type="number" name="ac" min="0" inputmode="numeric"></label>',cB=`<label>Banca das questões<select name="banca"><option value="">—</option>${BANCAS.map(b=>`<option${b===S.cfg.banca?' selected':''}>${b}</option>`).join('')}</select></label>`,
  cOn=`<label class="w">De onde parei (opcional)<input name="onde" value="${esc(T?T.onde||'':'')}" placeholder="ex.: aula 3, pág. 42 · questão 18 do caderno"></label>`,cFi='<label class="w chk" id="lteo"><input type="checkbox" name="teo" id="steo"> <span>Terminei a teoria deste assunto (o próximo passo dele vira questões)</span></label><label class="w chk" id="lfim"><input type="checkbox" name="fim" id="sfim"> <span>Assunto concluído: entra nas revisões programadas</span></label><p class="mut w" id="shint" style="margin:0"></p>',
  dob=x=>`<details class="w more0 sdt"${S.cfg.regAb?' open':''}><summary>Mudar matéria, assunto${qz?'':', questões'} ou data</summary><div class="grid g2">${x}</div></details>`;
- modal(`<h2>${v.aq?'No ritmo! Registre as questões':v.prim?'Primeiro bloco feito':v.fromTimer?'Bloco concluído':'Registrar sessão'}</h2>${FT?`<p class="ssr"><b>${esc(D0?D0.nome:'Estudo livre')}</b><span class="mut">${esc(v.tipo||'Teoria')}${T?': '+esc(curto(T.nome,90)):''}</span></p>`:''}${rcl?`<div class="recall"><b>Recordação ativa · 1 minuto</b><p class="mut" style="margin:4px 0 8px">Sem olhar o material, escreva o que você lembra. Puxar da memória fixa mais do que reler; nas revisões, o app mostra isso de volta.</p><textarea id="srec" placeholder="Pontos principais, com suas palavras"></textarea></div>`:''}<form id="fs" class="grid g2" onsubmit="return false"${rcl?' style="margin-top:14px"':''}>
+ modal(`<h2>${v.aq?'No ritmo! Registre as questões':v.prim?'Primeiro bloco feito':v.fromTimer?'Bloco concluído':'Registrar sessão'}</h2>${FT?`<p class="ssr"><b>${esc(D0?D0.nome:'Estudo livre')}</b><span class="mut">${esc(v.tipo||'Teoria')}${T?': '+esc(curto(T.nome,90)):''}</span></p>`:''}${v.esq?`<p class="mut" style="margin:0 0 12px">O cronômetro ficou ligado por ${fh(v.esq)}. O registro começa com ${fh(v.min)}: ajuste, se estudou mais.</p>`:''}${rcl?`<div class="recall"><b>Recordação ativa · 1 minuto</b><p class="mut" style="margin:4px 0 8px">Sem olhar o material, escreva o que você lembra. Puxar da memória fixa mais do que reler; nas revisões, o app mostra isso de volta.</p><textarea id="srec" placeholder="Pontos principais, com suas palavras"></textarea></div>`:''}<form id="fs" class="grid g2" onsubmit="return false"${rcl?' style="margin-top:14px"':''}>
  ${FT?(qz?cQ+cA+cMin+cB:cMin.replace('<label>','<label class="w">'))+cLei+(v.prim?'':cOn)+`<div class="w sfn"${v.prim?' hidden':''}>${cFi}</div>`+dob(cDat+(qz?'':cQ+cA+cB)+(v.prim?cOn:'')):cDat+cLei+cMin+cB+cQ+cA+cOn+cFi}</form>`,'Salvar',()=>{
   const f=Object.fromEntries(new FormData($('#fs'))),min=+f.min||0,q=+f.q||0,ac=+f.ac||0;
   if(!f.data||(!min&&!q)){msg($('#fs'),'Informe os minutos ou as questões.');return false}if(ac>q){msg($('#fs'),'Acertos não podem passar do total de questões.');return false}
@@ -2404,7 +2406,7 @@ function vAgora(m){const t=today(),c=S.cfg,T0=S.timer;pvVira();
  const abre=LK&&c.abrirLink!==false?'Abre junto: <b>'+esc(LK.lab.replace(' · ',', '))+'</b>':o&&tpOfBlock(o.tipo)==='outro'?'Celular longe, folha e caneta na mesa.':o&&(c.apSem||{})[tpOfBlock(o.tipo)]?'Material na mesa, celular longe. <button class="tl" id="agAp">Abrir um site junto</button>':o&&APPS[tpOfBlock(o.tipo)]?'<button class="tl" id="agAp">'+({teoria:'Escolha sua aula ou PDF',questoes:'Escolha seu site de questões',lei:'Escolha onde você lê a lei',juris:'Escolha onde você lê julgados'}[tpOfBlock(o.tipo)])+'</button> para abrir junto com o foco.':'';
  let body='';
  if(run)body=`<div class="focus"><div class="clock" data-tm>--:--</div>${T0.mode==='foco'?'<div class="bar thin"><i data-tb style="width:0"></i></div>':''}<p class="mut" style="margin:10px 0 0">${T0.prim?(T0.al?'<b>Você cumpriu os 10 minutos.</b> Termine agora ou aproveite o embalo.':'São só 10 minutos. Depois você decide se para ou continua.'):`${T0.mode==='livre'?'Cronômetro livre':'Meta de '+T0.alvo+' min'}${T0.pz?', <b>pausado</b>':''}. Celular longe e uma aba só.`}</p></div>
-  <div class="act"><button class="btn p big" id="tfim">${ico('stop').replace('<svg','<svg class="f"')}Terminar e registrar</button></div><div class="qa"><button id="tpz">${ico(T0.pz?'play':'pause')}${T0.pz?'Continuar':'Pausar'}</button><button id="tcan">Descartar</button></div>
+  ${tEsq(T0)?`<div class="av">${ico('alvo')}<p><b>Esqueceu o cronômetro ligado?</b> Já são ${fh(Math.round(tel()/60000))}${T0.mode==='livre'?'':' em um bloco de '+T0.alvo+' min'}. <button class="tl" id="tok">Ainda estou estudando</button></p></div>`:''}<div class="act"><button class="btn p big" id="tfim">${ico('stop').replace('<svg','<svg class="f"')}${tEsq(T0)&&T0.mode!=='livre'?'Registrar os '+T0.alvo+' min':'Terminar e registrar'}</button></div><div class="qa"><button id="tpz">${ico(T0.pz?'play':'pause')}${T0.pz?'Continuar':'Pausar'}</button><button id="tcan">Descartar</button></div>
   ${CH.h?`<div class="lnks">${CH.h}</div>`:''}
   ${T0.prim?'':'<form class="pad" id="fpad" onsubmit="return false"><label>Lembrou de algo fora do estudo? Anote e volte ao foco<input id="dpad" autocomplete="off" placeholder="ex.: responder a mensagem do banco"></label><button class="btn s" id="dpok">Anotar</button></form>'}`;
  else if(o&&o.tipo==='Revisão')body=`<div class="act"><a class="btn p big" href="#revisoes">${ico('play').replace('<svg','<svg class="f"')}Começar revisões${due?' ('+due+')':''}</a></div>${RIT}<div class="qa">${trc}${menu}</div>${WHY}`;
@@ -2432,7 +2434,7 @@ function vAgora(m){const t=today(),c=S.cfg,T0=S.timer;pvVira();
  const startO=mode=>{const vai=()=>startTimer({mode,disc:o?o.disc:null,top:o?o.top:null,tipo:o?o.tipo:'Teoria',alvo:dur,plan:!!(A&&!A.extra),...(LC?{lei:LC.id}:{})});if(mode==='foco'&&!LK&&ondeFalta(o)){ondeVai(o,vai);return}if(mode==='foco'&&LK&&c.abrirLink!==false)openMat(LK.m);vai()};
  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  const startR=()=>{if(!RT)return;const L=linkFor({...RT});if(L&&c.abrirLink!==false)openMat(L.m);startTimer({mode:'foco',disc:RT.disc,top:RT.top,tipo:'Questões',alvo:RT.len,aq:1})};
- on('agRt',startR);on('agRt2',startR);on('tgo',()=>startO('foco'));on('tlv',()=>startO('livre'));on('tfim',stopTimer);on('tpz',pauseTimer);
+ on('agRt',startR);on('agRt2',startR);on('tgo',()=>startO('foco'));on('tlv',()=>startO('livre'));on('tfim',stopTimer);on('tok',()=>{S.timer.ok=1;save()});on('tpz',pauseTimer);
  on('tcan',e=>confirm2(e.currentTarget,()=>{S.timer=null;save()}));on('tskp',()=>{S.timer=null;save()});
  on('agReg',()=>openSess({data:t,disc:o.disc,top:o.top,tipo:o.tipo,min:dur,plan:!!(A&&!A.extra)}));
  on('agSk',()=>{let k=S.skip&&S.skip.d===t?S.skip:{d:t,t:[],dc:{},rev:false};if(o.tipo==='Revisão')k.rev=true;else{if(o.top)k.t.push(o.top);if(o.disc)k.dc[o.disc]=(k.dc[o.disc]||0)+1}S.skip=k;S.ovr=null;save();toast('Pulado por hoje')});on('agTr',()=>trocar(o));on('agOvx',()=>{S.ovr=null;save()});on('agOut',()=>openSess({data:t,disc:o?o.disc:'',tipo:'Teoria'}));
