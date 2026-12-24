@@ -56,13 +56,13 @@ for (const c of CAR) {
       const dias = []; for (let i = 0; i < 7; i++) { const d = new Date(2027, 0, 4 + i), s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); dias.push(C.planFor(s).filter(b => b.s != null && !b.leve).map(b => ({ s: b.s, e: b.e, m: (C.discOf(b.disc) || {}).nome || 'Revisões', c: (C.discOf(b.disc) || {}).cor || '#223f9f', tp: b.tipo, t: b.topic || '' }))); }
       const PJ = C.projecao('inc'); o.sem.push({ dias, s80: PJ.s80, n12: PJ.n12, tot: S.topicos.length });
     }
-    const Z = P.map(() => []);
+    const Z = P.map(() => []), A = [];
     for (const [id, i] of R) {
-      try { const e = await C.bibPega(id, i); S.editais = [{ ...e, id: 'pub', on: true }]; S.discs = []; S.topicos = []; C.rebuild(); } catch (x) { continue; }
+      try { const e = await C.bibPega(id, i); S.editais = [{ ...e, id: 'pub', on: true }]; S.discs = []; S.topicos = []; C.rebuild(); A.push(S.topicos.length); } catch (x) { continue; }
       P.forEach((p, j) => { S.fixos = p.f.map((f, n) => ({ id: 'f' + n, ...f })); S.cfg.horas = p.h; S.cfg.turno = p.turno; C.setVER(); const q = C.projecao('inc'); if (q) Z[j].push(q.s80); });
     }
     const med = L => { L = L.slice().sort((a, b) => a - b); return L.length ? L[Math.floor((L.length - 1) / 2)] : null; };
-    o.z = Z.map(med); o.nz = Z[0].length;
+    o.z = Z.map(med); o.nz = Z[0].length; o.na = med(A);
     for (const x in S.cfg) delete S.cfg[x]; Object.assign(S.cfg, base); S.fixos = []; return o;
   }, [c.k, PERFIL, reais]);
 }
@@ -76,7 +76,7 @@ const cabeca = (t, d, url, ld) => `<!DOCTYPE html>
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/marca/site.css"><link rel="stylesheet" href="/marca/edital.css"><link rel="stylesheet" href="/marca/cronograma.css">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/marca/capa.png">${ld.map(x => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...x })}</script>`).join('')}</head>`;
 const faqLd = P => ({ '@type': 'FAQPage', mainEntity: P.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }), faq = P => `<section class="perg"><h2>Perguntas frequentes</h2>${P.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
-const DW = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'], mes = w => { const m = Math.max(1, Math.round(w / 4.345)); return m > 60 ? 'mais de 5 anos' : m > 23 ? `${num(Math.round(m / 6) / 2)} anos` : `${m} ${m === 1 ? 'mês' : 'meses'}`; };
+const DW = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'], mes = w => { const m = Math.max(1, Math.round(w / 4.345)); return m > 48 ? `${num(Math.round(m / 6) / 2)} anos` : `${m} ${m === 1 ? 'mês' : 'meses'}`; };
 const acao = b => b.tp === 'Teoria' ? 'Teoria' : b.tp;
 
 fs.rmSync(SAI, { recursive: true, force: true }); fs.mkdirSync(SAI, { recursive: true });
@@ -103,7 +103,7 @@ ${topo}
 <ol class="crt">${topo12.map(x => `<li><b>${esc(curto(x.n, 96))}</b><span>${esc(x.m)}</span></li>`).join('')}</ol>
 <h2>A semana pronta</h2>
 <p>Cada assunto começa com teoria curta ou lei e volta logo depois em questões. As revisões entram depois de 1, 7 e 30 dias.</p>
-${PERFIL.map((p, i) => `<details class="evd crs"${i ? '' : ' open'} data-h="${p.h}"><summary><b>${p.t}</b></summary><p class="crp">${p.d}</p>${d.sem[i].dias.map((L, j) => `<div class="crd"><b>${DW[j]}</b>${L.length ? `<ol>${L.map(b => `<li style="--c:${b.c}"><span class="h">${hh(b.s)}</span><span><b>${esc(b.m)}</b><span>${esc(acao(b))}${b.tp === 'Revisão' ? ' do que você estudou' : ': ' + esc(curto(b.t.replace(/^.*?: (?=Direito|Lei)/, ''), 80))}, ${b.e - b.s} min</span></span></li>`).join('')}</ol>` : '<p>Folga</p>'}</div>`).join('')}<p class="crp">Neste ritmo, em 3 meses você fecha cerca de ${d.sem[i].n12} dos ${d.sem[i].tot} assuntos deste modelo.</p></details>`).join('\n')}
+${PERFIL.map((p, i) => `<details class="evd crs"${i ? '' : ' open'} data-h="${p.h}"><summary><b>${p.t}</b></summary><p class="crp">${p.d}</p>${d.sem[i].dias.map((L, j) => `<div class="crd"><b>${DW[j]}</b>${L.length ? `<ol>${L.map(b => `<li style="--c:${b.c}"><span class="h">${hh(b.s)}</span><span><b>${esc(b.m)}</b><span>${esc(acao(b))}${b.tp === 'Revisão' ? ' do que você estudou' : ': ' + esc(curto(b.t.replace(/^.*?: (?=Direito|Lei)/, ''), 80))}, ${b.e - b.s} min</span></span></li>`).join('')}</ol>` : '<p>Folga</p>'}</div>`).join('')}<p class="crp">${d.z[i] ? `Neste ritmo, cobrir 80% do que mais cai leva cerca de ${mes(d.z[i])}, para quem começa do zero.` : ''}</p></details>`).join('\n')}
 <h2>Como adaptar à sua rotina</h2>
 <ol class="crn"><li><b>Marque primeiro o que não muda:</b> trabalho, trajeto, filhos, almoço. O estudo entra no que sobra, com 15 minutos de folga.</li><li><b>Troque os horários, não as matérias.</b> A proporção é o que faz o plano cobrir a prova.</li><li><b>Perdeu um dia? Siga em frente.</b> Empurrar tudo para amanhã é o que derruba o cronograma na segunda semana.</li><li><b>Depois de 30 dias, olhe o acerto.</b> Dê mais tempo às matérias em que você erra mais e que pesam na prova.</li></ol>
 <p>A Central Concurseira faz esses ajustes sozinha: lê o seu edital, encaixa os blocos no seu horário e diz, a cada dia, o que estudar agora.</p>
@@ -118,18 +118,22 @@ ${pe}<script src="/marca/cronograma.js" defer></script></body></html>`;
 }
 
 // índice
+const CURTO = { tec: 'Técnico judiciário', tect: 'Técnico do TRT', inv: 'Escrivão, investigador e agente', aj: 'Analista judiciário', ajt: 'Analista do TRT', proc: 'Procurador' };
 const PI = [
   ['Como montar um cronograma de estudos para concurso?', 'Em quatro passos: liste as matérias do edital, veja quanto cada uma vale na prova, some as horas que sobram na sua semana e divida essas horas pelo peso. Dentro de cada matéria, comece pelos assuntos que mais caem, com teoria curta e questões logo depois.'],
   ['Cronograma ou ciclo de estudos: qual usar?', 'O cronograma marca dia e hora e combina com rotina fixa. O ciclo é uma sequência de matérias que continua de onde parou, sem dia marcado, e combina com quem trabalha em escala. A Central aceita os dois.'],
   ['Quem trabalha 8 horas consegue estudar para concurso?', 'Consegue, com menos horas e mais foco. Uma hora por noite e um bloco maior no fim de semana somam cerca de 10 horas. Nesse ritmo, a ordem importa mais: o que mais cai vem primeiro.'],
   ['O cronograma é grátis?', 'É. As páginas podem ser impressas e baixadas em planilha sem cadastro, e o app monta a versão com o seu edital e o seu horário de graça.'],
-], G = [...new Set(CAR.map(c => c.g))], url0 = `${SITE}/cronograma-de-estudos/`;
+], url0 = `${SITE}/cronograma-de-estudos/`;
 fs.writeFileSync(path.join(SAI, 'index.html'), (cabeca('Cronograma de estudos para concurso: modelos prontos por carreira', 'Cronogramas de estudo prontos para delegado, escrivão, tribunais, magistratura, MP, defensoria e fiscal, com 10, 20 e 30 horas por semana. Grátis, para imprimir ou adaptar.', url0, [faqLd(PI)]) + `<body>
 ${topo.replace('href="/cronograma-de-estudos/">Carreiras', 'href="/">Abrir o app')}
 <main class="w ev cr"><h1>Cronograma de estudos para concurso</h1>
 <p class="evs">Modelos prontos por carreira, com a semana de 10, 20 e 30 horas. O tempo de cada matéria sai do peso dela nos editais, e não de palpite.</p>
 <div class="bs"><a class="b p" href="/conheca.html">Montar o meu em 1 minuto</a></div>
-${G.map(g => `<section class="evg"><h2>${g}</h2><ul class="evl">${CAR.filter(c => c.g === g).map(c => `<li><a href="/cronograma-de-estudos/${c.s}/">${esc(c.n)}</a> <span>${D[c.k].mats.slice(0, 3).map(m => m.n.replace(/^Direito /, '')).join(', ')} primeiro</span></li>`).join('')}</ul></section>`).join('\n')}
+<h2>Escolha a carreira</h2>
+<p>Toque para abrir a semana pronta. Ao lado, quantos meses leva para cobrir 80% do que mais cai, com 10, 20 e 30 horas por semana.</p>
+<div class="crw"><table class="crm"><thead><tr><th>Carreira</th><th>10 h</th><th>20 h</th><th>30 h</th></tr></thead><tbody>${CAR.filter(c => D[c.k].z[0]).sort((a, b) => D[a.k].z[0] - D[b.k].z[0]).map(c => { const d = D[c.k], m = w => Math.max(1, Math.round(w / 4.345)); return `<tr><td><a href="/cronograma-de-estudos/${c.s}/">${esc(CURTO[c.k] || c.n)}</a><span>${d.na} assuntos</span></td>${d.z.map(w => `<td>${m(w)}<i> ${m(w) === 1 ? 'mês' : 'meses'}</i></td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
+<p class="evm">Assuntos e meses são o valor do meio entre os 9 editais mais recentes de cada carreira no catálogo da Central. É uma estimativa para quem começa do zero, somando teoria curta, lei e questões de cada assunto. Quem já estudou parte do edital leva menos. <a href="/metodo.html">Como a conta é feita</a>.</p>
 <h2>Para quem trabalha o dia todo</h2>
 <p>Dez horas por semana cabem assim: um bloco em cada noite de segunda a sexta, três no sábado e dois no domingo. O erro comum é copiar o cronograma de quem estuda 40 horas. Use a versão de 10 horas da sua carreira e aumente só depois de cumprir três semanas seguidas.</p>
 <h2>Para quem está na reta final</h2>
