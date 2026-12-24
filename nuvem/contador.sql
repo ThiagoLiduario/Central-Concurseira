@@ -36,7 +36,10 @@ begin
     'contas', (select count(*) from auth.users),
     'contasdia', coalesce((select jsonb_object_agg(x.d, x.n) from (select (u.created_at at time zone 'America/Sao_Paulo')::date as d, count(*) as n from auth.users u group by 1) x), '{}'::jsonb),
     'confirmadas', (select count(*) from auth.users u where u.email_confirmed_at is not null),
-    'sincronizam', (select count(*) from public.estados e where e.atualizado > now() - interval '7 days'));
+    'sincronizam', (select count(*) from public.estados e where e.atualizado > now() - interval '7 days'),
+    -- contas com 28 dias ou mais: quantas ainda gravaram algo depois do 21º dia
+    'semana4', (select jsonb_build_array(count(*), count(*) filter (where e.atualizado > u.created_at + interval '21 days'))
+                  from auth.users u left join public.estados e on e.user_id = u.id where u.created_at < now() - interval '28 days'));
 end $$;
 revoke all on function public.numeros () from public, anon;
 grant execute on function public.numeros () to authenticated;

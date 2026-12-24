@@ -1,0 +1,8 @@
+/* cronograma pronto: baixar em planilha e imprimir. Nada é enviado. */
+(function(){
+var $$=function(s,e){return[].slice.call((e||document).querySelectorAll(s))},m=document.querySelector('main[data-cr]'),st=document.getElementById('st');if(!m)return;
+var q=function(t){return'"'+String(t).replace(/\s+/g,' ').trim().replace(/"/g,'""')+'"'},tx=function(e){return e?e.textContent:''};
+function csv(){var L=[['Horas por semana','Dia','Começa','Matéria','O que fazer','Feito']];$$('.crs').forEach(function(d){$$('.crd',d).forEach(function(x){$$('li',x).forEach(function(l){var c=l.lastElementChild;L.push([d.dataset.h,tx(x.querySelector('b')),tx(l.querySelector('.h')),tx(c.querySelector('b')),tx(c.querySelector('span')),''])})})});L.push([]);var t=document.querySelector('table[data-tb]');$$('tr',t).forEach(function(r){L.push($$('th,td',r).map(tx))});L.push([]);L.push(['Feito com a Central Concurseira: centralconcurseira.com.br']);return'\ufeff'+L.map(function(l){return l.map(q).join(';')}).join('\r\n')}
+$$('[data-cx]').forEach(function(b){b.onclick=function(){if(b.dataset.cx==='print'){$$('details.crs').forEach(function(d){d.open=true});window.print();return}try{var u=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='cronograma-'+m.dataset.cr+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},9000);st.textContent='Planilha baixada. Abre no Excel e no Google Planilhas. Quer que ela se refaça sozinha? Monte com o seu horário.'}catch(e){st.textContent='Não consegui gerar o arquivo neste navegador. Tente Imprimir.'}}});
+addEventListener('beforeprint',function(){$$('details').forEach(function(d){d.open=true})});
+})();

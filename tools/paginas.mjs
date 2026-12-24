@@ -22,7 +22,7 @@ await pg.route(/supabase|cdnjs/, r => r.abort());
 await pg.goto('http://127.0.0.1:8798/index.html#inicio'); await pg.waitForFunction(() => window.__cc && window.__cc.vtPub);
 
 const topo = (d = '') => `<header class="w topo"><a class="m" href="/conheca.html">${LOGO}Central Concurseira</a><a class="b s" href="${d || '/'}">${d ? 'Ver outros' : 'Abrir o app'}</a></header>`;
-const pe = `<footer class="w pe"><a href="/edital-verticalizado/">Editais verticalizados</a><a href="/conheca.html">Conheça a Central</a><a href="/metodo.html">Método</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></footer>`;
+const pe = `<footer class="w pe"><a href="/edital-verticalizado/">Editais verticalizados</a><a href="/cronograma-de-estudos/">Cronogramas por carreira</a><a href="/conheca.html">Conheça a Central</a><a href="/metodo.html">Método</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></footer>`;
 const cabeca = (t, d, url, extra = '') => `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title><meta name="description" content="${esc(d)}"><link rel="canonical" href="${url}"><meta name="theme-color" content="#101b3b">
@@ -92,6 +92,9 @@ ${G.map(([a, L]) => `<section class="evg"><h2>${AREA[a]}</h2><ul class="evl">${L
 </main>
 ${pe}<script src="/marca/edital.js" defer></script></body></html>`).normalize('NFC'));
 const ult = P.map(p => p.lido).sort().pop();
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[[SITE + '/conheca.html'], [url0, ult], [SITE + '/metodo.html'], ...P.map(p => [p.url, p.lido]).sort((a, b) => a[0].localeCompare(b[0]))].map(([u, l]) => `<url><loc>${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+// lista enxuta para tools/cronogramas.mjs, e as páginas de cronograma entram no mapa do site
+fs.writeFileSync(path.join(ROOT, 'catalogo/paginas.json'), JSON.stringify(P.map(p => ({ u: `/edital-verticalizado/${p.slug}/`, org: p.org, cargo: p.c.nome, ano: p.e.ano, pf: p.d.pf || '', id: p.e.id, i: p.i }))));
+const CRO = path.join(ROOT, 'cronograma-de-estudos'), cro = fs.existsSync(CRO) ? [CRO, ...fs.readdirSync(CRO, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => path.join(CRO, x.name))].map(x => [SITE + '/' + path.relative(ROOT, x) + '/']) : [];
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[[SITE + '/conheca.html'], [url0, ult], [SITE + '/metodo.html'], ...cro, ...P.map(p => [p.url, p.lido]).sort((a, b) => a[0].localeCompare(b[0]))].map(([u, l]) => `<url><loc>${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${P.length} páginas de ${orgs} editais. Fora: ${FORA.length}`); FORA.forEach(f => console.log('  ' + f.join(' | ')));
