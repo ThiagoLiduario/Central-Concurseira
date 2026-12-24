@@ -73,7 +73,7 @@ ${d.mats.map((m, k) => `<details class="evd" id="m${k + 1}" data-n="${esc(m.n)}"
 ${irmaos.length ? `<h2>Outros editais ${esc(p.org)}</h2>${lista(irmaos)}` : ''}${carreira.length ? `<h2>O mesmo tipo de cargo em outros lugares</h2>${lista(carreira)}` : ''}
 <p class="evm">Página feita a partir do <a href="${esc(p.pagina || d.fonte)}" rel="noopener nofollow" target="_blank">edital oficial</a>. Confira nele o texto completo e as retificações.${trunc ? ' Assuntos muito longos aparecem resumidos, com reticências.' : ''} A Central Concurseira não tem vínculo com o órgão nem com a banca.</p>
 </main>
-${pe}<script src="/marca/vertical.js" defer></script><script src="/marca/edital.js" defer></script></body></html>`;
+${pe}<script src="/marca/vertical.js" defer></script><script src="/marca/edital.js" defer></script><script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`;
   fs.mkdirSync(path.join(SAI, p.slug)); fs.writeFileSync(path.join(SAI, p.slug, 'index.html'), html.normalize('NFC'));
 }
 
@@ -90,7 +90,7 @@ ${G.map(([a, L]) => `<section class="evg"><h2>${AREA[a]}</h2><ul class="evl">${L
 <p id="qz" hidden>Não tenho essa prova pronta. <a href="/#inicio">Abra a Central</a> e envie o PDF do edital, ou comece só pelo cargo.</p>
 <section class="perg"><h2>Perguntas frequentes</h2>${perg.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
 </main>
-${pe}<script src="/marca/edital.js" defer></script></body></html>`).normalize('NFC'));
+${pe}<script src="/marca/edital.js" defer></script><script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`).normalize('NFC'));
 const ult = P.map(p => p.lido).sort().pop();
 // lista enxuta para tools/cronogramas.mjs, e as páginas de cronograma entram no mapa do site
 fs.writeFileSync(path.join(ROOT, 'catalogo/paginas.json'), JSON.stringify(P.map(p => ({ u: `/edital-verticalizado/${p.slug}/`, org: p.org, cargo: p.c.nome, ano: p.e.ano, pf: p.d.pf || '', id: p.e.id, i: p.i }))));

@@ -19,7 +19,9 @@ begin
   insert into public.acessos as a (dia, tipo, n)
   select (now() at time zone 'America/Sao_Paulo')::date, x.v, 1
     from (select distinct unnest(t) as v) x
-   where x.v in ('site', 'app', 'novo', 'prova', 'demo', 'conta', 'pronto', 'oab', 'estudou', 'volta')
+   where x.v in ('site', 'pag', 'app', 'novo', 'prova', 'demo', 'conta', 'pronto', 'oab', 'estudou', 'volta', 'plano', 'assina')
+      -- canal da primeira visita (v-) e de quem montou o plano (c-): só o nome do canal, nunca o endereço de origem
+      or x.v ~ '^[vc]-(ig|gg|wa|am|tt|yt|fb|ia|rd|pr|ct|ou|di)$'
   on conflict (dia, tipo) do update set n = a.n + 1;
 end $$;
 revoke all on function public.contar (text[]) from public;

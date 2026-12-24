@@ -113,7 +113,7 @@ ${faq(PF)}
 <h2>Cronogramas de outras carreiras</h2><ul class="evl">${CAR.filter(x => x !== c).map(x => `<li><a href="/cronograma-de-estudos/${x.s}/">${esc(x.n)}</a></li>`).join('')}</ul>
 <p class="evm">Modelo de estudo, sem vínculo com órgãos ou bancas. A incidência vem da contagem de questões por matéria em provas anteriores e de estimativa quando não há contagem. <a href="/metodo.html">Como a conta é feita</a>.</p>
 </main>
-${pe}<script src="/marca/cronograma.js" defer></script></body></html>`;
+${pe}<script src="/marca/cronograma.js" defer></script><script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`;
   fs.mkdirSync(path.join(SAI, c.s)); fs.writeFileSync(path.join(SAI, c.s, 'index.html'), html.normalize('NFC'));
 }
 
@@ -140,5 +140,5 @@ ${topo.replace('href="/cronograma-de-estudos/">Carreiras', 'href="/">Abrir o app
 <p>Nos últimos 30 dias, a teoria nova dá lugar a questões, lei seca e revisão do que você errou. Procure a sua prova nos <a href="/edital-verticalizado/">editais verticalizados</a>, ordene pelo que mais cai e feche primeiro os assuntos com nota de 8 a 10.</p>
 ${faq(PI)}
 </main>
-${pe}</body></html>`).normalize('NFC'));
+${pe}<script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`).normalize('NFC'));
 console.log(CAR.map(c => `${c.s}: ${D[c.k].mats.length} matérias, 80% em ${D[c.k].z.join('/')} semanas (${D[c.k].nz} editais; modelo ${D[c.k].sem.map(x => x.s80).join('/')}), blocos ${D[c.k].sem.map(x => x.dias.map(L => L.length).join('')).join(' ')}`).join('\n'));

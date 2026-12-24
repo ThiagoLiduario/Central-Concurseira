@@ -87,6 +87,17 @@ No app da Play Store, a compra digital passa pelo Google Play (hoje 15% nas assi
 
 ## 5. Manutenção
 
+**Números e canais.** O contador soma só totais por dia. Quando `nuvem/contador.sql` mudar, rode de novo no SQL Editor do Supabase; ele não apaga nada. Desde a versão 50 ele também soma por onde o aparelho chegou na primeira visita. Instagram, busca, TikTok, YouTube e IA são reconhecidos sozinhos. Nos outros lugares, use o link com o fim certo:
+
+| Onde você vai pôr o link | Endereço |
+|---|---|
+| Grupo de WhatsApp ou Telegram | `centralconcurseira.com.br/?de=wa` |
+| Professor ou perfil parceiro | `centralconcurseira.com.br/?de=pr` |
+| Cartaz com QR | `centralconcurseira.com.br/?de=ct` |
+| Reddit ou fórum | `centralconcurseira.com.br/?de=rd` |
+
+O resultado aparece em Ajustes, Números do app, em "Por onde chegaram".
+
 - Site: cada alteração enviada ao ramo `main` entra no ar sozinha em 1 a 2 minutos (GitHub Pages). A partir da versão 33, o app confere sozinho se há versão nova ao abrir e ao voltar para ele, e troca quando não há cronômetro, janela aberta nem texto sendo digitado. Em Ajustes, no fim da lista, "Buscar atualização" faz isso na hora.
 - Play Store: o app da loja abre o mesmo conteúdo do site, então telas e funções novas não dependem de revisão. Só mudanças em `android/` (ícone, widgets, notificações) exigem enviar um novo AAB no Play Console e esperar a análise do Google.
 - `.github/workflows/radar.yml` procura concursos novos nas bancas todo dia às 6h40, lê o edital e coloca na biblioteca. O que ele não lê com segurança entra em `catalogo/radar.json`, só com o endereço oficial.
