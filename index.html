@@ -1086,7 +1086,7 @@ let VIRA=0;const viraD=()=>{const n=new Date();if(VIRA&&n.getHours()*60+n.getMin
 function viraSet(){const a=tmin(S.cfg.acorda),z=tmin(S.cfg.dorme);VIRA=z>0&&z<a-60?Math.min(z+60,a-60):0}
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=52;/* igual ao número do cache em sw.js */
+const VS=53;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -1272,6 +1272,9 @@ function corteBloco(r){const e=S.editais.find(x=>x.on!==false&&cobPf(x)==='juiz'
 function ordered(did,mode){mode=mode||S.cfg.modo;const l=S.topicos.filter(t=>t.disc===did&&!t.est);return l.sort((a,b)=>(!!b.teo-!!a.teo)||(mode==='inc'?(weak(b)-weak(a))||(incOf(b)-incOf(a)):0)||(a.ord-b.ord))}
 /* blocos que um tópico consome, contando que teoria e questões avançam na proporção escolhida */
 function blocosDe(T){const M=mixV(),cont=Math.max(.05,M[0]+M[2]+M[3]),qu=Math.max(.05,M[1]);return Math.max(T.teo?0:nTh(T)/cont,(qNeed()+(weak(T)?1:0))/qu,1)}
+/* prazo: os números vêm de 19 simulações de uso completo com este mesmo motor (11 editais, 10, 20 e 30 horas por semana), e a conta fica a até 10% do medido na maioria.
+ Jurisprudência quase não fecha assunto, e cada assunto fechado passa a pedir revisão, reforço e manutenção, até 30% da semana */
+const blocosPz=T=>{const M=mixV();return Math.max(T.teo?0:nTh(T)/Math.max(.05,M[0]+M[2]+M[3]*.3),(qNeed()+(weak(T)?1:0))/Math.max(.05,M[1]),1)},cargaPz=(b,n)=>b-Math.min(b*.3,n*b*.003);
 const dueOf=x=>x.k==='e'?x.o.due:x.o.rev.due;
 function revAll(){return memo('rva',()=>{const t=today();return[...S.errs.filter(e=>e.due<=t).map(o=>({k:'e',o})),...S.topicos.filter(a=>a.rev&&a.rev.due<=t).map(o=>({k:'a',o}))].sort((a,b)=>dueOf(a).localeCompare(dueOf(b)))})}
 /* limite diário opcional: o que passa do limite fica para os próximos dias, do mais antigo para o mais novo */
@@ -1336,7 +1339,11 @@ const MIXP={auto:['Automático','Segue a sua carreira e a sua banca'],eq:['Equil
 /* equilíbrio entre teoria, questões, lei e jurisprudência pela carreira, ajustado pelo que as provas dela cobram (COBS: % de questões que citam lei, jurisprudência e caso prático) */
 const MIXG={juiz:[24,40,24],jfed:[25,40,22],jtrab:[25,40,22],enam:[26,40,24],prom:[24,40,24],defe:[24,40,23],dele:[26,42,22],pest:[26,40,22],pmun:[26,40,22],agu:[26,40,20],cart:[24,40,28],enac:[24,40,28],inv:[28,46,20],aj:[28,46,20],aa:[30,50,15],tec:[30,48,18],mpa:[28,46,20],fis:[34,48,14],ctl:[34,48,14]};
 function mixPerfil(){return memo('mxp',()=>{const n={};S.editais.forEach(e=>{if(e.on===false)return;const p=cobPf(e);if(p&&MIXG[p])n[p+'|'+(e.banca||'')]=(n[p+'|'+(e.banca||'')]||0)+(e.prio||1)});const k=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];if(!k)return null;const[p,b]=k.split('|'),s=typeof COBS!=='undefined'&&cobSel(COBS,p,b);const j=Math.round(Math.max(4,Math.min(20,s?3+s[1]*.45:10)));const v=MIXG[p],t=v[0]+v[1]+v[2],m=v.map(x=>Math.round(x*(100-j)/t));m[1]+=100-j-m[0]-m[1]-m[2];return{p,b,s,mix:[...m,j]}})}
-function mixAuto(d){const E=oabEt(d);if(E)return E.mix;const P=mixPerfil();if(P)return P.mix;const b=S.cfg.banca;return b==='Cebraspe'?[30,45,13,12]:b==='FCC'||b==='Vunesp'?[30,35,30,5]:b==='FGV'?[30,45,15,10]:[35,40,20,5]}
+/* quanto do tempo até a prova o edital pede, com um bloco de conteúdo e as questões de cada assunto. Acima de 1, nem assim cabe */
+const faltaTempo=()=>memo('flt',()=>{const n=daysToExam();if(!n||n<=14||S.cfg.foco===false)return 0;const B=+S.cfg.bloco||50,q=qNeed()+.45,ne=S.topicos.reduce((a,T)=>a+(T.est?0:(T.teo?0:1)+q),0);return ne/Math.max(1,n/7*weekMin()/B*.92)});
+function mixAuto(d){const E=oabEt(d);if(E)return E.mix;const P=mixPerfil(),b=S.cfg.banca,V=P?P.mix:b==='Cebraspe'?[30,45,13,12]:b==='FCC'||b==='Vunesp'?[30,35,30,5]:b==='FGV'?[30,45,15,10]:[35,40,20,5];
+ /* prova com data e edital maior que o tempo: reler a lei e os julgados do que já foi visto tiraria a vez do assunto que ainda não foi. Cada assunto recebe conteúdo uma vez, e o resto vai para questões */
+ const k=Math.max(0,Math.min(1,(faltaTempo()-.7)/.3));if(!k)return V;const c=V[0]+V[2]+V[3]*.4||1,A=[44*V[0]/c,56,44*V[2]/c,44*V[3]*.4/c],R=V.map((x,i)=>Math.round(x+(A[i]-x)*k));R[1]+=100-R.reduce((a,x)=>a+x,0);return R}
 function mixAlvo(d){const m=S.cfg.mix||{};if(m.p==='man'&&Array.isArray(m.v)&&m.v.length===4&&m.v.some(x=>+x>0))return m.v.map(x=>Math.max(0,+x||0));return(MIXP[m.p]&&MIXP[m.p][2])||mixAuto(d)}
 const temLetra=D=>LAWK.has(D.key)||D.key==='lo',temLei=()=>memo('tml',()=>S.discs.some(d=>temLetra(d)&&pesoOf(d)>0));
 /* sem matéria jurídica no plano, lei seca e jurisprudência viram teoria e questões */
@@ -1357,9 +1364,10 @@ function nTh(T,d){if(phase(d)>=1)return 1;const X=oabX();if(X&&X.oab.f===1&&S.ed
  Entram primeiro o que já está em andamento, o que a pessoa marcou como importante e o núcleo de cada matéria (nenhuma zera, porque há nota mínima por bloco ou por matéria); o resto disputa por questões por hora.
  O que fica de fora não some: vai para o fim e entra se sobrar tempo. */
 function foco(){return memo('foc',()=>{const n=daysToExam();if(!n||n<=14||S.cfg.foco===false)return null;const X=oabX();if(X&&X.oab.f===1&&S.editais.filter(e=>e.on!==false&&!e.manual).length===1)return null;
- const B=+S.cfg.bloco||50,cabe=Math.max(1,(n-10)/7*weekMin()/B*.9),ap=aperto(),tq=S.discs.reduce((a,D)=>a+pesoOf(D),0)||1,TS=topStats(),A=[];let need=0,vt=0,vf=0;
+ const B=+S.cfg.bloco||50,cabe=Math.max(1,(n-10)/7*weekMin()/B*.83),ap=aperto(),tq=S.discs.reduce((a,D)=>a+pesoOf(D),0)||1,TS=topStats(),A=[];let need=0,vt=0,vf=0;
  S.discs.forEach(D=>{const pq=pesoOf(D)/tq;if(!pq)return;const L=S.topicos.filter(T=>T.disc===D.id).map(T=>({T,r:Math.max(.2,Math.pow(Math.max(0,incOf(T)-1)/9,1.67))})),sr=L.reduce((a,x)=>a+x.r,0)||1;
-  L.sort((a,b)=>b.r-a.r);let ac=0,nu=0;L.forEach((x,i)=>{x.v=pq*x.r/sr;vt+=x.v;if(x.T.est){vf+=x.v;ac+=x.r/sr;return}x.c=Math.min(blocosDe(x.T)+.25,ap>1.6?(incOf(x.T)>=8?2.6:1.9):ap>1.1?3:99);x.D=D;need+=x.c;const st=TS[x.T.id];x.p=x.T.teo||st&&(st.th||st.qs)?3:x.T.incMan>=8?2:i<2||ac<.35&&nu+x.c<=pq*cabe*.6?1:0;if(x.p===1)nu+=x.c;ac+=x.r/sr;A.push(x)})});
+  L.sort((a,b)=>b.r-a.r);let ac=0,nu=0;L.forEach((x,i)=>{x.v=pq*x.r/sr;vt+=x.v;if(x.T.est){vf+=x.v;ac+=x.r/sr;return}/* blocos por assunto medidos em 12 simulações com data de prova: conteúdo, questões, reforço e manutenção. Com isso, o que a tela diz que cabe ficou a até 5 pontos do que se conclui fazendo tudo */
+   const I=incOf(x.T);x.c=Math.min(blocosDe(x.T)+.25,ap>1.6?(I>=8?3.8:I>=6?3.4:2.9):ap>1.1?3.6:3.7);x.D=D;need+=x.c;const st=TS[x.T.id];x.p=x.T.teo||st&&(st.th||st.qs)?3:x.T.incMan>=8?2:i<2||ac<.35&&nu+x.c<=pq*cabe*.6?1:0;if(x.p===1)nu+=x.c;ac+=x.r/sr;A.push(x)})});
  if(need<=cabe*1.03)return{cabe:1,need,tem:cabe,fora:new Set(),dis:custoDe(A)};
  /* cada bloco a mais no mesmo assunto rende menos que o anterior. A conta procura o ponto em que o próximo bloco vale o mesmo em qualquer assunto: quem fica abaixo dele não entra */
  const TAU=1.6,us=(x,l)=>{const u=TAU*Math.log(x.v/l);return u<.6&&!x.p?0:Math.max(x.c,Math.min(6,u))},so=l=>A.reduce((a,x)=>a+us(x,l),0);let lo=1e-9,hi=1;for(let k=0;k<44;k++){const m=Math.sqrt(lo*hi);so(m)>cabe?lo=m:hi=m}
@@ -1397,23 +1405,28 @@ function topicNext(Z,did,ctx){if((discOf(did)||{}).key===PCK&&ctx.len<30)return 
  /* intervalo mínimo para um assunto concluído voltar: cresce com o domínio e encurta perto da prova. O tempo que sobra vai para assunto novo. */
  const volta=(z,acc)=>acc!=null&&acc<.6?(ph===2?3:Math.min(10,2+z.qs*2)):ph===2?4:ph===1?10:z.qs<=1?14:28;
  const oab1=!!(oabX()&&oabX().oab.f===1),algum=L.some(T=>{const z=Z.tp[T.id];return z.th||z.teo||z.est||z.qs});
- const alta=ph===1&&L.some(T=>incOf(T)>=5),c=[],novo=T=>S.cfg.modo==='inc'?20+Math.min(incOf(T),10)*3:50-(seqRank[T.id]||0)*.01,wNovo=T=>S.cfg.modo==='inc'?`Assunto novo, nota ${String(incOf(T)).replace('.',',')} de 10 no quanto costuma cair${(T.eds||[]).length>1?', cobrado em '+T.eds.length+' editais':''}`:'Próximo assunto na ordem do edital';
+ /* na reta final, o que mais cai entra primeiro. Quando isso acaba, o resto do que cabe continua entrando: antes, os últimos 60 dias não abriam mais assunto nenhum */
+ const alta=ph===1&&L.some(T=>{const z=Z.tp[T.id];return incOf(T)>=5&&!(z.th||z.teo||z.est||z.qs)}),c=[],novo=T=>S.cfg.modo==='inc'?20+Math.min(incOf(T),10)*3:50-(seqRank[T.id]||0)*.01,wNovo=T=>S.cfg.modo==='inc'?`Assunto novo, nota ${String(incOf(T)).replace('.',',')} de 10 no quanto costuma cair${(T.eds||[]).length>1?', cobrado em '+T.eds.length+' editais':''}`:'Próximo assunto na ordem do edital';
  /* prova em até 14 dias e quase nada registrado: a pessoa chegou agora. Entram os assuntos que mais caem, por questões e pela letra da lei */
  const RF=ph===2&&!oab1&&memo('rfn',()=>S.topicos.filter(T=>T.teo||T.est).length<15),RT=RF?new Set(L.slice().sort((a,b2)=>incOf(b2)-incOf(a)).slice(0,5).map(T=>T.id)):null;
+ /* falta tempo e ainda há assunto do foco sem ver nesta matéria: reler lei, julgado e questões de manutenção esperam */
+ const cu=ph<2&&faltaTempo()>.7&&L.some(T=>{const z=Z.tp[T.id];return!(z.th||z.teo||z.est)})?-70:0;
  L.forEach(T=>{const z=Z.tp[T.id],inc=Math.min(incOf(T),10),acc=z.q>=5?z.ac/z.q:null,need=nTh(T,t),visto=z.th>0||z.teo||z.est;
   /* lei seca e jurisprudência: só nas matérias jurídicas. No assunto em andamento, a lei vale como parte da teoria; no concluído, volta com intervalo */
   const feito=z.teo||z.est;
-  if(law&&visto&&MX[2]>0&&!(feito&&(z.le?dias(z.lastL)<(ph===2?5:21):oab1&&inc<9&&D.key!=='oab')))c.push({T,tipo:'Lei seca',pri:feito?2+inc*2.2-Math.min(3,z.le)*6:72+inc*2.5-z.le*22-Math.max(0,6-dias(z.lastL))*8,why:[z.le?`Reler a lei deste assunto: última leitura há ${pl(dias(z.lastL),'dia','dias')}`:'Letra da lei do assunto que você já começou']});
-  if(law&&D.key!=='lo'&&D.key!=='oab'&&feito&&MX[3]>0&&!(z.ju?oab1||dias(z.lastJ)<(ph===2?10:45):oab1&&inc<8))c.push({T,tipo:'Jurisprudência',pri:40+inc*3-Math.min(3,z.ju)*12,why:[z.ju?`Rever súmulas e julgados: última leitura há ${pl(dias(z.lastJ),'dia','dias')}`:'Súmulas e julgados do assunto que você já estudou']});
+  if(law&&visto&&MX[2]>0&&!(feito&&(z.le?dias(z.lastL)<(ph===2?5:21):oab1&&inc<9&&D.key!=='oab')))c.push({T,tipo:'Lei seca',pri:feito?2+inc*2.2-Math.min(3,z.le)*6+cu:72+inc*2.5-z.le*22-Math.max(0,6-dias(z.lastL))*8,why:[z.le?`Reler a lei deste assunto: última leitura há ${pl(dias(z.lastL),'dia','dias')}`:'Letra da lei do assunto que você já começou']});
+  if(law&&D.key!=='lo'&&D.key!=='oab'&&feito&&MX[3]>0&&!(z.ju?oab1||dias(z.lastJ)<(ph===2?10:45):oab1&&inc<8))c.push({T,tipo:'Jurisprudência',pri:40+inc*3-Math.min(3,z.ju)*12+(z.ju?cu:cu*.5),why:[z.ju?`Rever súmulas e julgados: última leitura há ${pl(dias(z.lastJ),'dia','dias')}`:'Súmulas e julgados do assunto que você já estudou']});
   if(z.est&&T.dk===PCK&&/^Como montar/.test(T.nome))return;
   if(z.est){if(z.lastQ&&dias(z.lastQ)<volta(z,acc))return;if(acc!=null&&acc<.6)c.push({T,tipo:'Questões',pri:62+(.6-acc)*60,why:[`Assunto concluído, mas o acerto está em ${pc(acc)}: reforço com questões`]});
-   else c.push({T,tipo:'Questões',pri:Math.min(44,10+dias(z.lastQ)*2),why:[z.lastQ?`Manter vivo: últimas questões deste assunto há ${pl(dias(z.lastQ),'dia','dias')}`:'Assunto concluído ainda sem questões registradas']});return}
+   else c.push({T,tipo:'Questões',pri:Math.min(44,10+dias(z.lastQ)*2)+cu*.5,why:[z.lastQ?`Manter vivo: últimas questões deste assunto há ${pl(dias(z.lastQ),'dia','dias')}`:'Assunto concluído ainda sem questões registradas']});return}
   if(T.ja&&z.teo&&!z.th&&!z.qs){c.push({T,tipo:'Questões',pri:22+inc*3,why:['Você já estudou este assunto: as questões mostram o que ainda falta']});return}
   if(z.teo){const since=z.lastTh?diff(z.lastTh,t):30;
-   const depois=!z.qs||z.lastTh&&z.lastQ&&z.lastQ<z.lastTh;if(!depois&&z.qs>=qNeed()&&!(acc!=null&&acc<.65)&&dias(z.lastQ)<volta(z,acc))return;if(acc!=null&&acc<.65&&!depois&&dias(z.lastQ)<Math.min(8,z.qs*2))return;
+   const depois=!z.qs||z.lastTh&&z.lastQ&&z.lastQ<z.lastTh;/* aberto depois das questões: o acerto está baixo, ou a última sessão foi fraca e o assunto não fechou. Volta em poucos dias, e o intervalo cresce a cada bloco */
+   const ab=!depois&&z.qs>=qNeed(),fraco=acc!=null&&acc<.65;if(!depois&&(fraco?dias(z.lastQ)<(inc<6&&z.qs>2?Math.min(21,z.qs*4):Math.min(8,z.qs*2)):ab&&dias(z.lastQ)<Math.min(21,z.qs*z.qs+1)))return;
    if(depois)c.push({T,tipo:'Questões',pri:since>=1?100+Math.min(since,10)*3:58,bo:since>=1?Math.min(220,150+since*15):0,why:[since>=1?`Teoria feita ${since===1?'ontem':'há '+since+' dias'} e ${z.qs?'nenhuma questão depois dela':'ainda sem questões'}: responder agora, de memória, é o que fixa`:'Teoria concluída hoje: questões fecham o assunto']});
-   else if(acc!=null&&acc<.65)c.push({T,tipo:'Questões',pri:80+(.65-acc)*100,rf:1,bo:60,why:[`Acerto de ${pc(acc)} neste assunto: bloco de reforço`]});
-   else c.push({T,tipo:'Questões',pri:45,why:[b==='Cebraspe'&&z.qs<qNeed()?'Cebraspe: mais um bloco de questões antes de concluir':'Teoria feita: falta fechar o assunto com questões']});return}
+   /* o registro promete um bloco de reforço: a cada dia de espera ele sobe na fila, para não perder a vez para assunto novo por meses */
+   else if(fraco)c.push({T,tipo:'Questões',pri:80+(.65-acc)*100+Math.min(45,dias(z.lastQ)*3),rf:1,bo:60+Math.min(90,dias(z.lastQ)*6),why:[`Acerto de ${pc(acc)} neste assunto: bloco de reforço`]});
+   else c.push({T,tipo:'Questões',pri:45+(ab?Math.min(45,dias(z.lastQ)*3):0),bo:ab?Math.min(100,dias(z.lastQ)*6):0,why:[b==='Cebraspe'&&z.qs<qNeed()?'Cebraspe: mais um bloco de questões antes de concluir':ab?'O assunto ficou aberto na última vez: mais um bloco de questões fecha':'Teoria feita: falta fechar o assunto com questões']});return}
   if(z.th>0){if(!z.lastQ||z.lastTh&&z.lastQ<z.lastTh)c.push({T,tipo:'Questões',pri:64+Math.min(5,dias(z.lastTh))*4,why:['Questões sobre a parte já estudada, antes de seguir na teoria'+(T.onde?' · parou em '+T.onde:'')]});
    if(ph===2||!MX[0])return;const k=Math.max(need,z.th+1);c.push({T,tipo:'Teoria',pri:90,bo:Math.min(80,30+(z.lastTh?diff(z.lastTh,t):0)*8),why:[`Continuação: teoria ${z.th+1} de ${k}${T.onde?' · parou em '+T.onde:''}`]});return}
   if(RF){if(!RT.has(T.id))return;if(MX[1]>0&&!z.qs)c.push({T,tipo:'Questões',pri:34+inc*3,nw:1,why:['A prova está perto: questões do que mais cai mostram onde você perde pontos']});if(law&&MX[2]>0&&!z.le)c.push({T,tipo:'Lei seca',pri:22+inc*3,nw:1,why:['A prova está perto: a letra da lei do que mais cai']});return}
@@ -1424,7 +1437,7 @@ function topicNext(Z,did,ctx){if((discOf(did)||{}).key===PCK&&ctx.len<30)return 
   if(MX[1]>0&&(!z.qs||oab1&&dias(z.lastQ)>=12))c.push(oab1&&ph>=1?{T,tipo:'Questões',pri:novo(T)-12-z.qs*26,bo:-30,nw:1,why:[wNovo(T),'Com a prova perto, o assunto novo entra por questões comentadas']}:{T,tipo:'Questões',pri:novo(T)-150-z.qs*14,bo:-260,nw:1,why:[wNovo(T),'Pré-teste: tentar responder antes da teoria prepara a memória']})});
  if(ctx.late||ctx.len<30){const old=L.filter(T=>{const z=Z.tp[T.id];return(z.est||z.teo&&z.qs)&&dias(z.lastQ)>=10}).sort((a,b2)=>String(Z.tp[a.id].lastQ||'').localeCompare(String(Z.tp[b2.id].lastQ||'')))[0];if(old)c.push({T:old,tipo:'Questões',pri:40,bo:20,why:[ctx.late?'Perto da hora de dormir: questões do que você já estudou, sem matéria nova':`Janela curta (${ctx.len} min): questões de um assunto que você já estudou`]})}
  c.forEach(x=>{x.bo=x.bo||0;if(ctx.len<30&&x.tipo!=='Questões'){x.pri-=x.nw?45:25;x.bo-=x.nw?90:40;x.why.push(`Janela curta (${ctx.len} min): melhor para questões do que para teoria`)}if(ctx.late&&x.nw){x.pri-=40;x.bo-=150;x.why.push('Perto da hora de dormir: evita começar matéria nova')}
-  const i=mixI(x.tipo),f=falta[i];x.mx=f;x.sel=x.pri+x.bo*.25+f*90;if(f>=.6)x.why.push(`${x.tipo} abaixo da sua meta de ${Math.round(MX[i]*100)}% do tempo: este bloco equilibra`)});
+  const i=mixI(x.tipo),f=falta[i];x.mx=f;x.sel=x.pri+x.bo*.25+f*(cu&&((S.cfg.mix||{}).p||'auto')==='auto'?25:90);if(f>=.6)x.why.push(`${x.tipo} abaixo da sua meta de ${Math.round(MX[i]*100)}% do tempo: este bloco equilibra`)});
  c.sort((a,b2)=>b2.sel-a.sel);if(c.length){if(did&&D&&D.key===PCK){if(c[0].tipo==='Questões'){c[0].tipo='Discursiva';c[0].why.unshift('Escreva o esqueleto sem olhar o modelo: endereçamento, fatos, fundamentos e pedidos')}else c[0].why.unshift('Modelo da peça: quando cabe, prazo, endereçamento e pedidos')}return c[0]}
  if(fo&&L.length&&L.every(T=>Z.tp[T.id].est)&&S.topicos.filter(T=>!fo.has(T.id)).every(T=>Z.tp[T.id].est||discOf(T.disc)&&!pesoOf(discOf(T.disc)))){Z.livre=1;return topicNext(Z,did,ctx)}
  /* questões variadas só fazem sentido para quem já viu alguns assuntos da matéria. Antes disso, entra o próximo que mais cai, mesmo que o edital não caiba até a prova */
@@ -1483,9 +1496,9 @@ function ritmoItem(o){const R=Math.min(25,Math.max(5,+S.cfg.ritmoMin||10)),TS=to
  return null}
 const doneBlocks=d=>S.sess.filter(s=>s.data===d&&(s.pr||(+s.min||0)>=15)).length;
 function projecao(mode){return memo('pj'+mode,()=>{const B=+S.cfg.bloco||50,XD=oabX()&&oabFalta(oabX())>0?oabFalta(oabX()):0;let pvm=0;for(let i=0;i<XD;i++)provDe(addD(today(),i),1).forEach(p=>pvm+=p.c.min);const bpw=Math.max(1,(weekMin()-(XD?pvm/XD*7:0))/B),sh=shares();if(!sh.length)return null;
- const Q=sh.map(x=>({prn:x.prn,l:ordered(x.D.id,mode).map(t=>({n:blocosDe(t)+.25,inc:incOf(t),nome:t.nome,d:x.D.nome})),i:0,k:0,acc:0}));
+ const Q=sh.map(x=>({prn:x.prn,l:ordered(x.D.id,mode).map(t=>({n:blocosPz(t),inc:incOf(t),nome:t.nome,d:x.D.nome})),i:0,k:0,acc:0})),n0=S.topicos.filter(t=>t.est).length;
  const totInc=Q.reduce((a,q)=>a+q.l.reduce((s,t)=>s+t.inc,0),0)||1;const dx=daysToExam(),wx=dx==null?0:Math.max(1,Math.floor(dx/7));let w=0,doneInc=0,nd=0,n12=null,nx=null,s80=null,c4=null,c12=null,cx=null;const first=[];
- while(Q.some(q=>q.i<q.l.length)&&w<520){w++;const lv=Q.filter(q=>q.i<q.l.length),lt=lv.reduce((a,q)=>a+q.prn,0)||1;lv.forEach(q=>{q.acc+=bpw*q.prn/lt;while(q.i<q.l.length&&q.acc>=q.l[q.i].n){q.acc-=q.l[q.i].n;doneInc+=q.l[q.i].inc;nd++;if(first.length<8)first.push(q.l[q.i]);q.i++}});
+ while(Q.some(q=>q.i<q.l.length)&&w<520){w++;const lv=Q.filter(q=>q.i<q.l.length),lt=lv.reduce((a,q)=>a+q.prn,0)||1,bw=cargaPz(bpw,n0+nd);lv.forEach(q=>{q.acc+=bw*q.prn/lt;while(q.i<q.l.length&&q.acc>=q.l[q.i].n){q.acc-=q.l[q.i].n;doneInc+=q.l[q.i].inc;nd++;if(first.length<8)first.push(q.l[q.i]);q.i++}});
   if(s80==null&&doneInc>=totInc*.8)s80=w;if(w===wx){cx=doneInc/totInc;nx=nd}if(w===4)c4=doneInc/totInc;if(w===12){c12=doneInc/totInc;n12=nd}}
  return{sem:w,s80:s80||w,fim:addD(today(),w*7),cx:cx??1,c4:c4??1,c12:c12??1,n12:n12??nd,nx:nx??nd,first}})}
 function topDisc(){const sh=shares();if(!sh.length)return null;const mes=today().slice(0,7);return sh.map(x=>({x,f:x.prn*weekMin()*4.345-S.sess.filter(s=>s.disc===x.D.id&&s.data.slice(0,7)===mes).reduce((a,s)=>a+(+s.min||0),0)})).sort((a,b)=>b.f-a.f)[0].x.D}

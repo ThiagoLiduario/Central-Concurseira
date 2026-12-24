@@ -84,7 +84,7 @@ for (const c of CAR) {
   const d = D[c.k], url = `${SITE}/cronograma-de-estudos/${c.s}/`, M = d.mats, dois = M.slice(0, 3).map(m => m.n), eds = PAG.filter(p => (c.pf || [c.k]).includes(p.pf) && (!c.org || c.org.test(p.org))).sort((a, b) => b.ano - a.ano || a.org.localeCompare(b.org, 'pt')).slice(0, 14);
   const topo12 = M.flatMap(m => m.inc.filter(x => x[1] >= 6).slice(0, 4).map(([n, i]) => ({ n, i, m: m.n, v: i * m.p }))).sort((a, b) => b.v - a.v).slice(0, 12);
   const PF = [
-    [`Quantas horas por semana preciso estudar para ${c.c}?`, `Depende do prazo. Nos ${d.nz} editais mais recentes da carreira, a conta da Central para cobrir 80% do que mais cai dá cerca de ${mes(d.z[0])} com 10 horas por semana, ${mes(d.z[1])} com 20 e ${mes(d.z[2])} com 30. É uma estimativa para quem começa do zero, somando teoria curta, lei e questões de cada assunto.`],
+    [`Quantas horas por semana preciso estudar para ${c.c}?`, `Depende do prazo. Nos ${d.nz} editais mais recentes da carreira, a conta da Central para cobrir 80% do que mais cai dá cerca de ${mes(d.z[0])} com 10 horas por semana, ${mes(d.z[1])} com 20 e ${mes(d.z[2])} com 30. É uma estimativa para quem começa do zero, somando teoria, lei, questões, revisões e reforço.`],
     ['Dá para começar sem edital aberto?', `Dá. As matérias de maior peso quase não mudam de um edital para outro. ${dois[0]}, ${dois[1]} e ${dois[2]} abrem o plano porque aparecem com mais questões nos ${d.n} editais usados aqui. Quando o seu sair, ajuste o que for diferente.`],
     ['Já faço cursinho. Como encaixo as aulas?', 'Siga a ordem das matérias desta página e assista à aula do assunto do dia no bloco de teoria. Logo depois, faça questões do mesmo assunto. O curso ensina; o cronograma diz o que abrir e quando voltar.'],
   ];
@@ -111,7 +111,7 @@ ${PERFIL.map((p, i) => `<details class="evd crs"${i ? '' : ' open'} data-h="${p.
 ${eds.length ? `<h2>Editais da carreira, assunto por assunto</h2><ul class="evl">${eds.map(q => `<li><a href="${q.u}">${esc(q.org)}, ${esc(q.cargo)}</a> <span>${q.ano}</span></li>`).join('')}</ul>` : ''}
 ${faq(PF)}
 <h2>Cronogramas de outras carreiras</h2><ul class="evl">${CAR.filter(x => x !== c).map(x => `<li><a href="/cronograma-de-estudos/${x.s}/">${esc(x.n)}</a></li>`).join('')}</ul>
-<p class="evm">Modelo de estudo, sem vínculo com órgãos ou bancas. A incidência vem da contagem de questões por matéria em provas anteriores e de estimativa quando não há contagem. <a href="/metodo.html">Como a conta é feita</a>.</p>
+<p class="evm">Modelo de estudo, sem vínculo com órgãos ou bancas. A incidência vem da contagem de questões por matéria em provas anteriores e de estimativa quando não há contagem. <a href="/metodo.html#prazos">Como a conta é feita</a>.</p>
 </main>
 ${pe}<script src="/marca/cronograma.js" defer></script><script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`;
   fs.mkdirSync(path.join(SAI, c.s)); fs.writeFileSync(path.join(SAI, c.s, 'index.html'), html.normalize('NFC'));
@@ -137,7 +137,7 @@ ${topo.replace('href="/cronograma-de-estudos/">Carreiras', 'href="/">Abrir o app
 <h2>Escolha a carreira</h2>
 <p>Toque para abrir a semana pronta. Ao lado, quantos meses leva para cobrir 80% do que mais cai, com 10, 20 e 30 horas por semana.</p>
 <div class="crw"><table class="crm"><thead><tr><th>Carreira</th><th>10 h</th><th>20 h</th><th>30 h</th></tr></thead><tbody>${CAR.filter(c => D[c.k].z[0]).sort((a, b) => D[a.k].z[0] - D[b.k].z[0]).map(c => { const d = D[c.k], m = w => Math.max(1, Math.round(w / 4.345)); return `<tr><td><a href="/cronograma-de-estudos/${c.s}/">${esc(CURTO[c.k] || c.n)}</a><span>${d.na} assuntos</span></td>${d.z.map(w => `<td>${m(w)}<i> ${m(w) === 1 ? 'mês' : 'meses'}</i></td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
-<p class="evm">Assuntos e meses são o valor do meio entre os 9 editais mais recentes de cada carreira no catálogo da Central. É uma estimativa para quem começa do zero, somando teoria curta, lei e questões de cada assunto. Quem já estudou parte do edital leva menos. <a href="/metodo.html">Como a conta é feita</a>.</p>
+<p class="evm">Assuntos e meses são o valor do meio entre os 9 editais mais recentes de cada carreira no catálogo da Central. É uma estimativa para quem começa do zero, somando teoria, lei, questões, revisões e reforço. Quem já estudou parte do edital leva menos. <a href="/metodo.html#prazos">Como a conta é feita</a>.</p>
 <h2>Para quem trabalha o dia todo</h2>
 <p>Dez horas por semana cabem assim, em blocos de 50 minutos: ${NB[QB[0]]} em cada noite de segunda a sexta, ${NB[QB[5]]} no sábado e ${NB[QB[6]]} no domingo. O erro comum é copiar o cronograma de quem estuda 40 horas. Use a versão de 10 horas da sua carreira e aumente só depois de cumprir três semanas seguidas.</p>
 <h2>Para quem está na reta final</h2>
