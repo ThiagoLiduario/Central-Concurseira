@@ -29,12 +29,16 @@ const RUIDO = [
   /\(?\s*(?:dispon[íi]ve(?:l|is) (?:em|no (?:site|endere[çc]o))|acess[eo] em|link)?\s*:?\s*<?\bhttps?:\/\/[^\s)>]+[)>]?/gi, /\bwww\.[^\s)]+/gi,
   /\s*[|–-]?\s*\bEdital [^.;]{3,70}?[–|-]\s*p[áa]g(?:ina)?\.?\s*\d+(?:\s*(?:de|\/)\s*\d+)?/gi, /\bEdital N[º°o]? ?[\w./-]+ atualizado \(\d+\)\s*SEI [\w./-]+\s*\/\s*pg\. ?\d+/gi, /\bSEI [\d./-]{10,}\s*\/\s*pg\. ?\d+/gi,
   /\s*-?\s*\bEdital (?:de [\wà-ÿ ]{3,40}|[A-Z]{2,8}) \(?\d{6,}\)?/g, /\d\d\/\d\d\/\d{4} Publica[çc][ãa]o no Di[áa]rio Oficial[^.;]*?(?:\s\d+\/\d+|$)/g, /\(?Inclu[íi]d[oa] por meio d[oe] Edital.*$/g, /[^.;]*\bvagas (?:regionalizadas|reservadas)\b.*$/gi,
+  // aviso da banca colado no fim do assunto
+  /\s*\*\s*Observa[çc][ãa]o comum aos pontos.*$/gi,
   /\bP[áa]gina \d+ (?:de|\/) \d+(?:\s+\d+\/\d+)?/gi, /\bp[áa]g\. ?\d+\s*(?:de|\/)\s*\d+/gi, /\|\s*CONCURSO P[ÚU]BLICO\s*(?:20\d\d)?\s*\|?\s*\d{0,3}/g,
 ];
 export function polirTexto(t, V, cab) {
   let s = t; for (const [r, x] of LIG) s = s.replace(r, x);
   // letras espaçadas ("A n a l o g i a") e til solto ("Combinaç õ es")
   s = s.replace(/([a-zà-ÿ])ç ([ãõ]) ?(o|es|os)\b/g, '$1ç$2$3').replace(new RegExp(`(?<![${L}])(?:[${L}] ){4,}[${L}](?![${L}])`, 'g'), m => m.replace(/ /g, '').replace(/(d[aoe]s?|e)?(?=[A-ZÀ-Ý])/g, (x, a) => a ? ' ' + a + ' ' : ' ').replace(/ {2,}/g, ' ').trim());
+  // frase de abertura da banca: "As questões desta prova poderão tratar das seguintes áreas: estruturas lógicas" vira "Estruturas lógicas"
+  s = s.replace(/^\s*(?:As )?quest[õo]es (?:desta|dessa|da) (?:prova|disciplina)[^:;]{0,90}:\s*/i, '').replace(/^\s*A prova de ([^;:]{3,40}?) objetiva testar[^:]*:\s*/i, '$1: ');
   if (cab) for (const r of cab) s = s.replace(r, (m, i) => i === 0 && m.length === s.length ? m : ' ');
   for (const r of RUIDO) s = s.replace(r, ' ');
   s = s.replace(new RegExp(`([${L}]{2,})- (?!(?:e|ou|a|o|de|do|da|em)\\b)([a-zà-ÿ]{2,})`, 'g'), junta(V)).replace(/\.;/g, ';').replace(/:\s*;/g, ':').replace(/;\s*;/g, ';').replace(/(?<!\.)\.\.(?!\.)/g, '.').replace(/\s+([,;:.)])/g, '$1').replace(/\(\s+/g, '(').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim();
@@ -48,7 +52,10 @@ export function polirTexto(t, V, cab) {
 const LIXO = [/@|endere[çc]o eletr[ôo]nico\s*(?:https?:\S+)?\s*[.)]*$|^dispon[íi]ve(?:l|is)\b|Data de Nascimento|_{6,}|\bCEP:? ?\d{2}|\bfone\b|telefone e e-?mail|\(\d{2}\) ?\d{4,5}-\d{4}/i,
   /Publicad[oa]s? no Di[áa]rio Oficial|(?:^|\W)A N E X O|D E C L A R A|\bPresidente d[oa] (?:Col[ée]gio|Comiss)|\((?:vice-)?presidente\)|\(membros?\)|constitu[íi]da pelos? (?:professor|membro)|^ACADEMIA DE POL[ÍI]CIA|^A Academia de Pol[íi]cia|Concurso P[úu]blico de Provas|^CAP[ÍI]TULO [IVXL]+ [-–] D[AO]S? (?:VAGAS|INSCRI|PROVAS|CONCURSO|REQUISITOS|DISPOSI[ÇC][ÕO]ES FINAIS)|^Estas instru[çc][õo]es|\bprovimento de \d+|cargos ser[ãa]o providos|\bcargos vagos\b/i,
   /Fazem parte deste edital|^Anexo [IVXL\d]+ ?[–-] ?(?:Modelo|Cargo|Das? |Disciplinas|Endere[çc]|Conte[úu]do|Cronograma|Requerimento|Formul[áa]rio|Declara)|deste (?:edital|certame)\b(?!.*\bLei\b)|do presente edital|constantes? do edital|itens deste edital|\bsubite(?:m|ns)\b|gabarito (?:oficial|preliminar|definitivo)|segunda chamada para|teste de aptid[ãa]o f[íi]sica|exame toxicol[óo]gico|percentual de \d+% .*vagas|incide nas vagas|(?:quadro|n[úu]mero|tabela) de vagas|vagas (?:regionalizad|existentes|previstas)|vagas reservadas (?:a|aos|às|para) (?:candidat|pessoas)|reserva de vagas (?:para|aos) candidat|banca examinadora|uso e a guarda de todo|n[ãa]o ser[áã]o? permitid|nota final|pontua[çc][ãa]o m[íi]nima|dura[çc][ãa]o da prova/i,
-  /\b(?:ao|aos|o|os|a|do|dos|pelo|pelos|todos os)(?:\(s\))? candidat[oa](?:s|\(a\)|\(s\)|\(as\))* (?:que |deve|poder|ser[áã]|inscrit|habilitad|aprovad|classificad|convocad|concorrer|dispor|interferir|na |no )|candidatos?(?:\(as?\))? (?:inscrit|habilitad|aprovad|classificad|convocad|com defici|negros|da ampla|deve|poder[áã])|ampla concorr[êe]ncia|horas-aula|institui[çc][ãa]o de ensino superior|reconhecid[oa]s? pelo MEC|(?:cart[ãa]o|folha|caderno)s? de (?:respostas?|quest[õo]es)|comiss[ãa]o (?:do|de) concurso|homologa[çc][ãa]o das? inscri|taxa de inscri/i];
+  /\b(?:ao|aos|o|os|a|do|dos|pelo|pelos|todos os)(?:\(s\))? candidat[oa](?:s|\(a\)|\(s\)|\(as\))* (?:que |deve|poder|ser[áã]|inscrit|habilitad|aprovad|classificad|convocad|concorrer|dispor|interferir|na |no )|candidatos?(?:\(as?\))? (?:inscrit|habilitad|aprovad|classificad|convocad|com defici|negros|da ampla|deve|poder[áã])|ampla concorr[êe]ncia|horas-aula|institui[çc][ãa]o de ensino superior|reconhecid[oa]s? pelo MEC|(?:cart[ãa]o|folha|caderno)s? de (?:respostas?|quest[õo]es)|comiss[ãa]o (?:do|de) concurso|homologa[çc][ãa]o das? inscri|taxa de inscri/i,
+  // recado sobre a prova, e não assunto
+  /^De responsabilidade da empresa organizadora|^Bem como o conte[úu]do program[áa]tico|estágio probat[óo]rio; na forma d|^MATERIAIS (?:PERMITIDOS|PROIBIDOS) PARA|^Observa[çc][ãa]o:? (?:A mat[ée]ria de|As quest[õo]es)|identifica[çc][ãa]o especial ser[áa] exigida|^Nas provas, ser[ãa]o avaliad|^[\d.]+ ?-? ?A prova de [^:]{3,60}de car[áa]ter (?:classificat|eliminat)/i,
+];
 const ehLixo = t => LIXO.some(r => r.test(t));
 export function polir(cargos, V) {
   const cab = cabecalhos(cargos);
