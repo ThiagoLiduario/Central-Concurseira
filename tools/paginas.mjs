@@ -22,7 +22,7 @@ await pg.route(/supabase|cdnjs/, r => r.abort());
 await pg.goto('http://127.0.0.1:8798/index.html#inicio'); await pg.waitForFunction(() => window.__cc && window.__cc.vtPub);
 
 const topo = (d = '') => `<header class="w topo"><a class="m" href="/conheca.html">${LOGO}Central Concurseira</a><a class="b s" href="${d || '/'}">${d ? 'Ver outros' : 'Abrir o app'}</a></header>`;
-const pe = `<footer class="w pe"><a href="/edital-verticalizado/">Editais verticalizados</a><a href="/cronograma-de-estudos/">Cronogramas por carreira</a><a href="/conheca.html">Conheça a Central</a><a href="/metodo.html">Método</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></footer>`;
+const pe = `<footer class="w pe"><a href="/concursos-abertos/">Concursos com prova marcada</a><a href="/edital-verticalizado/">Editais verticalizados</a><a href="/cronograma-de-estudos/">Cronogramas por carreira</a><a href="/conheca.html">Conheça a Central</a><a href="/metodo.html">Método</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></footer>`;
 const cabeca = (t, d, url, extra = '') => `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title><meta name="description" content="${esc(d)}"><link rel="canonical" href="${url}"><meta name="theme-color" content="#101b3b">
@@ -47,6 +47,8 @@ const usados = new Set();
 [...P].sort((a, b) => b.e.ano - a.e.ano || a.e.id.localeCompare(b.e.id)).forEach(p => { const o = p.e.sigla || p.e.orgao, k = slug(`${o} ${p.c.nome}`); p.slug = [k, `${k}-${p.e.ano}`, `${k}-${p.e.id}`].find(x => !usados.has(x)); usados.add(p.slug); p.org = o; p.url = `${SITE}/edital-verticalizado/${p.slug}/`; });
 fs.rmSync(SAI, { recursive: true, force: true }); fs.mkdirSync(SAI, { recursive: true });
 
+// datas pela frente: o radar confere as páginas oficiais todo dia, e estas páginas são refeitas em seguida
+const HJ = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date()), br = d => d.split('-').reverse().join('/'), dPr = p => { const x = p.c.prova || p.e.prova || ''; return x >= HJ ? x : ''; }, dIn = p => p.e.insc >= HJ ? p.e.insc : '';
 for (const p of P) {
   const { e, c, d } = p, junto = p.org.replace(/[\/\s-]/g, ''), nm = `${p.org}, ${c.nome}`, abre = `/?prova=${encodeURIComponent(e.id)}&amp;cargo=${p.i}`, M = [...d.mats].sort((a, b) => b.p - a.p);
   const top = m => m.t.reduce((a, t) => t.i > a.i ? t : a, m.t[0]), curto = s => s.length > 90 ? s.slice(0, s.lastIndexOf(' ', 88)).replace(/[;:,.]+$/, '') + '…' : s;
@@ -60,7 +62,7 @@ ${topo('/edital-verticalizado/')}
 <main class="w ev" data-t="${esc(`${nm} (${e.ano})`)}" data-nota="${esc(nota)}" data-ano="${e.ano}" data-url="${p.url}">
 <h1>Edital verticalizado ${esc(p.org)}: ${esc(c.nome)}</h1>
 <p class="evs">${d.mats.length} matérias e ${pl(p.nt, 'assunto', 'assuntos')} do edital de ${e.ano}${e.banca ? ` (${esc(e.banca)})` : ''}, com a incidência de cada um: quanto ele costuma cair nas provas.</p>
-<div class="bs"><a class="b p" href="${abre}">Montar meu cronograma</a><button class="b" data-bx="planilha">Baixar planilha</button><button class="b" data-bx="pdf">Baixar PDF</button></div>
+${dPr(p) || dIn(p) ? `<p class="evdt">${dPr(p) ? `<b>Prova em ${br(dPr(p))}.</b> ` : ''}${dIn(p) ? `Inscrições até ${br(dIn(p))}. ` : ''}${p.pagina ? `<a href="${esc(p.pagina)}" rel="noopener nofollow" target="_blank">Confira na página oficial</a>.` : 'Confira no edital oficial.'}</p>\n` : ''}<div class="bs"><a class="b p" href="${abre}">Montar meu cronograma</a><button class="b" data-bx="planilha">Baixar planilha</button><button class="b" data-bx="pdf">Baixar PDF</button></div>
 <p class="evm" id="st" role="status">Tudo grátis. O cronograma já abre com este edital, antes de criar conta. Os arquivos não pedem cadastro.</p>
 <h2>O que mais pesa nesta prova</h2>
 <div class="evt"><table><thead><tr><th>Matéria</th><th class="n">Parte da prova</th><th class="n">Assuntos</th><th>O que mais cai</th></tr></thead><tbody>${M.map(m => `<tr><td><a href="#m${d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td><td class="n">${pct(m.p)}</td><td class="n">${m.t.length}</td><td>${m.med ? esc(curto(top(m).n)) : '<span class="evm">Sem medição própria</span>'}</td></tr>`).join('')}</tbody></table></div>
@@ -92,9 +94,29 @@ ${G.map(([a, L]) => `<section class="evg"><h2>${AREA[a]}</h2><ul class="evl">${L
 </main>
 ${pe}<script src="/marca/edital.js" defer></script><script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`).normalize('NFC'));
 const ult = P.map(p => p.lido).sort().pop();
+
+// concursos com prova marcada: uma página só, na ordem em que o prazo acaba
+const AB = [...new Set(P.filter(p => dPr(p) || dIn(p)).map(p => p.e.id))].map(id => P.filter(p => p.e.id === id)), url1 = SITE + '/concursos-abertos/';
+if (AB.length) {
+  const prim = L => L.map(dPr).filter(Boolean).sort()[0] || '9999', ins = AB.filter(L => dIn(L[0])).sort((a, b) => dIn(a[0]).localeCompare(dIn(b[0]))), fec = AB.filter(L => !dIn(L[0])).sort((a, b) => prim(a).localeCompare(prim(b))), anos = [...new Set(AB.map(prim).filter(x => x < '9999').map(x => x.slice(0, 4)))].join(' e ');
+  const item = L => { const e = L[0].e, D = [...new Set(L.map(dPr).filter(Boolean))].sort(), nome = e.orgao.startsWith(L[0].org) ? e.orgao : `${L[0].org}, ${e.orgao}`;
+    return `<li><h3>${esc(nome)}</h3><p>${D.length ? `<b>Prova em ${D.length > 1 ? D.map(x => x.slice(8) + '/' + x.slice(5, 7)).join(' e ') : br(D[0])}.</b> ` : ''}${dIn(L[0]) ? `Inscrições até ${br(dIn(L[0]))}. ` : ''}${e.banca ? `Banca ${esc(e.banca)}. ` : ''}${L[0].pagina ? `<a href="${esc(L[0].pagina)}" rel="noopener nofollow" target="_blank">Página oficial</a>` : ''}</p><ul>${L.map(p => `<li><span>${esc(p.c.nome)}${D.length > 1 && dPr(p) ? `, ${dPr(p).slice(8)}/${dPr(p).slice(5, 7)}` : ''}</span><span class="abl"><a class="b s p" href="/?prova=${encodeURIComponent(e.id)}&amp;cargo=${p.i}">Montar cronograma</a><a href="/edital-verticalizado/${p.slug}/">Ver o edital</a></span></li>`).join('')}</ul></li>`; };
+  const pq = [['As datas podem mudar?', 'Podem. Bancas adiam prova e prorrogam inscrição com frequência. Conferimos as páginas oficiais todos os dias, mas vale sempre a última publicação da banca.'], ['Como fico sabendo se a prova mudou de dia?', 'Monte o cronograma do concurso na Central. Quando a data muda, o app avisa e refaz o plano com o prazo novo. Ele também lembra o fim da inscrição.'], ['Ainda dá tempo de começar?', 'Com poucas semanas, o plano muda: entra primeiro o que mais cai, com questões e lei seca, e o que não cabe fica para o fim. A conta aparece no app antes de você criar conta.']];
+  const DAB = path.join(ROOT, 'concursos-abertos'); fs.mkdirSync(DAB, { recursive: true });
+  fs.writeFileSync(path.join(DAB, 'index.html'), (cabeca(`Concursos com prova marcada${anos ? ` em ${anos}` : ''}: datas, inscrições e cronograma`, `${AB.length} concursos de polícia, tribunais, defensorias e fisco com prova marcada: data, prazo de inscrição, edital verticalizado e cronograma de estudos grátis.`, url1, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}</script>`) + `<body>
+${topo()}
+<main class="w ev"><h1>Concursos com prova marcada</h1>
+<p class="evs">${AB.length} concursos com o edital já lido. Escolha o seu, e o cronograma sai pronto até o dia da prova. Atualizado em ${br(HJ)}.</p>
+${ins.length ? `<section><h2>Inscrições abertas</h2><ul class="ab">${ins.map(item).join('')}</ul></section>` : ''}
+${fec.length ? `<section><h2>Inscrição encerrada, falta a prova</h2><ul class="ab">${fec.map(item).join('')}</ul></section>` : ''}
+<p class="evm">Só entram concursos que a Central conseguiu ler por inteiro. Não achou o seu? <a href="/#inicio">Envie o PDF do edital</a> ou <a href="/cronograma-de-estudos/">comece pelo cronograma da carreira</a>. As datas vêm dos editais e das páginas das bancas; confira sempre a publicação oficial.</p>
+<section class="perg"><h2>Perguntas frequentes</h2>${pq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
+</main>
+${pe}<script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`).normalize('NFC'));
+}
 // lista enxuta para tools/cronogramas.mjs, e as páginas de cronograma entram no mapa do site
 fs.writeFileSync(path.join(ROOT, 'catalogo/paginas.json'), JSON.stringify(P.map(p => ({ u: `/edital-verticalizado/${p.slug}/`, org: p.org, cargo: p.c.nome, ano: p.e.ano, pf: p.d.pf || '', id: p.e.id, i: p.i }))));
 const CRO = path.join(ROOT, 'cronograma-de-estudos'), cro = fs.existsSync(CRO) ? [CRO, ...fs.readdirSync(CRO, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => path.join(CRO, x.name))].map(x => [SITE + '/' + path.relative(ROOT, x) + '/']) : [];
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[[SITE + '/conheca.html'], [url0, ult], [SITE + '/metodo.html'], ...cro, ...P.map(p => [p.url, p.lido]).sort((a, b) => a[0].localeCompare(b[0]))].map(([u, l]) => `<url><loc>${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[[SITE + '/conheca.html'], ...(AB.length ? [[url1, HJ]] : []), [url0, ult], [SITE + '/metodo.html'], ...cro, ...P.map(p => [p.url, p.lido]).sort((a, b) => a[0].localeCompare(b[0]))].map(([u, l]) => `<url><loc>${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${P.length} páginas de ${orgs} editais. Fora: ${FORA.length}`); FORA.forEach(f => console.log('  ' + f.join(' | ')));

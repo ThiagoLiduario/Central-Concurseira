@@ -9,3 +9,8 @@
 .evb{display:block;font-weight:650;max-width:520px}.evb input{display:block;width:100%;margin-top:8px;min-height:52px;border:1.5px solid var(--tinta);border-radius:8px;padding:0 16px;font:inherit;background:#fff;color:inherit}.evg h2{margin-top:36px}[hidden]{display:none!important}
 @media(max-width:620px){.evs{font-size:18px}.evt thead,.evt td:nth-child(3){display:none}.evt table,.evt tbody{display:block}.evt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:12px 14px}.evt tbody tr:first-child{border:0}.evt td{padding:0}.evt td:last-child{grid-column:1/-1;color:var(--suave);font-size:15px}.evt td:first-child{font-weight:650}.evd summary{flex-wrap:wrap;gap:4px 12px;position:relative;padding-right:40px}.evd summary span{flex:1 0 100%;text-align:left;padding-left:24px}.evd summary::after{position:absolute;right:18px;top:22px}.ev .bs .b{flex:1 1 40%}.ev .bs .b.p{flex:1 1 100%}}
 @media print{.topo,.pe,.bs,.evc .b,.evb{display:none}.evd{break-inside:auto}}
+
+/* datas e concursos com prova marcada */
+.evdt{margin:18px 0 20px;padding:13px 16px;border-left:5px solid #ffd23f;background:var(--cinza);border-radius:0 10px 10px 0;max-width:46em}
+.ab{list-style:none;margin:14px 0 0;padding:0}.ab>li{border-top:1.5px solid var(--linha);padding:20px 0}.ab h3{font-size:20px;line-height:1.25;margin:0}.ab p{margin:6px 0 0}.ab ul{list-style:none;margin:12px 0 0;padding:0}.ab ul li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:7px 0}.abl{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:620px){.ab ul li{grid-template-columns:minmax(0,1fr);padding:9px 0 13px}}

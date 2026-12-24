@@ -32,6 +32,9 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Procurar concursos
         run: node tools/radar.mjs ${{ github.event.inputs.minutos || '45' }}
+      - name: Conferir se alguma prova mudou de dia
+        continue-on-error: true
+        run: node tools/datas.mjs
       - name: Ler os editais novos
         run: node tools/catalogo.mjs
       - name: Guardar em bastidores-radar
@@ -47,7 +50,7 @@ jobs:
         run: |
           git config user.name "Central Concurseira (robô)"
           git config user.email "actions@users.noreply.github.com"
-          git add catalogo/editais catalogo/index.json catalogo/fontes.json catalogo/radar.json edital-verticalizado cronograma-de-estudos catalogo/paginas.json sitemap.xml robots.txt
+          git add catalogo/editais catalogo/index.json catalogo/datas.json catalogo/retificacoes.json catalogo/fontes.json catalogo/radar.json edital-verticalizado cronograma-de-estudos concursos-abertos catalogo/paginas.json sitemap.xml robots.txt
           if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
           git commit -m "Radar de concursos: atualização automática"
           git pull --rebase -X theirs -q origin ${{ github.ref_name }}

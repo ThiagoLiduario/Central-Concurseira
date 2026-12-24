@@ -21,6 +21,8 @@ fs.mkdirSync(path.join(OUT, 'editais'), { recursive: true });
 fs.mkdirSync(TXT, { recursive: true });
 
 const fontes = JSON.parse(fs.readFileSync(path.join(OUT, 'fontes.json'), 'utf8'));
+// datas que mudaram por retificação (tools/datas.mjs); o que foi escrito à mão em fontes.json vale mais
+try { const R = JSON.parse(fs.readFileSync(path.join(OUT, 'retificacoes.json'), 'utf8')).mudou; for (const F of fontes) for (const k of ['prova', 'insc']) if (R[F.id] && R[F.id][k] && !F[k]) F[k] = R[F.id][k]; } catch {}
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CentralConcurseira/1.0 (+https://centralconcurseira.com.br/)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
@@ -74,12 +76,13 @@ async function pdfDaPagina(url) {
 const relatorio = [];
 const idx = [];
 for (const F of fontes) {
-  if (ONLY.length && !ONLY.includes(F.id)) { continue; }
+  if (F.fora || ONLY.length && !ONLY.includes(F.id)) { continue; } // fora: edital conhecido que não dá para ler direito (muitas especialidades misturadas)
   const dest = path.join(OUT, 'editais', F.id + '.json');
   let urls = [].concat(F.url || []);
   const sig = hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.pagina || '', F.v || 0, ...(F.guia ? [F.guia] : []), ...(F.qs || F.tira ? [F.qs || 0, F.tira || 0] : []), LEITOR]));
   if (!FORCE && fs.existsSync(dest)) {
-    try { const old = JSON.parse(fs.readFileSync(dest, 'utf8')); if (old.sig === sig) { continue; } } catch {}
+    // o edital não mudou: só leva as datas e a página que foram corrigidas em fontes.json (retificação de cronograma)
+    try { const old = JSON.parse(fs.readFileSync(dest, 'utf8')); if (old.sig === sig) { const K = ['insc', 'prova', 'pagina'].filter(k => F[k] && old[k] !== F[k]); if (K.length) { K.forEach(k => { old[k] = F[k]; }); if (K.includes('prova')) old.cargos.forEach(c => { delete c.prova; }); fs.writeFileSync(dest, JSON.stringify(old).normalize('NFC')); console.log('datas: ' + F.id + ' ' + K.map(k => old[k]).join(' ')); } continue; } } catch {}
   }
   process.stdout.write(`• ${F.id} … `);
   try {
@@ -162,12 +165,21 @@ const VOC = vocabulario(ARQ.flatMap(f => { try { return [JSON.parse(fs.readFileS
 for (const f of ARQ) {
   try {
     const e = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'));
-    if (!fontes.some(F => F.id === e.id)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
+    if (!fontes.some(F => F.id === e.id && !F.fora)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
     const lim = polir(fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos), VOC);
     if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e).normalize('NFC')); }
     idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
   } catch {}
 }
+// só os concursos com prova ou inscrição pela frente: o app confere uma vez por dia e avisa quem tem aquele concurso no plano
+const HJ = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date()), DT = {};
+for (const e of idx) {
+  const c = {}; e.cargos.forEach((x, i) => { if (x.prova >= HJ) c[i] = x.prova; });
+  if (!(e.prova >= HJ || e.insc >= HJ || Object.keys(c).length)) continue;
+  let u = ''; try { u = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', e.id + '.json'), 'utf8')).pagina || ''; } catch {}
+  DT[e.id] = { ...(e.prova >= HJ ? { p: e.prova } : {}), ...(e.insc >= HJ ? { i: e.insc } : {}), ...(Object.keys(c).length ? { c } : {}), ...(u ? { u } : {}) };
+}
+fs.writeFileSync(path.join(OUT, 'datas.json'), JSON.stringify(DT));
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ atualizado: new Date().toISOString().slice(0, 10), editais: idx }).normalize('NFC'));
 fs.writeFileSync(path.join(TXT, '_relatorio.txt'), relatorio.join('\n') + '\n');
 console.log(`\n${idx.length} editais no índice.`);

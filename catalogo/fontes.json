@@ -48,6 +48,8 @@
  },
  {
   "id": "pcac-2026",
+  "insc": "2027-01-14",
+  "prova": "2027-02-28",
   "orgao": "Polícia Civil do Acre",
   "sigla": "PC/AC",
   "uf": "AC",
@@ -62,7 +64,8 @@
    },
    {
     "nome": "Oficial Investigador de Polícia",
-    "re": "OFICIAL INVESTIGADOR"
+    "re": "OFICIAL INVESTIGADOR",
+    "skip": true
    },
    {
     "nome": "Perito",
@@ -70,7 +73,7 @@
     "skip": true
    }
   ],
-  "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
+  "filtro": "^(?!.*perit)(?=.*delegad)",
   "nome": "Policial civil",
   "v": 2,
   "qs": [
@@ -128,6 +131,92 @@
      ]
     ]
    ]
+  ]
+ },
+ {
+  "id": "pcac-2026-oip",
+  "orgao": "Polícia Civil do Acre",
+  "sigla": "PC/AC",
+  "uf": "AC",
+  "area": "policia",
+  "ano": 2026,
+  "banca": "Idecan",
+  "insc": "2027-01-14",
+  "prova": "2027-02-28",
+  "url": "https://sead.ac.gov.br/wp-content/uploads/2026/11/Edital-no-001-PCAC-Edital-de-abertura-05-11-2026.pdf",
+  "guia": [
+   {
+    "nome": "Oficial Investigador de Polícia",
+    "partes": [
+     {
+      "de": [
+       "^1\\. CONHECIMENTOS B"
+      ],
+      "ate": "^2\\. CONHECIMENTOS JUR",
+      "mat": [
+       [
+        "Língua Portuguesa",
+        6,
+        "L.NGUA PORTUGUESA[^:]*"
+       ],
+       [
+        "Raciocínio Lógico",
+        6
+       ],
+       [
+        "Noções de Informática",
+        8
+       ],
+       [
+        "Realidade Étnica, Social, Geográfica, Cultural, Política e Econômica do Estado do Acre",
+        4,
+        "REALIDADE .TNICA[^:]*(?::\\s*\\([^)]*\\))?"
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^2\\.1\\.? CONHECIMENTOS JUR"
+      ],
+      "ate": "^2\\.2\\.? CONHECIMENTOS ESP",
+      "mat": [
+       [
+        "Noções de Direito Constitucional",
+        3
+       ],
+       [
+        "Noções de Direito Administrativo",
+        3
+       ],
+       [
+        "Noções de Direito Penal e Processual Penal",
+        6
+       ],
+       [
+        "Legislação Institucional",
+        4
+       ]
+      ]
+     },
+     {
+      "de": [
+       "^2\\.2\\.? CONHECIMENTOS ESP",
+       "^OFICIAL INVESTIGADOR DE POL"
+      ],
+      "ate": "^AUXILIAR DE NECROPSIA",
+      "total": 60,
+      "valor": 2,
+      "mat": [
+       "Contabilidade Geral e Análise Financeira",
+       "Estatística",
+       "Arquivologia",
+       "Tecnologia da Informação e Segurança da Informação",
+       "Análise de Dados e Informações",
+       "Noções de Administração"
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -9618,7 +9707,8 @@
   "cargos": [],
   "so": [
    "Perito Oficial"
-  ]
+  ],
+  "fora": 1
  },
  {
   "id": "tj-ba-25-notarios-2026",

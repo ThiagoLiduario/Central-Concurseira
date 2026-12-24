@@ -1,0 +1,28 @@
+name: Datas de prova
+
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: 'Opções: --ver só mostra, --tudo relê arquivos já vistos'
+        required: false
+        default: '--ver --tudo'
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador
+        run: |
+          npm i --no-save playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Conferir
+        run: node tools/datas.mjs ${{ github.event.inputs.args }}

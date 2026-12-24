@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name "Central Concurseira (robô)"
           git config user.email "actions@users.noreply.github.com"
-          git add catalogo/editais catalogo/index.json edital-verticalizado cronograma-de-estudos catalogo/paginas.json sitemap.xml robots.txt
+          git add catalogo/editais catalogo/index.json catalogo/datas.json edital-verticalizado cronograma-de-estudos concursos-abertos catalogo/paginas.json sitemap.xml robots.txt
           if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
           git commit -m "Biblioteca de editais: atualização automática"
           git pull --rebase -X theirs -q origin ${{ github.ref_name }}
