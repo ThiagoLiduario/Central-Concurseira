@@ -1091,7 +1091,7 @@ let VIRA=0;const viraD=()=>{const n=new Date();if(VIRA&&n.getHours()*60+n.getMin
 function viraSet(){const a=tmin(S.cfg.acorda),z=tmin(S.cfg.dorme);VIRA=z>0&&z<a-60?Math.min(z+60,a-60):0}
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=56;/* igual ao número do cache em sw.js */
+const VS=57;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -3529,10 +3529,11 @@ function ctTipos(o){const t=today(),L=[],n={...o};if(o.d!==t){L.push('app');n.d=
 /* quem já usava o app só entra na conta depois de ver o aviso; quem começa agora vê o aviso na primeira tela */
 const ctPode=()=>CTOK&&!S.cfg.semCont&&(!S.cfg.onb||S.cfg.ctOk||!!S.cfg.ctAv&&S.cfg.ctAv<today());
 let ctB=false,ctT=0;
-async function ctEnvia(){if(!ctPode()||ctB)return;let o={};try{o=JSON.parse(localStorage.getItem(CTK))||{}}catch(e){}const{L,n}=ctTipos(o);if(!L.length)return;ctB=true;
- try{const r=await fetch(NV.url.replace(/\/$/,'')+'/rest/v1/rpc/contar',{method:'POST',headers:{apikey:NV.chave,'Content-Type':'application/json'},body:JSON.stringify({t:L}),keepalive:true});if(r.ok){localStorage.setItem(CTK,JSON.stringify(n));if(L.some(x=>/^v-/.test(x)))localStorage.setItem('cc-dv','1')}}catch(e){}finally{ctB=false}}
+/* sai: a pessoa está fechando ou trocando de tela. Anota antes de mandar, porque a resposta pode não chegar a tempo; se o envio falhar, desfaz e tenta na próxima */
+async function ctEnvia(sai){if(!ctPode()||ctB)return;let o={};try{o=JSON.parse(localStorage.getItem(CTK))||{}}catch(e){}const{L,n}=ctTipos(o);if(!L.length||sai&&!L.some(x=>/^(demo|conta|pronto|estudou)$/.test(x)))return;ctB=true;const anota=x=>{try{localStorage.setItem(CTK,JSON.stringify(x))}catch(e){}};
+ try{if(sai)anota(n);const r=await fetch(NV.url.replace(/\/$/,'')+'/rest/v1/rpc/contar',{method:'POST',headers:{apikey:NV.chave,'Content-Type':'application/json'},body:JSON.stringify({t:L}),keepalive:true});if(!r.ok)throw 0;anota(n);if(L.some(x=>/^v-/.test(x)))localStorage.setItem('cc-dv','1')}catch(e){if(sai)anota(o)}finally{ctB=false}}
 const ctNota=()=>CTOK?'<p class="mut ctac">A Central conta quantos aparelhos abrem o app por dia, sem identificar ninguém. <a href="privacidade.html#contagem" target="_blank" rel="noopener">Como funciona</a></p>':'';
-function ctAgenda(){if(!CTOK)return;clearTimeout(ctT);ctT=setTimeout(ctEnvia,4000)}
+function ctAgenda(){if(!CTOK)return;clearTimeout(ctT);ctT=setTimeout(()=>ctEnvia(),4000)}
 function ctAviso(){return CTOK&&S.cfg.onb&&!S.cfg.ctOk&&!S.cfg.semCont&&(!S.cfg.ctAv||S.cfg.ctAv===today())?`<div class="pvi">${ico('painel')}<div style="grid-column:2/-1"><b>A Central passou a contar acessos</b><span class="mut">Só o total de aparelhos por dia, sem saber quem é você. <a href="privacidade.html#contagem" target="_blank" rel="noopener">Como funciona</a></span></div><div class="row"><button class="btn s p" id="ctS">Entendi</button><button class="btn s" id="ctN">Não me contar</button></div></div>`:''}
 function ctLiga(){if(!$('#ctS'))return;if(!S.cfg.ctAv){S.cfg.ctAv=today();save(true)}$('#ctS').onclick=()=>{S.cfg.ctOk=1;save()};$('#ctN').onclick=()=>{S.cfg.semCont=1;save();toast('Este aparelho fica fora da contagem')}}
 /* números: o servidor só responde para a conta do responsável */
@@ -3545,7 +3546,9 @@ function ctTabela(){const h=CT.hoje,V={};(CT.linhas||[]).forEach(([d,t,n])=>{(V[
  <p style="margin:14px 0 6px"><b>Abriram o app, últimos 14 dias</b></p><div class="ctb" role="img" aria-label="${ds.map(d=>dlab(d)+': '+um('app',d)).join('; ')}">${ds.map(d=>`<i title="${dlab(d)}: ${um('app',d)}"><s style="flex:none;height:calc((100% - 24px)*${(um('app',d)/mx).toFixed(3)})"></s><span>${d.slice(8)}</span></i>`).join('')}</div>
  <p style="margin:14px 0 0">${pl(CT.contas,'conta criada','contas criadas')}, ${pl(CT.confirmadas,'confirmada','confirmadas')}. ${pl(CT.sincronizam,'sincronizou','sincronizaram')} nos últimos 7 dias.${CT.semana4&&CT.semana4[0]?` Das ${CT.semana4[0]} com mais de 28 dias, ${CT.semana4[1]} (${pc(CT.semana4[1]/CT.semana4[0])}) ainda estudavam na quarta semana.`:''}${sm('oab','')?` Entre os novos, ${pl(sm('oab',''),'escolheu','escolheram')} a OAB.`:''}</p>${ctCanais(sm)}
  <p class="mut">São aparelhos e navegadores, não pessoas: quem usa no celular e no computador conta duas vezes. Em apresentação, abertura e estudo, o mesmo aparelho soma uma vez por dia. O app Android fica de fora: as instalações dele aparecem no Play Console. A linha de contas criadas soma o site e o Android.</p>`}
-if(CTOK)setTimeout(ctEnvia,3500);
+if(CTOK){setTimeout(()=>ctEnvia(),3500);
+ /* quem registra o estudo e já guarda o celular também entra na conta do dia */
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(ctT);ctEnvia(true)}})}
 setTimeout(dtBusca,2200);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(dtBusca,1500)});
 
 /* ================= barra de atalhos no rodapé (celular) ================= */
