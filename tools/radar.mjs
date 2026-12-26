@@ -1,6 +1,7 @@
 // Radar de concursos: olha todo dia as páginas públicas das bancas, encontra concursos de carreiras jurídicas e policiais, lê o edital com o
 // mesmo leitor do app e, se a leitura passar no controle de qualidade, coloca na biblioteca.
 // O que não deu para ler entra em catalogo/radar.json só com órgão, datas e endereço oficial.
+import { lerNovo } from './ler.mjs';
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -58,6 +59,15 @@ const slug = s => low(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice
 const chave = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/[#].*$/, '').replace(/\/$/, '').toLowerCase();
 const conhecidas = new Set(fontes.flatMap(f => [f.pagina, ...[].concat(f.url || [])]).filter(Boolean).map(chave));
 
+const lidoNovo = async (t, nome, area) => { try {
+  const C = lerNovo({ ler: {}, nome }, t, null).cargos, kn = await app.evaluate(L => L.map(ds => ds.filter(n => window.__cc.canon(n)).length), C.map(c => c.discs.map(d => d.nome)));
+  const ok = C.filter((c, i) => c.nome && c.nome.length < 140 && c.discs.length >= 3 && kn[i] >= Math.min(3, c.discs.length * .4) && c.discs.reduce((a, d) => a + d.topicos.length, 0) >= 25);
+  if (!ok.length || ok.length < C.length * .6) return null;
+  // edital de prefeitura com dezenas de cargos: só os que interessam
+  const foco = ok.filter(c => CARGO.test(low(c.nome))), corta = C.length > 45 || area === 'municipio'; if (corta && !foco.length) return null;
+  const esc = n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return { ler: corta && foco.length < C.length ? { so: '^(?:' + foco.map(c => esc(c.nome)).join('|') + ')$' } : {}, nome: C.length === 1 ? C[0].nome : '', txt: (corta ? foco : ok).slice(0, 6).map(c => `${c.nome} ${c.discs.length}d`).join(' | ') };
+} catch (e) { L('    leitor novo: ' + e.message.split('\n')[0]); return null; } };
 const novos = [], itens = [];
 for (const [banca, B] of Object.entries(BANCAS)) {
   const conc = new Map();
@@ -82,7 +92,9 @@ for (const [banca, B] of Object.entries(BANCAS)) {
       if (R2.prova && R2.prova < HOJE) { radar.visto[k] = { r: 'fora', d: HOJE, t: nome }; L(`  - ${nome} · prova já passou (${R2.prova})`); continue; }
       const bons = alvo.filter(c => c.nd >= 3 && c.nk >= 3 && c.nk >= c.nd * .4 && c.nt >= 25);
       const cg = (alvo[0] || R2.cargos[0] || {}).nome || R2.guess, N = limpa(nome), base = { orgao: N.orgao, sigla: N.sigla, uf: uf(N.sigla ? N.sigla.replace(/^\w+(?=\/)/, '') : nome), area: area(nome, cg), banca, insc: R2.insc, prova: R2.prova, pagina: u, url: P[0].u };
-      if (bons.length) { const id = slug(nome + ' ' + (R2.prova || HOJE).slice(0, 4)); if (!fontes.some(f => f.id === id)) { fontes.push({ id, orgao: base.orgao, sigla: base.sigla, uf: base.uf, area: base.area, ano: +(HOJE.slice(0, 4)), banca, url: P[0].u, pagina: u, radar: true, cargos: [], so: bons.map(c => c.nome) }); novos.push(id); } radar.visto[k] = { r: 'lido', d: HOJE, t: nome }; L(`  + ${nome} · ${bons.map(c => `${c.nome} ${c.nd}d/${c.nt}t`).join(' | ')} · insc ${R2.insc} prova ${R2.prova}`); }
+      // leitor novo primeiro (o mesmo da biblioteca). Só vale quando a leitura sai boa; senão, fica a do leitor antigo
+      const nv = await lidoNovo(t, cg, base.area);
+      if (nv || bons.length) { const id = slug(nome + ' ' + (R2.prova || HOJE).slice(0, 4)); if (!fontes.some(f => f.id === id)) { fontes.push({ id, orgao: base.orgao, sigla: base.sigla, uf: base.uf, area: base.area, ano: +(HOJE.slice(0, 4)), banca, url: P[0].u, pagina: u, radar: true, cargos: [], ...(nv ? { ler: nv.ler, ...(nv.nome ? { nome: nv.nome } : {}) } : { so: bons.map(c => c.nome) }) }); novos.push(id); } radar.visto[k] = { r: 'lido', d: HOJE, t: nome }; L(`  + ${nome} · ${nv ? 'leitor novo: ' + nv.txt : bons.map(c => `${c.nome} ${c.nd}d/${c.nt}t`).join(' | ')} · insc ${R2.insc} prova ${R2.prova}`); }
       else { itens.push({ ...base, cargo: cg }); radar.visto[k] = { r: 'so-link', d: HOJE, t: nome }; L(`  ~ ${nome} · leitura fraca (${R2.cargos.slice(0, 4).map(c => `${c.nome} ${c.nd}d/${c.nk}k/${c.nt}t`).join(' | ')}) · insc ${R2.insc} prova ${R2.prova}`); }
     } catch (e) { radar.visto[k] = { r: 'erro', d: HOJE, t: rot }; L(`  ! ${rot} · ${e.message.split('\n')[0]}`); }
     await sleep(700);
