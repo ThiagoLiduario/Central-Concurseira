@@ -815,7 +815,32 @@
    }
   ],
   "v": 2,
-  "ler": {}
+  "ler": {
+   "troca": [
+    [
+     "^BLOCO I{1,3}\\s*$",
+     ""
+    ],
+    [
+     "^CONHECIMENTOS BÁSICOS PARA TODAS AS ÁREAS DO CARGO\\s+[^\\n]*",
+     "CONHECIMENTOS BÁSICOS (APENAS PARA OS CARGOS 2 A 14)"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Delegado",
+    "* 120"
+   ],
+   [
+    "Perito",
+    "Língua Portuguesa, Informática, Noções de Direito Administrativo, Noções de Direito Constitucional, Noções de Direito Penal e de Direito Processual Penal, Noções de Criminalística, Direitos Humanos, Raciocínio Lógico 50; * 70"
+   ],
+   [
+    ".",
+    "Língua Portuguesa, Noções de Direito Administrativo, Noções de Direito Constitucional, Noções de Direito Penal e de Direito Processual Penal, Direitos Humanos, Legislação Especial, Estatística, Raciocínio Lógico 60; Informática 36; * 24"
+   ]
+  ]
  },
  {
   "id": "pcsp-2023-delegado",
@@ -3357,7 +3382,7 @@
      "Conhecimentos Específicos"
     ]
    ],
-   "fora": "^(Governança Digital|Bancos? de dados|Segurança da informação|Direito C|Direito Adm|Noções de Administração Pública)"
+   "fora": "^(Governança Digital|Bancos? de dados|Segurança da informação|Direito C|Direito Adm|Noções de Administração Pública)|^(?:\\d+\\. )?Direito Penal"
   },
   "quad": [
    [
@@ -7169,7 +7194,17 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "ler": {}
+  "ler": {
+   "troca": [
+    [
+     "^LÍNGUA PORTUGUESA: 1 Compreensão literal",
+     "LÍNGUA PORTUGUESA E LINGUÍSTICA: 1 Compreensão literal"
+    ]
+   ],
+   "mat": [
+    "Língua Portuguesa e Linguística"
+   ]
+  }
  },
  {
   "id": "tj-ma-serv-2019",
@@ -9077,7 +9112,32 @@
   "auto": true,
   "v": 1,
   "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
-  "ler": {}
+  "ler": {
+   "troca": [
+    [
+     "^ATUALIDADES \\(APENAS PARA A PROVA DISCURSIVA DOS CARGOS DE TÉCNICO JUDICIÁRIO\\)",
+     "ATUALIDADES (APENAS PARA OS CARGOS 14 E 15)"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Área Judiciária$|Oficial de Justiça",
+    "Língua Portuguesa 10; Noções Gerais de Direitos 5; Direito Constitucional 10; Direito Administrativo 10; Noções de Direitos Humanos 5; Noções de Governança Pública 10; * 70"
+   ],
+   [
+    "Tecnologia da Informação",
+    "Língua Portuguesa 10; Noções Gerais de Direitos 5; Noções de Direito Constitucional 5; Noções de Direito Administrativo 5; Noções de Direitos Humanos 5; Noções de Governança Pública 10; Raciocínio Lógico e Matemático 10; * 70"
+   ],
+   [
+    "^Técnico",
+    "Língua Portuguesa 10; Noções Gerais de Direitos 5; Noções de Direito Constitucional 10; Noções de Direito Administrativo 10; Noções de Direitos Humanos 5; Noções de Governança Pública 9; Atualidades 1; * 70"
+   ],
+   [
+    ".",
+    "Língua Portuguesa 10; Noções Gerais de Direitos 5; Noções de Direito Constitucional 10; Noções de Direito Administrativo 10; Noções de Direitos Humanos 5; Noções de Governança Pública 10; * 70"
+   ]
+  ]
  },
  {
   "id": "trt11-serv-2023",
@@ -9296,7 +9356,14 @@
     "qo": "igual"
    }
   ],
-  "ler": {}
+  "ler": {
+   "nomes": [
+    [
+     "^Ética médica e Bioética$",
+     "Medicina Psiquiátrica"
+    ]
+   ]
+  }
  },
  {
   "id": "trt12-serv-2023",
@@ -10350,7 +10417,14 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
-  "ler": {}
+  "ler": {
+   "troca": [
+    [
+     "^NOÇÕES DE DIREITO ADMINISTRATIVO(?=[:\\s]+Administração Pública\\. Regime jurídico a)",
+     "NOÇÕES DE DIREITO ADMINISTRATIVO (APENAS PARA OS CARGOS DE TÉCNICO JUDICIÁRIO)"
+    ]
+   ]
+  }
  },
  {
   "id": "trt21-serv-2022",
@@ -11010,7 +11084,14 @@
     ]
    }
   ],
-  "ler": {}
+  "ler": {
+   "nomes": [
+    [
+     "^Ética médica e Bioética$",
+     "Medicina Psiquiátrica"
+    ]
+   ]
+  }
  },
  {
   "id": "trt6-serv-2024",
@@ -11027,7 +11108,9 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
-  "ler": {}
+  "ler": {
+   "fora": "^Código de Ética do Tribunal"
+  }
  },
  {
   "id": "trt7-serv-2024",
@@ -11044,7 +11127,22 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
-  "ler": {}
+  "ler": {
+   "troca": [
+    [
+     "^CONHECIMENTOS GERAIS - Para os cargos: A01[\\s\\S]*?Q17 - Técnico Judiciário – Área Administrativa\\.",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS A01, B02, C03, D04 E Q17)"
+    ],
+    [
+     "^CONHECIMENTOS GERAIS - E05 [\\s\\S]*?Especialidade Agente da Polícia Judicial\\.",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS E05, F06, G07, H08, I09, J10, K11, L12, M13, N14, O15 E R18)"
+    ],
+    [
+     "^CONHECIMENTOS GERAIS - Para os cargos: P16[\\s\\S]*?Especialidade Tecnologia da Informação\\.",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS P16 E S19)"
+    ]
+   ]
+  }
  },
  {
   "id": "trt8-serv-2026",
@@ -14644,7 +14742,210 @@
   "ano": 2022,
   "banca": "IBFC",
   "url": "https://fs.ibfc.org.br/arquivos/2216_Edital_01_2022_TJMG.pdf",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^4\\.\\s*Noções de Direito do Trabalho:",
+     "4. Noções de Direito do Trabalho:"
+    ],
+    [
+     "nº 10\\. 216",
+     "nº 10.216"
+    ],
+    [
+     "^CONSELHO FEDERAL DE PSICOLOGIA\\. ",
+     ""
+    ],
+    [
+     "^CONSELHO NACIONAL DE JUSTIÇA\\. Resolução",
+     "Resolução CNJ"
+    ],
+    [
+     "\\s*Brasília, 2005\\.",
+     ""
+    ],
+    [
+     "^Referências:[\\s\\S]*?(?=^(?:Analista Judiciário/|Observações sobre conteúdo))",
+     ""
+    ],
+    [
+     "^Observações sobre conteúdo programático:[\\s\\S]*?(?=^ANEXO III)",
+     ""
+    ],
+    [
+     "^Noções de Informática: para o cargo de Oficial Judiciário[\\s\\S]*?Ferramentas\\)\\.",
+     "NOÇÕES DE INFORMÁTICA (EXCETO PARA O CARGO 4)"
+    ],
+    [
+     "^Língua Portuguesa: Para todos os cargos\\.",
+     "LÍNGUA PORTUGUESA"
+    ],
+    [
+     "^Raciocínio Lógico: Para todos os cargos\\.",
+     "RACIOCÍNIO LÓGICO"
+    ],
+    [
+     "^Noções de Direito: para o cargo de Oficial Judiciário[\\s\\S]*?exceto da especialidade de Analista Judiciário\\.",
+     "NOÇÕES DE DIREITO (EXCETO PARA O CARGO 5)"
+    ],
+    [
+     "^Oficial Judiciário/ASSISTENTE TÉCNICO DE CONTROLE FINANCEIRO",
+     "CARGO 1: OFICIAL JUDICIÁRIO – ASSISTENTE TÉCNICO DE CONTROLE FINANCEIRO"
+    ],
+    [
+     "^OFICIAL JUDICIÁRIO / OFICIAL DE JUSTIÇA",
+     "CARGO 2: OFICIAL JUDICIÁRIO – OFICIAL DE JUSTIÇA"
+    ],
+    [
+     "^Analista Judiciário/ADMINISTRADOR\\s*$",
+     "CARGO 3: ANALISTA JUDICIÁRIO – ADMINISTRADOR"
+    ],
+    [
+     "^Analista Judiciário/ANALISTA DE TECNOLOGIA DA INFORMAÇÃO\\s*$",
+     "CARGO 4: ANALISTA JUDICIÁRIO – TECNOLOGIA DA INFORMAÇÃO"
+    ],
+    [
+     "^Analista Judiciário/ANALISTA JUDICIÁRIO\\s*$",
+     "CARGO 5: ANALISTA JUDICIÁRIO – DIREITO"
+    ],
+    [
+     "^Analista Judiciário/ASSISTENTE SOCIAL\\s*$",
+     "CARGO 6: ANALISTA JUDICIÁRIO – ASSISTENTE SOCIAL"
+    ],
+    [
+     "^Analista Judiciário/BIBLIOTECÁRIO\\s*$",
+     "CARGO 7: ANALISTA JUDICIÁRIO – BIBLIOTECÁRIO"
+    ],
+    [
+     "^Analista Judiciário/CONTADOR\\s*$",
+     "CARGO 8: ANALISTA JUDICIÁRIO – CONTADOR"
+    ],
+    [
+     "^Analista Judiciário/ENFERMEIRO\\s*$",
+     "CARGO 9: ANALISTA JUDICIÁRIO – ENFERMEIRO"
+    ],
+    [
+     "^Analista Judiciário/ENGENHEIRO CIVIL\\s*$",
+     "CARGO 10: ANALISTA JUDICIÁRIO – ENGENHEIRO CIVIL"
+    ],
+    [
+     "^Analista Judiciário/ENGENHEIRO ELETRICISTA\\s*$",
+     "CARGO 11: ANALISTA JUDICIÁRIO – ENGENHEIRO ELETRICISTA"
+    ],
+    [
+     "^Analista Judiciário/ENGENHEIRO MECÂNICO\\s*$",
+     "CARGO 12: ANALISTA JUDICIÁRIO – ENGENHEIRO MECÂNICO"
+    ],
+    [
+     "^Analista Judiciário/MÉDICO\\s*$",
+     "CARGO 13: ANALISTA JUDICIÁRIO – MÉDICO"
+    ],
+    [
+     "^Analista Judiciário/PSICÓLOGO\\s*$",
+     "CARGO 14: ANALISTA JUDICIÁRIO – PSICÓLOGO"
+    ],
+    [
+     "^Analista Judiciário/REVISOR JUDICIÁRIO\\s*$",
+     "CARGO 15: ANALISTA JUDICIÁRIO – REVISOR JUDICIÁRIO"
+    ],
+    [
+     "^1\\. Noções básicas de Direito Processual Civil:",
+     "NOÇÕES DE DIREITO PROCESSUAL CIVIL"
+    ],
+    [
+     "^2\\. Noções de Direito Civil\\s*$",
+     "NOÇÕES DE DIREITO CIVIL"
+    ],
+    [
+     "^3\\. Noções básicas de custas judiciais e taxa judiciária",
+     "CUSTAS JUDICIAIS E TAXA JUDICIÁRIA"
+    ],
+    [
+     "^4\\. Noções de Direito Penal\\s*$",
+     "NOÇÕES DE DIREITO PENAL"
+    ],
+    [
+     "^5\\. Legislação:",
+     "LEGISLAÇÃO"
+    ],
+    [
+     "^Legislação:?\\s*$",
+     "LEGISLAÇÃO"
+    ],
+    [
+     "^Direito Constitucional: Dos",
+     "DIREITO CONSTITUCIONAL\nDos"
+    ],
+    [
+     "^Direito Administrativo: Princípios do",
+     "DIREITO ADMINISTRATIVO\nPrincípios do"
+    ],
+    [
+     "^Direito Civil: Da",
+     "DIREITO CIVIL\nDa"
+    ],
+    [
+     "^Direito Processual Civil: Das",
+     "DIREITO PROCESSUAL CIVIL\nDas"
+    ],
+    [
+     "^Direito Penal: Crimes",
+     "DIREITO PENAL\nCrimes"
+    ],
+    [
+     "^Direito Processual Penal: A",
+     "DIREITO PROCESSUAL PENAL\nA"
+    ],
+    [
+     "^Noções Básicas de Custas Judiciais e Taxa Judiciária:",
+     "CUSTAS JUDICIAIS E TAXA JUDICIÁRIA\n"
+    ],
+    [
+     "^Noções Básicas de Direito Notarial e Registral:",
+     "DIREITO NOTARIAL E REGISTRAL\n"
+    ],
+    [
+     "^Direito do Consumidor: Lei",
+     "DIREITO DO CONSUMIDOR\nLei"
+    ],
+    [
+     "^INGLÊS TÉCNICO:",
+     "INGLÊS TÉCNICO"
+    ]
+   ],
+   "jeito": "U",
+   "mat": [
+    "Custas Judiciais e Taxa Judiciária",
+    "Inglês Técnico",
+    "Direito Notarial e Registral",
+    "Mercado Financeiro",
+    "Conjuntos e Funções",
+    "Evolução da administração",
+    "Licitação pública",
+    "Noções de Direito do Trabalho"
+   ],
+   "nomes": [
+    [
+     "^Revisor Judiciário$",
+     "Revisão de Textos"
+    ]
+   ]
+  },
+  "prova": "2022-12-04",
+  "quad": [
+   [
+    "Direito$",
+    "Língua Portuguesa 20; Noções de Informática 10; Raciocínio Lógico 5; * 25"
+   ],
+   [
+    "Tecnologia",
+    "Língua Portuguesa 15; Noções de Direito 15; Raciocínio Lógico 5; Inglês Técnico 5; * 20"
+   ],
+   [
+    ".",
+    "Língua Portuguesa 15; Noções de Direito 15; Noções de Informática 5; Raciocínio Lógico 5; * 20"
+   ]
+  ]
  },
  {
   "id": "trt3-serv-2022",
@@ -14657,10 +14958,7 @@
   "cargos": [],
   "ano": 2022,
   "banca": "Fumarc",
-  "url": [
-   "https://www.fumarc.com.br/Documentos%20Compartilhados/TRT%20da%203%C2%AA%20Regi%C3%A3o/Concurso%20P%C3%BAblico/Edital%20e%20Anexos/10082022_Edital%20N%C2%BA%20012022.pdf",
-   "https://portal.trt3.jus.br/internet/transparencia/pessoal-1/concursos/servidor-1/download/editais-concurso-2022/ANEXO_II___Conteudos_Programaticos.pdf"
-  ],
+  "url": "https://portal.trt3.jus.br/internet/transparencia/pessoal-1/concursos/servidor-1/download/editais-concurso-2022/ANEXO_II___Conteudos_Programaticos.pdf",
   "tx": 1
  },
  {
@@ -14674,9 +14972,8 @@
   "cargos": [],
   "ano": 2023,
   "banca": "Fundep",
-  "url": "",
-  "tx": 1,
-  "pagina": "https://ceisc.com.br/blog/post/com-85-vagas-dpe-mg-publica-edital-para-analista-e-tecnico"
+  "url": "https://blog.ceisc.com.br/wp-content/uploads/2023/06/Edital-Concurso-DPE-MG-2023.pdf",
+  "tx": 1
  },
  {
   "id": "tjac-serv-2024",
@@ -14690,7 +14987,52 @@
   "ano": 2024,
   "banca": "Instituto Verbena",
   "url": "https://sistemas.institutoverbena.ufg.br/2024/tj-ac/sistema/arquivos/editais/Edital_de_Abertura_-_TJAC_-_compilado.pdf",
-  "tx": 1
+  "ler": {
+   "mat": [
+    "Atualidades, História e Geografia do Brasil e do Acre"
+   ],
+   "fora": "^Teoria geral dos recursos|^Estatuto da Pessoa com",
+   "troca": [
+    [
+     "^(ATUALIDADES E HISTÓRIA, GEOGRAFIA E CONHECIMENTOS GERAIS DO BRASIL E DO ACRE)\\s+\\(exceto para os cargos[\\s\\S]*?Oficial de Justiça\\)",
+     "ATUALIDADES, HISTÓRIA E GEOGRAFIA DO BRASIL E DO ACRE (exceto para os cargos Direito Judicial e Oficial de Justiça)"
+    ],
+    [
+     "^NOÇÕES DE INFORMÁTICA \\(exceto para os cargos Analista[\\s\\S]*?Web Designer\\)",
+     "NOÇÕES DE INFORMÁTICA (exceto para os cargos Sistemas, Banco de Dados, Ciência de Dados, Infraestrutura, Monitoramento, Negócios, Projetos, Redes, Segurança da Informação, Suporte, Designer)"
+    ],
+    [
+     "^ATUALIDADES E HISTÓRIA, GEOGRAFIA E CONHECIMENTOS GERAIS DO BRASIL E DO ACRE",
+     "ATUALIDADES, HISTÓRIA E GEOGRAFIA DO BRASIL E DO ACRE"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Microinform",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 5; Atualidades, História e Geografia do Brasil e do Acre 5; Legislação 10; * 30 x2"
+   ],
+   [
+    "^Técnico",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 5; Atualidades, História e Geografia do Brasil e do Acre 5; Noções de Informática 5; Legislação 5; * 30 x2"
+   ],
+   [
+    "Área Judicial|Oficial de Just",
+    "Língua Portuguesa 5; Raciocínio Lógico e Matemático 5; Noções de Informática 5; Legislação 5; * 40 x2"
+   ],
+   [
+    "Educador|Enfermeiro|Fisio|Médico|Odont|Psic|Serviço Social",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 5; Atualidades, História e Geografia do Brasil e do Acre 5; Noções de Informática 5; Saúde Pública 5; * 30 x2"
+   ],
+   [
+    "Analista de",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 5; Atualidades, História e Geografia do Brasil e do Acre 5; Legislação 10; * 30 x2"
+   ],
+   [
+    ".",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 5; Atualidades, História e Geografia do Brasil e do Acre 5; Noções de Informática 5; Legislação 5; * 30 x2"
+   ]
+  ]
  },
  {
   "id": "dpems-serv-2023",
@@ -14716,9 +15058,45 @@
   "filtro": "",
   "cargos": [],
   "ano": 2025,
-  "banca": "",
+  "banca": "IBFC",
   "url": "https://portal.tjpe.jus.br/documents/10180/7661910/Edital_01_2025_Concurso_Servidores.pdf/f15fa17c-6594-4077-cfe9-2fd20381d7cb?version=1.0&t=1752858375458&download=true",
-  "tx": 1
+  "ler": {
+   "fora": "^\\d+\\.\\d+|^[45]\\. Racioc",
+   "fim": "^ANEXO IV",
+   "jeito": "ns",
+   "mat": [
+    "Metodologias de Desenvolvimento e Arquitetura de Software",
+    "Programação, Computação em Nuvem e Microsserviços",
+    "Ciências de Dados, BI e Analytics",
+    "Gestão e Governança de TIC no Setor Público",
+    "Inteligência Artificial e Automação",
+    "Desenvolvimento de Software"
+   ],
+   "troca": [
+    [
+     "^ANALISTA JUDICIÁRIO - APOIO ESPECIALIZADO/",
+     "ANALISTA JUDICIÁRIO – "
+    ],
+    [
+     "^TÉCNICO JUDICIÁRIO - APOIO ESPECIALIZADO/",
+     "TÉCNICO JUDICIÁRIO – "
+    ],
+    [
+     "^4\\.9\\. Governança e Qualidade de Dados \\(",
+     "4.9. Dados: governança e qualidade ("
+    ],
+    [
+     "^7\\.1\\. Planejamento estratégico e Plano Diretor de TIC\\.\\s+7\\.2\\. Governança,",
+     "Do planejamento estratégico e Plano Diretor de TIC. Da governança,"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa, Raciocínio Lógico 15 x0.5; * 45"
+   ]
+  ]
  },
  {
   "id": "tjpi-serv-2022",
@@ -14732,7 +15110,13 @@
   "ano": 2022,
   "banca": "FGV",
   "url": "https://www.acheconcursos.com.br/imagens/anexo/44456/edital-tjpi-2022.pdf",
-  "tx": 1
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 30 x2; Legislação Específica 10 x2; * 60 x3"
+   ]
+  ]
  },
  {
   "id": "mppr-serv-2024",
@@ -14744,9 +15128,120 @@
   "filtro": "",
   "cargos": [],
   "ano": 2024,
-  "banca": "",
+  "banca": "Instituto AOCP",
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/79088/mpe_pr_2024_quadro_de_servidores_edital_n_1-edital.pdf",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^RETIFICADO \\(25/07/2024\\)\\s*$",
+     ""
+    ],
+    [
+     "^CONHECIMENTOS COMUNS PARA OS CARGOS DO GRUPO OCUPACIONAL BÁSICO",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 101 E 102)"
+    ],
+    [
+     "^CONHECIMENTOS COMUNS GRUPO OCUPACIONAL INTERMEDIÁRIO PARA O CARGO DE AUXILIAR\\s+TÉCNICO",
+     "CONHECIMENTOS GERAIS (APENAS PARA O CARGO 201)"
+    ],
+    [
+     "^CONHECIMENTOS COMUNS GRUPO OCUPACIONAL INTERMEDIÁRIO \\(TÉCNICO\\) PARA O CARGO DE TÉCNICO DE\\s+TECNOLOGIA DA INFORMAÇÃO",
+     "CONHECIMENTOS GERAIS (APENAS PARA O CARGO 301)"
+    ],
+    [
+     "^CONHECIMENTOS COMUNS PARA OS CARGOS DO GRUPO OCUPACIONAL SUPERIOR EXCETO PARA O CARGO DE\\s+ANALISTA DE TECNOLOGIA DA INFORMAÇÃO",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 401, 403, 404, 405, 406 E 407)"
+    ],
+    [
+     "^CONHECIMENTOS COMUNS GRUPO OCUPACIONAL SUPERIOR PARA O CARGO DE ANALISTA DE TECNOLOGIA DA\\s+INFORMAÇÃO",
+     "CONHECIMENTOS GERAIS (APENAS PARA O CARGO 402)"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS (?:PARA OS CARGOS DO )?GRUPO OCUPACIONAL[\\s\\S]*?(?=^CARGO)",
+     ""
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS PARA OS CARGOS DO GRUPO OCUPACIONAL[\\s\\S]*?(?=^CARGO)",
+     ""
+    ],
+    [
+     "^CARGO 401- ",
+     "CARGO 401: "
+    ],
+    [
+     "^CARGO 403:ASS",
+     "CARGO 403: ASS"
+    ],
+    [
+     "\\bLíngua portuguesa: 1\\. C",
+     "\nLÍNGUA PORTUGUESA: 1. C"
+    ],
+    [
+     "^Informática: 1\\. C",
+     "INFORMÁTICA: 1. C"
+    ],
+    [
+     "^Raciocínio lógico e matemático: 1\\.",
+     "RACIOCÍNIO LÓGICO E MATEMÁTICO: 1."
+    ],
+    [
+     "^Raciocínio Lógico-matemático: 2\\.1",
+     "Raciocínio lógico; 2.1"
+    ],
+    [
+     "2\\. Raciocínio Lógico-matemático:",
+     "2. Raciocínio lógico;"
+    ],
+    [
+     "^Legislação aplicável ao MPPR: 1",
+     "LEGISLAÇÃO APLICÁVEL AO MPPR: 1"
+    ],
+    [
+     "\\bNoções de Direito Constitucional: 1\\. C",
+     "\nNOÇÕES DE DIREITO CONSTITUCIONAL: 1. C"
+    ],
+    [
+     "\\bNoções de Direito\\s+Administrativo: 1 E",
+     "\nNOÇÕES DE DIREITO ADMINISTRATIVO: 1 E"
+    ],
+    [
+     "^Conhecimentos específicos: 1",
+     "1"
+    ]
+   ],
+   "jeito": "U",
+   "mat": [
+    "Legislação aplicável ao MPPR"
+   ],
+   "nomes": [
+    [
+     "Mppr$",
+     "Legislação aplicável ao MPPR"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Auxiliar Administrativo|Oficial de Promotoria",
+    "Língua Portuguesa 20 x2; Informática 5 x2; Raciocínio Lógico e Matemático 10 x3; Legislação aplicável ao MPPR 15 x2; * 30 x3"
+   ],
+   [
+    "Auxiliar Técnico",
+    "Língua Portuguesa 15 x2; Informática 5 x2; Raciocínio Lógico e Matemático 5 x2; Legislação aplicável ao MPPR 15 x2; * 40 x3"
+   ],
+   [
+    "Técnico de Tec",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 15 x3; Legislação aplicável ao MPPR 5 x2; * 50 x3"
+   ],
+   [
+    "Analista de Tec",
+    "Língua Portuguesa 15 x2; Raciocínio Lógico e Matemático 10 x3; Legislação aplicável ao MPPR 5 x2; * 50 x3"
+   ],
+   [
+    ".",
+    "Língua Portuguesa 15 x2; Informática 5 x2; Raciocínio Lógico e Matemático 5 x2; Legislação aplicável ao MPPR 15 x2; * 40 x3"
+   ]
+  ]
  },
  {
   "id": "dpepa-serv-2023",
@@ -14758,9 +15253,57 @@
   "filtro": "",
   "cargos": [],
   "ano": 2023,
-  "banca": "",
+  "banca": "Legalle",
   "url": "https://cdn.legalleconcursos.com.br/edital/102/2199/96d978ec9a97023aab75e172bf835c56.pdf",
-  "tx": 1
+  "ler": {
+   "ini": "^PROGRAMAS DA PROVA ESCRITA OBJETIVA",
+   "jeito": "U",
+   "troca": [
+    [
+     "^2\\.(\\d+)\\. (?:ANALISTA DE TI - )?(?=[A-ZÇÃ])",
+     "CARGO $1: ANALISTA DE DEFENSORIA – "
+    ],
+    [
+     "^1\\.3\\. LEGISLAÇÃO E NOÇÕES DE DIREITO",
+     "1.3. LEGISLAÇÃO E NOÇÕES DE DIREITO"
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito Civil: ",
+     "$1DIREITO CIVIL: "
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito Administrativo: ",
+     "$1DIREITO ADMINISTRATIVO: "
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito Processual Civil: ",
+     "$1DIREITO PROCESSUAL CIVIL: "
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito Financeiro e Tributário: ",
+     "$1DIREITO FINANCEIRO E TRIBUTÁRIO: "
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito do Trabalho: ",
+     "$1DIREITO DO TRABALHO: "
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito Constitucional: ",
+     "$1DIREITO CONSTITUCIONAL: "
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito Penal: ",
+     "$1DIREITO PENAL: "
+    ],
+    [
+     "(CARGO 12:[\\s\\S]*?)^Direito Processual Penal: ",
+     "$1DIREITO PROCESSUAL PENAL: "
+    ]
+   ],
+   "mat": [
+    "Legislação e Noções de Direito"
+   ]
+  }
  },
  {
   "id": "mpro-serv-2023",
@@ -14774,7 +15317,21 @@
   "ano": 2023,
   "banca": "Cebraspe",
   "url": "https://cdn.cebraspe.org.br/concursos/MPE_RO_23/arquivos/ED_1_2023_MPE_RO_SERVIDOR_ABERTURA.PDF",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^(CARGO 4: ANALISTA DE SUPORTE COMPUTACIONAL): 1 ",
+     "$1\nSUPORTE COMPUTACIONAL: 1 "
+    ],
+    [
+     "^(CARGO 5: ANALISTA EM AUDITORIA): 1 ",
+     "$1\nADMINISTRAÇÃO PÚBLICA: 1 "
+    ]
+   ],
+   "mat": [
+    "Suporte Computacional"
+   ]
+  }
  },
  {
   "id": "mprr-serv-2022",
@@ -14787,7 +15344,7 @@
   "cargos": [],
   "ano": 2022,
   "banca": "",
-  "url": "https://arquivos.qconcursos.com/regulamento/arquivo/61835/mpe_rr_2022_edital_n_01-edital.pdf",
+  "url": "https://cj.estrategia.com/portal/wp-content/uploads/2022/10/15083105/Edital-MPRR.pdf",
   "tx": 1
  },
  {
@@ -14800,9 +15357,80 @@
   "filtro": "",
   "cargos": [],
   "ano": 2023,
-  "banca": "",
+  "banca": "Consulplan",
   "url": "https://g1pr.rpc.com.br/CONCURSO%20DPE.pdf",
-  "tx": 1
+  "ler": {
+   "jeito": "U",
+   "fim": "^ANEXO II ",
+   "troca": [
+    [
+     "^I – CARGO DE NÍVEL MÉDIO",
+     "CARGO 1: TÉCNICO ADMINISTRATIVO"
+    ],
+    [
+     "^II – CARGOS DE NÍVEL SUPERIOR",
+     "CONHECIMENTOS BÁSICOS (APENAS PARA OS CARGOS 2 A 10)"
+    ],
+    [
+     "^II\\.I – CONHECIMENTOS ESPECÍFICOS DOS CARGOS DE NÍVEL SUPERIOR",
+     "CONHECIMENTOS ESPECÍFICOS"
+    ],
+    [
+     "^CONHECIMENTOS GERAIS\\s*$",
+     "ATUALIDADES"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^ADMINISTRAÇÃO\\s*$",
+     "$1CARGO 2: ANALISTA – ADMINISTRAÇÃO"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^CONTABILIDADE\\s*$",
+     "$1CARGO 3: ANALISTA – CONTABILIDADE"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^DIREITO\\s*$",
+     "$1CARGO 4: ANALISTA – DIREITO"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^ECONOMIA\\s*$",
+     "$1CARGO 5: ANALISTA – ECONOMIA"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^ENGENHARIA\\s*$",
+     "$1CARGO 6: ANALISTA – ENGENHARIA"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^ESTATÍSTICA\\s*$",
+     "$1CARGO 7: ANALISTA – ESTATÍSTICA"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^INFORMÁTICA\\s*$",
+     "$1CARGO 8: ANALISTA – INFORMÁTICA"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^PSICOLOGIA\\s*$",
+     "$1CARGO 9: ANALISTA – PSICOLOGIA"
+    ],
+    [
+     "(CONHECIMENTOS ESPECÍFICOS[\\s\\S]*?)^SERVIÇO SOCIAL\\s*$",
+     "$1CARGO 10: ANALISTA – SERVIÇO SOCIAL"
+    ]
+   ],
+   "mat": [
+    "Conhecimentos sobre a Lei Orgânica da Defensoria Pública e do Estatuto dos Servidores",
+    "Conhecimentos de Direito Administrativo e Constitucional"
+   ]
+  },
+  "quad": [
+   [
+    "^Técnico",
+    "Língua Portuguesa 15 x2; Raciocínio Lógico 10; Conhecimentos sobre a Lei Orgânica da Defensoria Pública e do Estatuto dos Servidores 10 x2; Conhecimentos de Direito Administrativo e Constitucional 15 x2; Atualidades 10"
+   ],
+   [
+    ".",
+    "Língua Portuguesa 5 x2; Raciocínio Lógico 5 x2; Conhecimentos sobre a Lei Orgânica da Defensoria Pública e do Estatuto dos Servidores 5 x2; Conhecimentos de Direito Administrativo e Constitucional 10; Atualidades 5 x2; * 20 x2.5"
+   ]
+  ]
  },
  {
   "id": "tjto-serv-2022",
@@ -14816,7 +15444,28 @@
   "ano": 2022,
   "banca": "FGV",
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjto_-_edital_de_abertura_retificado_007_em_21-11-2022.pdf",
-  "tx": 1
+  "ler": {
+   "nomes": [
+    [
+     "^Contabilidade Aplicada ao Setor P",
+     "Contabilidade Aplicada ao Setor Público"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Apoio",
+    "Língua Portuguesa 10; Legislação Específica 5; * 65"
+   ],
+   [
+    "Informática",
+    "Língua Portuguesa 24; Legislação Específica 6; Matemática 10; * 40"
+   ],
+   [
+    "Contador",
+    "Língua Portuguesa 24; Legislação Específica 6; Noções de Direito Constitucional, Noções de Direito Administrativo 10; * 40"
+   ]
+  ]
  },
  {
   "id": "mpsp-serv-2025",
@@ -14830,7 +15479,28 @@
   "ano": 2025,
   "banca": "",
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2025/09/edital-MP-SP.pdf",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^Este documento pode ser verificado pelo código[\\s\\S]*?\\(ICP-Brasil\\)\\.\\s*",
+     ""
+    ],
+    [
+     "^\\d+/67\\s*$",
+     ""
+    ],
+    [
+     "Governo e\\s+Administração\\.",
+     "Governo e administração pública."
+    ]
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 13; Raciocínio Lógico 10; Direito Administrativo, Direito Constitucional, Direito Processual Penal, Criminalística 7; * 30"
+   ]
+  ]
  },
  {
   "id": "dpers-serv-2023",
@@ -14844,7 +15514,60 @@
   "ano": 2023,
   "banca": "FGV",
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/14.03-edital-analista-final_0.pdf",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^ANALISTA \\(NÍVEL SUPERIOR\\)\\s*$",
+     ""
+    ],
+    [
+     "^ÁREA JURÍDICA - PROCESSUAL\\s*$",
+     "ANALISTA – DIREITO"
+    ],
+    [
+     "^ÁREA (?:ADMINISTRATIVA|DE APOIO ESPECIALIZADO) - (?:SAÚDE – )?",
+     "ANALISTA – "
+    ],
+    [
+     "^Direito Constitucional\\. Constituição",
+     "DIREITO CONSTITUCIONAL: Constituição"
+    ],
+    [
+     "^Direito Administrativo\\. Estado",
+     "DIREITO ADMINISTRATIVO: Estado"
+    ],
+    [
+     "^Direito Civil\\. Lei",
+     "DIREITO CIVIL: Lei"
+    ],
+    [
+     "^Direito Processual Civil\\. Jurisdição",
+     "DIREITO PROCESSUAL CIVIL: Jurisdição"
+    ],
+    [
+     "^Direito Penal\\. Conceito",
+     "DIREITO PENAL: Conceito"
+    ],
+    [
+     "^Direito Processual Penal\\. Sistemas",
+     "DIREITO PROCESSUAL PENAL: Sistemas"
+    ],
+    [
+     "^Tutela Coletiva e Direito da Infância e Juventude\\. Tutela",
+     "TUTELA COLETIVA E DIREITO DA INFÂNCIA E JUVENTUDE: Tutela"
+    ]
+   ],
+   "jeito": "U",
+   "mat": [
+    "Tutela Coletiva e Direito da Infância e Juventude"
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 20; Raciocínio Lógico-Matemático 12; Legislação 8; * 30"
+   ]
+  ]
  },
  {
   "id": "tjam-serv-2019",
@@ -14858,21 +15581,22 @@
   "ano": 2019,
   "banca": "Cebraspe",
   "url": "https://cdn.cebraspe.org.br/concursos/tj_am_19_servidor/arquivos/ed_1_19_tj_am_2019_abertura.pdf",
-  "tx": 1
- },
- {
-  "id": "dpeba-serv-2026",
-  "sigla": "DPE/BA",
-  "orgao": "Defensoria Pública da Bahia",
-  "uf": "BA",
-  "area": "defensoria",
-  "nome": "",
-  "filtro": "",
-  "cargos": [],
-  "ano": 2026,
-  "banca": "",
-  "url": "https://arquivos.qconcursos.com/regulamento/arquivo/97458/dpe-ba-2026-analista-tecnico-edital-n-1-edital.pdf",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^PROGRAMADOR: 1",
+     "PROGRAMAÇÃO: 1"
+    ],
+    [
+     "^TÉCNICO DE SEGURANÇA DO TRABALHO: 1",
+     "SEGURANÇA DO TRABALHO: 1"
+    ]
+   ],
+   "mat": [
+    "Programação",
+    "Segurança do Trabalho"
+   ]
+  }
  },
  {
   "id": "mpms-serv-2022",
@@ -14886,7 +15610,14 @@
   "ano": 2022,
   "banca": "",
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2022/12/Edital-MPMS_.pdf",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^(CARGO: ANALISTA – )ÁREA DE ATIVIDADE ",
+     "$1"
+    ]
+   ]
+  }
  },
  {
   "id": "mprs-comp-2025",
@@ -14898,8 +15629,68 @@
   "filtro": "",
   "cargos": [],
   "ano": 2025,
-  "banca": "",
+  "banca": "Instituto AOCP",
   "url": "https://www.mprs.mp.br/media/de/arquivos/DEMP-EXTRA_RLuM7rT.pdf",
+  "ler": {
+   "jeito": "U",
+   "troca": [
+    [
+     "^Conhecimentos Específicos: 1\\. DIREITO",
+     "1. DIREITO"
+    ],
+    [
+     "^Conhecimentos Específicos: ",
+     ""
+    ],
+    [
+     "^Língua Portuguesa: 1\\. C",
+     "LÍNGUA PORTUGUESA: 1. C"
+    ],
+    [
+     "^Informática: 1\\. F",
+     "INFORMÁTICA: 1. F"
+    ],
+    [
+     "^Raciocínio Lógico: ",
+     "RACIOCÍNIO LÓGICO: "
+    ],
+    [
+     "^Noções de Direito e Legislação: 1",
+     "NOÇÕES DE DIREITO E LEGISLAÇÃO: 1"
+    ],
+    [
+     ", CLASSE A\\s*$",
+     ""
+    ],
+    [
+     "^EDITAL DE CONCURSO PÚBLICO Nº 9/2025-SUBADM\\s+(?=ANEXO III)",
+     ""
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Direito",
+    "Informática 10; Raciocínio Lógico 10; Língua Portuguesa 30; * 50"
+   ],
+   [
+    ".",
+    "Informática 7; Noções de Direito e Legislação 7; Língua Portuguesa 16; * 30"
+   ]
+  ]
+ },
+ {
+  "id": "dpers-tec-2023",
+  "sigla": "DPE/RS",
+  "orgao": "Defensoria Pública do Rio Grande do Sul",
+  "uf": "RS",
+  "area": "defensoria",
+  "nome": "",
+  "filtro": "",
+  "cargos": [],
+  "ano": 2023,
+  "banca": "FGV",
+  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/11.05-edital-tecnico-final-retificado.pdf",
   "tx": 1
  }
 ]

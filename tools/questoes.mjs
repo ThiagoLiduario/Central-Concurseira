@@ -32,7 +32,9 @@ export async function questoes(F, texto, cargos, banca, page) {
   const reparte = (c, M, L, tot, q, min, ger) => {
     if (!L.length) return 0; const m = L.map(i => M[i]), s = m.reduce((a, x) => a + x, 0) || 1, usa = L.length > 1 && m.filter(Boolean).length >= Math.max(2, L.length * min) && (ger || L.every((i, z) => c.discs[i].topicos.length < 15 || m[z] / s >= .3 / L.length));
     const um = w => { const t = w.reduce((a, x) => a + x, 0); return w.map(x => x / t); }, n = L.map(i => Math.max(1, c.discs[i].topicos.length)), ml = n.reduce((a, x) => a + Math.log(x), 0) / n.length;
-    const a = um(L.map((i, z) => 1 / L.length + (usa ? m[z] / s : 0))), b = um(L.map((i, z) => Math.exp(costume(M.k[i], ger) + .25 * (Math.log(n[z]) - ml)))), d = um(n.map(Math.sqrt)), w = um(L.map((i, z) => a[z] + b[z] + (ger ? 0 : d[z])));
+    const a = um(L.map((i, z) => 1 / L.length + (usa ? m[z] / s : 0))), b = um(L.map((i, z) => Math.exp(costume(M.k[i], ger) + .25 * (Math.log(n[z]) - ml)))), d = um(n.map(Math.sqrt)), w0 = L.map((i, z) => a[z] + b[z] + (ger ? 0 : d[z]));
+    // cargo de especialidade: as "Noções de Direito…" do bloco específico valem bem menos que a área da pessoa
+    const noc = i => /^no[cç][oõ]es de (?:direito|administra)/i.test(c.discs[i].nome), area = !ger && L.some(i => c.discs[i].topicos.length >= 8 && !/^(?:no[cç][oõ]es de |direito |legisla|processo )/i.test(c.discs[i].nome)), w = um(w0.map((x, z) => area && noc(L[z]) ? x * .45 : x));
     L.forEach((i, z) => { q[i] = meio(tot * w[z]); }); return L.length > 1 ? 1 : 0; };
   const valor = async (c, T) => { const v = T.v || await page.evaluate(([t, d, n]) => window.__cc.edValor(t, d, n), [texto, c.discs.map(({ nome, q, topicos }) => ({ nome, q, topicos })), c.nome]) || (T.pg && banca === 'FCC' ? Math.round(100 * T.pe * T.g / (T.pg * T.e)) / 100 : 0); c.discs.forEach(d => { delete d.v; if (!d.g && v >= 1.15 && v <= 6) d.v = v; }); };
 
@@ -42,7 +44,7 @@ export async function questoes(F, texto, cargos, banca, page) {
     else T = tabela(TB, c.nome, c.discs, canon); if (!T) return 0; const { I, solta } = T.m, M = await medias(c), q = c.discs.map(() => 0), v = c.discs.map(() => 0); let media = 0, resto = 0;
     I.forEach(x => { const L = x.d.map(y => y[0]); if (!L.length) { resto += x.q; return; } if (x.junto) { q[L[0]] += x.q; return; } if (L.length === 1) q[L[0]] += x.q; else media += reparte(c, M, L, x.q, q, .6, T.e && !L.some(i => solta.includes(i)) ? 1 : 0); L.forEach(i => { v[i] = x.v; }); });
     if (T.e) { media += reparte(c, M, solta, T.e, q, .6); solta.forEach(i => { v[i] = T.ev; }); c.discs.forEach((d, i) => { d.g = solta.includes(i) ? 0 : 1; }); } else if (solta.length) solta.forEach(i => { q[i] = resto ? meio(resto / solta.length) : 1; });
-    c.discs.forEach((d, i) => { d.q = q[i]; delete d.v; if (v[i]) d.v = v[i]; }); if (!T.pt && c.discs.some(d => d.g) && c.discs.some(d => !d.g)) await valor(c, T); c.qo = T.e && solta.length > 1 ? media ? 'bloco' : 'igual' : 'edital'; return 1; };
+    c.discs.forEach((d, i) => { d.q = q[i]; delete d.v; if (v[i]) d.v = v[i]; }); if (!T.pt && c.discs.some(d => d.g) && c.discs.some(d => !d.g)) await valor(c, T); c.qo = media ? 'bloco' : T.e && solta.length > 1 ? 'igual' : 'edital'; return 1; }; // o quadro dá o total do grupo, e a divisão entre as matérias é estimativa
 
   const porMateria = c => {
     const v = c.velho, [e0, g0] = grupos(c); if (!v || !/^(edital|igual)$/.test(v.qo || '')) return 0; const us = new Set(), M = new Map(v.discs.map(d => [mesma(d.nome), d]));
