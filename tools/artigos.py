@@ -62,7 +62,7 @@ for k in nm:
         t = {'m': nm.index(k), 'n': re.sub(r'\s*\((?:Lei|arts?\.|CTB|LEP)[^)]*\)$', '', n) if (k, i) in T else n, 'q': dict(q), 'a': T.get((k, i), [])}
         if (k, i) in X: t['x'] = X[k, i]
         out.append(t)
-J = {'v': 1, 'leis': usa, 'mats': [m[1] for m in mats], 'chaves': nm, 'car': [[c, n, {b: [len(PC[c + b]), v] for b, v in N[c].items()}, min(AN[c]), max(AN[c])] for c, n, _ in CAR if N[c]], 'temas': out}
+J = {'v': 1, 'leis': usa, 'cod': list(cod), 'mats': [m[1] for m in mats], 'chaves': nm, 'car': [[c, n, {b: [len(PC[c + b]), v] for b, v in N[c].items()}, min(AN[c]), max(AN[c])] for c, n, _ in CAR if N[c]], 'temas': out}
 f = os.path.join(AQ, '..', 'catalogo', 'artigos.json'); json.dump(J, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'temas,', sum(len(a[1]) or 1 for t in out for a in t['a']), 'artigos,', os.path.getsize(f) // 1024, 'KB')
 for c in J['car']: print(c[0], c[2], c[3], c[4])

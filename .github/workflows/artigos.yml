@@ -1,0 +1,34 @@
+name: Mapear artigos cobrados
+# Baixa as leis no Planalto e os cadernos das bancas e guarda só contagens por artigo. O texto das questões não é publicado.
+on:
+  push:
+    branches: [artigos]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: artigos
+  cancel-in-progress: true
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: provas2-${{ hashFiles('tools/provas.json') }}-a${{ github.run_id }}
+          restore-keys: |
+            provas2-${{ hashFiles('tools/provas.json') }}-
+            provas2-
+      - run: pip install -q scikit-learn numpy scipy pymupdf
+      - run: python tools/leis_texto.py leis-texto 2>&1 | tee leis.log
+      - run: python tools/artigos_prova.py tools/provas.json saida leis-texto 2>&1 | tee saida.log
+      - name: Guardar as contagens
+        if: always()
+        env:
+          TK: ${{ github.token }}
+        run: |
+          rm -rf /tmp/b && mkdir -p /tmp/b && for d in saida saida.log leis-texto leis.log; do [ -e "$d" ] && cp -r "$d" /tmp/b/; done
+          cd /tmp/b && git init -q && git checkout -q -b bastidores-artigos && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm "contagens" && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-artigos
