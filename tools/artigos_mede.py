@@ -1,6 +1,6 @@
 """Escolhe o artigo que cada questão cobra e grava só as contagens, por perfil de prova e banca.
 Entrada: saida/artigos_prova.json.gz (medidas de cada artigo candidato, feitas por tools/artigos_prova.py na rotina do ramo "artigos") e tools/artigos_lidos.txt.
-O artigo entra na conta da questão quando: a questão cita o artigo; ou uma alternativa repete o texto dele; ou a escolha tem chance de acerto de 50% ou mais; ou a prova foi lida questão a questão.
+O artigo entra na conta da questão quando: a questão cita o artigo; ou uma alternativa repete o texto dele (com chance de 30% ou mais, porque leis diferentes têm trechos iguais); ou a escolha tem chance de acerto de 50% ou mais; ou a prova foi lida questão a questão.
 Uso: python tools/artigos_mede.py artigos_prova.json.gz [pasta leis-texto]   grava tools/artigos_questoes.json"""
 import gzip, json, re, os, sys, collections, warnings, numpy as np
 warnings.filterwarnings('ignore')
@@ -61,17 +61,22 @@ def existe(l, a):
     f = os.path.join(LT, l + '.json')
     if l not in EX: EX[l] = {x['n']: titulo(x) for x in json.load(open(f, encoding='utf8'))['a']} if LT and os.path.exists(f) else None
     return EX[l] is None or a in EX[l]
-m = treina(ROT); CT = {}; N = collections.defaultdict(lambda: [0, 0])
+m = treina(ROT); VISTO = set(); CT = {}; N = collections.defaultdict(lambda: [0, 0])
 for q, fe in zip(Q, FE):
     p = P[q[0]]; ps = m(fe) if len(fe) else []; r = LIDO.get((q[0], q[1]), []); ci = {tuple(x) for x in q[4]}; o = {}
     for j, c in enumerate(q[6]):
         a = (c[0], c[1])
-        if ps[j] >= .5 or literal(c[3]) or a in ci or ps[j] >= .15 and any((x, y) == a for x, y, _ in r): o[a] = c[2] if literal(c[3]) or ps[j] >= .5 else ''
+        if ps[j] >= .5 or literal(c[3]) and ps[j] >= .3 or a in ci or ps[j] >= .15 and any((x, y) == a for x, y, _ in r): o[a] = c[2] if literal(c[3]) or ps[j] >= .5 else ''
     for a in ci: o.setdefault(a, '')
     for x, y, d in r:
         if y and not d and x not in ('X', 'D') and existe(x, y): o.setdefault((x, y), '')
     b = {'Cebraspe': 'C', 'FGV': 'F'}.get(p['banca'], ''); ok = p['n'] >= 20 and not p.get('parte')
     if not ok: continue
+    # questão comum a vários cargos do mesmo concurso conta uma vez em cada perfil
+    dg = (p['orgao'], p['ano'], p['perfil'], q[2], json.dumps([c[:2] + c[3][:8] for c in q[6][:6]])) if q[6] else None
+    if dg:
+        if dg in VISTO: continue
+        VISTO.add(dg)
     o = {a: u for a, u in o.items() if existe(*a)} # fora: artigo já revogado
     N[p['perfil'], b][0] += 1; N[p['perfil'], b][1] += bool(o)
     for a, u in o.items():
