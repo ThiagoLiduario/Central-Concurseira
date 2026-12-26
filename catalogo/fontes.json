@@ -15150,7 +15150,98 @@
   "ano": 2023,
   "banca": "Fundep",
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-dpe-mg-edital-1-2023.pdf",
-  "tx": 1
+  "ler": {
+   "jeito": "U",
+   "mat": [
+    "Noções de Gestão Pública e Ética",
+    "Jurisprudência"
+   ],
+   "fora": "^(?:\\d+\\. (?!LEGISLA|JURIS)[A-ZÇÃ]|2\\.2\\.|LEGISLAÇÃO ESTADUAL|ÉTICA NO SERVIÇO P)",
+   "troca": [
+    [
+     "^CARGO DE TÉCNICO DA DEFENSORIA PÚBLICA\\s*$",
+     "CARGO 201: TÉCNICO DA DEFENSORIA PÚBLICA"
+    ],
+    [
+     "^CARGO DE ANALISTA DA DEFENSORIA PÚBLICA\\s*$",
+     ""
+    ],
+    [
+     "^Analista da Defensoria Pública/Administrador\\s*$",
+     "CARGO 302: ANALISTA DA DEFENSORIA PÚBLICA – ADMINISTRADOR"
+    ],
+    [
+     "^Analista da Defensoria Pública/Assistente Social\\s*$",
+     "CARGO 301: ANALISTA DA DEFENSORIA PÚBLICA – ASSISTENTE SOCIAL"
+    ],
+    [
+     "^Analista da Defensoria Pública/Contador\\s*$",
+     "CARGO 303: ANALISTA DA DEFENSORIA PÚBLICA – CONTADOR"
+    ],
+    [
+     "^Analista da Defensoria Pública/Jurídico\\s*$",
+     "CARGO 304: ANALISTA DA DEFENSORIA PÚBLICA – JURÍDICO"
+    ],
+    [
+     "^Analista da Defensoria Pública/Psicólogo\\s*$",
+     "CARGO 305: ANALISTA DA DEFENSORIA PÚBLICA – PSICÓLOGO"
+    ],
+    [
+     "^Básicos\\s*$",
+     "CONHECIMENTOS BÁSICOS"
+    ],
+    [
+     "^Específicos\\s*$",
+     "CONHECIMENTOS ESPECÍFICOS"
+    ],
+    [
+     "^INFORMÁTCA\\s*$",
+     "INFORMÁTICA"
+    ],
+    [
+     "^2\\.3\\.\\s*$",
+     ""
+    ],
+    [
+     "^2\\. LEGISLAÇÃO\\s*$",
+     "LEGISLAÇÃO"
+    ],
+    [
+     "^3\\. JURISPRUDÊNCIA\\s*$",
+     "JURISPRUDÊNCIA"
+    ],
+    [
+     "^undefined\\s*$",
+     ""
+    ],
+    [
+     "^ÉTICA\\s+NO\\s+SERVIÇO\\s+PÚBLICO\\.\\s+Editor",
+     "Ética no serviço público. Editor"
+    ],
+    [
+     "^DIREITO\\s+ADMINISTRATIVO\\s+1\\.\\s+ADMINISTRAÇÃO\\s+PÚBLICA:",
+     "DIREITO ADMINISTRATIVO: 1. Administração Pública:"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "^Técnico",
+    "Língua Portuguesa 13; Informática 7; Noções de Direito 10; * 40"
+   ],
+   [
+    "Administrador",
+    "Língua Portuguesa 15; Noções de Gestão Pública e Ética 10; Noções de Direito 10; Administração 45"
+   ],
+   [
+    "Jurídico",
+    "Língua Portuguesa 20; Noções de Gestão Pública e Ética 15; * 45"
+   ],
+   [
+    ".",
+    "Língua Portuguesa 15; Noções de Gestão Pública e Ética 10; Noções de Direito 10; * 45"
+   ]
+  ]
  },
  {
   "id": "tjac-serv-2024",
