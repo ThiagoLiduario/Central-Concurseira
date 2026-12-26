@@ -48,8 +48,23 @@ const out = [];
 for (const A of alvos) {
   console.log('== ' + A.id);
   const vistos = new Map();
-  for (const q of A.buscas) { for (const r of await buscar(q)) if (!vistos.has(r.u)) vistos.set(r.u, r); await sleep(15000); }
-  const pdfs = [...vistos.values()].filter(r => /\.pdf(\?|$)/i.test(r.u) || /\/arquivos?\/|download|uploads/i.test(r.u)).slice(0, 14);
+  for (const q of A.buscas) { for (const r of await buscar(q)) if (!vistos.has(r.u)) vistos.set(r.u, r); await sleep(12000); }
+  const eh = u => /\.pdf(\?|$)/i.test(u) || /\/arquivos?\/|download|uploads/i.test(u);
+  const pdfs = [...vistos.values()].filter(r => eh(r.u)).slice(0, 14);
+  // páginas de notícia sobre o concurso: abre as primeiras e segue os links que falam em edital
+  for (const r of [...vistos.values()].filter(r => !eh(r.u)).slice(0, 8)) {
+    try {
+      const h = await (await fetch(r.u, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) })).text(); let n = 0;
+      for (const m of h.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]{0,300}?)<\/a>/gi)) {
+        let u = m[1].replace(/&amp;/g, '&'); try { u = new URL(u, r.u).href; } catch { continue; }
+        const tx = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!(/\.pdf(\?|$)/i.test(u) && /edital|abertura|concurso/i.test(u + ' ' + tx)) && !(/edital/i.test(tx) && /arquivo|download|uploads|regulamento/i.test(u))) continue;
+        if (/gabarito|resultado|convoca|homolog/i.test(u + ' ' + tx) || pdfs.some(x => x.u === u) || ++n > 6) continue;
+        pdfs.push({ t: tx.slice(0, 120), u, de: r.u });
+      }
+    } catch (e) { console.log('  pagina x ' + r.u.slice(0, 90) + ' ' + e.message); }
+  }
+  pdfs.splice(34);
   const cand = [];
   for (const r of pdfs) {
     try {
@@ -63,7 +78,7 @@ for (const A of alvos) {
       const ruim = /resultado|convocacao|gabarito|homologa/.test(ini.slice(0, 600)) && !abertura;
       const ano = +((ini.match(/edital[^\n]{0,40}?n[º°o.]*\s*\d+\s*[\/-]\s*(20[12]\d)/) || ini.match(/\b(202[0-7]|201[5-9])\b/) || [])[1] || 0);
       const sc = (org ? 40 : 0) + (cargo ? 25 : -40) + (abertura ? 20 : 0) + (cp ? 30 : 0) - (ruim ? 50 : 0) + (ano ? (ano - 2015) * 3 : 0) + Math.min(t.length / 20000, 10);
-      cand.push({ u: r.u, t: r.t, ano, org, cargo, abertura, cp, ruim, chars: t.length, sc: Math.round(sc) });
+      cand.push({ u: r.u, t: r.t, de: r.de, ano, org, cargo, abertura, cp, ruim, chars: t.length, sc: Math.round(sc) });
       console.log(`  ${Math.round(sc)} ano=${ano} org=${org} cp=${cp} ab=${abertura} ${r.u.slice(0, 110)}`);
     } catch (e) { console.log('  x ' + e.message + ' ' + r.u.slice(0, 100)); }
     await sleep(800);
