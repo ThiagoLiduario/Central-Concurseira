@@ -30,7 +30,7 @@ const BANCAS = {
   Legalle: { seeds: ['https://portal.institutolegalle.org.br/', 'https://www.institutolegalle.org.br/'], conc: /legalle[^?#]*\/(edital|informacoes|concurso)[^?#]*\d+/i },
   Fafipa: { seeds: ['https://www.fundacaofafipa.org.br/concursos', 'https://fafipa.selecao.net.br/'], conc: /fafipa[^?#]*(concurso|informacoes)[^?#]*\d+/i },
 };
-const ORG = /pol[ií]cia (civil|federal|rodovi|penal)|\bpc[\s_-]?[a-z]{2}\b|\bprf\b|tribunal|\btj[\s_-]?[a-z]{2}|\btrf|\btrt|\btre\b|minist[eé]rio p[uú]blico|\bmp[\s_-]?[a-z]{2}\b|defensor|\bdpe|procurador|\bpg[em][\s_-]?|\bagu\b|prefeitura|munic[ií]p|c[aâ]mara|assembleia|delegad|juiz|magistrat|promotor|cart[oó]r|not[aá]ri|enam|enac/i;
+const ORG = /pol[ií]cia (civil|federal|rodovi|penal)|\bpc[\s_-]?[a-z]{2}\b|\bprf\b|tribunal|\btj[\s_-]?[a-z]{2}|\btrf|\btrt|\btre\b|minist[eé]rio p[uú]blico|\bmp[\s_-]?[a-z]{2}\b|defensor|\bdpe|procurador|\bpg[em][\s_-]?|\bagu(?![a-z])|advocacia|\benap(?![a-z])|prefeitura|munic[ií]p|c[aâ]mara|assembleia|delegad|juiz|magistrat|promotor|cart[oó]r|not[aá]ri|enam|enac/i;
 const FORA = /heteroidentific|guarda (civil )?municipal|bombeiro|pol[ií]cia militar|peniten|vestibular|resid[eê]ncia|professor|educa[cç][aã]o|sa[uú]de|processo seletivo simplificado|est[aá]gi|conselho regional|conselho federal/i;
 const CARGO = /delegad|escriv|investigador|agente (de|da) policia|inspetor de policia|oficial (investigador|de justica|de policia)|papiloscop|perito|policial (penal|rodoviari)|promotor|procurador|defensor|\bjuiz|magistrat|analista (judici|do ministerio|ministerial|juridic|process|de promotor)|tecnico (judici|do ministerio|ministerial)|escrevente|advogad|assessor juridic|cartorio|serventias|analista de procuradoria/i;
 
