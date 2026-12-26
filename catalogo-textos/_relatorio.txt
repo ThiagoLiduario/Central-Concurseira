@@ -1,0 +1,14 @@
+ERRO mp-go-serv-2024 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO tst-serv-2023 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO sefa-pr-2025 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO dpe-rj-2026 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO sefaz-pa-2022 · HTTP 522
+ERRO iss-portoalegre-2024 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO sefaz-pi-2025 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO tce-ac-2024 · PDF sem texto (escaneado?)
+ERRO sefaz-se-2025 · fetch failed
+ERRO sefaz-df-2021 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO tce-sp-2023 · PDF sem texto (escaneado?)
+ERRO iss-belohorizonte-2026 · nenhum cargo de interesse ou conteúdo programático não reconhecido
+ERRO sefaz-mt-2025 · HTTP 403
+ERRO tce-mt-2025 · nenhum cargo de interesse ou conteúdo programático não reconhecido
