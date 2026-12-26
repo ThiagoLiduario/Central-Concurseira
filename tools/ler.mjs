@@ -22,6 +22,9 @@ export function mapa(V, N, exp) {
 const GERAL = /^(?:analista|t[ée]cnico|agente|auditor|promotor|perito|assistente|procurador|auxiliar|especialista)(?: (?:do|da|de|judici[áa]rio|minist[ée]rio|p[úu]blico|legislativo|estadual|federal|municipal|estado|controle|externo|interno|tribunal|contas))*$/i;
 // as linhas do quadro escrito à mão também dizem como o edital chama as matérias
 export const doQuad = F => (F.quad || []).flatMap(q => q[1].replace(/^=\s*/, '').split(/;\s*/)).map(x => x.replace(/\s+\d+(?:\s*x[\d.]+)?$/, '').trim()).filter(x => x.length > 4);
+// assinatura no fim do conteúdo ("FULANO DE TAL Procurador-Geral do Estado") não é assunto
+const ASSINA = /(?:[A-ZÀ-Ý][\wÀ-ÿ/ ]{2,40}, \d{1,2} de [a-zç]+ de \d{4}\.?\s*)?(?:(?:Ministr[ao]|Desembargadora?)\s+)?(?<![\wÀ-ÿ])[A-ZÀ-Ý]{2,}(?:\s+[A-ZÀ-Ý]{1,}\.?){1,9}\s+(?:Presidente|Secret[áa]ri[oa]|Procurador|Desembargador|Defensor|Ministr[ao]|Promotor|Diretor|Governador|Corregedor|Prefeit[oa])[^]*$/;
+export const semAssina = L => { const u = L[L.length - 1]; if (!u || !ASSINA.test(u)) return L; const x = u.replace(ASSINA, '').replace(/[\s,;:.]+$/, '').trim(); return x.length > 5 ? [...L.slice(0, -1), x] : L.slice(0, -1); };
 export function lerNovo(F, texto, velho) {
   const o = { ...(F.ler || {}) }; o.mat = [...new Set([...(o.mat || []), ...doQuad(F)])]; const V = velho ? velho.cargos : [], r = R.ler(texto, { ...o, nome: (V[0] || {}).nome || F.nome || '' });
   let N = r.cargos.filter(c => c.discs.length && c.nome && (!o.so || new RegExp(o.so, 'i').test(c.nome)) && !(o.sem && new RegExp(o.sem, 'i').test(c.nome)));
@@ -34,5 +37,5 @@ export function lerNovo(F, texto, velho) {
   N.forEach((n, j) => { if (!us.has(j)) O.push(n); });
   // dois cargos com o mesmo nome: o segundo leva o número do edital
   const c0 = {}; O.forEach(c => { const k = nk(c.nome); if (c0[k]) c.nome += c.n ? ` (cargo ${c.n})` : ` (${++c0[k]})`; else c0[k] = 1; });
-  return { sobrou: V.filter((v, i) => !de[i]).map(v => v.nome), cargos: O.map(c => ({ nome: c.nome, velho: c.velho, discs: c.discs.map(d => ({ nome: nomeMateria(d.nome) || d.nome, g: d.geral ? 1 : 0, topicos: d.topicos })) })) };
+  return { sobrou: V.filter((v, i) => !de[i]).map(v => v.nome), cargos: O.map(c => ({ nome: c.nome, velho: c.velho, discs: c.discs.map(d => ({ nome: nomeMateria(d.nome) || d.nome, g: d.geral ? 1 : 0, topicos: semAssina(d.topicos) })).filter(d => d.topicos.length) })) };
 }
