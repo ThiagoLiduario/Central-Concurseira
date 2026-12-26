@@ -1,0 +1,1033 @@
+{
+"_": "quanto cada matéria costuma ter a mais ou a menos que a média do seu bloco (logaritmo), medido nos editais que trazem o número por matéria. g: parte geral; e: específica; com a área, quando ela muda o valor",
+"m": {
+"adm": {
+"g": -0.09,
+"e:fiscal": -0.21,
+"g:mp": -0.24,
+"g:tribunal": -0.27,
+"g:municipio": 0.11,
+"g:procuradoria": 0.23,
+"g:cartorio": -0.24
+},
+"admg": {
+"g": -0.18,
+"e": 0.05,
+"g:policia": -0.27
+},
+"afo": {
+"e": -0.24,
+"g": -0.3,
+"e:fiscal": -0.39,
+"e:procuradoria": -0.11,
+"g:fiscal": -0.4
+},
+"civ": {
+"e": -0.15,
+"g:policia": -0.27,
+"g:mp": -0.1,
+"g:tribunal": -0.14,
+"g:defensoria": 0.11,
+"g:municipio": -0.13,
+"g:magistratura": 0.11,
+"g:cartorio": 0.31,
+"g:fiscal": -0.18
+},
+"con": {
+"g": 0.09,
+"e:municipio": 0.14,
+"e:tribunal": 0.2,
+"e:fiscal": -0.16,
+"g:tribunal": -0.22,
+"g:defensoria": 0.32,
+"g:municipio": 0.33,
+"g:procuradoria": 0.23,
+"g:fiscal": -0.11,
+"g:cartorio": -0.03
+},
+"cont": {
+"g": 0.18,
+"e:policia": -0.22,
+"e:fiscal": 0.19,
+"e:tribunal": 0.1,
+"e:procuradoria": 0.09,
+"g:policia": 0.06
+},
+"cri": {
+"e": -0.13,
+"g": -0.26,
+"g:policia": -0.41
+},
+"dh": {
+"g": -0.35,
+"e": -0.16,
+"g:policia": -0.53,
+"g:defensoria": -0.09,
+"g:mp": -0.46,
+"g:procuradoria": -0.97,
+"g:tribunal": -0.2
+},
+"emp": {
+"g": -0.59,
+"e": -0.13,
+"g:defensoria": -0.84,
+"g:magistratura": -0.46,
+"g:municipio": -0.98,
+"g:procuradoria": -0.49,
+"g:tribunal": -0.44,
+"g:cartorio": -0.3,
+"g:fiscal": -0.76
+},
+"eti": {
+"g": -0.13
+},
+"inf": {
+"e": -0.27,
+"g:mp": -0.27,
+"g:defensoria": 0.25,
+"g:procuradoria": -0.22,
+"e:mp": -0.38,
+"e:fiscal": -0.15
+},
+"leg": {
+"e": -0.23,
+"g": 0.15,
+"g:mp": 0.38,
+"g:defensoria": -0.11
+},
+"lo": {
+"e": -0.35,
+"g": 0.06,
+"e:policia": -0.46,
+"g:policia": -0.13,
+"g:tribunal": 0.19,
+"g:fiscal": 0.16,
+"g:defensoria": -0.11
+},
+"ml": {
+"e": -0.26,
+"g": -0.3,
+"g:policia": -0.39
+},
+"pc": {
+"g": 0.05,
+"g:mp": 0.18,
+"g:tribunal": -0.13,
+"g:defensoria": 0.2,
+"g:municipio": 0.27,
+"g:cartorio": -0.51,
+"g:fiscal": -0.04,
+"e:tribunal": 0.13,
+"e:procuradoria": -0.09
+},
+"pen": {
+"e": 0.07,
+"g": -0.14,
+"e:policia": 0.21,
+"e:tribunal": -0.03,
+"e:procuradoria": -0.16,
+"e:fiscal": -0.08,
+"g:policia": 0.09,
+"g:defensoria": 0.27,
+"g:mp": -0.02,
+"g:municipio": -0.44,
+"g:procuradoria": -0.45,
+"g:magistratura": -0.03,
+"g:cartorio": -0.86,
+"g:fiscal": -0.37
+},
+"port": {
+"g": 0.18,
+"g:policia": 0.36,
+"g:tribunal": 0.4,
+"g:mp": -0.15,
+"g:cartorio": -0.56,
+"e:tribunal": 0.13
+},
+"pp": {
+"e": 0.1,
+"e:policia": 0.24,
+"e:tribunal": 0.01,
+"e:procuradoria": -0.26,
+"g:mp": 0.22,
+"g:tribunal": 0.08,
+"g:defensoria": 0.19,
+"g:procuradoria": -0.26,
+"g:cartorio": -0.6
+},
+"ptrab": {
+"g": -0.75,
+"e": -0.51,
+"g:cartorio": -1.04,
+"e:tribunal": -0.76
+},
+"rlm": {
+"g": -0.1,
+"e": -0.31,
+"g:tribunal": 0.0,
+"g:mp": -0.27,
+"e:mp": -0.44,
+"e:tribunal": -0.18
+},
+"trab": {
+"g": -0.68,
+"e": -0.58,
+"g:procuradoria": -0.57,
+"g:defensoria": -0.86,
+"g:cartorio": -1.02,
+"e:tribunal": -0.86
+},
+"trib": {
+"e": 0.11,
+"e:policia": -0.15,
+"e:fiscal": 0.32,
+"e:procuradoria": -0.04,
+"g:municipio": 0.16,
+"g:procuradoria": 0.21,
+"g:defensoria": -0.54,
+"g:tribunal": -0.18,
+"g:cartorio": -0.18,
+"g:fiscal": 0.13
+},
+"x:administracao geral administ": {
+"e": -0.06
+},
+"x:administracao publica": {
+"e": 0.07
+},
+"x:analise das demonstracoes co": {
+"e": 0.08
+},
+"x:analise de dados": {
+"e": -0.56,
+"e:municipio": -0.97,
+"e:fiscal": -0.42
+},
+"x:analise de dados e de inteli": {
+"g": -0.1,
+"e": -0.19,
+"e:tribunal": -0.28
+},
+"x:arquivologia": {
+"e": -0.22
+},
+"x:aspectos geoeconomicos do ri": {
+"e": -0.14
+},
+"x:atualidades": {
+"e": -0.4,
+"e:policia": -0.56
+},
+"x:atualidades de rondonia": {
+"g": -0.38,
+"g:defensoria": -0.57
+},
+"x:auditoria contabil": {
+"g": -0.24,
+"g:fiscal": -0.37
+},
+"x:auditoria em sistemas de tec": {
+"e": -0.07
+},
+"x:auditoria financeira": {
+"e": -0.09
+},
+"x:auditoria fiscal": {
+"e": 0.14
+},
+"x:auditoria fiscal eletronica": {
+"g": 0.12
+},
+"x:auditoria governamental e co": {
+"e": -0.14
+},
+"x:auditoria tributaria": {
+"e": -0.4,
+"e:fiscal": -0.56
+},
+"x:automacao e eficiencia energ": {
+"e": -0.1
+},
+"x:banco de dados": {
+"g": -0.21,
+"g:fiscal": -0.32
+},
+"x:banco de dados e linguagem s": {
+"e": -0.07
+},
+"x:bancos de dados": {
+"e": 0.06
+},
+"x:biologia": {
+"e": 0.21,
+"e:mp": 0.34
+},
+"x:biosseguranca e infeccao": {
+"e": -0.13
+},
+"x:ciencia de dados": {
+"e": 0.28,
+"e:fiscal": 0.42
+},
+"x:conhecimentos gerais": {
+"g": -0.74,
+"g:cartorio": -1.03
+},
+"x:contabilidade aplicada ao se": {
+"e": -0.14
+},
+"x:contabilidade avancada": {
+"e": -0.27,
+"e:fiscal": -0.4
+},
+"x:contabilidade avancada e con": {
+"e": -0.43,
+"e:fiscal": -0.64
+},
+"x:contabilidade avancada e de ": {
+"e": -0.11
+},
+"x:contabilidade de custos": {
+"g": -0.46,
+"e": -0.23,
+"g:fiscal": -0.65,
+"e:fiscal": -0.35
+},
+"x:contabilidade publica": {
+"e": -0.27,
+"g": -0.41,
+"e:municipio": 0.01,
+"e:fiscal": -0.66,
+"g:fiscal": -0.57
+},
+"x:controle auditoria e governa": {
+"e": -0.21,
+"e:tribunal": -0.32
+},
+"x:controle externo da administ": {
+"g": 0.07,
+"e": 0.1
+},
+"x:controle interno e externo e": {
+"e": 0.16
+},
+"x:criminalistica": {
+"e": -0.16,
+"g": -0.06,
+"e:policia": -0.24
+},
+"x:direito": {
+"g": -0.23,
+"g:fiscal": -0.34
+},
+"x:direito a saude": {
+"g": -0.28,
+"g:defensoria": -0.42
+},
+"x:direito administrativo": {
+"g": -0.05
+},
+"x:direito administrativo e dir": {
+"e": 0.1
+},
+"x:direito administrativo e eco": {
+"g": 0.08
+},
+"x:direito administrativo ii": {
+"g": -0.29,
+"g:fiscal": -0.43
+},
+"x:direito agrario": {
+"g": -0.43,
+"g:defensoria": -0.64
+},
+"x:direito agrario ambiental e ": {
+"g": -0.51,
+"g:defensoria": -0.76
+},
+"x:direito agrario e urbanistic": {
+"g": 0.1
+},
+"x:direito ambiental": {
+"e": -0.39,
+"g": -0.48,
+"e:policia": -0.49,
+"g:procuradoria": -0.32,
+"g:defensoria": -0.93,
+"g:mp": -0.35
+},
+"x:direito ambiental e legislac": {
+"e": -0.18,
+"e:policia": -0.27
+},
+"x:direito ambiental e minerari": {
+"g": 0.14
+},
+"x:direito ambiental e urbanist": {
+"g": -0.45,
+"g:defensoria": -0.67
+},
+"x:direito antidiscriminatorio": {
+"g": -0.24,
+"g:defensoria": -0.35
+},
+"x:direito civil e direito do c": {
+"e": 0.15
+},
+"x:direito civil e direito empr": {
+"g": 0.07
+},
+"x:direito civil e direito pena": {
+"g": -0.23,
+"g:fiscal": -0.34
+},
+"x:direito civil e direito proc": {
+"e": 0.11
+},
+"x:direito civil e empresarial": {
+"g": -0.33,
+"g:mp": -0.61,
+"g:procuradoria": -0.24
+},
+"x:direito civil e penal": {
+"g": -0.06
+},
+"x:direito civil ii": {
+"g": -0.15
+},
+"x:direito constitucional e adm": {
+"e": 0.13
+},
+"x:direito constitucional ii": {
+"g": -0.19,
+"g:fiscal": -0.29
+},
+"x:direito da crianca e do adol": {
+"g": -0.1,
+"g:tribunal": -0.22
+},
+"x:direito da infancia e juvent": {
+"g": -0.47,
+"g:mp": -0.66
+},
+"x:direito da seguridade social": {
+"g": 0.17,
+"g:defensoria": 0.25
+},
+"x:direito das execucoes penais": {
+"g": -0.07
+},
+"x:direito das mulheres": {
+"g": 0.36,
+"g:defensoria": 0.54
+},
+"x:direito das pessoas com defi": {
+"g": -0.78,
+"g:defensoria": -1.17
+},
+"x:direito de pessoal e direito": {
+"g": -0.21,
+"g:procuradoria": -0.32
+},
+"x:direito do consumidor": {
+"g": -0.36
+},
+"x:direito do idoso": {
+"g": -1.04,
+"g:defensoria": -1.39
+},
+"x:direito do idoso e da pessoa": {
+"g": -0.11
+},
+"x:direito do trabalho e direit": {
+"g": -0.19,
+"g:procuradoria": -0.28
+},
+"x:direito do trabalho previden": {
+"g": -0.23,
+"g:municipio": -0.34
+},
+"x:direito e legislacao": {
+"e": -0.34,
+"e:mp": -0.52
+},
+"x:direito economico": {
+"g": -0.78,
+"g:procuradoria": -1.04
+},
+"x:direito eleitoral": {
+"g": -0.3,
+"g:municipio": -0.44,
+"g:tribunal": -0.19
+},
+"x:direito empresarial e do con": {
+"g": -0.11
+},
+"x:direito empresarial ii": {
+"g": -0.25,
+"g:fiscal": -0.38
+},
+"x:direito financeiro": {
+"e": -0.18,
+"g": -0.31,
+"e:procuradoria": -0.35
+},
+"x:direito financeiro e tributa": {
+"e": -0.28,
+"g": -0.22,
+"e:policia": -0.4,
+"g:policia": -0.33
+},
+"x:direito imobiliario": {
+"g": -0.26,
+"g:municipio": -0.39
+},
+"x:direito municipal": {
+"g": -0.19,
+"g:municipio": -0.29
+},
+"x:direito notarial e registral": {
+"g": 0.62,
+"g:cartorio": 0.77
+},
+"x:direito penal e processual p": {
+"e": -0.19,
+"g": -0.48,
+"e:policia": -0.29,
+"g:procuradoria": -0.78
+},
+"x:direito previdenciario": {
+"g": -0.59,
+"g:municipio": -0.41,
+"g:defensoria": -0.84,
+"g:procuradoria": -0.78,
+"g:fiscal": -0.45,
+"e:fiscal": 0.04,
+"e:procuradoria": -0.17
+},
+"x:direito previdenciario feder": {
+"g": -0.81,
+"g:procuradoria": -1.21
+},
+"x:direito processual": {
+"e": -0.06,
+"g": 0.42,
+"g:procuradoria": 0.63
+},
+"x:direito processual administr": {
+"g": -0.09
+},
+"x:direito processual constituc": {
+"g": -0.1
+},
+"x:direito processual penal e e": {
+"g": 0.15
+},
+"x:direito processual tributari": {
+"g": 0.05,
+"g:fiscal": 0.16
+},
+"x:direito tributario e direito": {
+"e": -0.05
+},
+"x:direito tributario e finance": {
+"g": 0.13,
+"g:magistratura": 0.05,
+"g:procuradoria": 0.25
+},
+"x:direito tributario e previde": {
+"e": 0.14
+},
+"x:direito tributario financeir": {
+"g": 0.08
+},
+"x:direito tributario ii": {
+"g": 0.29,
+"g:fiscal": 0.44
+},
+"x:direito tributario ii e dire": {
+"g": 0.26,
+"g:fiscal": 0.4
+},
+"x:direito tributario ii reform": {
+"e": -0.11
+},
+"x:direito urbanistico": {
+"g": -0.21,
+"g:defensoria": -0.44,
+"g:municipio": -0.09
+},
+"x:direito urbanistico e ambien": {
+"g": -0.11
+},
+"x:direitos difusos coletivos e": {
+"g": 0.1
+},
+"x:direitos difusos e coletivos": {
+"g": -0.16,
+"g:mp": -0.29
+},
+"x:direitos humanos com enfase ": {
+"g": -0.11
+},
+"x:direitos humanos e tutela co": {
+"e": -0.15
+},
+"x:direitos transindividuais": {
+"g": -0.21,
+"g:mp": -0.31
+},
+"x:economia": {
+"e": -0.07,
+"g": -0.06
+},
+"x:economia do setor publico": {
+"e": -0.67,
+"e:municipio": -1.0
+},
+"x:economia e financas publicas": {
+"g": -0.54,
+"e": -0.29,
+"g:fiscal": -0.72,
+"e:fiscal": -0.43
+},
+"x:enfermagem clinica": {
+"e": 0.09
+},
+"x:engenharia": {
+"e": 0.08
+},
+"x:engenharia civil": {
+"e": 0.06
+},
+"x:estatistica": {
+"e": -0.32,
+"g": -0.48,
+"e:fiscal": -0.43,
+"g:fiscal": -0.64
+},
+"x:estatistica aplicada": {
+"e": -0.14
+},
+"x:estatistica e probabilidade": {
+"g": -0.44,
+"g:fiscal": -0.66
+},
+"x:etica e estatuto juridico da": {
+"g": 0.07
+},
+"x:execucao penal": {
+"g": -0.36,
+"e": -0.56,
+"g:defensoria": -0.46,
+"e:tribunal": -0.85
+},
+"x:filosofia do direito": {
+"g:defensoria": -0.13
+},
+"x:geografia de rondonia": {
+"g": -0.39,
+"g:defensoria": -0.59
+},
+"x:geografia do amapa": {
+"e": -0.39,
+"e:policia": -0.58
+},
+"x:geografia do amazonas": {
+"g": -0.32,
+"g:procuradoria": -0.41
+},
+"x:geografia historia e goiania": {
+"g": -0.05
+},
+"x:gestao ambiental": {
+"e": -0.05
+},
+"x:gestao da qualidade": {
+"e": -0.22,
+"e:tribunal": -0.33
+},
+"x:gestao de pessoas": {
+"e": -0.37,
+"e:tribunal": -0.55
+},
+"x:gestao de pessoas do quadro ": {
+"e": -0.2,
+"e:tribunal": -0.29
+},
+"x:gestao de pessoas e comporta": {
+"e": 0.05
+},
+"x:gestao de policia judiciaria": {
+"e": 0.07
+},
+"x:gestao e lideranca no setor ": {
+"g": 0.08
+},
+"x:gestao publica": {
+"g": -0.26,
+"g:municipio": -0.39
+},
+"x:governanca de dados e segura": {
+"e": -0.07
+},
+"x:governanca de ti": {
+"g": -0.54,
+"e": 0.11,
+"g:fiscal": -0.82
+},
+"x:governanca projetos e ti no ": {
+"e": -0.08
+},
+"x:historia do amapa": {
+"e": -0.86,
+"e:policia": -1.2
+},
+"x:historia do amazonas": {
+"g": -0.27,
+"g:policia": -0.41
+},
+"x:historia e geografia do amaz": {
+"g": -0.23,
+"g:procuradoria": -0.35
+},
+"x:historia e geografia do mara": {
+"g": -0.38,
+"g:defensoria": -0.57
+},
+"x:historia e geografia do toca": {
+"e": -0.25,
+"e:policia": -0.35
+},
+"x:historia geografia e atualid": {
+"g": -0.36,
+"g:defensoria": -0.54
+},
+"x:humanistica": {
+"g": 0.08
+},
+"x:igualdade racial e de genero": {
+"e": -0.29,
+"e:fiscal": -0.43
+},
+"x:informatica e analise de dad": {
+"g": -0.09
+},
+"x:infraestrutura e saneamento": {
+"e": -0.12
+},
+"x:instalacoes eletricas": {
+"e": 0.09
+},
+"x:inteligencia artificial": {
+"e": 0.1
+},
+"x:legislacao": {
+"g": -0.58,
+"e": -0.12,
+"g:tribunal": -0.81
+},
+"x:legislacao aplicavel ao trib": {
+"g": 0.11
+},
+"x:legislacao complementar": {
+"e": -0.2,
+"e:policia": -0.29
+},
+"x:legislacao da procuradoria g": {
+"g": -0.71,
+"g:procuradoria": -1.06
+},
+"x:legislacao do estado do amaz": {
+"e": 0.16,
+"g": 0.11
+},
+"x:legislacao do ministerio pub": {
+"g": -0.8,
+"g:mp": -1.12
+},
+"x:legislacao dos servidores ci": {
+"g": 0.09
+},
+"x:legislacao e conhecimentos r": {
+"g": 0.08
+},
+"x:legislacao e principios da d": {
+"g": -0.17,
+"g:defensoria": -0.25
+},
+"x:legislacao especial do estad": {
+"g": -0.27,
+"g:cartorio": -0.38
+},
+"x:legislacao especial federal": {
+"g": -0.68,
+"g:cartorio": -0.91
+},
+"x:legislacao estadual": {
+"g": 0.11
+},
+"x:legislacao estatutaria": {
+"g": -0.64,
+"g:policia": -0.97
+},
+"x:legislacao municipal": {
+"g": 0.26,
+"g:municipio": 0.39
+},
+"x:legislacao previdenciaria es": {
+"g": 0.06
+},
+"x:legislacao principios e atri": {
+"g": -0.1
+},
+"x:legislacao sobre o patrimoni": {
+"g": 0.06
+},
+"x:legislacao tributaria": {
+"e": -0.46,
+"g": 0.05,
+"e:fiscal": -0.6
+},
+"x:legislacao tributaria do ama": {
+"e": -0.32,
+"e:fiscal": -0.47
+},
+"x:legislacao tributaria do esp": {
+"e": 0.19,
+"e:fiscal": 0.28
+},
+"x:legislacao tributaria estadu": {
+"e": -0.49,
+"e:fiscal": -0.68
+},
+"x:legislacao tributaria munici": {
+"g": 0.33,
+"g:fiscal": 0.46
+},
+"x:legislacao tributaria zona f": {
+"e": -0.1
+},
+"x:lei de organizacao administr": {
+"g": 0.15
+},
+"x:leis especificas do amapa": {
+"e": 0.07
+},
+"x:licitacoes contratos e parce": {
+"e": -0.53,
+"e:tribunal": -0.8
+},
+"x:lingua inglesa": {
+"g": -0.6,
+"g:fiscal": -0.84
+},
+"x:matematica financeira": {
+"e": -0.12
+},
+"x:normas e seguranca": {
+"e": -0.08
+},
+"x:normas tecnicas acessibilida": {
+"e": 0.07
+},
+"x:o estado do para": {
+"e": -0.27,
+"e:policia": -0.4
+},
+"x:o estado do piaui": {
+"g": 0.08
+},
+"x:obras de edificacoes": {
+"e": -0.59,
+"e:municipio": -0.46,
+"e:fiscal": -1.02
+},
+"x:obras hidricas": {
+"e": 0.25,
+"e:fiscal": 0.37
+},
+"x:obras planejamento normas fi": {
+"e": -0.85,
+"e:fiscal": -1.27
+},
+"x:obras rodoviarias": {
+"e": 0.23,
+"e:fiscal": 0.35
+},
+"x:orcamento publico no brasil": {
+"e": -0.18,
+"e:tribunal": -0.27
+},
+"x:organizacao da defensoria pu": {
+"g": 0.09
+},
+"x:pericia em processo civil": {
+"g": -0.1
+},
+"x:planejamento e orcamento de ": {
+"e": 0.06
+},
+"x:politicas publicas": {
+"g": -0.15
+},
+"x:principios e atribuicoes ins": {
+"g": -0.07
+},
+"x:principios institucionais da": {
+"g": -0.24,
+"g:defensoria": -0.33
+},
+"x:principios institucionais e ": {
+"g": 0.12
+},
+"x:processo administrativo trib": {
+"e": -0.23,
+"g": -0.06,
+"e:fiscal": -0.35
+},
+"x:processo civil coletivo": {
+"g": -0.73,
+"g:defensoria": -0.94
+},
+"x:processo eletronico": {
+"g": -0.23,
+"g:municipio": -0.34
+},
+"x:projeto arquitetonico urbani": {
+"e": 0.1
+},
+"x:projetos e estruturas": {
+"e": 0.06
+},
+"x:psicologia clinica e avaliac": {
+"e": 0.09
+},
+"x:psicologia educacional saude": {
+"e": -0.08
+},
+"x:psicologia judiciaria": {
+"g": 0.08
+},
+"x:quimica organica": {
+"e": -0.56,
+"e:policia": -0.84
+},
+"x:raciocinio logico matematico": {
+"g": -0.09
+},
+"x:realidade de goias": {
+"g": -0.14
+},
+"x:realidade etnica social hist": {
+"g": -0.23,
+"g:policia": -0.34
+},
+"x:reforma tributaria": {
+"e": -0.54,
+"e:fiscal": -0.81
+},
+"x:relacoes de trabalho e previ": {
+"g": -0.13
+},
+"x:saude ocupacional": {
+"e": 0.06
+},
+"x:seguranca da informacao": {
+"g": -0.1
+},
+"x:sistema judiciario e atuacao": {
+"e": 0.1
+},
+"x:sociologia do direito": {
+"g": -0.1
+},
+"x:sustentabilidade": {
+"g": -0.06
+},
+"x:sustentabilidade paisagismo ": {
+"e": -0.19,
+"e:tribunal": -0.29
+},
+"x:tecnologia aplicaveis a inve": {
+"g": -0.88,
+"g:policia": -1.33
+},
+"x:tecnologia aplicavel a inves": {
+"g": -0.11
+},
+"x:tecnologia da informacao apl": {
+"e": -0.33,
+"e:fiscal": -0.47
+},
+"x:tecnologia da informacao ban": {
+"e": 0.16,
+"e:mp": 0.24
+},
+"x:tecnologia da informacao cie": {
+"e": -0.12,
+"g": 0.15
+},
+"x:tecnologia da informacao ges": {
+"e": -0.1,
+"g": 0.2,
+"g:fiscal": 0.29
+},
+"x:tecnologia da informacao seg": {
+"e": -0.08
+},
+"x:tecnologia da informacao sis": {
+"e": 0.12,
+"g": 0.17,
+"g:fiscal": 0.26
+},
+"x:tecnologia e sistemas de inf": {
+"e": 0.34,
+"e:policia": 0.51
+},
+"x:temas contemporaneos": {
+"e": -0.5,
+"e:tribunal": -0.74
+},
+"x:teoria geral do direito e da": {
+"g": 0.08
+},
+"x:teoria geral do ministerio p": {
+"g": -0.49,
+"g:mp": -0.68
+},
+"x:ti corporativa": {
+"e": -0.11
+},
+"x:topicos de legislacao": {
+"g": -0.1
+},
+"x:transparencia e controle na ": {
+"e": -0.16,
+"e:tribunal": -0.24
+},
+"x:tutela coletiva": {
+"g": 0.32,
+"g:mp": 0.44
+},
+"x:tutela coletiva de grupos vu": {
+"g": -0.34,
+"g:defensoria": -0.5
+},
+"x:tutela coletiva dos direitos": {
+"g": -0.73,
+"g:defensoria": -0.98
+},
+"x:tutela coletiva e direito da": {
+"e": -0.17,
+"e:mp": -0.26
+},
+"x:tutela dos interesses difuso": {
+"g": -1.16,
+"g:mp": -1.74
+},
+"x:urgencia e procedimentos": {
+"e": -0.07
+}
+}
+}

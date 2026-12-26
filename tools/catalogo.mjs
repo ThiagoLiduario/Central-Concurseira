@@ -5,6 +5,8 @@ import { chromium } from 'playwright';
 import { polir, vocabulario } from './polir.mjs';
 import http from 'node:http';
 import { nomeCargo, nomeMateria } from './nome_cargo.mjs';
+import { lerNovo } from './ler.mjs';
+import { questoes } from './questoes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -76,11 +78,28 @@ async function pdfDaPagina(url) {
 const DO = { AC: 'do Acre', AL: 'de Alagoas', AM: 'do Amazonas', AP: 'do Amapá', BA: 'da Bahia', CE: 'do Ceará', DF: 'do Distrito Federal', ES: 'do Espírito Santo', GO: 'de Goiás', MA: 'do Maranhão', MG: 'de Minas Gerais', MS: 'de Mato Grosso do Sul', MT: 'de Mato Grosso', PA: 'do Pará', PB: 'da Paraíba', PE: 'de Pernambuco', PI: 'do Piauí', PR: 'do Paraná', RJ: 'do Rio de Janeiro', RN: 'do Rio Grande do Norte', RO: 'de Rondônia', RR: 'de Roraima', RS: 'do Rio Grande do Sul', SC: 'de Santa Catarina', SE: 'de Sergipe', SP: 'de São Paulo', TO: 'do Tocantins' };
 const relatorio = [];
 const idx = [];
+// leitura com o leitor novo: matérias e assuntos vêm de lá; questões e valor, do quadro do edital
+async function novo(F, texto, dest, urls, sig) {
+  let velho = null; try { velho = JSON.parse(fs.readFileSync(dest, 'utf8')); } catch {}
+  const { cargos, sobrou } = lerNovo(F, texto, velho); if (sobrou.length) console.log('  sem par: ' + sobrou.join(' | '));
+  if (!cargos.length || cargos.every(c => c.discs.length < 2)) throw new Error('nenhum cargo de interesse ou conteúdo programático não reconhecido');
+  const banca = F.banca || (velho && velho.banca) || await page.evaluate(t => window.__cc.lerEdital(t).banca, texto) || '';
+  await questoes(F, texto, cargos, banca, page);
+  for (const c of cargos) { const Q = (F.qs || []).find(q => new RegExp(q[0], 'i').test(c.nome)); if (Q && c.discs.every(d => Q[2].some(x => new RegExp(x[0], 'i').test(d.nome)))) { c.discs.forEach(d => { d.q = Q[2].find(x => new RegExp(x[0], 'i').test(d.nome))[1]; }); c.qo = Q[1]; } }
+  for (const [r, v] of F.val || []) for (const c of cargos) for (const d of c.discs) if (new RegExp(r, 'i').test(d.nome)) { if (v > 1) d.v = v; else delete d.v; }
+  const dt = await page.evaluate(t => window.__cc.edDatas(t), texto), CC = [];
+  for (const c of cargos) { const d = cargos.length > 1 ? await page.evaluate(([t, n]) => window.__cc.edDatas(t, n), [texto, c.nome]) : dt, pv = F.prova || (velho && velho.prova) || dt.prova; CC.push({ nome: c.nome, ...(c.qo ? { qo: c.qo } : {}), ...(d.prova && d.prova !== pv && !F.prova ? { prova: d.prova } : {}), discs: c.discs.map(({ g, ...d }) => ({ nome: d.nome, q: d.q || 10, ...(d.v ? { v: d.v } : {}), topicos: d.topicos })) }); }
+  const ano = F.ano || (velho && velho.ano) || +((texto.slice(0, 6000).match(/edital\s+n[º°o.]*\s*\d+\s*\/\s*(20[12]\d)/i) || texto.slice(0, 6000).match(/\b(20[12]\d)\b/) || [])[1] || 0);
+  return { id: F.id, sig, lv: 2, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area: (velho && velho.area) || F.area, ano, banca, status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', insc: F.insc || (velho && velho.insc) || dt.insc || '', prova: F.prova || (velho && velho.prova) || dt.prova || '', cargos: CC, lido: new Date().toISOString().slice(0, 10) };
+}
 for (const F of fontes) {
   if (F.fora || ONLY.length && !ONLY.includes(F.id)) { continue; } // fora: edital conhecido que não dá para ler direito (muitas especialidades misturadas)
   const dest = path.join(OUT, 'editais', F.id + '.json');
   let urls = [].concat(F.url || []);
-  const sig = hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.pagina || '', F.v || 0, ...(F.guia ? [F.guia] : []), ...(F.qs || F.tira ? [F.qs || 0, F.tira || 0] : []), LEITOR]));
+  // `ler`: lido com o leitor novo (tools/leitor.js), com os ajustes de cada edital. A versão do leitor não entra na conta:
+  // a leitura foi conferida e só muda quando alguém mexe em `ler`, em `v` ou no endereço (ou com --force).
+  const sig = F.ler ? hash(JSON.stringify([2, urls, F.ler, F.nome || '', F.pagina || '', F.v || 0, F.qs || 0, F.val || 0, ...(F.tot ? [F.tot] : []), ...(F.quad ? [F.quad] : [])])) : hash(JSON.stringify([urls, F.cargos || [], F.filtro || '', F.nome || '', F.pagina || '', F.v || 0, ...(F.guia ? [F.guia] : []), ...(F.qs || F.tira ? [F.qs || 0, F.tira || 0] : []), LEITOR]));
+  if (F.fixo && fs.existsSync(dest) && !TX) continue; // texto do PDF fora de ordem: montado à mão, o robô não relê
   if (!FORCE && fs.existsSync(dest)) {
     // o edital não mudou: só leva as datas e a página que foram corrigidas em fontes.json (retificação de cronograma)
     try { const old = JSON.parse(fs.readFileSync(dest, 'utf8')); if (old.sig === sig) { const K = ['insc', 'prova', 'pagina'].filter(k => F[k] && old[k] !== F[k]); if (K.length) { K.forEach(k => { old[k] = F[k]; }); if (K.includes('prova')) old.cargos.forEach(c => { delete c.prova; }); fs.writeFileSync(dest, JSON.stringify(old).normalize('NFC')); console.log('datas: ' + F.id + ' ' + K.map(k => old[k]).join(' ')); } continue; } } catch {}
@@ -106,6 +125,7 @@ for (const F of fontes) {
     }
     fs.writeFileSync(path.join(TXT, F.id + '.txt'), texto);
     if (texto.replace(/\s/g, '').length < 2000) throw new Error('PDF sem texto (escaneado?)');
+    if (F.ler) { const ed = await novo(F, texto, dest, urls, sig); fs.writeFileSync(dest, JSON.stringify(ed).normalize('NFC')); const m = `${ed.cargos.length} cargos: ` + ed.cargos.slice(0, 4).map(c => `${c.nome} ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp${c.qo ? ' ' + c.qo : ''}`).join(' | '); console.log('ok ' + m); relatorio.push(`OK   ${F.id} · ${m}`); continue; }
     const ini = texto.slice(0, 6000);
     let area = F.area, nome = F.nome, filtro = F.filtro;
     const mj = ini.match(/ju[ií]z(a)?\s+(de\s+direito\s+|federal\s+|do\s+trabalho\s+)?substitut/i);
@@ -167,9 +187,9 @@ for (const f of ARQ) {
   try {
     const e = JSON.parse(fs.readFileSync(path.join(OUT, 'editais', f), 'utf8'));
     if (!fontes.some(F => F.id === e.id && !F.fora)) { fs.unlinkSync(path.join(OUT, 'editais', f)); continue; }
-    const lim = polir(fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos), VOC);
+    const lim = polir(e.lv === 2 || fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos), VOC);
     if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e).normalize('NFC')); }
-    idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
+    idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.lv === 2 ? { lv: 2 } : {}), ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...((e.lv === 2 ? c.discs.length < 3 || c.discs.reduce((a, d) => a + d.topicos.length, 0) < 15 : await page.evaluate(d => window.__cc.edRuim(d), c.discs)) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
     // concurso unificado (TSE com os TREs, MPU com o MPDFT): a mesma prova aparece em cada órgão, com `un` dizendo de onde veio
     for (const v of fontes.find(F => F.id === e.id).vale || []) { const u = v === 'MPDFT' ? 'DF' : v.slice(-2); idx.push({ ...idx.find(x => x.id === e.id && !x.un), sigla: v, uf: u, orgao: v === 'MPDFT' ? 'Ministério Público do Distrito Federal e Territórios' : 'Tribunal Regional Eleitoral ' + DO[u], un: e.sigla }); }
   } catch {}

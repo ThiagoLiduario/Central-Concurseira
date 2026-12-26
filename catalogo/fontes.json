@@ -12,7 +12,8 @@
    {
     "nome": "Investigador de Polícia I"
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pcsp-2023-investigador",
@@ -28,7 +29,9 @@
     "nome": "Investigador de Polícia"
    }
   ],
-  "v": 1
+  "v": 1,
+  "ler": {},
+  "fixo": 1
  },
  {
   "id": "pcsp-2023-escrivao",
@@ -44,7 +47,9 @@
     "nome": "Escrivão de Polícia"
    }
   ],
-  "v": 1
+  "v": 1,
+  "ler": {},
+  "fixo": 1
  },
  {
   "id": "pcac-2026",
@@ -131,7 +136,84 @@
      ]
     ]
    ]
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^1\\. CONHECIMENTOS BÁSICOS PARA TODOS OS CARGOS",
+     "CONHECIMENTOS BÁSICOS (PARA TODOS OS CARGOS)"
+    ],
+    [
+     "^LÍNGUA PORTUGUESA \\(EXCETO PARA O CARGO DE DELEGADO DE POLÍCIA CIVIL\\):",
+     "LÍNGUA PORTUGUESA (EXCETO PARA O CARGO 1):"
+    ],
+    [
+     "^2\\. CONHECIMENTOS JURÍDICOS E ESPECÍFICOS PARA OS CARGOS DE OFICIAL[\\s\\S]{0,300}?2\\.1\\. CONHECIMENTOS JURÍDICOS",
+     "CONHECIMENTOS COMUNS (APENAS PARA OS CARGOS 2 A 12)"
+    ],
+    [
+     "^2\\.2\\. CONHECIMENTOS ESPECÍFICOS\\s+OFICIAL INVESTIGADOR DE POLÍCIA:",
+     "CARGO 2: OFICIAL INVESTIGADOR DE POLÍCIA"
+    ],
+    [
+     "^AUXILIAR DE NECROPSIA:",
+     "CARGO 3: AUXILIAR DE NECROPSIA"
+    ],
+    [
+     "^PERITO CRIMINAL – CONTEÚDO COMUM A TODAS AS ÁREAS DE PERITO CRIMINAL:",
+     "CONHECIMENTOS COMUNS (APENAS PARA OS CARGOS 4 A 9)\nCRIMINALÍSTICA:"
+    ],
+    [
+     "^PERITO CRIMINAL – CONTEÚDOS POR ÁREA:\\s+ÁREA 1 – AMBIENTAL:",
+     "CARGO 4: PERITO CRIMINAL – AMBIENTAL"
+    ],
+    [
+     "^ÁREA 2 – CIÊNCIAS BIOLÓGICAS:",
+     "CARGO 5: PERITO CRIMINAL – CIÊNCIAS BIOLÓGICAS"
+    ],
+    [
+     "^ÁREA 3 – ENGENHARIA CIVIL:",
+     "CARGO 6: PERITO CRIMINAL – ENGENHARIA CIVIL"
+    ],
+    [
+     "^ÁREA 4 – INFORMÁTICA FORENSE:",
+     "CARGO 7: PERITO CRIMINAL – INFORMÁTICA FORENSE"
+    ],
+    [
+     "^ÁREA 5 – MEDICINA VETERINÁRIA:",
+     "CARGO 8: PERITO CRIMINAL – MEDICINA VETERINÁRIA"
+    ],
+    [
+     "^ÁREA 6 – QUÍMICA:",
+     "CARGO 9: PERITO CRIMINAL – QUÍMICA"
+    ],
+    [
+     "^PERITO MÉDICO-LEGISTA – CONTEÚDO COMUM A TODAS AS ESPECIALIDADES:\\s+Medicina Legal \\([^)]*\\):",
+     "CONHECIMENTOS COMUNS (APENAS PARA OS CARGOS 10 E 11)\nMEDICINA LEGAL:"
+    ],
+    [
+     "^PERITO MÉDICO-LEGISTA – CONTEÚDO ESPECÍFICOS POR ESPECIALIDADE:\\s+ESPECIALIDADE – MEDICINA LEGAL GERAL:",
+     "CARGO 10: PERITO MÉDICO-LEGISTA – MEDICINA LEGAL GERAL"
+    ],
+    [
+     "^ESPECIALIDADE – PSIQUIATRIA:",
+     "CARGO 11: PERITO MÉDICO-LEGISTA – PSIQUIATRIA"
+    ],
+    [
+     "^PAPILOSCOPISTA POLICIAL:",
+     "CARGO 12: PAPILOSCOPISTA POLICIAL"
+    ],
+    [
+     "^3\\. CONHECIMENTOS JURÍDICOS E ESPECÍFICOS PARA O CARGO DE DELEGADO DE\\s+POLÍCIA\\s+3\\.1\\. CONHECIMENTOS JURÍDICOS",
+     "CARGO 1: DELEGADO DE POLÍCIA CIVIL"
+    ],
+    [
+     "^3\\.1\\. CONHECIMENTOS ESPECÍFICOS\\s+DELEGADO DE POLÍCIA CIVIL:",
+     ""
+    ]
+   ],
+   "sem": "^Oficial Investigador"
+  }
  },
  {
   "id": "pcac-2026-oip",
@@ -217,7 +299,84 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^1\\. CONHECIMENTOS BÁSICOS PARA TODOS OS CARGOS",
+     "CONHECIMENTOS BÁSICOS (PARA TODOS OS CARGOS)"
+    ],
+    [
+     "^LÍNGUA PORTUGUESA \\(EXCETO PARA O CARGO DE DELEGADO DE POLÍCIA CIVIL\\):",
+     "LÍNGUA PORTUGUESA (EXCETO PARA O CARGO 1):"
+    ],
+    [
+     "^2\\. CONHECIMENTOS JURÍDICOS E ESPECÍFICOS PARA OS CARGOS DE OFICIAL[\\s\\S]{0,300}?2\\.1\\. CONHECIMENTOS JURÍDICOS",
+     "CONHECIMENTOS COMUNS (APENAS PARA OS CARGOS 2 A 12)"
+    ],
+    [
+     "^2\\.2\\. CONHECIMENTOS ESPECÍFICOS\\s+OFICIAL INVESTIGADOR DE POLÍCIA:",
+     "CARGO 2: OFICIAL INVESTIGADOR DE POLÍCIA"
+    ],
+    [
+     "^AUXILIAR DE NECROPSIA:",
+     "CARGO 3: AUXILIAR DE NECROPSIA"
+    ],
+    [
+     "^PERITO CRIMINAL – CONTEÚDO COMUM A TODAS AS ÁREAS DE PERITO CRIMINAL:",
+     "CONHECIMENTOS COMUNS (APENAS PARA OS CARGOS 4 A 9)\nCRIMINALÍSTICA:"
+    ],
+    [
+     "^PERITO CRIMINAL – CONTEÚDOS POR ÁREA:\\s+ÁREA 1 – AMBIENTAL:",
+     "CARGO 4: PERITO CRIMINAL – AMBIENTAL"
+    ],
+    [
+     "^ÁREA 2 – CIÊNCIAS BIOLÓGICAS:",
+     "CARGO 5: PERITO CRIMINAL – CIÊNCIAS BIOLÓGICAS"
+    ],
+    [
+     "^ÁREA 3 – ENGENHARIA CIVIL:",
+     "CARGO 6: PERITO CRIMINAL – ENGENHARIA CIVIL"
+    ],
+    [
+     "^ÁREA 4 – INFORMÁTICA FORENSE:",
+     "CARGO 7: PERITO CRIMINAL – INFORMÁTICA FORENSE"
+    ],
+    [
+     "^ÁREA 5 – MEDICINA VETERINÁRIA:",
+     "CARGO 8: PERITO CRIMINAL – MEDICINA VETERINÁRIA"
+    ],
+    [
+     "^ÁREA 6 – QUÍMICA:",
+     "CARGO 9: PERITO CRIMINAL – QUÍMICA"
+    ],
+    [
+     "^PERITO MÉDICO-LEGISTA – CONTEÚDO COMUM A TODAS AS ESPECIALIDADES:\\s+Medicina Legal \\([^)]*\\):",
+     "CONHECIMENTOS COMUNS (APENAS PARA OS CARGOS 10 E 11)\nMEDICINA LEGAL:"
+    ],
+    [
+     "^PERITO MÉDICO-LEGISTA – CONTEÚDO ESPECÍFICOS POR ESPECIALIDADE:\\s+ESPECIALIDADE – MEDICINA LEGAL GERAL:",
+     "CARGO 10: PERITO MÉDICO-LEGISTA – MEDICINA LEGAL GERAL"
+    ],
+    [
+     "^ESPECIALIDADE – PSIQUIATRIA:",
+     "CARGO 11: PERITO MÉDICO-LEGISTA – PSIQUIATRIA"
+    ],
+    [
+     "^PAPILOSCOPISTA POLICIAL:",
+     "CARGO 12: PAPILOSCOPISTA POLICIAL"
+    ],
+    [
+     "^3\\. CONHECIMENTOS JURÍDICOS E ESPECÍFICOS PARA O CARGO DE DELEGADO DE\\s+POLÍCIA\\s+3\\.1\\. CONHECIMENTOS JURÍDICOS",
+     "CARGO 1: DELEGADO DE POLÍCIA CIVIL"
+    ],
+    [
+     "^3\\.1\\. CONHECIMENTOS ESPECÍFICOS\\s+DELEGADO DE POLÍCIA CIVIL:",
+     ""
+    ]
+   ],
+   "so": "^Oficial Investigador"
+  }
  },
  {
   "id": "pcpb-2021",
@@ -230,7 +389,15 @@
   "url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/ED_1_PCPB_21_ABERTURA.PDF",
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
-  "nome": "Policial civil"
+  "nome": "Policial civil",
+  "ler": {},
+  "tot": [
+   [
+    "Papilo|Perit|M[ée]dico|Necrot|T[ée]cnico|Odonto|Qu[íi]mic",
+    20,
+    60
+   ]
+  ]
  },
  {
   "id": "pcce-2025-delegado",
@@ -246,7 +413,8 @@
     "nome": "Delegado de Polícia Civil"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcdf-2026-delegado",
@@ -262,7 +430,8 @@
     "nome": "Delegado de Polícia"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcma-2026-delegado",
@@ -278,7 +447,8 @@
     "nome": "Delegado de Polícia Civil"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcpi-2025-delegado",
@@ -294,7 +464,8 @@
     "nome": "Delegado de Polícia Civil"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcpi-2025-oficial",
@@ -311,7 +482,97 @@
     "re": "OFICIAL\\s+INVESTIGADOR"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {
+   "troca": [
+    [
+     "^CARGO: Oficial Investigador\\s+Conhecimentos Gerais:",
+     "CONHECIMENTOS GERAIS (APENAS PARA O CARGO 1)"
+    ],
+    [
+     "^Conhecimentos Específicos:\\s*$",
+     "CARGO 1: OFICIAL INVESTIGADOR"
+    ],
+    [
+     "^CARGO: Perito Oficial Criminal \\(Perito Médico-Legista, Perito Odontolegista, Perito Criminal\\)\\s+Conhecimentos Gerais:",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 2 A 40)"
+    ],
+    [
+     "^CONHECIMENTOS COMUNS CARGOS DE PERITO OFICIAL CRIMINAL[\\s\\S]{0,120}?\\):",
+     "CONHECIMENTOS COMUNS (APENAS PARA OS CARGOS 2 A 40)"
+    ],
+    [
+     "^NOÇÕES DE DIREITO: 1\\.\\s*$",
+     "DIREITO"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS AVANÇADOS(?: - Cargo: Perito Oficial Criminal \\(Perito Médico-Legista\\):)?\\s*$",
+     ""
+    ],
+    [
+     "^Cargo: Perito Oficial Criminal \\(Perito Criminal\\):\\s*$",
+     ""
+    ],
+    [
+     "^Cargo: Perito Oficial Criminal \\(Perito Odontolegista\\):\\s*$",
+     "CARGO 9: PERITO ODONTOLEGISTA"
+    ],
+    [
+     "^Perfil: Médico-Legista \\(Geral\\)\\s*$",
+     "CARGO 2: PERITO MÉDICO-LEGISTA – GERAL"
+    ],
+    [
+     "^Perfil: Médico-Legista \\(Psiquiatria\\)\\s*$",
+     "CARGO 3: PERITO MÉDICO-LEGISTA – PSIQUIATRIA"
+    ],
+    [
+     "^Perfil: Médico-Legista \\(Patologia\\)\\s*$",
+     "CARGO 4: PERITO MÉDICO-LEGISTA – PATOLOGIA"
+    ],
+    [
+     "^Perfil: Engenharia Mecatrônica/Eletrônica\\s*$",
+     "CARGO 10: PERITO CRIMINAL – ENGENHARIA MECATRÔNICA/ELETRÔNICA"
+    ],
+    [
+     "^Perfil: Informática Forense\\s*$",
+     "CARGO 11: PERITO CRIMINAL – INFORMÁTICA FORENSE"
+    ],
+    [
+     "^Perfil: Geologia Forense\\s*$",
+     "CARGO 12: PERITO CRIMINAL – GEOLOGIA FORENSE"
+    ],
+    [
+     "^Perfil: Engenharia de Agrimensura/Agronomia, Engenharia Florestal/Engenharia Ambiental\\s*$",
+     "CARGO 13: PERITO CRIMINAL – ENGENHARIA DE AGRIMENSURA/AGRONOMIA, ENGENHARIA FLORESTAL/ENGENHARIA AMBIENTAL"
+    ],
+    [
+     "^Perfil: Medicina Veterinária\\s*$",
+     "CARGO 14: PERITO CRIMINAL – MEDICINA VETERINÁRIA"
+    ],
+    [
+     "^Perfil: Biomedicina/Farmácia/Bioquímica, Biologia, Química/Engenharia Química\\s*$",
+     "CARGO 15: PERITO CRIMINAL – BIOMEDICINA/FARMÁCIA/BIOQUÍMICA, BIOLOGIA, QUÍMICA/ENGENHARIA QUÍMICA"
+    ],
+    [
+     "^Perfil: Engenharia Mecânica/Mecatrônica\\s*$",
+     "CARGO 16: PERITO CRIMINAL – ENGENHARIA MECÂNICA/MECATRÔNICA"
+    ],
+    [
+     "^Perfil: Engenharia Elétrica/Física\\s*$",
+     "CARGO 17: PERITO CRIMINAL – ENGENHARIA ELÉTRICA/FÍSICA"
+    ],
+    [
+     "^Perfil: Contabilidade/Economia\\s*$",
+     "CARGO 18: PERITO CRIMINAL – CONTABILIDADE/ECONOMIA"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Perito",
+    "Língua Portuguesa 10; Raciocínio Lógico Matemático 6; Conhecimentos sobre o Estado do Piauí 8; Noções de Informática 6; Noções de Direito, Legislação Institucional 10; * 40"
+   ]
+  ]
  },
  {
   "id": "pcpr-2026",
@@ -380,7 +641,8 @@
      ]
     ]
    ]
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pcrs-2025-escrivao-inspetor",
@@ -401,7 +663,24 @@
     "re": "INSPETOR"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {
+   "divide": [
+    [
+     "^Escriv",
+     [
+      "Escrivão de Polícia",
+      "Inspetor de Polícia"
+     ]
+    ]
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 30; Informática 15; Raciocínio Lógico 10; Contabilidade Geral, Estatística 16; * 29"
+   ]
+  ]
  },
  {
   "id": "pcms-2025-escrivao-investigador",
@@ -421,7 +700,51 @@
     "re": "INVESTIGADOR"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {
+   "troca": [
+    [
+     "^CONTEÚDO PROGRAMÁTICO – CARGO ANALISTA DE MEDIDAS SOCIOEDUCATIVAS",
+     "CONTEÚDO PROGRAMÁTICO"
+    ],
+    [
+     "^GRUPO 1 - PARTE COMUM \\(60 QUESTÕES\\)",
+     "CONHECIMENTOS GERAIS"
+    ],
+    [
+     "^GRUPO 2 - PARTE ESPECÍFICA \\(40 QUESTÕES\\)\\s+FUNÇÃO DE ESCRIVÃO DE POLÍCIA JUDICIÁRIA",
+     "CARGO 1: ESCRIVÃO DE POLÍCIA JUDICIÁRIA"
+    ],
+    [
+     "^FUNÇÃO DE INVESTIGADOR DE POLÍCIA JUDICIÁRIA",
+     "CARGO 2: INVESTIGADOR DE POLÍCIA JUDICIÁRIA"
+    ],
+    [
+     "^1\\. Raciocínio Lógico \\(10 questões[^)]*\\):",
+     "RACIOCÍNIO LÓGICO:"
+    ],
+    [
+     "^2\\. Informática \\(15 questões[^)]*\\):",
+     "INFORMÁTICA:"
+    ],
+    [
+     "^3\\. Tecnologia da Informação e Comunicação \\(15 questões[^)]*\\):",
+     "TECNOLOGIA DA INFORMAÇÃO E COMUNICAÇÃO:"
+    ]
+   ],
+   "nomes": [
+    [
+     "^(?:Legislação Institucional.*|Lei Complementar Nº 114.*)$",
+     "Legislação Institucional"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 30; Direito Constitucional, Direito Administrativo, Direito Penal, Direito Processual Penal, Direitos Humanos 20; Legislação Institucional 10; Raciocínio Lógico 10; Informática 15; Tecnologia da Informação e Comunicação 15"
+   ]
+  ]
  },
  {
   "id": "pces-2025-oficial",
@@ -437,7 +760,32 @@
     "nome": "Oficial Investigador de Polícia"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {
+   "ini": "^ANEXO III – CONTEÚDO PROGRAMÁTICO$",
+   "troca": [
+    [
+     "1\\.\\s+Direito\\s+Constitucional\\s+1\\.1",
+     "\nDIREITO CONSTITUCIONAL\n1.1"
+    ],
+    [
+     "2\\.\\s+Direito\\s+Administrativo\\s+2\\.1",
+     "\nDIREITO ADMINISTRATIVO\n2.1"
+    ],
+    [
+     "3\\.\\s+Direito\\s+Penal\\s+3\\.1",
+     "\nDIREITO PENAL\n3.1"
+    ],
+    [
+     "4\\.\\s+Direito\\s+Processual\\s+Penal\\s+4\\.1",
+     "\nDIREITO PROCESSUAL PENAL\n4.1"
+    ],
+    [
+     "5\\.\\s+Direito\\s+Civil\\s+5\\.1",
+     "\nDIREITO CIVIL\n5.1"
+    ]
+   ]
+  }
  },
  {
   "id": "pf-2025",
@@ -466,7 +814,8 @@
     "re": "PAPILOSCOPISTA"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcsp-2023-delegado",
@@ -482,7 +831,9 @@
     "nome": "Delegado de Polícia"
    }
   ],
-  "v": 1
+  "v": 1,
+  "ler": {},
+  "fixo": 1
  },
  {
   "id": "pcba-2026",
@@ -507,7 +858,8 @@
     "re": "INVESTIGADOR"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcsc-2023-delegado",
@@ -522,7 +874,8 @@
    {
     "nome": "Delegado de Polícia Substituto"
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pcsc-2025-escrivao",
@@ -538,7 +891,8 @@
     "nome": "Escrivão de Polícia Civil"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcrn-2020",
@@ -667,7 +1021,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pcam-2021-delegado",
@@ -682,7 +1037,8 @@
    {
     "nome": "Delegado de Polícia"
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pcam-2021-escrivao-investigador",
@@ -708,7 +1064,87 @@
     "skip": true
    }
   ],
-  "v": 1
+  "v": 1,
+  "ler": {
+   "troca": [
+    [
+     "^PERITO CRIMINAL, PERITO LEGISTA E PERITO ODONTOLEGISTA[ \\t]*$\\n(?:\\s*\\n)*\\s*CONHECIMENTOS BÁSICOS[ \\t]*$",
+     "CONHECIMENTOS GERAIS (PARA OS CARGOS DE PERITO)"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS – PERITO CRIMINAL, PERITO LEGISTA e PERITO ODONTOLEGISTA[ \\t]*$",
+     "CONHECIMENTOS ESPECÍFICOS (PARA OS CARGOS DE PERITO)"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}ECONOMIA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: ECONOMIA\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}ENGENHARIA CIVIL(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: ENGENHARIA CIVIL\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}BIOLOGIA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: BIOLOGIA\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}FARMÁCIA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: FARMÁCIA\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}CONTABILIDADE(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: CONTABILIDADE\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}ENGENHARIA MECÂNICA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: ENGENHARIA MECÂNICA\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}QUÍMICA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: QUÍMICA\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}PROCESSAMENTO DE DADOS(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: PROCESSAMENTO DE DADOS\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}VETERINÁRIA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: VETERINÁRIA\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}MEDICINA VETERINÁRIA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: MEDICINA VETERINÁRIA\n"
+    ],
+    [
+     "^[^A-Za-zÀ-ÿ0-9\\n]{0,4}FÍSICA(?::|\\.|[ \\t]*$)",
+     "CARGO: PERITO CRIMINAL – ESPECIALIDADE: FÍSICA\n"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS – PERITOS CRIMINAIS[ \\t]*$",
+     ""
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS – PERITO LEGISTA[ \\t]*$",
+     "CARGO: PERITO LEGISTA"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS – PERITO ODONTOLEGISTA[ \\t]*$",
+     "CARGO: PERITO ODONTOLEGISTA"
+    ]
+   ],
+   "nomes": [
+    [
+     "^Noc[õo]es de Direito Processual Penal, Processual|^Noções de Direito Penal, Processual Penal",
+     "Noções de Direito Penal, Processual Penal e Legislação Extravagante"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Perito",
+    "Língua Portuguesa 10; Geografia do Amazonas, História do Amazonas 5; Noções de Informática 5; Noções de Direito Penal, Processual Penal, Legislação Extravagante 15; Noções de Direito Constitucional 5; Noções de Medicina Legal 5; * 35"
+   ]
+  ]
  },
  {
   "id": "pcmg-2024-delegado",
@@ -723,7 +1159,8 @@
    {
     "nome": "Delegado de Polícia Substituto"
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pcro-2022",
@@ -737,7 +1174,8 @@
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Policial civil",
-  "auto": false
+  "auto": false,
+  "ler": {}
  },
  {
   "id": "dpesp-2026-defensor",
@@ -753,7 +1191,10 @@
     "nome": "Defensor Público"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {
+   "ini": "^DIREITO CONSTITUCIONAL$"
+  }
  },
  {
   "id": "mpsp-2022-analista",
@@ -766,7 +1207,12 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpsp-2o-edital-retificado-analista.pdf",
   "cargos": [],
   "filtro": "analista|oficial",
-  "nome": "Analista Jurídico do Ministério Público"
+  "nome": "Analista Jurídico do Ministério Público",
+  "ler": {
+   "mapa": {
+    "0": "Assistente Social"
+   }
+  }
  },
  {
   "id": "mpgo-2025-promotor",
@@ -782,7 +1228,8 @@
     "nome": "Promotor de Justiça Substituto"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "mprs-2025-promotor",
@@ -798,7 +1245,8 @@
     "nome": "Promotor de Justiça"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "cnu-2025-bloco5",
@@ -814,7 +1262,45 @@
     "nome": "Bloco 5 – Administração"
    }
   ],
-  "v": 3
+  "v": 3,
+  "ler": {
+   "troca": [
+    [
+     "^CONHECIMENTOS GERAIS\\s+1\\. Desafios do estado de direito",
+     "CONHECIMENTOS GERAIS\n\nCONHECIMENTOS GERAIS DO CNU: 1. Desafios do estado de direito"
+    ],
+    [
+     "^EIXO TEMÁTICO 1 – GESTÃO GOVERNAMENTAL E GOVERNANÇA PÚBLICA: ESTRATÉGIA, PESSOAS, PROJETOS E\\s+PROCESSOS",
+     "GESTÃO PÚBLICA – ESTRATÉGIA, PESSOAS, PROJETOS E PROCESSOS:"
+    ],
+    [
+     "^EIXO TEMÁTICO 2 – GESTÃO GOVERNAMENTAL E GOVERNANÇA PÚBLICA: RISCOS, INOVAÇÃO, PARTICIPAÇÃO,\\s+COORDENAÇÃO E PATRIMÔNIO",
+     "GESTÃO PÚBLICA – RISCOS, INOVAÇÃO, PARTICIPAÇÃO, COORDENAÇÃO E PATRIMÔNIO:"
+    ],
+    [
+     "^EIXO TEMÁTICO 3 – POLÍTICAS PÚBLICAS",
+     "POLÍTICAS PÚBLICAS:"
+    ],
+    [
+     "^EIXO TEMÁTICO 4 – ADMINISTRAÇÃO FINANCEIRA E ORÇAMENTÁRIA, CONTABILIDADE PÚBLICA E COMPRAS NA\\s+ADMINISTRAÇÃO PÚBLICA",
+     "ADMINISTRAÇÃO FINANCEIRA E ORÇAMENTÁRIA, CONTABILIDADE PÚBLICA E COMPRAS NA ADMINISTRAÇÃO PÚBLICA:"
+    ],
+    [
+     "^EIXO TEMÁTICO 5 – TRANSPARÊNCIA, PROTEÇÃO DE DADOS, COMUNICAÇÃO E ATENDIMENTO AO CIDADÃO",
+     "ATENDIMENTO AO CIDADÃO E TRANSPARÊNCIA:"
+    ]
+   ],
+   "nomes": [
+    [
+     "^Conhecimentos Gerais do CNU",
+     "Conhecimentos Gerais"
+    ],
+    [
+     "^Atendimento ao Cidadão e Trans",
+     "Transparência, Proteção de Dados, Comunicação e Atendimento ao Cidadão"
+    ]
+   ]
+  }
  },
  {
   "id": "pcap-2026-delegado",
@@ -830,7 +1316,8 @@
     "nome": "Delegado de Polícia"
    }
   ],
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pcap-2017",
@@ -854,6 +1341,27 @@
     "nome": "Oficial de Polícia Civil",
     "re": "^AGENTE DE POL[IÍ]CIA CIVIL E OFICIAL|^OFICIAL DE POL"
    }
+  ],
+  "ler": {
+   "divide": [
+    [
+     "^Agente",
+     [
+      "Agente de Polícia Civil",
+      "Oficial de Polícia Civil"
+     ]
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Delegado",
+    "Língua Portuguesa 8; História e Geografia do Amapá 4; Atualidades 4; Noções de Informática 4; Leis Específicas do Amapá 8 x2; Direito Administrativo 8 x2; Direito Constitucional 8 x2; Direito Penal 8 x2; Direito Processual Penal 8 x2"
+   ],
+   [
+    "Oficial",
+    "Língua Portuguesa 8; História e Geografia do Amapá 6; Atualidades 4; Noções de Informática 4; Leis Específicas do Amapá 8 x2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Noções de Direito Penal 5 x2; Noções de Direito Processual Penal 5 x2"
+   ]
   ]
  },
  {
@@ -878,6 +1386,21 @@
     "nome": "Papiloscopista",
     "re": "PAPILOSCOPISTA"
    }
+  ],
+  "ler": {},
+  "quad": [
+   [
+    "Papiloscopista",
+    "Língua Portuguesa 5; Raciocínio Lógico 5; Noções de Informática 2; Conhecimentos sobre o Estado do Pará 2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Noções de Direito Penal 5 x2; Noções de Direito Processual Penal 5 x2; Legislação Especial 5 x2; Noções de Medicina Legal 6; Biologia 5 x2; Física 5 x2; Química, Química Orgânica 5 x2"
+   ],
+   [
+    "Escriv",
+    "Língua Portuguesa 5; Raciocínio Lógico 5; Noções de Informática 2; Conhecimentos sobre o Estado do Pará 2; Noções de Estatística 5 x2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Noções de Direito Penal 10 x2; Noções de Direito Processual Penal 10 x2; Legislação Especial 6; Arquivologia 5 x2"
+   ],
+   [
+    "Investigador",
+    "Língua Portuguesa 5; Raciocínio Lógico 5; Noções de Informática 2; Conhecimentos sobre o Estado do Pará 2; Noções de Estatística 5 x2; Contabilidade 5 x2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Noções de Direito Penal 10 x2; Noções de Direito Processual Penal 10 x2; Legislação Especial 6"
+   ]
   ]
  },
  {
@@ -893,6 +1416,13 @@
    {
     "nome": "Delegado de Polícia Civil"
    }
+  ],
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Formação Humanística, Princípios da Ética, Filosofia e Psicologia Jurídica 5; Teoria Geral do Direito e da Política 5; Direito Civil e Empresarial 5; Legislação Complementar 13; Direito Constitucional 8; Direito Administrativo 8; Direito Penal 8; Direito Processual Penal 8"
+   ]
   ]
  },
  {
@@ -1041,7 +1571,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "tjsp-oficial-2026",
@@ -1243,7 +1774,12 @@
      ]
     ]
    }
-  ]
+  ],
+  "ler": {
+   "ini": "^CONTEÚDO PROGRAMÁTICO$",
+   "fim": "^(ANEXO IX|COMUNICADO|EDITAL|SPI|Subseção|SECRETARIA|DIRETORIA|RELAÇÃO|FORO|COMARCA)",
+   "soNome": "Oficial de Justiça"
+  }
  },
  {
   "id": "tjrj-serv-2025",
@@ -1502,7 +2038,15 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^ANALISTA JUDICIÁRIO – GRUPO: ",
+     "CARGO: ANALISTA JUDICIÁRIO – GRUPO: "
+    ]
+   ]
+  }
  },
  {
   "id": "tse-serv-2024",
@@ -1545,7 +2089,8 @@
    "TRE/SC",
    "TRE/SE",
    "TRE/SP"
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trf2-serv-2024",
@@ -1598,7 +2143,19 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "(\\d{3})\\.1 [eE] \\1\\.2",
+     "$1"
+    ],
+    [
+     "^CONHECIMENTOS GERAIS (?:E COMUNS )?AOS? CARGOS? DE NÍVEL SUPERIOR:?\\s+([\\s\\S]{0,1300}?)\\s+(?=Língua Portuguesa:)",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS $1)\n"
+    ]
+   ]
+  }
  },
  {
   "id": "tjpr-serv-2025",
@@ -1612,7 +2169,14 @@
   "ano": 2025,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/80188/tj_pr_2025_tecnico_judiciario_edital_n_6-edital.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    "Técnico",
+    "Língua Portuguesa 8; Matemática/Raciocínio Lógico 8; Noções de Informática 8; Legislação, Código de Ética e Conduta do Poder Judiciário do Estado do Paraná, Legislação Especial 6; Noções de Direito Constitucional 5; Noções de Direito Administrativo 5; Noções de Direito Civil 5; Noções de Direito Processual Civil 5; Noções de Direito Penal 5; Noções de Direito Processual Penal 5"
+   ]
+  ]
  },
  {
   "id": "tjdft-serv-2022",
@@ -1856,7 +2420,16 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "chama": {
+    "^Analista Judiciário$": "Analista Judiciário, Área Judiciária",
+    "^Técnico Judiciário$": "Técnico Judiciário, Área Administrativa"
+   },
+   "mat": [
+    "Lei da Organização Judiciária do Distrito Federal e dos Territórios"
+   ]
+  }
  },
  {
   "id": "trf-juiz-4-2022",
@@ -1870,7 +2443,8 @@
   "ano": 2022,
   "url": "https://www.acheconcursos.com.br/imagens/anexo/44399/edital-trf-4-2022-juiz-diario-oficial.pdf",
   "banca": "",
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "tjmt-serv-2024",
@@ -2096,7 +2670,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "tjrn-serv-2023",
@@ -2241,7 +2816,56 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA: APOIO ESPECIALIZADO\\s+CONHECIMENTOS BÁSICOS",
+     "CONHECIMENTOS BÁSICOS (APENAS PARA OS CARGOS 11 A 17)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA: JUDICIÁRIA – ESPECIALIDADE: DIREITO E OFICIAL DE JUSTIÇA –\\s+ÁREA: JUDICIÁRIA – ESPECIALIDADE: DIREITO\\s+CONHECIMENTOS BÁSICOS",
+     "CONHECIMENTOS BÁSICOS (APENAS PARA OS CARGOS 1 E 2)"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS\\s+ANALISTA JUDICIÁRIO – ÁREA: JUDICIÁRIA – ESPECIALIDADE: DIREITO",
+     "CARGO 1: ANALISTA JUDICIÁRIO – ÁREA JUDICIÁRIA"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS\\s+OFICIAL DE JUSTIÇA – ÁREA: JUDICIÁRIA – ESPECIALIDADE: DIREITO",
+     "CARGO 2: OFICIAL DE JUSTIÇA"
+    ],
+    [
+     "^ESPECIALIDADE: ARQUIVOLOGIA\\s*$",
+     "CARGO 11: ANALISTA JUDICIÁRIO – ARQUIVOLOGIA"
+    ],
+    [
+     "^ESPECIALIDADE: BIBLIOTECONOMIA\\s*$",
+     "CARGO 12: ANALISTA JUDICIÁRIO – BIBLIOTECONOMIA"
+    ],
+    [
+     "^ESPECIALIDADE: CONTABILIDADE, CIÊNCIAS ATUARIAIS OU ECONOMIA\\s*$",
+     "CARGO 13: ANALISTA JUDICIÁRIO – CONTABILIDADE"
+    ],
+    [
+     "^ESPECIALIDADE: HISTÓRIA OU MUSEOLOGIA\\s*$",
+     "CARGO 14: ANALISTA JUDICIÁRIO – HISTÓRIA OU MUSEOLOGIA"
+    ],
+    [
+     "^ESPECIALIDADE: PEDAGOGIA\\s*$",
+     "CARGO 15: ANALISTA JUDICIÁRIO – PEDAGOGIA"
+    ],
+    [
+     "^ESPECIALIDADE: PSICOLOGIA\\s*$",
+     "CARGO 16: ANALISTA JUDICIÁRIO – PSICOLOGIA"
+    ],
+    [
+     "^ESPECIALIDADE: SERVIÇO SOCIAL\\s*$",
+     "CARGO 17: ANALISTA JUDICIÁRIO – SERVIÇO SOCIAL"
+    ]
+   ],
+   "fora": "^(Lei Complementar nº|Regimento Interno do Tribunal|Código de Ética Prof)"
+  }
  },
  {
   "id": "mpgo-serv-2024",
@@ -2254,7 +2878,18 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2026/05/04230134/edital-concurso-mp-go-2026.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "mapa": {
+    "0": "Ambiental"
+   }
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 5; Raciocínio Lógico-Matemático 5; Ética no Serviço Público e Legislação Aplicada ao Ministério Público 5; Noções de Informática 5; * 40 x2"
+   ]
+  ]
  },
  {
   "id": "mprj-promotor-2026",
@@ -2268,7 +2903,8 @@
   "ano": 2026,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-xxxix-concurso.pdf",
   "banca": "",
-  "v": 3
+  "v": 3,
+  "fora": 1
  },
  {
   "id": "dpemg-defensor-2023",
@@ -2281,20 +2917,46 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://magistrarcursos.com.br/blog/wp-content/uploads/2025/09/EDITAL-IX-CONCURSO-DEFENSOR-PUBLICO-2023.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Penal e Criminologia 10; Direito Processual Penal 10; Execução Penal 5; Direito Constitucional 10; Direitos Humanos e Antidiscriminatório 10; Direito Administrativo 10; Direito Civil 10; Direito Processual Civil 10; Direitos Difusos e Coletivos 10; Direito da Criança e do Adolescente 5; Direito do Consumidor 5; Princípios Institucionais da Defensoria Pública 5"
+   ]
+  ]
  },
  {
   "id": "pgm-vitoria-2024",
-  "sigla": "PGM Vitória",
-  "orgao": "Procuradoria-Geral do Município de Vitória",
+  "sigla": "Vitória",
+  "orgao": "Prefeitura de Vitória, Gestão Pública e Controle Interno",
   "uf": "ES",
   "area": "municipio",
-  "nome": "Procurador do Município",
-  "filtro": "procurador",
+  "nome": "Auditor de Controle Interno",
+  "filtro": "analista|auditor",
   "cargos": [],
   "ano": 2024,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/79876/prefeitura_de_vitoria_es_2024_edital_n_3_seges_cgm-edital.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "troca": [
+    [
+     "^CONHECIMENTOS GERAIS: ANALISTA EM GESTÃO PÚBLICA",
+     "CONHECIMENTOS GERAIS PARA OS CARGOS DE ANALISTA"
+    ],
+    [
+     "^CONHECIMENTOS GERAIS: AUDITOR DE CONTROLE INTERNO",
+     "CONHECIMENTOS GERAIS PARA OS CARGOS DE AUDITOR"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS\\s*[:–-]\\s*(ANALISTA EM GESTÃO PÚBLICA|AUDITOR DE CONTROLE INTERNO) – ",
+     "CARGO: $1 – "
+    ]
+   ],
+   "mapa": {
+    "0": "Jurídicas"
+   }
+  }
  },
  {
   "id": "mpmt-promotor-2026",
@@ -2308,7 +2970,14 @@
   "ano": 2026,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-mpmt-17.03.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional, Direitos Humanos, Direito Administrativo, Direito Eleitoral 25; Direito Civil e Empresarial, Direito Processual Civil, Direito da Infância e Juventude 25; Direito Penal, Direito Processual Penal 25; Tutela Coletiva, Teoria Geral do Ministério Público e Legislação Institucional 25"
+   ]
+  ]
  },
  {
   "id": "trf1-juiz-2025",
@@ -2323,7 +2992,8 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/trf1-edital-de-abertura.pdf",
   "banca": "",
   "v": 2,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "mpes-promotor-2025",
@@ -2337,7 +3007,14 @@
   "ano": 2025,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpes-edital_25.08-vfinal.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional, Direitos Humanos, Direito Administrativo, Direito Eleitoral 25; Direito Civil e Empresarial, Direito Processual Civil, Direito da Infância e Juventude 25; Direito Penal, Direito Processual Penal 25; Tutela Coletiva, Teoria Geral do Ministério Público e Legislação Referente ao MPES 25"
+   ]
+  ]
  },
  {
   "id": "pgm-rio-de-janeiro-2025",
@@ -2351,7 +3028,8 @@
   "ano": 2025,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-edital-pgm-cm-procurador-12.11.2025.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pgm-curitiba-2026",
@@ -2365,7 +3043,14 @@
   "ano": 2026,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/101916/prefeitura-de-curitiba-pr-2026-procurador-do-municipio-edital-n-6-edital.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Administrativo 22; Direito Constitucional 19; Direito Tributário, Processo Tributário e Direito Financeiro 19; Direito Processual Civil 19; Direito Urbanístico e Ambiental 7; Direito do Trabalho e Processual do Trabalho 5; Direito Previdenciário 3; Direito Penal e Processual Penal 3; Direito Empresarial 3"
+   ]
+  ]
  },
  {
   "id": "mpt-procurador-2022",
@@ -2378,7 +3063,8 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://mpt.mp.br/pgt/trabalho-mpt/procurador/22o-concurso/edital-de-abertura/edital-1-2022-abertura.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "pgm-porto-alegre-2026",
@@ -2392,7 +3078,14 @@
   "ano": 2026,
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2026/03/editalpgmportoalegre.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 10; Raciocínio Lógico 5; Noções de Análise de Dados e Inteligência Artificial 5; Direito Constitucional 14 x2; Direito Administrativo 13 x2; Direito Processual Civil 13 x2; Direito Tributário e Direito Financeiro 12; Direito Civil 8"
+   ]
+  ]
  },
  {
   "id": "mprj-serv-2025",
@@ -2579,7 +3272,12 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "chama": {
+    "Especialização Profissional \\(Tecnologia": "Analista do Ministério Público, Área Administrativa, Tecnologia da Informação"
+   }
+  }
  },
  {
   "id": "pgm-goiania-2015",
@@ -2592,7 +3290,8 @@
   "cargos": [],
   "ano": 2015,
   "url": "https://cj.estrategia.com/portal/wp-content/uploads/2025/03/07102515/Edital-PGM-Goiania-GO-2015.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "mpmg-serv-2022",
@@ -2605,7 +3304,8 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://www.mpmg.mp.br/data/files/79/B5/EC/9C/DC4D881025FB8488760849A8/Edital%20do%20LX%20Concurso%20-%20publicado%2017.06.23.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "pgm-teresina-2022",
@@ -2618,7 +3318,10 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/24613/prefeitura_de_teresina_pi_2020_procurador_do_municipio_edital_n_02-edital.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "ini": "^OBSERVAÇÃO: Considerar-se-á a legislação vigente"
+  }
  },
  {
   "id": "mprs-serv-2025",
@@ -2632,7 +3335,48 @@
   "ano": 2025,
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2025/02/Edital-MPRS-comp..pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {
+   "troca": [
+    [
+     "^Conhecimentos Específicos: ",
+     "Conhecimentos sobre a especialidade: "
+    ],
+    [
+     "^Informática: 1\\. Fund",
+     "INFORMÁTICA: 1. Fund"
+    ],
+    [
+     "^Noções de Direito e Legislação: ",
+     "NOÇÕES DE DIREITO E LEGISLAÇÃO: "
+    ]
+   ],
+   "nomes": [
+    [
+     "^Conhecimentos sobre a especialidade",
+     "Conhecimentos Específicos"
+    ]
+   ],
+   "fora": "^(Governança Digital|Bancos? de dados|Segurança da informação|Direito C|Direito Adm|Noções de Administração Pública)"
+  },
+  "quad": [
+   [
+    "Público, Informática|Técnico",
+    "Noções de Direito e Legislação 10; Língua Portuguesa 10; Informática 40"
+   ],
+   [
+    "Biologia",
+    "Informática 7; Noções de Direito e Legislação 7; Língua Portuguesa 16; Biologia 30"
+   ],
+   [
+    "Contabilidade",
+    "Informática 7; Noções de Direito e Legislação 7; Língua Portuguesa 16; Contabilidade 30"
+   ],
+   [
+    ".",
+    "Informática 7; Noções de Direito e Legislação 7; Língua Portuguesa 16; * 30"
+   ]
+  ]
  },
  {
   "id": "pgm-maceio-2012",
@@ -2645,7 +3389,8 @@
   "cargos": [],
   "ano": 2012,
   "url": "https://copeve.ufal.br/sistema/anexos/Procuradoria%20Geral%20do%20Municipio%20de%20Maceio/Edital%20com%20Retificacao%20em%2005.04.13.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "mpmg-promotor-2024",
@@ -2658,7 +3403,8 @@
   "cargos": [],
   "ano": 2024,
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-mp-mg-edital-2024-promotor.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "pgm-palmas-2015",
@@ -2671,7 +3417,8 @@
   "cargos": [],
   "ano": 2015,
   "url": "https://cj.estrategia.com/portal/wp-content/uploads/2025/03/10143327/concurso-pgm-palmas-procurador-edital-2015-2016.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "mpma-promotor-2025",
@@ -2685,7 +3432,8 @@
   "ano": 2025,
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-mp-ma-edital-1-2025-promotor.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "dpems-defensor-2023",
@@ -2699,7 +3447,8 @@
   "ano": 2023,
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2023/09/Edital-DPE-MS_.pdf",
   "banca": "",
-  "v": 1
+  "v": 1,
+  "fora": 1
  },
  {
   "id": "pgm-rio-branco-2023",
@@ -2713,7 +3462,39 @@
   "ano": 2023,
   "url": "https://cj.estrategia.com/portal/wp-content/uploads/2023/05/17112123/d6d9f3f4c4fdab15840403cbeb2c177b.pdf",
   "banca": "",
-  "v": 1
+  "v": 1,
+  "ler": {
+   "troca": [
+    [
+     "^ENSINO MÉDIO-TÉCNICO\\s*$",
+     "CONHECIMENTOS GERAIS (APENAS PARA O CARGO 1)"
+    ],
+    [
+     "^ENSINO SUPERIOR – Auditor Municipal de Controle Interno e Contador\\.",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 2 E 3)"
+    ],
+    [
+     "^ENSINO SUPERIOR – PROCURADOR MUNICIPAL",
+     "CONHECIMENTOS GERAIS (APENAS PARA O CARGO 4)"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS\\s+TÉCNICO EM INFORMÁTICA\\s*$",
+     "CARGO 1: TÉCNICO EM INFORMÁTICA"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS\\s+AUDITOR MUNICIPAL DE CONTROLE INTERNO\\s*$",
+     "CARGO 2: AUDITOR MUNICIPAL DE CONTROLE INTERNO"
+    ],
+    [
+     "^CONTADOR\\s*$",
+     "CARGO 3: CONTADOR"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS\\s+PROCURADOR MUNICIPAL\\s*$",
+     "CARGO 4: PROCURADOR MUNICIPAL"
+    ]
+   ]
+  }
  },
  {
   "id": "pgesp-procurador-2023",
@@ -2728,7 +3509,8 @@
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-pge-sp-edital-1-2023-procurador.pdf",
   "banca": "",
   "v": 1,
-  "tit": true
+  "tit": true,
+  "ler": {}
  },
  {
   "id": "tjgo-serv-2024",
@@ -2831,6 +3613,28 @@
      }
     ]
    }
+  ],
+  "ler": {
+   "ini": "^CARGOS COM NÍVEL SUPERIOR",
+   "mat": [
+    "Atualidades e História, Geografia e Conhecimentos Gerais do Brasil e de Goiás"
+   ],
+   "troca": [
+    [
+     "^ATUALIDADES E HISTÓRIA, GEOGRAFIA E CONHECIMENTOS GERAIS DO BRASIL E DE\\s*GOIÁS[^\\n]*",
+     "ATUALIDADES E HISTÓRIA, GEOGRAFIA E CONHECIMENTOS GERAIS DO BRASIL E DE GOIÁS"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Contador|Oficial",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 5; Atualidades e História, Geografia e Conhecimentos Gerais do Brasil e de Goiás 5; Noções de Informática 5; Legislação 5; * 30 x2"
+   ],
+   [
+    "Sistemas",
+    "Língua Portuguesa 10 x2; Raciocínio Lógico e Matemático 5; Atualidades e História, Geografia e Conhecimentos Gerais do Brasil e de Goiás 5; Legislação 10; * 30 x2"
+   ]
   ]
  },
  {
@@ -2845,7 +3649,8 @@
   "ano": 2026,
   "url": "https://cdn.midiamax.com.br/wp-content/uploads/2026/04/Edital-Promotor-de-Justica-Substituto-MPMS.pdf",
   "banca": "",
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pgesc-procurador-2022",
@@ -2858,7 +3663,14 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/pge-sc_-edital_retificado_30.08.22.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional 14; Direito Administrativo 14; Direito Civil 14; Direito Penal 3; Direito Tributário 14; Direito Financeiro 3; Direito Econômico 3; Direito do Trabalho, Direito Coletivo do Trabalho 5; Direito Ambiental 5; Direito Eleitoral 3; Direito Processual Constitucional, Direito Processual Administrativo, Direito Processual Civil, Direito Processual Tributário, Direito Processual do Trabalho 14; Legislação do Estado de Santa Catarina 8"
+   ]
+  ]
  },
  {
   "id": "dpdf-membro-2019",
@@ -2873,7 +3685,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-ac-membro-2024",
@@ -2888,7 +3701,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-al-membro-2017",
@@ -2903,7 +3717,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-am-membro-2024",
@@ -2918,7 +3733,18 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {
+   "troca": [
+    [
+     "^BIBLIOGRAFIA INDICADA:[\\s\\S]*?(?=^[ \\t]*HISTÓRIA DO AMAZONAS)",
+     ""
+    ]
+   ],
+   "mat": [
+    "História do Amazonas"
+   ]
+  }
  },
  {
   "id": "dpe-am-serv-2024",
@@ -3064,7 +3890,14 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "chama": {
+    "Analista de Infraestrutura$": "Analista em Gestão, TI, Infraestrutura",
+    "Analista de Service Desk$": "Analista em Gestão, TI, Service Desk",
+    "Analista de Segurança da Informação$": "Analista em Gestão, TI, Segurança da Informação"
+   }
+  }
  },
  {
   "id": "dpe-ap-membro-2022",
@@ -3079,7 +3912,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-ba-membro-2025",
@@ -3095,7 +3929,10 @@
   "filtro": "defensor",
   "nome": "Defensor Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {
+   "semFim": true
+  }
  },
  {
   "id": "dpe-ce-membro-2021",
@@ -3110,7 +3947,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-es-membro-2021",
@@ -3125,7 +3963,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-go-membro-2019",
@@ -3140,7 +3979,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-ma-membro-2025",
@@ -3156,7 +3996,15 @@
   "filtro": "defensor",
   "nome": "Defensor Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {
+   "troca": [
+    [
+     "superiores\\.DIREITOS DIFUSOS E COLETIVOS",
+     "superiores.\nDIREITOS DIFUSOS E COLETIVOS"
+    ]
+   ]
+  }
  },
  {
   "id": "dpe-mt-membro-2025",
@@ -3172,7 +4020,8 @@
   "filtro": "defensor",
   "nome": "Defensor Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "dpe-pa-membro-2021",
@@ -3187,7 +4036,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-pb-membro-2026",
@@ -3262,7 +4112,8 @@
      ]
     ]
    ]
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "dpe-pe-membro-2017",
@@ -3277,7 +4128,14 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Administrativo 5; Direito Civil 10; Direito Constitucional 10; Direito da Infância e da Juventude 10; Direito das Execuções Penais 5; Direito do Consumidor 10; Direito Institucional 5; Direitos Humanos 10; Direito Penal 10; Direito Processual Civil 10; Direito Processual Penal 10; Direito Tributário 5"
+   ]
+  ]
  },
  {
   "id": "dpe-pi-membro-2021",
@@ -3292,7 +4150,14 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional 9; Direitos Humanos 7; Direito Administrativo 5; Direito Previdenciário 4; Direito Civil 10; Direito Empresarial 4; Direito Processual Civil 11; Direitos Difusos e Coletivos, Direito da Criança e do Adolescente, Direito do Idoso, Direito das Pessoas com Deficiência, Direito do Consumidor, Direito das Mulheres 15; Filosofia do Direito e Sociologia Jurídica 5; Princípios e Atribuições Institucionais da Defensoria Pública 5; Direito Penal 8; Direito Processual Penal 6; Execução Penal 5; Legislação Penal e Processual Penal Extravagante 6"
+   ]
+  ]
  },
  {
   "id": "dpe-rn-membro-2026",
@@ -3364,7 +4229,8 @@
      ]
     ]
    ]
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "dpe-ro-membro-2022",
@@ -3379,7 +4245,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-ro-serv-2021",
@@ -3394,7 +4261,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|defensoria|juridic|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista da Defensoria",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-rr-membro-2019",
@@ -3409,7 +4277,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-rs-membro-2024",
@@ -3424,7 +4293,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-sc-membro-2021",
@@ -3439,7 +4309,14 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional 15; Direitos Humanos 5; Direito Administrativo, Direito Tributário 10; Execução Penal 4; Direito da Criança e do Adolescente 6; Direito Civil e Empresarial 12; Direito Processual Civil 8; Direito do Consumidor, Processo Civil Coletivo, Tutela Coletiva dos Direitos Fundamentais Sociais, Direito Ambiental 4; Direito Penal 12; Direito Processual Penal 8; Princípios e Atribuições Institucionais da Defensoria Pública 10; Sociologia Jurídica e Filosofia Jurídica 6"
+   ]
+  ]
  },
  {
   "id": "dpe-se-membro-2021",
@@ -3454,7 +4331,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpe-to-membro-2021",
@@ -3469,7 +4347,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "dpu-membro-2017",
@@ -3484,7 +4363,8 @@
   "cargos": [],
   "filtro": "defensor",
   "nome": "Defensor Público Federal",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "agu-agu-advogado-da-uniao-2022",
@@ -3499,7 +4379,8 @@
   "cargos": [],
   "filtro": "advogado|procurador",
   "nome": "Advogado da União",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "agu-agu-procurador-da-fazenda-nacional-2022",
@@ -3514,7 +4395,8 @@
   "cargos": [],
   "filtro": "advogado|procurador",
   "nome": "Procurador da Fazenda Nacional",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "agu-agu-procurador-federal-2022",
@@ -3529,7 +4411,8 @@
   "cargos": [],
   "filtro": "advogado|procurador",
   "nome": "Procurador Federal",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "cgu-cgu-2026",
@@ -3561,7 +4444,8 @@
    "Auditor Federal de Finanças e Controle, Ciência de Dados",
    "Auditor Federal de Finanças e Controle, Infraestrutura de TI",
    "Auditor Federal de Finanças e Controle, Desenvolvimento de Sistemas"
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "inss-inss-2022",
@@ -3576,7 +4460,8 @@
   "cargos": [],
   "filtro": "tecnico|analista",
   "nome": "Técnico do Seguro Social",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "prf-prf-2021",
@@ -3591,7 +4476,8 @@
   "cargos": [],
   "filtro": "policial rodoviario",
   "nome": "Policial Rodoviário Federal",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "receita-federal-rfb-2026",
@@ -3735,7 +4621,20 @@
     "Contabilidade|Auditoria|Tribut|Previdenci|Com[ée]rcio|Aduaneira",
     2
    ]
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^AUDITOR-FISCAL\\s*$",
+     "CARGO 1: AUDITOR-FISCAL DA RECEITA FEDERAL"
+    ],
+    [
+     "^CONTEÚDO PROGRAMÁTICO - ANALISTA-TRIBUTÁRIO\\s*$",
+     "CARGO 2: ANALISTA-TRIBUTÁRIO DA RECEITA FEDERAL"
+    ]
+   ],
+   "fora": "^(?:Princípios do serviço público|Administração e das Organizações|Administração Pública|Governança de Dados|Tópicos Específicos|Seguridade Social)"
+  }
  },
  {
   "id": "tcu-tcu-2025",
@@ -3751,7 +4650,8 @@
   "filtro": "auditor|tecnico",
   "nome": "Auditor Federal de Controle Externo",
   "auto": true,
-  "v": 3
+  "v": 3,
+  "ler": {}
  },
  {
   "id": "tj-al-juiz-2019",
@@ -3766,7 +4666,8 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-ap-juiz-2026",
@@ -3782,7 +4683,8 @@
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "tj-ba-juiz-2018",
@@ -3797,7 +4699,8 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-ce-juiz-2017",
@@ -3812,7 +4715,12 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "tj-go-juiz-2025",
@@ -3828,7 +4736,12 @@
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "tj-ma-juiz-2022",
@@ -3843,7 +4756,8 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-ms-juiz-2023",
@@ -3858,7 +4772,13 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {
+   "fora": "^(?:SINASE|Conhecimentos Específicos)",
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "tj-pa-juiz-2019",
@@ -3873,7 +4793,8 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-pe-juiz-2026",
@@ -3889,7 +4810,8 @@
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "tj-pr-juiz-2018",
@@ -3904,7 +4826,8 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-rs-juiz-2026",
@@ -3920,7 +4843,8 @@
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "tj-sc-juiz-2026",
@@ -3936,7 +4860,8 @@
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "tjdft-juiz-2022",
@@ -3951,7 +4876,8 @@
   "cargos": [],
   "filtro": "juiz",
   "nome": "Juiz de Direito Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "trf2-juiz-0",
@@ -3967,7 +4893,8 @@
   "filtro": "juiz",
   "nome": "Juiz Federal Substituto",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trf5-juiz-2026",
@@ -3984,7 +4911,8 @@
   "nome": "Juiz Federal Substituto",
   "auto": true,
   "v": 2,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "mp-ac-membro-2022",
@@ -4000,7 +4928,8 @@
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "ler": {}
  },
  {
   "id": "mp-al-serv-2025",
@@ -4186,7 +5115,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "mp-am-membro-2022",
@@ -4201,7 +5131,8 @@
   "cargos": [],
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-am-serv-2023",
@@ -4216,7 +5147,12 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista do Ministério Público",
-  "auto": true
+  "auto": true,
+  "ler": {
+   "mapa": {
+    "0": "Administrador"
+   }
+  }
  },
  {
   "id": "mp-ap-membro-2021",
@@ -4231,7 +5167,8 @@
   "cargos": [],
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-ap-serv-2025",
@@ -4247,7 +5184,19 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista do Ministério Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {
+   "troca": [
+    [
+     "^CONHECIMENTOS GERAIS – EXCETO PARA CARGOS I09 [^)]*\\)",
+     "CONHECIMENTOS GERAIS (EXCETO PARA OS CARGOS I09 E B02)"
+    ],
+    [
+     "^EIXO TEMÁTICO \\d [–-] .*$",
+     ""
+    ]
+   ]
+  }
  },
  {
   "id": "mp-ba-membro-2023",
@@ -4262,7 +5211,14 @@
   "cargos": [],
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional, Direito Administrativo, Direito Eleitoral 25; Direito Civil, Direito Processual Civil 25; Direito Penal, Direito Processual Penal 25; Direitos Transindividuais, Legislação Institucional 25"
+   ]
+  ]
  },
  {
   "id": "mp-ce-membro-2019",
@@ -4278,7 +5234,8 @@
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "ler": {}
  },
  {
   "id": "mp-ce-serv-2025",
@@ -4294,7 +5251,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista do Ministério Público",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "mp-es-serv-2026",
@@ -4362,7 +5320,224 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^CARGO: AGENTE DE APOIO \\(NÍVEL MÉDIO\\)[\\s\\S]*?MÓDULO I – CONHECIMENTOS BÁSICOS",
+     "CARGO 40: AGENTE DE APOIO – ADMINISTRATIVA"
+    ],
+    [
+     "(CARGO 40[\\s\\S]*?)\\nMÓDULO II – CONHECIMENTOS ESPECÍFICOS",
+     "$1"
+    ],
+    [
+     "^CARGO: AGENTE TÉCNICO \\(NÍVEL SUPERIOR\\)[\\s\\S]*?MÓDULO I – CONHECIMENTOS BÁSICOS",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 1 A 39)"
+    ],
+    [
+     "^CARGO: AGENTE ESPECIALIZADO \\(NÍVEL SUPERIOR\\)[\\s\\S]*?MÓDULO II – CONHECIMENTOS ESPEC[IÍ]FICOS",
+     ""
+    ],
+    [
+     "^\\s*1\\. Analista de Experiência do Usuário – UX\\s*$",
+     "CARGO 31: AGENTE ESPECIALIZADO – ANALISTA DE EXPERIÊNCIA DO USUÁRIO (UX)"
+    ],
+    [
+     "^\\s*2\\. Analista de Infraestrutura\\s*$",
+     "CARGO 32: AGENTE ESPECIALIZADO – ANALISTA DE INFRAESTRUTURA"
+    ],
+    [
+     "^\\s*3\\. Analista de Segurança da Informação\\s*$",
+     "CARGO 33: AGENTE ESPECIALIZADO – ANALISTA DE SEGURANÇA DA INFORMAÇÃO"
+    ],
+    [
+     "^\\s*4\\. Analista de Sistemas\\s*$",
+     "CARGO 34: AGENTE ESPECIALIZADO – ANALISTA DE SISTEMAS"
+    ],
+    [
+     "^\\s*5\\. Cientista de Dados e Inteligência de Negócios\\s*$",
+     "CARGO 35: AGENTE ESPECIALIZADO – CIENTISTA DE DADOS E INTELIGÊNCIA DE NEGÓCIOS"
+    ],
+    [
+     "^\\s*6\\. Engenheiro de Dados\\s*$",
+     "CARGO 36: AGENTE ESPECIALIZADO – ENGENHEIRO DE DADOS"
+    ],
+    [
+     "^\\s*7\\. Médico\\s*$",
+     "CARGO 37: AGENTE ESPECIALIZADO – MÉDICO"
+    ],
+    [
+     "^\\s*8\\. Médico do Trabalho\\s*$",
+     "CARGO 38: AGENTE ESPECIALIZADO – MÉDICO DO TRABALHO"
+    ],
+    [
+     "^\\s*9\\. Médico Psiquiatra\\s*$",
+     "CARGO 39: AGENTE ESPECIALIZADO – MÉDICO PSIQUIATRA"
+    ],
+    [
+     "^\\s*1\\. Administrador\\s*$",
+     "CARGO 1: AGENTE TÉCNICO – ADMINISTRADOR"
+    ],
+    [
+     "^\\s*2\\. Antropólogo\\s*$",
+     "CARGO 2: AGENTE TÉCNICO – ANTROPÓLOGO"
+    ],
+    [
+     "^\\s*3\\. Arquiteto\\s*$",
+     "CARGO 3: AGENTE TÉCNICO – ARQUITETO"
+    ],
+    [
+     "^\\s*4\\. Assistente Social\\s*$",
+     "CARGO 4: AGENTE TÉCNICO – ASSISTENTE SOCIAL"
+    ],
+    [
+     "^\\s*5\\. Atuarial\\s*$",
+     "CARGO 5: AGENTE TÉCNICO – ATUARIAL"
+    ],
+    [
+     "^\\s*6\\. Biólogo\\s*$",
+     "CARGO 6: AGENTE TÉCNICO – BIÓLOGO"
+    ],
+    [
+     "^\\s*7\\. Contador\\s*$",
+     "CARGO 7: AGENTE TÉCNICO – CONTADOR"
+    ],
+    [
+     "^\\s*8\\. Desenvolvedor\\s*$",
+     "CARGO 8: AGENTE TÉCNICO – DESENVOLVEDOR"
+    ],
+    [
+     "^\\s*9\\. DevOps\\s*$",
+     "CARGO 9: AGENTE TÉCNICO – DEVOPS"
+    ],
+    [
+     "^\\s*10\\. Economista\\s*$",
+     "CARGO 10: AGENTE TÉCNICO – ECONOMISTA"
+    ],
+    [
+     "^\\s*11\\. Enfermeiro\\s*$",
+     "CARGO 11: AGENTE TÉCNICO – ENFERMEIRO"
+    ],
+    [
+     "^\\s*12\\. Engenheiro Agrônomo\\s*$",
+     "CARGO 12: AGENTE TÉCNICO – ENGENHEIRO AGRÔNOMO"
+    ],
+    [
+     "^\\s*13\\. Engenheiro Ambiental\\s*$",
+     "CARGO 13: AGENTE TÉCNICO – ENGENHEIRO AMBIENTAL"
+    ],
+    [
+     "^\\s*14\\. Engenheiro Civil\\s*$",
+     "CARGO 14: AGENTE TÉCNICO – ENGENHEIRO CIVIL"
+    ],
+    [
+     "^\\s*15\\. Engenheiro de Produção\\s*$",
+     "CARGO 15: AGENTE TÉCNICO – ENGENHEIRO DE PRODUÇÃO"
+    ],
+    [
+     "^\\s*16\\. Engenheiro de Segurança do Trabalho\\s*$",
+     "CARGO 16: AGENTE TÉCNICO – ENGENHEIRO DE SEGURANÇA DO TRABALHO"
+    ],
+    [
+     "^\\s*17\\. Engenheiro Mecânico\\s*$",
+     "CARGO 17: AGENTE TÉCNICO – ENGENHEIRO MECÂNICO"
+    ],
+    [
+     "^\\s*18\\. Estatístico\\s*$",
+     "CARGO 18: AGENTE TÉCNICO – ESTATÍSTICO"
+    ],
+    [
+     "^\\s*19\\. Fisioterapeuta\\s*$",
+     "CARGO 19: AGENTE TÉCNICO – FISIOTERAPEUTA"
+    ],
+    [
+     "^\\s*20\\. Governança em TI\\s*$",
+     "CARGO 20: AGENTE TÉCNICO – GOVERNANÇA EM TI"
+    ],
+    [
+     "^\\s*21\\. Historiador\\s*$",
+     "CARGO 21: AGENTE TÉCNICO – HISTORIADOR"
+    ],
+    [
+     "^\\s*22\\. Inovação\\s*$",
+     "CARGO 22: AGENTE TÉCNICO – INOVAÇÃO"
+    ],
+    [
+     "^\\s*23\\. Médico Veterinário\\s*$",
+     "CARGO 23: AGENTE TÉCNICO – MÉDICO VETERINÁRIO"
+    ],
+    [
+     "^\\s*24\\. Nutricionista\\s*$",
+     "CARGO 24: AGENTE TÉCNICO – NUTRICIONISTA"
+    ],
+    [
+     "^\\s*25\\. Operador de Infraestrutura\\s*$",
+     "CARGO 25: AGENTE TÉCNICO – OPERADOR DE INFRAESTRUTURA"
+    ],
+    [
+     "^\\s*26\\. Operador de Redes e Telecomunicações\\s*$",
+     "CARGO 26: AGENTE TÉCNICO – OPERADOR DE REDES E TELECOMUNICAÇÕES"
+    ],
+    [
+     "^\\s*27\\. Pedagogo\\s*$",
+     "CARGO 27: AGENTE TÉCNICO – PEDAGOGO"
+    ],
+    [
+     "^\\s*28\\. Psicólogo\\s*$",
+     "CARGO 28: AGENTE TÉCNICO – PSICÓLOGO"
+    ],
+    [
+     "^\\s*29\\. Qualidade e Testes de Software\\s*$",
+     "CARGO 29: AGENTE TÉCNICO – QUALIDADE E TESTES DE SOFTWARE"
+    ],
+    [
+     "^\\s*30\\. Suporte ao Usuário\\s*$",
+     "CARGO 30: AGENTE TÉCNICO – SUPORTE AO USUÁRIO"
+    ]
+   ],
+   "fora": "^DO MPES",
+   "jeito": "U",
+   "junta": "Engenheir|Estat[ií]st",
+   "nomes": [
+    [
+     "^Atuarial$",
+     "Ciências Atuariais"
+    ],
+    [
+     "^Devops$",
+     "DevOps e Infraestrutura"
+    ],
+    [
+     "^Operador de Infraestrutura$",
+     "Infraestrutura de TI"
+    ],
+    [
+     "^Operador de Redes e Telecomunica",
+     "Redes e Telecomunicações"
+    ],
+    [
+     "^Analista de Experi",
+     "Experiência do Usuário (UX)"
+    ],
+    [
+     "^Cientista de Dados",
+     "Ciência de Dados e Inteligência de Negócios"
+    ],
+    [
+     "^Antrop[óo]logo$",
+     "Antropologia"
+    ],
+    [
+     "^Analista de Seguran[çc]a da Informa",
+     "Segurança da Informação"
+    ],
+    [
+     "^Suporte ao Usu",
+     "Suporte ao Usuário e Manutenção"
+    ]
+   ]
+  }
  },
  {
   "id": "mp-go-serv-2024",
@@ -4377,7 +5552,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista do Ministério Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-pa-membro-2022",
@@ -4392,7 +5568,8 @@
   "cargos": [],
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-pb-serv-2023",
@@ -4471,7 +5648,15 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^ANALISTA MINISTERIAL – ANALISTA DE SISTEMAS: ",
+     "ANALISTA MINISTERIAL – "
+    ]
+   ]
+  }
  },
  {
   "id": "mp-pe-serv-2021",
@@ -4486,7 +5671,8 @@
   "cargos": [],
   "filtro": "promotor",
   "nome": "Promotor de Justiça",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-pi-membro-2018",
@@ -4502,7 +5688,8 @@
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "ler": {}
  },
  {
   "id": "mp-pi-serv-2024",
@@ -4622,7 +5809,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "mp-rr-membro-2017",
@@ -4637,7 +5825,8 @@
   "cargos": [],
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-sc-membro-2023",
@@ -4653,7 +5842,8 @@
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "ler": {}
  },
  {
   "id": "mp-sc-serv-2022",
@@ -4668,7 +5858,14 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista do Ministério Público",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    "Analista",
+    "Língua Portuguesa 20; Raciocínio Lógico-Quantitativo 8; Noções de Direito Administrativo, Noções de Direito Constitucional, Legislação Específica 12; * 40"
+   ]
+  ]
  },
  {
   "id": "mp-se-membro-2022",
@@ -4683,7 +5880,8 @@
   "cargos": [],
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-se-serv-2025",
@@ -4761,7 +5959,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "mp-to-membro-2021",
@@ -4776,7 +5975,8 @@
   "cargos": [],
   "filtro": "promotor|procurador",
   "nome": "Promotor de Justiça Substituto",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "mp-to-serv-2024",
@@ -4792,7 +5992,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista do Ministério Público",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "ler": {}
  },
  {
   "id": "mpu-serv-2018",
@@ -4807,7 +6008,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|ministerial|do ministerio|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista do Ministério Público",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-aracaju-membro-2024",
@@ -4822,7 +6024,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-belo-horizonte-membro-2016",
@@ -4837,7 +6040,14 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Administrativo 15; Direito Constitucional 15; Direito Processual Civil 15; Direito Tributário e Financeiro 15; Direito Penal e Processual Penal 5; Direito do Trabalho e Processual do Trabalho 5; Direito Civil e Empresarial 5; Direito Urbanístico e Ambiental 10"
+   ]
+  ]
  },
  {
   "id": "pgm-boa-vista-membro-2019",
@@ -4852,7 +6062,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-campo-grande-membro-2019",
@@ -4867,7 +6078,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-cuiaba-membro-2024",
@@ -4882,7 +6094,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-fortaleza-membro-2016",
@@ -4897,7 +6110,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-joao-pessoa-membro-2018",
@@ -4912,7 +6126,14 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Administrativo 15; Direito Ambiental 5; Direito Civil e Empresarial 10; Direito Processual Civil 15; Direito Constitucional 15; Direito do Trabalho e Processual do Trabalho 5; Direito Financeiro 10; Direito Previdenciário 5; Direito Tributário 15; Direito Urbanístico 5"
+   ]
+  ]
  },
  {
   "id": "pgm-manaus-membro-2026",
@@ -4928,7 +6149,15 @@
   "filtro": "procurador",
   "nome": "Procurador do Município",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {
+   "nomes": [
+    [
+     "^DIREITO PROCESSUALCI",
+     "Direito Processual Civil"
+    ]
+   ]
+  }
  },
  {
   "id": "pgm-natal-membro-2023",
@@ -4943,7 +6172,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-porto-velho-membro-2026",
@@ -4959,7 +6189,8 @@
   "filtro": "procurador",
   "nome": "Procurador do Município",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pgm-recife-membro-2022",
@@ -4974,7 +6205,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgm-sao-paulo-membro-2023",
@@ -4989,7 +6221,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Município",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pc-al-pol-delegad-2022",
@@ -5004,7 +6237,8 @@
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Delegado de Polícia",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pc-al-pol-geral-2026",
@@ -5020,7 +6254,18 @@
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Policial civil",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {
+   "divide": [
+    [
+     "^Agente",
+     [
+      "Agente de Polícia Civil",
+      "Escrivão de Polícia Civil"
+     ]
+    ]
+   ]
+  }
  },
  {
   "id": "pc-es-pol-delegad-2022",
@@ -5035,7 +6280,8 @@
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Delegado de Polícia",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pc-ma-pol-investigador-2026",
@@ -5051,7 +6297,14 @@
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Investigador de Polícia",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 10; Informática 12; Raciocínio Lógico 6; Contabilidade 6; Estatística 4; Administração 4; História do Maranhão, Geografia do Maranhão, Atualidades 3; Direito Penal 10; Direito Processual Penal 8; Direito Administrativo 8; Direito Constitucional 8; Legislação Especial 8; Direitos Humanos 5; Medicina Legal 5; Criminologia 3"
+   ]
+  ]
  },
  {
   "id": "pc-mt-pol-delegad-2017",
@@ -5066,7 +6319,8 @@
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Delegado de Polícia",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pc-pe-pol-geral-2026",
@@ -5098,6 +6352,24 @@
      ]
     ]
    ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^22\\.2\\.[35]\\.2 CONHECIMENTOS ESPECÍFICOS[ \\t]*$",
+     ""
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Agente|Escriv",
+    "Noções de Direito, Direito Constitucional, Direito Administrativo, Direito Penal, Direito Processual Penal 20; * 40"
+   ],
+   [
+    "Delegado",
+    "=Direito Constitucional 12; Direito Administrativo 12; Direito Penal 15; Direito Processual Penal 15; Legislação Penal e Processual Penal Extravagante 10; Legislação Estadual 5; Medicina Legal 5; Criminologia 5; Direito Civil e Empresarial 6; Direitos Humanos 5; Direito Tributário 5; Direito Ambiental 5"
+   ]
   ]
  },
  {
@@ -5114,7 +6386,8 @@
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Delegado de Polícia",
   "auto": true,
-  "v": 1
+  "v": 1,
+  "ler": {}
  },
  {
   "id": "pc-se-pol-delegad-2018",
@@ -5129,7 +6402,8 @@
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Delegado de Polícia",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pc-se-pol-geral-2021",
@@ -5144,7 +6418,8 @@
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Policial civil",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pc-to-pol-delegad-2026",
@@ -5229,7 +6504,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pc-to-pol-oficial-2026",
@@ -5303,7 +6579,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "pcdf-pol-escriv-2019",
@@ -5318,7 +6595,8 @@
   "cargos": [],
   "filtro": "^(?!.*perit)(?=.*(delegad|escriv|investigador|agente|oficial investigador|oficial de pol|inspetor|papilosc))",
   "nome": "Escrivão de Polícia",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pgdf-membro-2022",
@@ -5333,7 +6611,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Distrito Federal",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-ac-membro-0",
@@ -5348,7 +6627,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-al-membro-2026",
@@ -5364,7 +6644,8 @@
   "filtro": "procurador",
   "nome": "Procurador do Estado",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pge-ce-membro-2021",
@@ -5379,7 +6660,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-es-membro-2025",
@@ -5395,7 +6677,8 @@
   "filtro": "procurador",
   "nome": "Procurador do Estado",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pge-go-membro-2024",
@@ -5410,7 +6693,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-ma-membro-2016",
@@ -5425,7 +6709,14 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional 20; Direitos Humanos 5; Direito Administrativo 15; Direito Ambiental 5; Direito Civil 8; Direito Processual Civil 15; Direito Tributário e Financeiro 15; Direito do Trabalho 6; Direito Processual do Trabalho 6; Direito Penal e Processual Penal 5"
+   ]
+  ]
  },
  {
   "id": "pge-ms-membro-2021",
@@ -5440,7 +6731,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-mt-membro-2025",
@@ -5456,7 +6748,8 @@
   "filtro": "procurador",
   "nome": "Procurador do Estado",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "pge-pa-membro-2023",
@@ -5471,7 +6764,14 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional 12; Direito Administrativo 12; Direito Tributário 12; Direito Empresarial e do Consumidor 4; Direito Agrário e Urbanístico 8; Direito Processual Civil 12; Direito Civil 8; Direito Ambiental e Minerário 10; Direito Financeiro 4; Direito do Trabalho e Processual do Trabalho 8; Direito Penal e Processual Penal 4; Direitos Humanos 6"
+   ]
+  ]
  },
  {
   "id": "pge-pb-membro-2021",
@@ -5486,7 +6786,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-pi-membro-2025",
@@ -5502,7 +6803,14 @@
   "filtro": "procurador",
   "nome": "Procurador do Estado",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional 12; Direito Administrativo 12; Direito Civil 6; Direito Empresarial 4; Direito Processual Civil 12; Direito Ambiental 5; Direito Agrário 5; Direito do Trabalho 5; Direito Processual do Trabalho 4; Direito Tributário 10; Direito Financeiro 5; Direito Econômico 4; Direito Previdenciário 6; Legislação Estadual, Lei de Organização Administrativa do Estado do Piauí, Legislação dos Servidores Civis do Estado do Piauí, Legislação da Procuradoria-Geral do Estado, Legislação Tributária Estadual, Legislação sobre o Patrimônio Imobiliário Estadual e sobre Regularização Fundiária no Estado do Piauí, Legislação Previdenciária Estadual 10"
+   ]
+  ]
  },
  {
   "id": "pge-pr-membro-2024",
@@ -5517,7 +6825,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-rn-membro-2026",
@@ -5533,7 +6842,14 @@
   "filtro": "procurador",
   "nome": "Analista Jurídico",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 5; História do Rio Grande do Norte, Aspectos Geoeconômicos do Rio Grande do Norte 5; Informática Básica 5; Legislação Específica 5; * 60"
+   ]
+  ]
  },
  {
   "id": "pge-ro-membro-2021",
@@ -5548,7 +6864,14 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Constitucional e Direitos Humanos 15; Direito Administrativo e Econômico 15; Direito Tributário e Financeiro 15; Direito Civil, Empresarial e Processual Civil 20; Direito Previdenciário, Direito de Pessoal, Direito do Trabalho e Processual do Trabalho 15; Direito Ambiental e Agrário 10; Conhecimentos Gerais de História e Geografia de Rondônia 10"
+   ]
+  ]
  },
  {
   "id": "pge-rr-membro-2023",
@@ -5563,7 +6886,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-se-membro-2023",
@@ -5578,7 +6902,8 @@
   "cargos": [],
   "filtro": "procurador",
   "nome": "Procurador do Estado",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "pge-to-membro-2025",
@@ -5594,7 +6919,8 @@
   "filtro": "procurador",
   "nome": "Procurador do Estado",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "stj-serv-2024",
@@ -5610,7 +6936,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "stm-serv-2017",
@@ -5625,7 +6952,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-al-serv-2024",
@@ -5640,7 +6968,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Técnico Judiciário, Área Judiciária",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-ap-serv-2013",
@@ -5720,7 +7049,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "tj-ba-serv-2022",
@@ -5804,7 +7134,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "tj-ce-serv-2025",
@@ -5821,7 +7152,8 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "v": 3,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "tj-es-serv-2023",
@@ -5836,7 +7168,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-ma-serv-2019",
@@ -6085,7 +7418,16 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "mapa": {
+    "1": "Oficial de Justiça"
+   },
+   "mat": [
+    "Hardware"
+   ],
+   "fora": "^Administração burocrática"
+  }
  },
  {
   "id": "tj-mg-serv-2021",
@@ -6100,7 +7442,14 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Civil 10; Direito Processual Civil 10; Direito do Consumidor 5; Direito da Criança e do Adolescente 5; Direito Penal 10; Direito Processual Penal 10; Direito Constitucional 10; Direito Eleitoral 10; Direito Empresarial 10; Direito Tributário 5; Direito Ambiental 5; Direito Administrativo 10"
+   ]
+  ]
  },
  {
   "id": "tj-ms-serv-2025",
@@ -6116,7 +7465,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "tj-pa-serv-2025",
@@ -6132,7 +7482,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "v": 2
+  "v": 2,
+  "ler": {}
  },
  {
   "id": "tj-pb-serv-2026",
@@ -6222,7 +7573,44 @@
     ]
    }
   ],
-  "prova": "2027-01-24"
+  "prova": "2027-01-24",
+  "ler": {
+   "troca": [
+    [
+     "^CARGO ([1-7]): ",
+     "CARGO 1$1: ANALISTA DE TI – "
+    ],
+    [
+     "^CARGO: ANALISTA JURÍDICO",
+     "CARGO 1: ANALISTA JUDICIÁRIO"
+    ],
+    [
+     "^CARGO: ANALISTA CONTABILIDADE",
+     "CARGO 2: ANALISTA JUDICIÁRIO – CONTADOR"
+    ],
+    [
+     "^CARGO: ANALISTA JUDICIÁRIO\\s*$",
+     "CARGO 1: ANALISTA JUDICIÁRIO"
+    ],
+    [
+     "^CARGO: ANALISTA CONTADOR",
+     "CARGO 2: ANALISTA JUDICIÁRIO – CONTADOR"
+    ],
+    [
+     "^CARGO: ANALISTA - ÁREA DE TI[^\\n]*\\s+MÓDULO I - CONHECIMENTOS GERAIS",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 11 A 17)"
+    ],
+    [
+     "^MÓDULO II - CONHECIMENTOS ESPECÍFICOS\\s+COMUM A TODOS OS CARGOS: ",
+     "CONHECIMENTOS ESPECÍFICOS (APENAS PARA OS CARGOS 11 A 17)\n"
+    ],
+    [
+     "^MÓDULO I - CONHECIMENTOS GERAIS\\s*$",
+     ""
+    ]
+   ],
+   "fora": "^(Acessibilidade digital|Gestão de riscos de segurança|Governança algorítmica|Engenharia de recursos|Governança de dados$)"
+  }
  },
  {
   "id": "tj-pe-serv-2022",
@@ -6237,7 +7625,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-pi-serv-2014",
@@ -6252,7 +7641,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-ro-serv-2021",
@@ -6267,7 +7657,18 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {
+   "mapa": {
+    "0": "Oficial de Justiça"
+   },
+   "troca": [
+    [
+     "^NÍVEL MÉDIO – TÉCNICO JUDICIÁRIO\\s*CONHECIMENTOS BÁSICOS",
+     "CARGO: TÉCNICO JUDICIÁRIO\nCONHECIMENTOS BÁSICOS"
+    ]
+   ]
+  }
  },
  {
   "id": "tj-rr-serv-2014",
@@ -6282,7 +7683,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tj-sc-serv-2026",
@@ -6615,6 +8017,25 @@
      }
     ]
    }
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^CONHECIMENTOS GERAIS \\(cargo de nível médio – Técnico Judiciário Auxiliar\\)",
+     "CARGO 20: TÉCNICO JUDICIÁRIO AUXILIAR"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS \\(cargo de nível médio – Técnico Judiciário Auxiliar\\)",
+     ""
+    ]
+   ],
+   "fora": "^(?:Gestão de projetos|Sustentabilidade na )"
+  },
+  "quad": [
+   [
+    "Médico",
+    "Língua Portuguesa 10; Legislação Institucional do PJSC 6; Ética e Gestão no Serviço Público 4; Noções de Informática e Proteção de Dados 5; Direitos Humanos e Acesso à Justiça 5; * 50"
+   ]
   ]
  },
  {
@@ -6630,7 +8051,8 @@
   "cargos": [],
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
-  "auto": true
+  "auto": true,
+  "ler": {}
  },
  {
   "id": "tre-ba-serv-2017",
@@ -6646,7 +8068,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "tre-pe-serv-2016",
@@ -6662,7 +8085,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "tre-pr-serv-2017",
@@ -6809,7 +8233,25 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "fora": "^Noções de informática para",
+   "nomes": [
+    [
+     "^Noções de Direito: ?Constitucional",
+     "Noções de Direito"
+    ]
+   ],
+   "troca": [
+    [
+     "Normas Aplicáveis aos\\s*Servidores Públicos Federais:",
+     "\nNormas Aplicáveis aos Servidores Públicos Federais:"
+    ]
+   ],
+   "mat": [
+    "Normas Aplicáveis aos Servidores Públicos Federais"
+   ]
+  }
  },
  {
   "id": "tre-sp-serv-2016",
@@ -7077,7 +8519,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "tre-to-serv-0",
@@ -7093,7 +8536,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trf1-serv-2017",
@@ -7109,7 +8553,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trf3-serv-2024",
@@ -7273,7 +8718,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trf5-serv-2017",
@@ -7574,7 +9020,12 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "mat": [
+    "Atos Normativos"
+   ]
+  }
  },
  {
   "id": "trf6-serv-2024",
@@ -7590,7 +9041,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt1-serv-2024",
@@ -7606,7 +9058,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt10-serv-2024",
@@ -7623,7 +9076,8 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "v": 1,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt11-serv-2023",
@@ -7841,7 +9295,8 @@
     ],
     "qo": "igual"
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt12-serv-2023",
@@ -8002,7 +9457,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt13-serv-0",
@@ -8197,6 +9653,36 @@
      }
     ]
    }
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^ANALISTA JUDICIÁRIO E TÉCNICO JUDICIÁRIO[ \\t]*$",
+     "CONHECIMENTOS BÁSICOS PARA TODOS OS CARGOS"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Área Judiciária$",
+    "=Língua Portuguesa 10; Raciocínio Lógico Matemático 10; Atualidades 5; Direito Constitucional, Direito Administrativo, Direito Civil, Direito Processual Civil, Direito do Trabalho, Direito Processual do Trabalho, Direito Empresarial, Direito Penal, Direito Tributário 45"
+   ],
+   [
+    "Oficial de Justiça",
+    "=Língua Portuguesa 10; Raciocínio Lógico Matemático 10; Atualidades 5; Direito Constitucional, Direito Administrativo, Direito Civil, Direito Processual Civil, Direito do Trabalho, Direito Processual do Trabalho, Direito Empresarial, Direito Penal 45"
+   ],
+   [
+    "^Analista Judiciário, Área Administrativa$",
+    "=Língua Portuguesa 10; Raciocínio Lógico Matemático 10; Atualidades 5; Administração Pública, Gestão de Riscos, Gestão de Pessoas, Gestão por competência, Noções de Orçamento Público, Noções de Direito Constitucional, Direito Administrativo 45"
+   ],
+   [
+    "^Analista",
+    "Língua Portuguesa 10; Raciocínio Lógico Matemático 10; Atualidades 5; Legislação Básica 5; * 40"
+   ],
+   [
+    "^Técnico",
+    "Língua Portuguesa 10; Raciocínio Lógico Matemático 10; Atualidades 5; Legislação Básica 5; * 30"
+   ]
   ]
  },
  {
@@ -8410,7 +9896,15 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "troca": [
+    [
+     "^Noções de Gestão de Pessoas: ",
+     "Noções de Gestão de Pessoas\n"
+    ]
+   ]
+  }
  },
  {
   "id": "trt15-serv-2024",
@@ -8587,7 +10081,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt16-serv-2022",
@@ -8784,7 +10279,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt17-serv-2022",
@@ -8801,7 +10297,8 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "v": 1,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt18-serv-2022",
@@ -8818,7 +10315,8 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "v": 1,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt2-serv-2024",
@@ -8834,7 +10332,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt20-serv-2024",
@@ -8850,7 +10349,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt21-serv-2022",
@@ -8867,7 +10367,8 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "v": 1,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt22-serv-2021",
@@ -8884,7 +10385,8 @@
   "nome": "Analista Judiciário",
   "auto": true,
   "v": 1,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt23-serv-2026",
@@ -9014,7 +10516,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt24-serv-2016",
@@ -9204,7 +10707,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt4-serv-2025",
@@ -9355,7 +10859,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt5-serv-2022",
@@ -9504,7 +11009,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "trt6-serv-2024",
@@ -9520,7 +11026,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt7-serv-2024",
@@ -9536,7 +11043,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "trt8-serv-2026",
@@ -9687,7 +11195,10 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "fora": "^(Planejamento$|Gestão de pessoas$)"
+  }
  },
  {
   "id": "trt9-serv-2022",
@@ -9703,7 +11214,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "tst-serv-2023",
@@ -9719,7 +11231,8 @@
   "filtro": "^(?!.*especialidade\\s*[:–-]?\\s*(?=[A-Za-z])(?!tecnologia|oficial|execu|direito|processual)).*((analista|tecnico).*(judiciari|administrativ|sem especialidade|oficial de justi|processual|direito|juridic|tecnologia da inform|ministerial|apoio juridico)|oficial de justi)",
   "nome": "Analista Judiciário",
   "auto": true,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "pc-to-26-perito-2027",
@@ -9752,7 +11265,8 @@
   "cargos": [],
   "so": [
    "Titular de Cartório"
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "fcc-governo-do-estado-da-bahia-secretaria-da-administrac",
@@ -9856,7 +11370,20 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "fora": "^(Legislação tributária|Administração tributária|Finanças públicas na)",
+   "mat": [
+    "Noções de Relações Étnico-Raciais, Igualdade Racial e de Gênero",
+    "Direito Digital e Inteligência Artificial Aplicada à Atividade Jurídica"
+   ],
+   "troca": [
+    [
+     "\\. Direito Digital e Inteligência Artificial Aplicada à\\s*Atividade Jurídica:",
+     ".\nDireito Digital e Inteligência Artificial Aplicada à Atividade Jurídica:"
+    ]
+   ]
+  }
  },
  {
   "id": "tjes-juiz-2023",
@@ -9870,7 +11397,12 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tjes23",
   "cargos": [],
   "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "ler": {
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "tjmt-juiz-2024",
@@ -9884,7 +11416,8 @@
   "cargos": [],
   "nome": "Juiz de Direito Substituto",
   "filtro": "juiz",
-  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-de-edital-abertura-concurso-magistratura-02-retificado.10.01.25.pdf"
+  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-de-edital-abertura-concurso-magistratura-02-retificado.10.01.25.pdf",
+  "ler": {}
  },
  {
   "id": "tjse-juiz-2024",
@@ -9898,7 +11431,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tjse24",
   "cargos": [],
   "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "ler": {}
  },
  {
   "id": "tjto-juiz-2025",
@@ -9912,7 +11446,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tjto25",
   "cargos": [],
   "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "ler": {}
  },
  {
   "id": "tjms-juiz-2025",
@@ -9926,7 +11461,12 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tjmsjuiz25",
   "cargos": [],
   "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "ler": {
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "tjce-juiz-2025",
@@ -9940,7 +11480,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tjce25",
   "cargos": [],
   "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "ler": {}
  },
  {
   "id": "trf3-juiz-2025",
@@ -9955,7 +11496,12 @@
   "cargos": [],
   "nome": "Juiz Federal Substituto",
   "filtro": "juiz",
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "trf6-juiz-2025",
@@ -9970,7 +11516,8 @@
   "cargos": [],
   "nome": "Juiz Federal Substituto",
   "filtro": "juiz",
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {}
  },
  {
   "id": "enam-2026-2",
@@ -9984,7 +11531,12 @@
   "pagina": "https://conhecimento.fgv.br/exames/enam/6exame",
   "cargos": [],
   "nome": "Habilitação para a magistratura (ENAM 2026.2)",
-  "filtro": "magistratura"
+  "filtro": "magistratura",
+  "ler": {
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "enac-2026-2",
@@ -9998,7 +11550,8 @@
   "pagina": "https://conhecimento.fgv.br/exames/enac/4exame",
   "cargos": [],
   "nome": "Habilitação para cartórios (ENAC 2026.2)",
-  "filtro": "cartorio"
+  "filtro": "cartorio",
+  "ler": {}
  },
  {
   "id": "tjrs-cartorio-2026",
@@ -10011,7 +11564,14 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-001-2026-tjrs-notarial-e-registral-retificado-03_12.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/tjrsnotarial26",
   "cargos": [],
-  "nome": "Titular de Cartório"
+  "nome": "Titular de Cartório",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Notarial e Registral 28; Direito Constitucional 10; Direito Administrativo 10; Direito Tributário 8; Direito Civil 20; Direito Processual Civil 5; Direito Penal, Direito Processual Penal 5; Direito Empresarial 12; Conhecimentos Gerais 2"
+   ]
+  ]
  },
  {
   "id": "tjms-cartorio-2025",
@@ -10024,7 +11584,8 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-tjms-notarial-2025-com-2a-retificacao.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/tjmsnotarial25",
   "cargos": [],
-  "nome": "Titular de Cartório"
+  "nome": "Titular de Cartório",
+  "ler": {}
  },
  {
   "id": "tjes-cartorio-2025",
@@ -10037,7 +11598,14 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjes-notario-edital-01.08.2025-retificado-04.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/tjesnotarial25",
   "cargos": [],
-  "nome": "Titular de Cartório"
+  "nome": "Titular de Cartório",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Notarial e Registral 45; Direito Civil, Direito Processual Civil, Direito Empresarial 20; Direito Constitucional, Direito Administrativo, Direito Tributário 20; Direito Penal, Direito Processual Penal 10; Conhecimentos Gerais 5"
+   ]
+  ]
  },
  {
   "id": "tjrn-cartorio-2026",
@@ -10050,7 +11618,8 @@
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjrn-notario-edital-retificado-28.09.26.pdf",
   "pagina": "https://conhecimento.fgv.br/concursos/tjrnnotarial",
   "cargos": [],
-  "nome": "Titular de Cartório"
+  "nome": "Titular de Cartório",
+  "ler": {}
  },
  {
   "id": "sefaz-mg-2022",
@@ -10064,7 +11633,54 @@
   "pagina": "https://conhecimento.fgv.br/concursos/sefmg22",
   "cargos": [],
   "nome": "Auditor-Fiscal da Receita Estadual",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {
+   "troca": [
+    [
+     "^AUDITORIA E FISCALIZAÇÃO, TRIBUTAÇÃO e TECNOLOGIA DA INFORMAÇÃO[ \\t]*$",
+     "CONHECIMENTOS ESPECÍFICOS (PARA OS CARGOS 1, 2 E 3)"
+    ],
+    [
+     "^AUDITORIA E FISCALIZAÇÃO e TRIBUTAÇÃO[ \\t]*$",
+     "CONHECIMENTOS ESPECÍFICOS (PARA OS CARGOS 1 E 2)"
+    ],
+    [
+     "^AUDITORIA E FISCALIZAÇÃO[ \\t]*$",
+     "CARGO 1: AUDITOR FISCAL DA RECEITA ESTADUAL – ESPECIALIDADE: AUDITORIA E FISCALIZAÇÃO"
+    ],
+    [
+     "^TRIBUTAÇÃO[ \\t]*$",
+     "CARGO 2: AUDITOR FISCAL DA RECEITA ESTADUAL – ESPECIALIDADE: TRIBUTAÇÃO"
+    ],
+    [
+     "^TECNOLOGIA DA INFORMAÇÃO[ \\t]*$",
+     "CARGO 3: AUDITOR FISCAL DA RECEITA ESTADUAL – ESPECIALIDADE: TECNOLOGIA DA INFORMAÇÃO"
+    ]
+   ],
+   "mapa": {
+    "0": "Auditoria e Fiscaliza"
+   },
+   "nomes": [
+    [
+     "^Legislação Tributária do Estado de Minas Gerais",
+     "Legislação Tributária do Estado de Minas Gerais"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Auditoria e Fiscaliza",
+    "Língua Portuguesa 8; Raciocínio Lógico-Matemático 8; Direito Administrativo e Legislação Específica 12; Direito Constitucional e Direitos Humanos 8; Direito Civil I e Direito Empresarial I 10; Direito Penal 6; Direito Tributário I 10; Contabilidade Geral 10; Economia e Matemática Financeira 8; Auditoria Contábil 10 x2; Contabilidade Avançada e Contabilidade de Custos 12 x2; Estatística 6 x2; Direito Tributário II 12 x2; Legislação Tributária do Estado de Minas Gerais 10 x2"
+   ],
+   [
+    "Tributação",
+    "Língua Portuguesa 8; Raciocínio Lógico-Matemático 8; Direito Administrativo e Legislação Específica 12; Direito Constitucional e Direitos Humanos 8; Direito Civil I e Direito Empresarial I 10; Direito Penal 6; Direito Tributário I 10; Contabilidade Geral 10; Economia e Matemática Financeira 8; Direito Civil II, Direito Processual Civil e Direito Empresarial II 18 x2; Direito Tributário II 12 x2; Direito Processual Tributário 10 x2; Legislação Tributária do Estado de Minas Gerais 10 x2"
+   ],
+   [
+    "Tecnologia",
+    "Língua Portuguesa 8; Raciocínio Lógico-Matemático 8; Direito Administrativo e Legislação Específica 12; Direito Constitucional e Direitos Humanos 8; Direito Civil I e Direito Empresarial I 10; Direito Penal 6; Direito Tributário I 10; Contabilidade Geral 10; Economia e Matemática Financeira 8; Língua Inglesa 6 x2; Ciências de Dados 10 x2; Desenvolvimento de Sistemas 8 x2; Banco de Dados 6 x2; Infraestrutura Tecnológica 6 x2; Segurança da Informação 6 x2; Legislação Tributária do Estado de Minas Gerais 8 x2"
+   ]
+  ]
  },
  {
   "id": "sefaz-am-2022",
@@ -10078,7 +11694,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/sefazam22",
   "cargos": [],
   "nome": "Auditor-Fiscal de Tributos Estaduais",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {}
  },
  {
   "id": "sefaz-es-2021",
@@ -10178,7 +11795,8 @@
     ]
    }
   ],
-  "corta": "^\\s*(GOVERNO DO ESTADO DO ESP|SECRETARIA DE ESTADO DA FAZENDA DO ESP|EDITAL N° 01, DE 26).*$"
+  "corta": "^\\s*(GOVERNO DO ESTADO DO ESP|SECRETARIA DE ESTADO DA FAZENDA DO ESP|EDITAL N° 01, DE 26).*$",
+  "ler": {}
  },
  {
   "id": "sefa-pr-2025",
@@ -10192,7 +11810,14 @@
   "pagina": "https://conhecimento.fgv.br/concursos/seappr25",
   "cargos": [],
   "nome": "Auditor-Fiscal da Receita Estadual",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {},
+  "quad": [
+   [
+    "Analista Fazend",
+    "Língua Portuguesa 10; Direito Constitucional, Direito Administrativo, Estatuto da Criança e do Adolescente 10; Direito Tributário 5; Raciocínio Lógico e Matemático 5; Matemática Financeira 5; Administração Pública 5; Administração Financeira e Orçamentária 10; Noções de Economia, Noções de Finanças Públicas 10; Noções de Tecnologia da Informação 10; Noções de Contabilidade Aplicada ao Setor Público 10; * 50"
+   ]
+  ]
  },
  {
   "id": "smf-cuiaba-2024",
@@ -10206,7 +11831,8 @@
   "cargos": [],
   "nome": "Auditor-Fiscal Tributário Municipal",
   "filtro": "auditor",
-  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-de-edital-smf-cuiaba-25-10-2024-retificado-1.pdf"
+  "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-de-edital-smf-cuiaba-25-10-2024-retificado-1.pdf",
+  "ler": {}
  },
  {
   "id": "cage-rs-2024",
@@ -10220,7 +11846,16 @@
   "pagina": "https://conhecimento.fgv.br/concursos/cage-rs2024",
   "cargos": [],
   "nome": "Auditor do Estado",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {
+   "nomes": [
+    [
+     "^CONTADORIA E AUDITORIA",
+     "Legislação Específica"
+    ]
+   ],
+   "fora": "^(?:Fundamentos de Tecnologia|Governança de TI|Gestão de Projetos de TI|Gestão de Serviços de TI|Normas e Padrões|Segurança da Informação|Controle na Administração Pública)"
+  }
  },
  {
   "id": "cge-sp-2025",
@@ -10234,7 +11869,30 @@
   "pagina": "https://conhecimento.fgv.br/concursos/cgesp2025",
   "cargos": [],
   "nome": "Auditor Estadual de Controle",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {},
+  "quad": [
+   [
+    "Área Auditoria",
+    "Língua Portuguesa 12; Língua Inglesa 8; Fundamentos de Auditoria Governamental 12; Noções de Direito Constitucional 8; Noções de Direito Administrativo 8; Administração Pública e Políticas Públicas 6; Legislação Institucional da CGE-SP e Mecanismos de Integridade 6; Auditoria Governamental e Controle Interno 20 x1.5; Administração Financeira e Orçamentária 10 x1.5; Finanças Públicas 10 x1.5; Avaliação de Políticas Públicas 12 x1.5; Contabilidade Aplicada ao Setor Público 8 x1.5"
+   ],
+   [
+    "Tecnologia da Informação",
+    "Língua Portuguesa 12; Língua Inglesa 8; Fundamentos de Auditoria Governamental 12; Noções de Direito Constitucional 8; Noções de Direito Administrativo 8; Administração Pública e Políticas Públicas 6; Legislação Institucional da CGE-SP e Mecanismos de Integridade 6; Segurança da Informação 15 x1.5; Bancos de Dados 15 x1.5; Ciência de Dados 10 x1.5; Desenvolvimento de Sistemas 10 x1.5; Infraestrutura Tecnológica 10 x1.5"
+   ],
+   [
+    "Correição",
+    "Língua Portuguesa 12; Língua Inglesa 8; Fundamentos de Auditoria Governamental 12; Noções de Direito Constitucional 8; Noções de Direito Administrativo 8; Administração Pública e Políticas Públicas 6; Legislação Institucional da CGE-SP e Mecanismos de Integridade 6; Direito Administrativo Sancionador 20 x1.5; Direito Civil 8 x1.5; Direito Processual Civil 8 x1.5; Direito Penal 8 x1.5; Direito Processual Penal 8 x1.5; Direito Empresarial 8 x1.5"
+   ],
+   [
+    "Obras",
+    "Língua Portuguesa 12; Língua Inglesa 8; Fundamentos de Auditoria Governamental 12; Noções de Direito Constitucional 8; Noções de Direito Administrativo 8; Administração Pública e Políticas Públicas 6; Legislação Institucional da CGE-SP e Mecanismos de Integridade 6; Obras e Concessões 15 x1.5; Engenharia Civil 20 x1.5; Auditoria Governamental e Controle Interno 15 x1.5; Avaliação de Políticas Públicas 10 x1.5"
+   ],
+   [
+    "Contabilidade",
+    "Língua Portuguesa 12; Língua Inglesa 8; Fundamentos de Auditoria Governamental 12; Noções de Direito Constitucional 8; Noções de Direito Administrativo 8; Administração Pública e Políticas Públicas 6; Legislação Institucional da CGE-SP e Mecanismos de Integridade 6; Contabilidade Aplicada ao Setor Público 20 x1.5; Auditoria Governamental e Controle Interno 14 x1.5; Análise de Demonstrações Financeiras 8 x1.5; Estatística 6 x1.5; Administração Financeira e Orçamentária 3 x1.5; Finanças Públicas 3 x1.5; Avaliação de Políticas Públicas 6 x1.5"
+   ]
+  ]
  },
  {
   "id": "cge-sc-2022",
@@ -10248,7 +11906,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/cgesc22",
   "cargos": [],
   "nome": "Auditor do Estado",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {}
  },
  {
   "id": "tce-sc-2026",
@@ -10262,7 +11921,73 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tcesc26",
   "cargos": [],
   "nome": "Auditor Fiscal de Controle Externo",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {
+   "mapa": {
+    "0": ", Direito$"
+   },
+   "troca": [
+    [
+     "^MÓDULO I \\(CONHECIMENTOS GERAIS\\)\\s*\\n\\s*ÁREAS DE HABILITAÇÃO: CIÊNCIAS DA COMPUTAÇÃO[\\s\\S]{0,120}?SOFTWARE\\.",
+     "CONHECIMENTOS GERAIS (PARA OS CARGOS 9)"
+    ],
+    [
+     "^MÓDULO I \\(CONHECIMENTOS GERAIS\\)\\s*\\n\\s*ÁREAS DE HABILITAÇÃO: ADMINISTRAÇÃO[\\s\\S]{0,160}?ATUARIAIS\\.",
+     "CONHECIMENTOS GERAIS (PARA OS CARGOS 1, 2, 3, 4, 5, 6 E 7)"
+    ],
+    [
+     "^MÓDULO I \\(CONHECIMENTOS GERAIS\\)\\s*\\n\\s*ÁREAS DE HABILITAÇÃO: DIREITO[ \\t]*$",
+     "CONHECIMENTOS GERAIS (PARA OS CARGOS 8)"
+    ],
+    [
+     "^MÓDULO II - CONHECIMENTOS ESPECÍFICOS[ \\t]*$",
+     "CONHECIMENTOS ESPECÍFICOS (PARA OS CARGOS 1, 2, 3, 4, 5, 6, 7, 8 E 9)"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: ADMINISTRAÇÃO[^\\n]*$",
+     "CARGO 1: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: ADMINISTRAÇÃO"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: CIÊNCIAS CONTÁBEIS[^\\n]*$",
+     "CARGO 2: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: CIÊNCIAS CONTÁBEIS"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: CIÊNCIAS ECONÔMICAS[^\\n]*$",
+     "CARGO 3: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: CIÊNCIAS ECONÔMICAS"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: ENGENHARIA CIVIL[^\\n]*$",
+     "CARGO 4: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: ENGENHARIA CIVIL"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: ENGENHARIA SANITÁRIA[^\\n]*$",
+     "CARGO 5: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: ENGENHARIA SANITÁRIA"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: ENGENHARIA ELÉTRICA[^\\n]*$",
+     "CARGO 6: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: ENGENHARIA ELÉTRICA"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: CIÊNCIAS ATUARIAIS[^\\n]*$",
+     "CARGO 7: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: CIÊNCIAS ATUARIAIS"
+    ],
+    [
+     "^ÁREA DE HABILITAÇÃO ?: DIREITO[^\\n]*$",
+     "CARGO 8: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: DIREITO"
+    ],
+    [
+     "^ÁREAS? DE HABILITAÇÃO ?: (?:CIÊNCIAS? DA COMPUTAÇÃO|TECNOLOGIA)[\\s\\S]{0,130}?(?:SOFTWARE|INFORMAÇÃO)\\.?[ \\t]*$",
+     "CARGO 9: AUDITOR FISCAL DE CONTROLE EXTERNO – ESPECIALIDADE: TECNOLOGIA DA INFORMAÇÃO"
+    ]
+   ],
+   "fora": "^Normas gerais e orçamento",
+   "nomes": [
+    [
+     "^Direito$",
+     "Direito Administrativo, Constitucional e Financeiro"
+    ]
+   ]
+  }
  },
  {
   "id": "tce-pe-2025",
@@ -10276,7 +12001,62 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tcepe",
   "cargos": [],
   "nome": "Auditor de Controle Externo",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {
+   "troca": [
+    [
+     "^CARGOS: ANALISTA DE CONTROLE EXTERNO E AUDITOR DE CONTROLE EXTERNO\\s+MÓDULO I - CONHECIMENTOS GERAIS",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 1 A 7)"
+    ],
+    [
+     "^CARGOS: ANALISTA DE CONTROLE EXTERNO E AUDITOR DE CONTROLE EXTERNO\\s+MÓDULO II - CONHECIMENTOS DE LEGISLAÇÃO",
+     "CONHECIMENTOS BÁSICOS (APENAS PARA OS CARGOS 1 A 7)"
+    ],
+    [
+     "^CARGO: ANALISTA DE CONTROLE EXTERNO \\(ÁREA: AUDITORIA\\s+DE\\s+CONTAS\\s+PÚBLICAS\\)",
+     "CARGO 1: ANALISTA DE CONTROLE EXTERNO – AUDITORIA DE CONTAS PÚBLICAS"
+    ],
+    [
+     "^CARGO: AUDITOR DE CONTROLE EXTERNO \\(ÁREA: AUDITORIA\\s+DE\\s+CONTAS\\s+PÚBLICAS\\)",
+     "CARGO 2: AUDITOR DE CONTROLE EXTERNO – AUDITORIA DE CONTAS PÚBLICAS"
+    ],
+    [
+     "^CARGO: ANALISTA DE CONTROLE EXTERNO \\(ÁREA: AUDITORIA\\s+DE\\s+OBRAS\\s+PÚBLICAS\\)",
+     "CARGO 3: ANALISTA DE CONTROLE EXTERNO – AUDITORIA DE OBRAS PÚBLICAS"
+    ],
+    [
+     "^CARGO: AUDITOR DE CONTROLE EXTERNO \\(ÁREA: AUDITORIA\\s+DE\\s+OBRAS\\s+PÚBLICAS\\)",
+     "CARGO 4: AUDITOR DE CONTROLE EXTERNO – AUDITORIA DE OBRAS PÚBLICAS"
+    ],
+    [
+     "^CARGO: ANALISTA DE CONTROLE EXTERNO \\(ÁREA: AUDITORIA\\s+DE\\s+TECNOLOGIA\\s+DA\\s+INFORMAÇÃO\\)",
+     "CARGO 5: ANALISTA DE CONTROLE EXTERNO – AUDITORIA DE TECNOLOGIA DA INFORMAÇÃO"
+    ],
+    [
+     "^CARGO: AUDITOR DE CONTROLE EXTERNO \\(ÁREA: AUDITORIA\\s+DE\\s+TECNOLOGIA\\s+DA\\s+INFORMAÇÃO\\)",
+     "CARGO 6: AUDITOR DE CONTROLE EXTERNO – AUDITORIA DE TECNOLOGIA DA INFORMAÇÃO"
+    ],
+    [
+     "^CARGO: AUDITOR DE CONTROLE EXTERNO \\(ÁREA: AUDITORIA\\s+DE\\s+CONTAS\\s+PÚBLICAS\\s+DE\\s+SAÚDE\\)",
+     "CARGO 7: AUDITOR DE CONTROLE EXTERNO – AUDITORIA DE CONTAS PÚBLICAS DE SAÚDE"
+    ],
+    [
+     "^CARGO: ANALISTA DE GESTÃO \\(ÁREA: JULGAMENTO\\)",
+     "CARGO 8: ANALISTA DE GESTÃO – JULGAMENTO"
+    ],
+    [
+     "^CARGO: ANALISTA DE GESTÃO \\(ÁREA: ADMINISTRAÇÃO\\)",
+     "CARGO 9: ANALISTA DE GESTÃO – ADMINISTRAÇÃO"
+    ],
+    [
+     "^CARGO: PROCURADOR DO TRIBUNAL DE CONTAS",
+     "CARGO 10: PROCURADOR DO TRIBUNAL DE CONTAS"
+    ]
+   ],
+   "mapa": {
+    "0": "^Auditor de Controle Externo, Auditoria de Contas Públicas$"
+   }
+  }
  },
  {
   "id": "tce-rr-2024",
@@ -10290,7 +12070,43 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tcerr24",
   "cargos": [],
   "nome": "Auditor de Controle Externo",
-  "filtro": "auditor"
+  "filtro": "auditor",
+  "ler": {
+   "troca": [
+    [
+     "^CARGO DE NÍVEL MÉDIO TÉCNICO ADMINISTRATIVO MÓDULO I – CONHECIMENTOS GERAIS LÍNGUA\\s+PORTUGUESA",
+     "CARGO DE NÍVEL MÉDIO\nMÓDULO I – CONHECIMENTOS GERAIS\nLÍNGUA PORTUGUESA"
+    ],
+    [
+     "^TÉCNICO ADMINISTRATIVO MÓDULO II - CONHECIMENTOS ESPECÍFICOS",
+     "TÉCNICO ADMINISTRATIVO"
+    ],
+    [
+     "^CARGOS DE NÍVEL SUPERIOR AUDITOR SUBSTITUTO[\\s\\S]{0,300}?LÍNGUA PORTUGUESA",
+     "CARGOS DE NÍVEL SUPERIOR\nMÓDULO I - CONHECIMENTOS GERAIS\nLÍNGUA PORTUGUESA"
+    ],
+    [
+     "^MÓDULO II – CONHECIMENTOS ESPECÍFICOS \\(COMUM AOS CARGOS AUDITOR SUBSTITUTO DE\\s+CONSELHEIRO E AUDITOR DE CONTROLE EXTERNO \\(CONTROLE EXTERNO E ESPECIALIDADES\\)",
+     "CONHECIMENTOS ESPECÍFICOS PARA OS CARGOS DE AUDITOR"
+    ],
+    [
+     "^MÓDULO II – CONHECIMENTOS ESPECÍFICOS \\(ANALISTA ADMINISTRATIVO\\)",
+     "CONHECIMENTOS ESPECÍFICOS PARA OS CARGOS DE ANALISTA"
+    ],
+    [
+     "^MÓDULO III – CONHECIMENTOS AVANÇADOS AUDITOR SUBSTITUTO DE CONSELHEIRO\\s+",
+     "AUDITOR SUBSTITUTO DE CONSELHEIRO\n"
+    ],
+    [
+     "(\\.) Administração Financeira e Orçamentária: 1\\. Funções do",
+     "$1\nAdministração Financeira e Orçamentária: 1. Funções do"
+    ],
+    [
+     "\\bEstatistica\\b",
+     "Estatística"
+    ]
+   ]
+  }
  },
  {
   "id": "mpu-serv-2025",
@@ -10510,7 +12326,8 @@
   ],
   "vale": [
    "MPDFT"
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "dpe-pe-2025",
@@ -10524,7 +12341,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/dpe-pe",
   "cargos": [],
   "nome": "Defensor Público",
-  "filtro": "defensor"
+  "filtro": "defensor",
+  "ler": {}
  },
  {
   "id": "dpe-rj-2026",
@@ -10552,7 +12370,22 @@
   "pagina": "https://conhecimento.fgv.br/concursos/dpero25",
   "cargos": [],
   "nome": "Analista Jurídico",
-  "filtro": "juridic"
+  "filtro": "juridic",
+  "ler": {},
+  "quad": [
+   [
+    "^Analista",
+    "Língua Portuguesa 15; Legislação Institucional 5; Noções de Direito 10; História e Geografia de Rondônia, Atualidades de Rondônia 10; * 30"
+   ],
+   [
+    "Informática",
+    "Língua Portuguesa 20; Legislação Institucional 5; Raciocínio Lógico Matemático 5; História e Geografia de Rondônia, Atualidades de Rondônia 10; * 30"
+   ],
+   [
+    "^Técnico",
+    "Língua Portuguesa 20; Legislação Institucional 5; Noções de Informática 5; História e Geografia de Rondônia, Atualidades de Rondônia 10; * 30"
+   ]
+  ]
  },
  {
   "id": "trt24-serv-2024",
@@ -10567,7 +12400,43 @@
   "cargos": [],
   "nome": "Analista Judiciário, Área Judiciária",
   "filtro": "analista",
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {
+   "troca": [
+    [
+     "\\s+Noções\\s+de\\s+Direito:\\s+Direito\\s+Constitucional:\\s+1\\.",
+     "\nDireito Constitucional: 1."
+    ],
+    [
+     "\\s+(Direito)\\s+(Administrativo):\\s+(1\\.)",
+     "\n$1 $2: $3"
+    ],
+    [
+     "\\.\\s+(Direito)\\s+(do)\\s+(Trabalho):\\s+(Dos)",
+     ".\n$1 $2 $3: $4"
+    ],
+    [
+     "\\.\\s+(Direito)\\s+(Processual)\\s+(do)\\s+(Trabalho):\\s+(Da)",
+     ".\n$1 $2 $3 $4: $5"
+    ],
+    [
+     "\\.\\s+(Direito)\\s+(Civil):\\s+(Lei\\.)",
+     ".\n$1 $2: $3"
+    ]
+   ],
+   "fora": "^(Normas de|Direitos? trabalhistas|Orçamento na Const|Gestão por|Planejamento estrat)",
+   "mat": [
+    "Conhecimentos Aplicados ao Oficial de Justiça Avaliador",
+    "Administração Pública e Gestão Organizacional",
+    "Fundamentos do Serviço Social"
+   ],
+   "nomes": [
+    [
+     "^Gestão de Pessoas – Evolução",
+     "Gestão de Pessoas"
+    ]
+   ]
+  }
  },
  {
   "id": "tjam-juiz-2024",
@@ -10581,7 +12450,8 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tjam24",
   "cargos": [],
   "nome": "Juiz de Direito Substituto",
-  "filtro": "juiz"
+  "filtro": "juiz",
+  "ler": {}
  },
  {
   "id": "tjrr-serv-2024",
@@ -10663,6 +12533,17 @@
      }
     ]
    }
+  ],
+  "ler": {},
+  "quad": [
+   [
+    "^Analista",
+    "Língua Portuguesa 16; Noções de Legislação, Legislação Interna 6; Normas Aplicadas ao Poder Judiciário 8; * 40"
+   ],
+   [
+    "^Técnico",
+    "Língua Portuguesa 22; Noções de Legislação, Legislação Interna 8; Conhecimentos Específicos 40"
+   ]
   ]
  },
  {
@@ -10677,7 +12558,15 @@
   "pagina": "https://conhecimento.fgv.br/concursos/tjrs25",
   "cargos": [],
   "nome": "Analista do Poder Judiciário",
-  "filtro": "analista"
+  "filtro": "analista",
+  "ler": {
+   "mapa": {
+    "0": "Área Judiciária"
+   },
+   "chama": {
+    "^Técnico do Poder Judiciário": "Técnico do Poder Judiciário"
+   }
+  }
  },
  {
   "id": "aleam-procurador-2025",
@@ -10751,7 +12640,15 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "nomes": [
+    [
+     "^HISTORIADOR$",
+     "Conhecimentos Específicos"
+    ]
+   ]
+  }
  },
  {
   "id": "tjpe-cartorio-2024",
@@ -10764,7 +12661,14 @@
   "url": "https://cdn.cebraspe.org.br/concursos/TJ_PE_24_NOTARIOS/arquivos/Ed_1_2024_TJPE_Notarios_abertura_atualizado_ret_10.pdf",
   "cargos": [],
   "nome": "Titular de Cartório",
-  "pagina": "https://www.cebraspe.org.br/concursos/TJ_PE_24_NOTARIOS"
+  "pagina": "https://www.cebraspe.org.br/concursos/TJ_PE_24_NOTARIOS",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Direito Notarial e Registral 20; Direito Constitucional 10; Direito Administrativo 10; Direito Tributário 10; Direito Civil 20; Direito Processual Civil 5; Direito Penal 5; Direito Processual Penal 5; Direito Empresarial 10; Conhecimentos Gerais, Língua Portuguesa 5"
+   ]
+  ]
  },
  {
   "id": "tjmt-cartorio-2025",
@@ -10777,7 +12681,8 @@
   "url": "https://cdn.cebraspe.org.br/concursos/TJ_MT_25_NOTARIOS/arquivos/6500401BB1E96C8AF9F9DA0910FF96202FF79B66FE7A9E9E516DFAA4B169DF9B.pdf",
   "cargos": [],
   "nome": "Titular de Cartório",
-  "pagina": "https://www.cebraspe.org.br/concursos/TJ_MT_25_NOTARIOS"
+  "pagina": "https://www.cebraspe.org.br/concursos/TJ_MT_25_NOTARIOS",
+  "ler": {}
  },
  {
   "id": "tjro-cartorio-2025",
@@ -10790,7 +12695,8 @@
   "url": "https://cdn.cebraspe.org.br/concursos/TJ_RO_25_NOTARIOS/arquivos/Ed_1_2024_TJRO_Not%C3%A1rios_Abertura.pdf",
   "cargos": [],
   "nome": "Titular de Cartório",
-  "pagina": "https://www.cebraspe.org.br/concursos/TJ_RO_25_NOTARIOS"
+  "pagina": "https://www.cebraspe.org.br/concursos/TJ_RO_25_NOTARIOS",
+  "ler": {}
  },
  {
   "id": "tjrr-cartorio-2025",
@@ -10803,7 +12709,8 @@
   "url": "https://cdn.cebraspe.org.br/concursos/TJ_RR_25/arquivos/ED_1_TJRR_NOTRIOS_25_ABERTURA.PDF",
   "cargos": [],
   "nome": "Titular de Cartório",
-  "pagina": "https://www.cebraspe.org.br/concursos/TJ_RR_25"
+  "pagina": "https://www.cebraspe.org.br/concursos/TJ_RR_25",
+  "ler": {}
  },
  {
   "id": "tjce-cartorio-2025",
@@ -10816,7 +12723,8 @@
   "url": "https://cdn.cebraspe.org.br/concursos/TJ_CE_25_NOTARIOS/arquivos/Ed_1_2025_TJ_CE_Not%C3%A1rios_Abertura_Atualizado_ret_5.pdf",
   "cargos": [],
   "nome": "Titular de Cartório",
-  "pagina": "https://www.cebraspe.org.br/concursos/TJ_CE_25_NOTARIOS"
+  "pagina": "https://www.cebraspe.org.br/concursos/TJ_CE_25_NOTARIOS",
+  "ler": {}
  },
  {
   "id": "tjsc-cartorio-2022",
@@ -10829,7 +12737,8 @@
   "url": "https://cdn.cebraspe.org.br/concursos/TJ_SC_22_NOTARIOS/arquivos/ED_15_2022_TJSC_NOTRIOS_ABERTURA.PDF",
   "cargos": [],
   "nome": "Titular de Cartório",
-  "pagina": "https://www.cebraspe.org.br/concursos/TJ_SC_22_NOTARIOS"
+  "pagina": "https://www.cebraspe.org.br/concursos/TJ_SC_22_NOTARIOS",
+  "ler": {}
  },
  {
   "id": "sefaz-rn-2025",
@@ -10842,7 +12751,14 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://cdn.cebraspe.org.br/concursos/SEFAZ_RN_25_AUDITOR/arquivos/E8D7BE4C19CD39BFF1D87ECFBF92C0409AF35B178B8865C9534F17236D261200.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 15; Direito Constitucional 10; Direito Administrativo 10; Direito Comercial 5; Direito Civil 5; Direito Penal 5; Direito Financeiro 5; Economia 5; Contabilidade Geral 20; História do Rio Grande do Norte, Aspectos Geoeconômicos do Rio Grande do Norte 20; Auditoria 25; Matemática Financeira e Estatística 10; Tecnologia da Informação 25; Direito Tributário I 20; Direito Tributário II 20; Contabilidade Avançada e Contabilidade de Custos 10; Legislação Tributária Estadual 20; Processo Administrativo Tributário 10"
+   ]
+  ]
  },
  {
   "id": "sefaz-go-2025",
@@ -10956,7 +12872,33 @@
     ]
    }
   ],
-  "corta": "^JUSTIFICATIVA:[\\s\\S]*?(?=\\n\\s*(?:[A-ZÀ-Ý][A-ZÀ-Ý ,–-]{5,}(?: e [A-ZÀ-Ý ]+)?:|CONHECIMENTOS ESPEC|ANEXO))|^(DIARIO OFICIAL DO|DIÁRIO OFICIAL|Diário Oficial|GOIÂNIA, SEXTA|ANO 189).*$"
+  "corta": "^JUSTIFICATIVA:[\\s\\S]*?(?=\\n\\s*(?:[A-ZÀ-Ý][A-ZÀ-Ý ,–-]{5,}(?: e [A-ZÀ-Ý ]+)?:|CONHECIMENTOS ESPEC|ANEXO))|^(DIARIO OFICIAL DO|DIÁRIO OFICIAL|Diário Oficial|GOIÂNIA, SEXTA|ANO 189).*$",
+  "ler": {
+   "troca": [
+    [
+     "TECNOLOGIAS FA INFORMAÇÃO",
+     "TECNOLOGIA DA INFORMAÇÃO"
+    ],
+    [
+     "Banco de Fados",
+     "Banco de Dados"
+    ],
+    [
+     "^CONTABILIFAFE GERAL:\\s+Contabilidade Geral: ",
+     "CONTABILIDADE GERAL:\n"
+    ],
+    [
+     "^REALIFAFE ÉTNICA, SOCIAL, HISTÓRICA, GEOGRÁFICA, CULTURAL, POLÍTICA E ECONÔMICA FE GOIÁS:",
+     "REALIDADE DE GOIÁS:"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 10; Raciocínio Lógico, Matemática Financeira e Estatística 10; Direito Constitucional 10; Direito Administrativo 10; Direito Financeiro 5; Direito Civil, Empresarial e Penal 10; Economia 10; Contabilidade Geral 10; Realidade de Goiás 5; Tecnologia da Informação 12 x2; Auditoria 12 x2; Contabilidade Avançada e de Custos 12 x2; Direito Tributário I 12 x2; Direito Tributário II – Reforma Tributária 12 x2; Legislação Tributária Estadual 20 x2"
+   ]
+  ]
  },
  {
   "id": "tjrj-juiz-2024",
@@ -10969,7 +12911,8 @@
   "cargos": [],
   "ano": 2024,
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-tj-rj-juiz-edital-2024.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-ma-2016",
@@ -10982,7 +12925,44 @@
   "cargos": [],
   "ano": 2016,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2018/09/19121649/Edital-Sefaz-MA-2016.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "troca": [
+    [
+     "^Auditor Fiscal da Receita Estadual - Administração Tributária[ \\t]*$",
+     "CARGO 1: AUDITOR FISCAL DA RECEITA ESTADUAL – ESPECIALIDADE: ADMINISTRAÇÃO TRIBUTÁRIA"
+    ],
+    [
+     "^Técnico da Receita Estadual- Arrecadação e Fiscalização de Mercadorias\\s*em Trânsito e Tecnologia da Informação\\s*CONHECIMENTOS GERAIS",
+     "CONHECIMENTOS GERAIS (PARA OS CARGOS 2 E 3)"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS \\(Técnico da Receita Estadual-\\s*Arrecadação e Fiscalização de Mercadorias em Trânsito\\)",
+     "CARGO 2: TÉCNICO DA RECEITA ESTADUAL – ESPECIALIDADE: ARRECADAÇÃO E FISCALIZAÇÃO DE MERCADORIAS EM TRÂNSITO"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS \\(Técnico da Receita Estadual -\\s*Tecnologia da Informação\\)",
+     "CARGO 3: TÉCNICO DA RECEITA ESTADUAL – ESPECIALIDADE: TECNOLOGIA DA INFORMAÇÃO"
+    ]
+   ],
+   "mapa": {
+    "0": "Administração Tribut"
+   }
+  },
+  "quad": [
+   [
+    "Auditor",
+    "Língua Portuguesa 15; Inglês 10; Lógica, Matemática e suas Aplicações 10; Direito Administrativo 10; Direito Empresarial 5; Direito Constitucional 10; Direito Civil 5; Direito Penal 5; Direito Tributário e Legislação Federal 20 x2; Legislação Tributária Estadual 20 x2; Processo Administrativo Fiscal 5 x2; Contabilidade Geral Avançada 15 x2; Auditoria 10 x2"
+   ],
+   [
+    "Arrecada",
+    "Língua Portuguesa 15; Inglês 10; Lógica, Matemática e suas Aplicações 10; Direito Administrativo 10; Direito Empresarial 5; Direito Constitucional 10; Direito Civil 5; Direito Penal 5; Direito Tributário e Legislação Federal 20 x2; Legislação Tributária Estadual 20 x2; Processo Administrativo Fiscal 10 x2; Contabilidade Geral 20 x2"
+   ],
+   [
+    "Tecnologia",
+    "Língua Portuguesa 15; Inglês 10; Lógica, Matemática e suas Aplicações 10; Direito Administrativo 10; Direito Empresarial 5; Direito Constitucional 10; Direito Civil 5; Direito Penal 5; Direito Tributário e Legislação Federal 18 x2; Legislação Tributária Estadual 17 x2; Contabilidade Geral 10 x2; Tecnologia da Informação 25 x2"
+   ]
+  ]
  },
  {
   "id": "tjro-serv-2024",
@@ -11139,7 +13119,10 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {
+   "fora": "^(Técnicas de|Segurança da inf|Perícias psic|Psicologia Org|Gestão de Pessoas$|Administração pública$)"
+  }
  },
  {
   "id": "tce-pi-2024",
@@ -11152,7 +13135,53 @@
   "cargos": [],
   "ano": 2024,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tce-pi-edital-12.08.24.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "mapa": {
+    "0": "Comum",
+    "1": "Infraestrutura e Segurança",
+    "2": "Engenharia$"
+   },
+   "chama": {
+    "Área Comum$": "Auditor de Controle Externo",
+    "Tecnologia da Informação$": "Auditor de Controle Externo, Tecnologia da Informação",
+    "Engenharia$": "Auditor de Controle Externo, Engenharia"
+   },
+   "fora": "^Estatuto dos Servidores Públicos|^Seguridade Social|^Finanças Públicas",
+   "nomes": [
+    [
+     "^Governança de TI",
+     "Governança de TI"
+    ]
+   ],
+   "divide": [
+    [
+     "Tecnologia da Informa",
+     [
+      "Auditor de Controle Externo, Tecnologia da Informação, Infraestrutura e Segurança",
+      "Auditor de Controle Externo, Tecnologia da Informação, Sistemas, Engenharia de Dados e Ciência de Dados"
+     ]
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Engenharia$",
+    "Língua Portuguesa 10; Administração Pública 10; Legislação Aplicável ao Tribunal de Contas do Estado do Piauí 10; Administração Financeira e Orçamentária 8 x2; Auditoria Governamental 7 x2; Controle Externo da Administração Pública 10 x2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Auditoria de Obras Rodoviárias 12 x3; Auditoria de Obras de Edificações 12 x3; Auditoria de Obras Hídricas e Saneamento 11 x3"
+   ],
+   [
+    "Infraestrutura e Segurança",
+    "=Língua Portuguesa 10; Língua Inglesa 10; Legislação Aplicável ao Tribunal de Contas do Estado do Piauí 10; Administração Financeira e Orçamentária 8 x2; Auditoria Governamental 6 x2; Controle Externo da Administração Pública 6 x2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Análise de Dados 5 x2; Redes e Segurança de TI 15 x3; Governança de TI 8 x3; Infraestrutura de TI 12 x3"
+   ],
+   [
+    "Sistemas, Engenharia de Dados",
+    "=Língua Portuguesa 10; Língua Inglesa 10; Legislação Aplicável ao Tribunal de Contas do Estado do Piauí 10; Administração Financeira e Orçamentária 8 x2; Auditoria Governamental 6 x2; Controle Externo da Administração Pública 6 x2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Análise de Dados 5 x2; Ciência de Dados 10 x3; Governança de TI 5 x3; Engenharia de Dados 10 x3; Desenvolvimento de Sistemas 5 x3; Engenharia de Software 5 x3"
+   ],
+   [
+    "Comum|^Auditor de Controle Externo$",
+    "Língua Portuguesa 10; Administração Pública 10; Legislação Aplicável ao Tribunal de Contas do Estado do Piauí 10; Administração Financeira e Orçamentária 8 x2; Auditoria Governamental 7 x2; Controle Externo da Administração Pública 10 x2; Noções de Direito Administrativo 5 x2; Noções de Direito Constitucional 5 x2; Atuária 10 x3; Estatística 7 x3; Direito Previdenciário 8 x3; Noções de Contabilidade Aplicada ao Setor Público 10 x3"
+   ]
+  ]
  },
  {
   "id": "tce-pr-2024",
@@ -11165,7 +13194,8 @@
   "cargos": [],
   "ano": 2024,
   "url": "https://cdn.cebraspe.org.br/concursos/tce_pr_24_auditor/arquivos/ED_1_2024_TCE_PR_ABERTURA.PDF",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-pa-2022",
@@ -11204,7 +13234,12 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://cdn.cebraspe.org.br/concursos/tce_rn_25/arquivos/396F9190B44FB2741EF67D9340D44027247611E0939FB1BF9C6944F7BE3B5CDF.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "chama": {
+    "Administração / Gestão de Políticas": "Auditor de Controle Externo, Administração e Gestão de Políticas Públicas"
+   }
+  }
  },
  {
   "id": "sefaz-pe-2022",
@@ -11217,7 +13252,14 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2022/10/12115007/sefazpe_edital_publicado_11-10-2022_2.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 10; Raciocínio Lógico Matemático e Estatística 10; Direito Constitucional 10; Direito Administrativo 10; Direito Empresarial, Direito Penal, Direito Civil 10; Contabilidade Geral e de Custos 10; Tecnologia da Informação 10; Economia e Finanças Públicas 10; Direito Tributário 20 x2; Legislação Tributária 25 x2; Auditoria Fiscal 15 x2; Contabilidade Pública 10 x2; Direito Financeiro 10 x2"
+   ]
+  ]
  },
  {
   "id": "iss-manaus-2026",
@@ -11230,7 +13272,8 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2026/07/27101711/edital-concurso-iss-manaus-2026-estrategia-concursos.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-pi-2025",
@@ -11530,7 +13573,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ler": {}
  },
  {
   "id": "sefaz-ac-2023",
@@ -11543,7 +13587,8 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://cdn.cebraspe.org.br/concursos/sefaz_ac_23/arquivos/ED_1_SEFAZ_AC_23_ABERTURA_ATUALIZADO_RET_10.PDF",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "tjba-juiz-2026",
@@ -11556,7 +13601,8 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://www.tjba.jus.br/portal/wp-content/uploads/2026/01/Edital-concurso-juiz-2026.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-al-2026",
@@ -11569,7 +13615,8 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2026/08/25115547/edital-concurso-sefaz-al-2026-estrategia-concursos.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-ap-2022",
@@ -11582,7 +13629,18 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-sefaz-ap-edital-1-2022.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    "^Auditor",
+    "Língua Portuguesa 10; Raciocínio Lógico-Matemático e Matemática Financeira 8; Direito Constitucional 8; Direito Administrativo 8; Direito Empresarial 8; Direito Civil e Direito Penal 8; Contabilidade Geral 10; Legislação Tributária do Amapá 15 x2; Tecnologia da Informação aplicada à Auditoria Tributária 15 x2; Contabilidade Avançada 5 x2; Direito Tributário 10 x2; Auditoria Tributária 15 x2"
+   ],
+   [
+    "^Fiscal",
+    "Língua Portuguesa 10; Raciocínio Lógico-Matemático e Matemática Financeira 8; Direito Constitucional 8; Direito Administrativo 8; Direito Empresarial 8; Direito Civil e Direito Penal 8; Contabilidade Geral 10; Legislação Tributária do Amapá 15 x2; Tecnologia da Informação aplicada à Auditoria Tributária 15 x2; Contabilidade Avançada 5 x2; Direito Tributário 15 x2; Auditoria Tributária 10 x2"
+   ]
+  ]
  },
  {
   "id": "sefaz-sc-2026",
@@ -11595,7 +13653,40 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://auxilioconcursos.com.br/wp-content/uploads/2026/09/concurso-sefaz-sc-edital-1-2026.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "ini": "^CONTEÚDO PROGRAMÁTICO$",
+   "troca": [
+    [
+     "^CONHECIMENTOS GERAIS para os Cargos de Auditor Estadual de Finanças Públicas - Administração e[\\s\\S]{0,400}?Ciências Econômicas\\.",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 1 A 4)"
+    ],
+    [
+     "^CONHECIMENTOS GERAIS Para o Cargo de Auditor Estadual de Finanças Públicas - DIREITO",
+     "CONHECIMENTOS GERAIS (APENAS PARA O CARGO 5)"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS para o Cargo de Auditor Estadual de Finanças Públicas -ADMINISTRAÇÃO E\\s+ENGENHARIAS",
+     "CARGO 1: AUDITOR ESTADUAL DE FINANÇAS PÚBLICAS – ADMINISTRAÇÃO E ENGENHARIAS"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS para o Cargo de Auditor Estadual de Finanças Públicas - CIÊNCIAS CONTÁBEIS",
+     "CARGO 2: AUDITOR ESTADUAL DE FINANÇAS PÚBLICAS – CIÊNCIAS CONTÁBEIS"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS para o Cargo de Auditor Estadual de Finanças Públicas - CIÊNCIAS DA COMPUTAÇÃO",
+     "CARGO 3: AUDITOR ESTADUAL DE FINANÇAS PÚBLICAS – CIÊNCIAS DA COMPUTAÇÃO"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS para o Cargo de Auditor Estadual de Finanças Públicas – CIÊNCIAS ECONÔMICAS",
+     "CARGO 4: AUDITOR ESTADUAL DE FINANÇAS PÚBLICAS – CIÊNCIAS ECONÔMICAS"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS para o Cargo de Auditor Estadual de Finanças Públicas - DIREITO",
+     "CARGO 5: AUDITOR ESTADUAL DE FINANÇAS PÚBLICAS – DIREITO"
+    ]
+   ]
+  }
  },
  {
   "id": "tjmg-juiz-2026",
@@ -11608,7 +13699,8 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-tj-mg-edital-1-2026-juiz.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-ba-2019",
@@ -11621,7 +13713,26 @@
   "cargos": [],
   "ano": 2019,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2019/02/27073927/Edital-SEFAZ-BA.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "mapa": {
+    "0": "Administração Tributária"
+   }
+  },
+  "quad": [
+   [
+    "Tecnologia da Informa",
+    "=Língua Portuguesa 10; Direito Constitucional e Administrativo 15; Direito Tributário 15; Contabilidade Geral 10; Estatística 7; Noções de Igualdade Racial e de Gênero 3; Informática 35 x1.5; Gestão Organizacional 15 x1.5; Matemática e Raciocínio Lógico 5 x1.5"
+   ],
+   [
+    "Administração, Finanças",
+    "=Língua Portuguesa 10; Direito Constitucional e Administrativo 15; Direito Tributário 15; Contabilidade Geral 10; Estatística 7; Noções de Igualdade Racial e de Gênero 3; Economia e Finanças Públicas 20 x1.5; Auditoria 10 x1.5; Matemática Financeira 5 x1.5; Contabilidade Aplicada ao Setor Público 10 x1.5; Noções de Informática 10 x1.5"
+   ],
+   [
+    "Administração Tributária|^Auditor-Fiscal da Receita Estadual$",
+    "=Língua Portuguesa 10; Direito Constitucional e Administrativo 15; Direito Tributário 15; Contabilidade Geral 10; Estatística 7; Noções de Igualdade Racial e de Gênero 3; Noções de Informática 10 x1.5; Auditoria 5 x1.5; Matemática e Raciocínio Lógico 10 x1.5; Estatística Aplicada 5 x1.5; Legislação Tributária 25 x1.5"
+   ]
+  ]
  },
  {
   "id": "sefaz-sp-2025",
@@ -11634,7 +13745,31 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2025/11/27084229/edital-concurso-sefaz-sp-2025.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "divide": [
+    [
+     "^Auditor",
+     [
+      "Auditor-Fiscal da Receita Estadual, Gestão Tributária",
+      "Auditor-Fiscal da Receita Estadual, Tecnologia da Informação"
+     ]
+    ]
+   ],
+   "mapa": {
+    "0": "Gestão"
+   }
+  },
+  "quad": [
+   [
+    "Gestão",
+    "=Língua Portuguesa 30; Matemática Financeira / Estatística 15; Raciocínio Crítico 15; Inglês 10; Administração Geral e Pública 15; Economia e Finanças Públicas 15; Direito Constitucional, Direito Administrativo, Direito Civil, Direito Empresarial, Direito Financeiro, Direito Penal 25; Direito Tributário 15; Legislação Tributária 15; Contabilidade Geral 15; Auditoria 10; Direito Tributário Avançado 25 x2; Legislação Tributária Avançada 25 x2; Contabilidade Avançada e de Custos 20 x2; Fluência de Dados 10 x2"
+   ],
+   [
+    "Tecnologia",
+    "=Língua Portuguesa 30; Matemática Financeira / Estatística 15; Raciocínio Crítico 15; Inglês 10; Administração Geral e Pública 15; Economia e Finanças Públicas 15; Direito Constitucional, Direito Administrativo, Direito Civil, Direito Empresarial, Direito Financeiro, Direito Penal 25; Direito Tributário 15; Legislação Tributária 15; Contabilidade Geral 15; Auditoria 10; Direito Tributário Avançado 10 x2; Legislação Tributária Avançada 5 x2; Contabilidade Avançada e de Custos 5 x2; Tecnologia da Informação e Comunicação 60 x2"
+   ]
+  ]
  },
  {
   "id": "sefaz-ce-2026",
@@ -11647,7 +13782,36 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://dhg1h5j42swfq.cloudfront.net/2026/04/27102204/edital-concurso-sefaz-ce-2026-estrategia-concursos.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "troca": [
+    [
+     "^CONHECIMENTOS GERAIS para o cargo Auditor-Fiscal da Fazenda Estadual[\\s\\S]{0,80}?B02 – Tecnologia da Informação[ \\t]*$",
+     "CONHECIMENTOS GERAIS"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS para a área de conhecimento A01 – Gestão Fazendária do cargo de Auditor-Fiscal da[^\\n]*\\n\\s*[^\\n]*",
+     "CARGO 1: AUDITOR FISCAL DA RECEITA ESTADUAL – ESPECIALIDADE: GESTÃO FAZENDÁRIA"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS para a área de conhecimento B02 – Tecnologia da Informação do cargo Auditor-Fiscal[^\\n]*\\n\\s*[^\\n]*",
+     "CARGO 2: AUDITOR FISCAL DA RECEITA ESTADUAL – ESPECIALIDADE: TECNOLOGIA DA INFORMAÇÃO"
+    ]
+   ],
+   "mapa": {
+    "0": "Gestão"
+   }
+  },
+  "quad": [
+   [
+    "Gestão",
+    "Língua Portuguesa 10; Matemática Financeira/Estatística e Raciocínio Lógico 12; Administração Pública e Governança Pública 10; Economia 10; Direito Constitucional, Direito Administrativo, Direito Civil, Direito Penal 12; Direito Financeiro 8; Contabilidade Geral e Pública 10; Auditoria 8; Direito Tributário 20 x2; Legislação Tributária, Legislação Tributária Estadual 20 x2; Contabilidade Avançada e de Custos, Contabilidade de Custos 20 x2; Fluência de Dados 10 x2; Finanças Públicas 10 x2"
+   ],
+   [
+    "Tecnologia",
+    "Língua Portuguesa 10; Matemática Financeira/Estatística e Raciocínio Lógico 12; Administração Pública e Governança Pública 10; Economia 10; Direito Constitucional, Direito Administrativo, Direito Civil, Direito Penal 12; Direito Financeiro 8; Contabilidade Geral e Pública 10; Auditoria 8; Direito Tributário 10 x2; Legislação Tributária, Legislação Tributária Estadual 5 x2; Contabilidade Avançada e de Custos, Contabilidade de Custos 5 x2; Tecnologia da Informação 55 x2; Finanças Públicas 5 x2"
+   ]
+  ]
  },
  {
   "id": "sefaz-se-2025",
@@ -11673,7 +13837,8 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjpa-juiz-edital-minuta-final_.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-df-2021",
@@ -11699,7 +13864,40 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://cdn.direcaoconcursos.com.br/uploads/2023/06/SEI_PMSP-084802355-Edital-de-Concurso-Publico.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "fim": "^Eu, ?_{5,}",
+   "jeito": "c",
+   "troca": [
+    [
+     "^Para o cargo de Auditor Fiscal Tributário Municipal – Área de Especialização: Gestão Tributária\\.[ \\t]*$",
+     "CARGO 1: AUDITOR FISCAL TRIBUTÁRIO MUNICIPAL – ESPECIALIDADE: GESTÃO TRIBUTÁRIA"
+    ],
+    [
+     "^Para o cargo de Auditor Fiscal Tributário Municipal – Área de Especialização: Tecnologia da Informação\\.[ \\t]*$",
+     "CARGO 2: AUDITOR FISCAL TRIBUTÁRIO MUNICIPAL – ESPECIALIDADE: TECNOLOGIA DA INFORMAÇÃO"
+    ]
+   ],
+   "mapa": {
+    "0": "Gestão"
+   },
+   "nomes": [
+    [
+     "^Estatistica$",
+     "Estatística"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    "Gestão|^Auditor-Fiscal Municipal$",
+    "Língua Portuguesa 25; Matemática, Estatística, Raciocínio Lógico 15; Direito Tributário 40; Legislação Tributária Municipal 40; Direito Constitucional 15; Direito Administrativo 15; Auditoria 10; Direito Civil, Empresarial e Criminal 15; Contabilidade Pública 10; Conhecimentos em Economia e Finanças Públicas, Finanças Públicas 20; Contabilidade Societária 20; Gestão Pública Contemporânea 15"
+   ],
+   [
+    "Tecnologia",
+    "Língua Portuguesa 25; Matemática, Estatística, Raciocínio Lógico 15; Direito Tributário 40; Legislação Tributária Municipal 40; Direito Constitucional 15; Direito Administrativo 15; Auditoria 10; Conhecimentos em Economia e Finanças Públicas, Finanças Públicas 10; Tecnologia da Informação 45; Contabilidade Societária 10; Gestão Pública Contemporânea 15"
+   ]
+  ]
  },
  {
   "id": "mpsp-promotor-2025",
@@ -11712,7 +13910,11 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/90057/mpe_sp_2024_promotor_de_justica_96_concurso-edital.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "ini": "^I – Direito Penal$",
+   "fim": "^PAULO SÉRGIO DE OLIVEIRA"
+  }
  },
  {
   "id": "trf3-serv-2026",
@@ -11906,7 +14108,52 @@
     ]
    }
   ],
-  "prova": "2027-01-31"
+  "prova": "2027-01-31",
+  "ler": {
+   "troca": [
+    [
+     "^Para os cargos de Analista Judiciário – Área Judiciária[\\s\\S]{0,400}?Contabilidade – JFSP:\\s+CONHECIMENTOS GERAIS",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 1 A 3)"
+    ],
+    [
+     "^Para os cargos de Analista Judiciário – Área de Apoio[\\s\\S]{0,700}?– JFMS:\\s+CONHECIMENTOS GERAIS",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 4 A 8)"
+    ],
+    [
+     "^Analista Judiciário – Área Judiciária – Especialidade: OFICIAL DE JUSTIÇA AVALIADOR FEDERAL\\s+– JFSP",
+     "CARGO 1: ANALISTA JUDICIÁRIO – OFICIAL DE JUSTIÇA"
+    ],
+    [
+     "^Analista Judiciário – Área JUDICIÁRIA – JFMS",
+     "CARGO 2: ANALISTA JUDICIÁRIO – ÁREA JUDICIÁRIA"
+    ],
+    [
+     "^Técnico Judiciário – Área Apoio Especializado – Especialidade: CONTABILIDADE – JFSP",
+     "CARGO 3: TÉCNICO JUDICIÁRIO – CONTABILIDADE"
+    ],
+    [
+     "^Analista Judiciário – Área Apoio Especializado – Especialidade: ANÁLISE DE SISTEMAS DE\\s+INFORMAÇÃO – TRF3",
+     "CARGO 4: ANALISTA JUDICIÁRIO – ANÁLISE DE SISTEMAS DE INFORMAÇÃO"
+    ],
+    [
+     "^Analista Judiciário – Área Apoio Especializado – Especialidade: SUPORTE EM TECNOLOGIA DA\\s+INFORMAÇÃO – TRF3",
+     "CARGO 5: ANALISTA JUDICIÁRIO – SUPORTE EM TECNOLOGIA DA INFORMAÇÃO"
+    ],
+    [
+     "^Técnico Judiciário – Área Apoio Especializado – Especialidade: DESENVOLVIMENTO DE SISTEMAS\\s+DE INFORMAÇÃO – TRF3",
+     "CARGO 6: TÉCNICO JUDICIÁRIO – DESENVOLVIMENTO DE SISTEMAS DE INFORMAÇÃO"
+    ],
+    [
+     "^Técnico Judiciário – Área Apoio Especializado – Especialidade: SUPORTE TÉCNICO – TRF3",
+     "CARGO 7: TÉCNICO JUDICIÁRIO – SUPORTE TÉCNICO"
+    ],
+    [
+     "^Técnico Judiciário – Área Apoio Especializado – Especialidade: TECNOLOGIA DA INFORMAÇÃO –\\s+JFMS",
+     "CARGO 8: TÉCNICO JUDICIÁRIO – TECNOLOGIA DA INFORMAÇÃO"
+    ]
+   ],
+   "fora": "^(Tutela pro|Processo administrativo disc|Administração Pública$)"
+  }
  },
  {
   "id": "tce-sp-2023",
@@ -11932,7 +14179,8 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://cj.estrategia.com/portal/wp-content/uploads/2026/01/24075948/REGULAMENTO-DPE-PR-2026.pdf",
-  "banca": ""
+  "banca": "",
+  "fora": 1
  },
  {
   "id": "tce-df-2024",
@@ -11945,7 +14193,19 @@
   "cargos": [],
   "ano": 2024,
   "url": "https://cdn.cebraspe.org.br/concursos/TC_DF_24_AUDITOR/arquivos/ED_1_TCDF_ACE_ABERTURA_VERSAO_COMPILADA_ATE_RET_ED_2.PDF",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "chama": {
+    "Orientação Microinformática": "Auditor de Controle Externo, Área Especializada, Tecnologia da Informação"
+   }
+  },
+  "tot": [
+   [
+    ".",
+    35,
+    125
+   ]
+  ]
  },
  {
   "id": "iss-riodejaneiro-2023",
@@ -11958,7 +14218,14 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-smfp_fiscal-de-rendas_retificado-02.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 20; Matemática, Raciocínio Lógico-Matemático, Estatística e Matemática Financeira 10; Economia e Finanças Públicas 10 x0.5; Direito Administrativo 10 x0.5; Direito Civil e Empresarial 10 x0.5; Tecnologia da Informação 10 x0.5; Contabilidade Geral 10; Direito Constitucional 10; Direito Tributário e Crimes Contra Ordem Tributária 20; Legislação Específica 20; Processo Administrativo-Tributário 10; Simples Nacional 10; Auditoria Fiscal Eletrônica 10"
+   ]
+  ]
  },
  {
   "id": "pgemg-procurador-2022",
@@ -11971,7 +14238,8 @@
   "cargos": [],
   "ano": 2022,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/fgv_minuta_de_edital_age-mg_-_22.06.2022_.pdf",
-  "banca": "FGV"
+  "banca": "FGV",
+  "ler": {}
  },
  {
   "id": "iss-belohorizonte-2026",
@@ -11997,7 +14265,8 @@
   "cargos": [],
   "ano": 2021,
   "url": "https://blog-preparatorio-static.infra.grancursosonline.com.br/wp-content/uploads/2021/09/06093526/EDITAL_PGE_RS_PROCURADOR_2021.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "iss-fortaleza-2023",
@@ -12010,7 +14279,13 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://cdn.cebraspe.org.br/concursos/SEFIN_FORTALEZA_CE_23/arquivos/ED_1_SEFIN_FORTALEZA_ABT.PDF",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "chama": {
+    "Ciências da Computação, Informática": "Analista Fazendário Municipal, Tecnologia da Informação",
+    "Ciências Econômicas": "Analista Fazendário Municipal, Economia"
+   }
+  }
  },
  {
   "id": "pcrj-serv-2021",
@@ -12023,7 +14298,8 @@
   "cargos": [],
   "ano": 2021,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_1_inspetor_de_policia.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "pcrs-delegado-2025",
@@ -12036,7 +14312,14 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://www.pc.rs.gov.br/upload/arquivos/202510/13082837-edital-de-abertura-04-2025-admin-f.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 40; Direito Penal 20; Direito Processual Penal 20; Direito Administrativo 10; Direito Constitucional 10; Direito Civil 5; Direitos Humanos e Criminologia 5; Medicina Legal 5; Noções de Tecnologia Aplicáveis à Investigação Criminal 5"
+   ]
+  ]
  },
  {
   "id": "tce-ba-2023",
@@ -12049,7 +14332,19 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/ultima-versao-6-edital-tce-ba-23.08.23docx.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "troca": [
+    [
+     "^Direito Constitucional\\. (?=[A-Z])",
+     "DIREITO CONSTITUCIONAL\n"
+    ],
+    [
+     "^Direito Administrativo\\. (?=[A-Z])",
+     "DIREITO ADMINISTRATIVO\n"
+    ]
+   ]
+  }
  },
  {
   "id": "tce-go-2024",
@@ -12062,7 +14357,51 @@
   "cargos": [],
   "ano": 2024,
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tce-go-edital-retificado-001-04-03-2024.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "troca": [
+    [
+     "^M[óo]dulo II: Conhecimentos Espec[íi]ficos – Especialidade: (.+?)\\s*$",
+     "CARGO: ANALISTA DE CONTROLE EXTERNO – ESPECIALIDADE: $1"
+    ],
+    [
+     "^REDES DE COMPUTADORES E SISTEMAS OPERACIONAIS REDES DE COMPUTADORES",
+     "REDES DE COMPUTADORES E SISTEMAS OPERACIONAIS"
+    ]
+   ],
+   "mapa": {
+    "0": "Controle Externo, Controle Externo|Controle Externo$"
+   },
+   "mat": [
+    "Normatizações Específicas do Estado de Goiás",
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "Redes de Computadores e Sistemas Operacionais",
+    "Aquisições de Bens e Serviços de TI",
+    "Fiscalização de Obras e Serviços de Engenharia"
+   ]
+  },
+  "quad": [
+   [
+    "Controle Externo, Controle Externo$|^Analista de Controle Externo$",
+    "=Língua Portuguesa 15; Língua Inglesa 8; Normatizações Específicas do Estado de Goiás 10; Controle Externo 15; Auditoria Governamental 12; Noções de Direito Constitucional 6; Noções de Direito Administrativo 10; Administração Financeira e Orçamentária 10; Administração Pública e Políticas Públicas 8; Noções de Análise de Dados 6"
+   ],
+   [
+    "Contabilidade|Contábeis",
+    "=Língua Portuguesa 15; Língua Inglesa 8; Normatizações Específicas do Estado de Goiás 10; Controle Externo 15; Auditoria Governamental 12; Noções de Direito Constitucional 6; Noções de Direito Administrativo 6; Administração Financeira e Orçamentária 10; Contabilidade Geral 6; Contabilidade Pública 6; Análise das Demonstrações Contábeis 6"
+   ],
+   [
+    "Engenharia",
+    "=Língua Portuguesa 15; Língua Inglesa 8; Normatizações Específicas do Estado de Goiás 10; Controle Externo 15; Auditoria Governamental 12; Noções de Direito Constitucional 6; Noções de Direito Administrativo 6; Administração Financeira e Orçamentária 10; Fiscalização de Obras e Serviços de Engenharia, Obras de Edificações, Obras Rodoviárias, Obras Hídricas 18"
+   ],
+   [
+    "Jurídica",
+    "=Língua Portuguesa 15; Língua Inglesa 8; Normatizações Específicas do Estado de Goiás 10; Controle Externo 15; Auditoria Governamental 12; Direito Constitucional 6; Direito Administrativo 6; Direito Civil 4; Direito Processual Civil 6; Direito Previdenciário 6; Direito Financeiro 6; Administração Pública e Políticas Públicas 6"
+   ],
+   [
+    "Tecnologia da Informa",
+    "=Língua Portuguesa 15; Língua Inglesa 8; Normatizações Específicas do Estado de Goiás 10; Controle Externo 15; Auditoria Governamental 12; Governança de TI 6; Desenvolvimento de Aplicações Web e Mobile 6; Redes de Computadores e Sistemas Operacionais 8; Segurança da Informação 6; Análise de Dados e Inteligência Artificial 8; Aquisições de Bens e Serviços de TI 6"
+   ]
+  ]
  },
  {
   "id": "tce-ma-2026",
@@ -12075,7 +14414,8 @@
   "cargos": [],
   "ano": 2026,
   "url": "https://cdn.cebraspe.org.br/concursos/TCE_MA_26/arquivos/5FADC380CB030A07F557A9C5EEA6D063017A2CA675E683F39C50B65E6D70F57B.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "mpro-promotor-2023",
@@ -12088,7 +14428,8 @@
   "cargos": [],
   "ano": 2023,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/77993/mpe_ro_2023_promotor_de_justica_substituto_xxiii_concurso_edital_n_1-edital.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "trt-juiz-2023",
@@ -12102,7 +14443,12 @@
   "ano": 2023,
   "url": "https://cj.estrategia.com/portal/wp-content/uploads/2023/01/05235914/Ediral-Magistratura-do-trabalho-2023.pdf",
   "banca": "",
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "ler": {
+   "mat": [
+    "Noções Gerais de Direito e Formação Humanística"
+   ]
+  }
  },
  {
   "id": "tce-mg-2025",
@@ -12115,7 +14461,8 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://cdn.cebraspe.org.br/concursos/TCE_MG_25/arquivos/96E9C026D03C71163C2815E10C1C847B1ABE1A2B2D57CC0A8B361034035B95DB.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {}
  },
  {
   "id": "sefaz-mt-2025",
@@ -12142,7 +14489,8 @@
   "ano": 2025,
   "url": "https://cdn6.campograndenews.com.br/uploads/noticias/2025/08/17/63440303495e410fe5a180e8872ff7c4115f2b58.pdf",
   "banca": "",
-  "tira": "Tecnologia da Informação"
+  "tira": "Tecnologia da Informação",
+  "ler": {}
  },
  {
   "id": "tce-mt-2025",
@@ -12168,7 +14516,12 @@
   "cargos": [],
   "ano": 2018,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/16463/mpe_pb_2018_promotor_de_justica-edital.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "mat": [
+    "Lei de Organização Judiciária Estadual"
+   ]
+  }
  },
  {
   "id": "mpdft-promotor-2025",
@@ -12181,7 +14534,8 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://www.acheconcursos.com.br/imagens/anexo/59378/edital-mpdft-2025.pdf",
-  "banca": ""
+  "banca": "",
+  "fora": 1
  },
  {
   "id": "sefaz-rj-2025",
@@ -12194,7 +14548,14 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://cdn.cebraspe.org.br/concursos/SEFAZ_RJ_25_AUDITOR/arquivos/ED_1_2024_SEFAZ_RJ_AUDITOR_ABERTURA.PDF",
-  "banca": ""
+  "banca": "",
+  "ler": {},
+  "quad": [
+   [
+    ".",
+    "Governança e Gestão de TIC, Desenvolvimento de Sistemas, Banco de Dados, Infraestrutura Tecnológica, Segurança da Informação 50; Contabilidade Geral, Contabilidade de Custos, Auditoria 20; Direito Constitucional, Direito Administrativo, Direito Civil, Direito Empresarial 30; Língua Portuguesa 15; Administração 15; Economia, Finanças Públicas 15; Matemática Financeira, Estatística 15; Direito Tributário, Legislação Tributária, Legislação das Receitas Não Tributárias 40"
+   ]
+  ]
  },
  {
   "id": "mpf-procurador-2025",
@@ -12207,7 +14568,10 @@
   "cargos": [],
   "ano": 2025,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/87214/pgr-2025-procurador-da-republica-31-concurso-edital-n-1-mpf-edital.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "ini": "^PROGRAMA DO CONCURSO PARA PROVIMENTO DE CARGOS DE"
+  }
  },
  {
   "id": "mpm-promotor-2021",
@@ -12220,6 +14584,52 @@
   "cargos": [],
   "ano": 2021,
   "url": "https://arquivos.qconcursos.com/regulamento/arquivo/24199/mpm_2020_promotor_de_justica-edital.pdf",
-  "banca": ""
+  "banca": "",
+  "ler": {
+   "ini": "^DIREITO PENAL E DIREITO PENAL MILITAR",
+   "troca": [
+    [
+     "^GRUPO I – PROGRAMA DE DIREITO PENAL e DIREITO PENAL\\s+MILITAR",
+     "DIREITO PENAL E DIREITO PENAL MILITAR"
+    ],
+    [
+     "^GRUPO II – PROGRAMA DE DIREITO PROCESSUAL PENAL\\s+[^\\n]*\\n",
+     "DIREITO PROCESSUAL PENAL E PROCESSUAL PENAL MILITAR\n"
+    ],
+    [
+     "^GRUPO III – PROGRAMA[\\s\\S]{0,400}?GRUPO III/A – PROGRAMA DE DIREITO CONSTITUCIONAL E\\s+DIREITOS HUMANOS",
+     "DIREITO CONSTITUCIONAL E DIREITOS HUMANOS"
+    ],
+    [
+     "^GRUPO III/B – PROGRAMA DE DIREITO INTERNACIONAL PENAL",
+     "DIREITO INTERNACIONAL PENAL"
+    ],
+    [
+     "^GRUPO III/C – PROGRAMA DE DIREITO INTERNACIONAL\\s+HUMANITÁRIO",
+     "DIREITO INTERNACIONAL HUMANITÁRIO"
+    ],
+    [
+     "^GRUPO IV – PROGRAMA[\\s\\S]{0,300}?GRUPO IV/ A – PROGRAMA DE DIREITO ADMINISTRATIVO",
+     "DIREITO ADMINISTRATIVO"
+    ],
+    [
+     "^GRUPO IV/B – PROGRAMA DE DIREITO ADMINISTRATIVO MILITAR",
+     "DIREITO ADMINISTRATIVO MILITAR"
+    ],
+    [
+     "^GRUPO IV/C – PROGRAMA DE DIREITO CIVIL",
+     "DIREITO CIVIL"
+    ],
+    [
+     "^GRUPO IV/D – PROGRAMA DE DIREITO PROCESSUAL CIVIL",
+     "DIREITO PROCESSUAL CIVIL"
+    ],
+    [
+     "^PONTO (?:COMUM|\\d+)\\s*$",
+     ""
+    ]
+   ],
+   "fora": "^(Direito Internacional dos (Direitos|Refug)|Direito ao uso da força|Legislação|Aspectos gerais)"
+  }
  }
 ]

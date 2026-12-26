@@ -30,11 +30,15 @@ const cabeca = (t, d, url, extra = '') => `<!DOCTYPE html>
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/marca/capa.png">${extra}</head>`;
 
 const IDX = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/index.json'), 'utf8')).editais, P = [], FORA = [];
+// edital com muitas especialidades: página só para as áreas mais procuradas (as outras continuam no app, na biblioteca)
+const PROCURADA = /judici[áa]ria|administrativ|administra[çc][ãa]o|oficial de just|tecnologia da inform|contab|contador|direito|jur[íi]dic|seguran[çc]a (?:judici|institu)|pol[íi]cia|agente|escriv|investig|delegado|controle externo|fiscal|tribut|auditor/i;
+const rara = (e, c) => e.cargos.length > 6 && !PROCURADA.test(c.nome.split(', ').length > 1 ? c.nome.split(', ').slice(1).join(', ').replace(/^Área Administrativa, /, '') : c.nome);
 for (const e of IDX) {
   if (e.un) continue; // concurso unificado: a página é a do edital original
   const E = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/editais', e.id + '.json'), 'utf8'));
   for (const [i, c] of e.cargos.entries()) {
-    if (await pg.evaluate(c => window.__cc.edFraco(c), c)) { FORA.push([e.id, c.nome, 'leitura parcial']); continue; }
+    if (rara(e, c)) { FORA.push([e.id, c.nome, 'especialidade: só na biblioteca']); continue; }
+    if (await pg.evaluate(c => window.__cc.edFraco(c), { ...c, lv: c.lv || e.lv })) { FORA.push([e.id, c.nome, 'leitura parcial']); continue; }
     const d = await pg.evaluate(([a, b, x]) => window.__cc.vtPub(a, b, x), [e.id, i, e.area]); let r = 0, n = 0;
     d.mats.forEach(m => { m.t = m.t.filter(t => { n++; if (REGRA.test(t.n)) { r++; return false; } return true; }); }); d.mats = d.mats.filter(m => m.t.length); const s = d.mats.reduce((a, m) => a + m.p, 0) || 1; d.mats.forEach(m => m.p /= s);
     if (r > n * .02 || d.soma || d.mats.length < 4 || d.mats.some(m => m.p > .75)) { FORA.push([e.id, c.nome, `${r} de ${n} linhas não são conteúdo`]); continue; }
@@ -46,7 +50,15 @@ await nav.close(); srv.close();
 // endereço estável: o edital mais novo do cargo fica sem o ano, para a página não mudar de lugar quando sair outro
 const usados = new Set();
 [...P].sort((a, b) => b.e.ano - a.e.ano || a.e.id.localeCompare(b.e.id)).forEach(p => { const o = p.e.sigla || p.e.orgao, k = slug(`${o} ${p.c.nome}`); p.slug = [k, `${k}-${p.e.ano}`, `${k}-${p.e.id}`].find(x => !usados.has(x)); usados.add(p.slug); p.org = o; p.url = `${SITE}/edital-verticalizado/${p.slug}/`; });
+// endereço que já existiu e mudou de nome: leva para a página do mesmo cargo, do mesmo edital ou do mesmo órgão, e o link antigo não quebra
+const leJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } }, ANT = path.join(SAI, 'antigas.json');
+const antigas = [...leJ(ANT, []), ...leJ(path.join(ROOT, 'catalogo/paginas.json'), []).map(x => [x.u.split('/')[2], x.id, x.i, x.org])].filter((x, i, L) => !usados.has(x[0]) && L.findIndex(y => y[0] === x[0]) === i);
 fs.rmSync(SAI, { recursive: true, force: true }); fs.mkdirSync(SAI, { recursive: true });
+for (const [k, id, i, org] of antigas) {
+  const p = P.find(q => q.e.id === id && q.i === i) || P.find(q => q.e.id === id) || P.find(q => q.org === org), u = p ? `/edital-verticalizado/${p.slug}/` : '/edital-verticalizado/', d = path.join(SAI, k); fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, 'index.html'), `<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8"><title>Esta página mudou de endereço</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${u}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><p>Esta página mudou de endereço. <a href="${u}">Abrir a página nova</a></p></body></html>\n`);
+}
+fs.writeFileSync(ANT, JSON.stringify(antigas));
 
 // datas pela frente: o radar confere as páginas oficiais todo dia, e estas páginas são refeitas em seguida
 const HJ = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date()), br = d => d.split('-').reverse().join('/'), dPr = p => { const x = p.c.prova || p.e.prova || ''; return x >= HJ ? x : ''; }, dIn = p => p.e.insc >= HJ ? p.e.insc : '';
