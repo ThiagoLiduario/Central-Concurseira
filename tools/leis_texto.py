@@ -8,6 +8,8 @@ def baixa(u):
         try: b = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9'}), timeout=60).read(); break
         except Exception as e: er = e; time.sleep(3 * (t + 1))
     else: raise er
+    if b[:2] in (b'\xff\xfe', b'\xfe\xff'): return b.decode('utf-16', 'replace')
+    if b[:400].count(0) > 100: return b.decode('utf-16-le' if b[1] == 0 else 'utf-16-be', 'replace')
     return b.decode('utf8' if re.search(rb'charset=["\']?utf-?8', b[:3000], re.I) else 'cp1252', 'replace')
 NOTA = re.compile(r'\((?:[^()]|\([^()]*\))*?(?:reda[çc][ãa]o dad|inclu[íi]d|vide|vig[êe]ncia|revogad|renumerad|acrescid|regulament|produ[çc][ãa]o de efeito|promulga|suprimid|vetad|restabelecid|declarad|convertid|express[ãa]o)(?:[^()]|\([^()]*\))*?\)', re.I)
 def linhas(h):
@@ -18,7 +20,8 @@ def linhas(h):
     return [x for x in (re.sub(r'\s+', ' ', l).strip() for l in h.split('\n')) if x]
 NIV = {'parte': 0, 'livro': 1, 'titulo': 2, 'capitulo': 3, 'secao': 4, 'subsecao': 5}
 def parse(L, cf='', c=''):
-    arts, sec, pend, cur, p = [], {}, None, None, ''
+    arts, sec, pend, cur, p = [], {}, None, None, ''; fora, ult = False, 0
+    aspas = sum(1 for l in L if re.match(r'["“]\s*Art', l)) < .5 * sum(1 for l in L if re.match(r'["“]?\s*Art', l))
     if cf == 'ADCT': i = max([k for k, l in enumerate(L) if re.match(r'ATO DAS DISPOSI', l)] or [0]); L = L[i:]
     for l in L:
         x = re.sub(r'\s+([,.;:])', r'\1', re.sub(r'\s+', ' ', NOTA.sub('', l))).strip()
@@ -29,10 +32,16 @@ def parse(L, cf='', c=''):
             n = NIV[m[1].lower().translate(str.maketrans('íçã', 'ica'))]
             for j in [j for j in sec if j >= n]: del sec[j]
             sec[n] = [m[1].capitalize() + ' ' + m[2], m[3].strip()]; pend = n if not m[3].strip() else None; continue
-        m = re.match(r'^["“]?(?:Arts?\.?|Artigo)\s*(\d{1,2}\.\d{3}|\d{1,4})\s*[ºo°]?\s*((?:-\s?[A-Z]{1,2}\b)?)\s*[ºo°]?\s*[.–—-]*\s*(.*)$', x, re.I if c in ('CADH', 'DUDH') or c[:1] == 'D' and c[:2] != 'DL' else 0)
+        m = re.match(r'^["“]?\s*(?:Arts?\.?|Artigo)\s*(\d{1,2}\.\d{3}|\d{1,4})\s*[ºo°]?((?:-[A-Z]{1,2}\b(?!\s+(?:lei|pena|a[cç][aã]o)\b)|\s*[-–]\s?[A-Z]{1,2}(?=\s*[.–—-]))?)\s*[ºo°]?\s*[.–—-]*\s*(.*)$', x, re.I if c in ('CADH', 'DUDH') or c[:1] == 'D' and c[:2] != 'DL' else 0)
         if m:
-            pend = None; cur = {'n': m[1].replace('.', '') + m[2].replace(' ', ''), 's': [sec[j][1] or sec[j][0] for j in sorted(sec)], 'u': []}; arts.append(cur); p = ''
-            if m[3].strip(): cur['u'].append(['', m[3].strip()])
+            let, tx1 = re.sub(r'[\s–-]+', '-', m[2]).strip(), m[3].strip()
+            if let and tx1[:1].islower(): tx1 = let[1:] + ' ' + tx1; let = '' # "Art. 5-A lei" é o art. 5º
+            nu = int(m[1].replace('.', '')); asp = x[0] in '"“'
+            # artigo entre aspas é de outra lei que esta altera: pula até a numeração própria voltar
+            if aspas and (asp or fora and not ult <= nu <= ult + 6): fora = True; cur = {'n': '0', 's': [], 'u': []}; pend = None; continue
+            fora = False; ult = nu
+            pend = None; cur = {'n': m[1].replace('.', '') + let, 's': [sec[j][1] or sec[j][0] for j in sorted(sec)], 'u': []}; arts.append(cur); p = ''
+            if tx1: cur['u'].append(['', tx1])
             continue
         if pend is not None and len(x) < 230 and not re.match(r'^(§|[IVXL]+ ?[-–]|[a-z]\))', x): sec[pend][1] = x; pend = None; continue
         if not cur: continue
@@ -50,12 +59,12 @@ def parse(L, cf='', c=''):
         if a['u']: D[a['n']] = a
     return sorted(D.values(), key=lambda a: (int(re.match(r'\d+', a['n'])[0]), a['n']))
 if __name__ == '__main__':
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True); so = sys.argv[2:]; J = json.load(open(os.path.join(AQ, '..', 'catalogo', 'artigos.json'), encoding='utf8')); usa = {}
+    out = sys.argv[1]; os.makedirs(out, exist_ok=True); BR = os.path.join(os.path.dirname(out.rstrip('/')) or '.', 'leis-bruto'); os.makedirs(BR, exist_ok=True); so = sys.argv[2:]; J = json.load(open(os.path.join(AQ, '..', 'catalogo', 'artigos.json'), encoding='utf8')); usa = {}
     for t in J['temas']:
         for l, A in t['a'] + [y for x in t.get('x', {}).values() for y in x]: usa.setdefault(J['cod'][l], set()).update(a.split(' ')[0] for a in A)
     for c, (s, ap, u) in zip(J['cod'], J['leis']):
         if so and c not in so or 'planalto' not in u: continue
-        try: A = parse(linhas(baixa(u.split('#')[0])), c if c in ('CF', 'ADCT') else '', c)
+        try: L = linhas(baixa(u.split('#')[0])); open(os.path.join(BR, c + '.txt'), 'w', encoding='utf8').write('\n'.join(L)); A = parse(L, c if c in ('CF', 'ADCT') else '', c)
         except Exception as e: print('x', c, u, e); continue
         json.dump({'c': c, 's': s, 'u': u, 'a': A}, open(os.path.join(out, c + '.json'), 'w', encoding='utf8'), ensure_ascii=False); T = {a['n'] for a in A}; nn = [int(re.match(r'\d+', n)[0]) for n in T]
         print(f"{c:9} {len(A):5} artigos; maior {max(nn or [0])}; do mapa sem texto: {sorted(usa.get(c, set()) - T)[:12]} | {(A[0]['u'][0][1][:70] if A else '')}"); time.sleep(.6)

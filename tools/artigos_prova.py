@@ -49,7 +49,7 @@ def mat(L):
             j = VO.get(w)
             if j is not None: R_.append(i); C_.append(j); D_.append(IDF[j])
     X = sp.csr_matrix((D_, (R_, C_)), shape=(len(L), len(VO))); n = np.sqrt(np.asarray(X.multiply(X).sum(1)).ravel()) + 1e-9; return sp.diags(1 / n) @ X, n
-U, UNn = mat(TXT); ULEI = np.array([u[0] for u in UN]); ARTI = {}; UA = np.array([ARTI.setdefault(u[:2], len(ARTI)) for u in UN]); AL = list(ARTI); print('trechos de lei:', len(UN), 'artigos:', len(AL))
+U, UNn = mat(TXT); ULEI = np.array([u[0] for u in UN]); ARTI = {}; UART = np.array([ARTI.setdefault(u[:2], len(ARTI)) for u in UN]); AL = list(ARTI); print('trechos de lei:', len(UN), 'artigos:', len(AL))
 CORTE = re.compile(r'(?<=[.;:?!])\s+|\s(?:\(?[A-Ea-e]\)|[A-E])\s+(?=[A-ZÀ-Úa-z“"])')
 def pedacos(tx, cm):
     P_ = [x.strip() for x in CORTE.split(re.sub(r'\s+', ' ', tx)) if x and len(x.strip()) > 24]; o = []
@@ -61,7 +61,7 @@ def acha(qs):
     out = [None] * len(qs); G = collections.defaultdict(list)
     for i, q in enumerate(qs): G[q[0]].append(i)
     for k, I in G.items():
-        if k not in SUB: ix = np.flatnonzero(np.isin(ULEI, list(DE[k]))); ix = ix[np.argsort(UA[ix], kind='stable')]; au = UA[ix]; ini = np.flatnonzero(np.r_[True, au[1:] != au[:-1]]) if len(ix) else ix; SUB[k] = (ix, U[ix].T.tocsr() if len(ix) else None, ini, np.r_[ini[1:], len(ix)])
+        if k not in SUB: ix = np.flatnonzero(np.isin(ULEI, list(DE[k]))); ix = ix[np.argsort(UART[ix], kind='stable')]; au = UART[ix]; ini = np.flatnonzero(np.r_[True, au[1:] != au[:-1]]) if len(ix) else ix; SUB[k] = (ix, U[ix].T.tocsr() if len(ix) else None, ini, np.r_[ini[1:], len(ix)])
         ix, UT, ini, fim_ = SUB[k]
         if not len(ix): continue
         for b in range(0, len(I), 60):
@@ -73,7 +73,7 @@ def acha(qs):
                 w = np.flatnonzero(dono == i); r = R_[w]; seg = SG[w]; best = seg.max(0)
                 # vários pedaços da questão no mesmo artigo reforçam
                 top = (np.partition(seg, len(w) - 3, axis=0)[-3:] if len(w) > 3 else seg).sum(0); nt = best + .35 * (top - best); a = int(nt.argmax()); g = nt[a]; nt2 = nt.copy(); nt2[a] = 0; l = ini[a] + int(r[:, ini[a]:fim_[a]].max(0).argmax()); u = UN[ix[l]][2]
-                out[i] = (float(g), float(g - nt2.max()), AL[UA[ix[l]]], u)
+                out[i] = (float(g), float(g - nt2.max()), AL[UART[ix[l]]], u)
     return out
 def principal():
     lista = json.load(open(LISTA, encoding='utf8')); P = []

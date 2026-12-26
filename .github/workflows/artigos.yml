@@ -23,7 +23,7 @@ jobs:
             provas2-${{ hashFiles('tools/provas.json') }}-
             provas2-
       - run: pip install -q scikit-learn numpy scipy pymupdf
-      - run: python tools/leis_texto.py leis-texto 2>&1 | tee leis.log
+      - run: python -u tools/leis_texto.py leis-texto 2>&1 | tee leis.log
       - run: SO_TEXTOS=1 python -u tools/artigos_prova.py tools/provas.json saida leis-texto 2>&1 | tee baixa.log
         timeout-minutes: 60
       - uses: actions/cache/save@v4
@@ -38,5 +38,5 @@ jobs:
         env:
           TK: ${{ github.token }}
         run: |
-          rm -rf /tmp/b && mkdir -p /tmp/b && for d in saida saida.log baixa.log leis-texto leis.log; do [ -e "$d" ] && cp -r "$d" /tmp/b/; done
+          rm -rf /tmp/b && mkdir -p /tmp/b && for d in saida saida.log baixa.log leis-bruto leis-texto leis.log; do [ -e "$d" ] && cp -r "$d" /tmp/b/; done
           cd /tmp/b && git init -q && git checkout -q -b bastidores-artigos && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm "contagens" && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-artigos
