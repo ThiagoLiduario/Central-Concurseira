@@ -14959,7 +14959,184 @@
   "ano": 2022,
   "banca": "Fumarc",
   "url": "https://portal.trt3.jus.br/internet/transparencia/pessoal-1/concursos/servidor-1/download/editais-concurso-2022/ANEXO_II___Conteudos_Programaticos.pdf",
-  "tx": 1
+  "ler": {
+   "mat": [
+    "Noções de Segurança Institucional"
+   ],
+   "troca": [
+    [
+     "^\\(Para os cargos/áreas/especialidades de nível médio e superior, exceto[\\s\\S]*?Área Administrativa\\)",
+     ""
+    ],
+    [
+     "^\\(Para os cargos de Analista Judiciário - Área Judiciária - Especialidade[\\s\\S]*?Área Administrativa\\s*$",
+     ""
+    ],
+    [
+     "^CONHECIMENTOS GERAIS\\s+(?=LÍNGUA PORTUGUESA \\(NÍVEL MÉDIO/SUPERIOR\\))",
+     "CONHECIMENTOS GERAIS (EXCETO PARA OS CARGOS 901, 902 E 903)\n"
+    ],
+    [
+     "^CONHECIMENTOS GERAIS\\s+(?=LÍNGUA PORTUGUESA \\(NÍVEL SUPERIOR\\))",
+     "CONHECIMENTOS GERAIS (APENAS PARA OS CARGOS 901, 902 E 903)\n"
+    ],
+    [
+     "^(LÍNGUA PORTUGUESA|NOÇÕES DE INFORMÁTICA) \\(NÍVEL [^)]*\\)",
+     "$1"
+    ],
+    [
+     "^CONHECIMENTOS ESPECÍFICOS\\s+\\(NÍVEL (?:MÉDIO|SUPERIOR)\\)",
+     "CONHECIMENTOS ESPECÍFICOS"
+    ],
+    [
+     "^TÉCNICO JUDICIÁRIO – ÁREA ADMINISTRATIVA\\s*(?=\\n+NOÇÕES)",
+     "CARGO 801: TÉCNICO JUDICIÁRIO – ÁREA ADMINISTRATIVA\n"
+    ],
+    [
+     "^TÉCNICO JUDICIÁRIO – ÁREA ADMINISTRATIVA – ESPECIALIDADE AGENTE DE\\s+POLÍCIA JUDICIAL",
+     "CARGO 802: TÉCNICO JUDICIÁRIO – ÁREA ADMINISTRATIVA – ESPECIALIDADE AGENTE DA POLÍCIA JUDICIAL"
+    ],
+    [
+     "^TÉCNICO JUDICIÁRIO – ÁREA ADMINISTRATIVA – ESPECIALIDADE CONTABILIDADE",
+     "CARGO 803: TÉCNICO JUDICIÁRIO – ÁREA ADMINISTRATIVA – ESPECIALIDADE CONTABILIDADE"
+    ],
+    [
+     "^TÉCNICO JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE\\s+ENFERMAGEM DO TRABALHO",
+     "CARGO 804: TÉCNICO JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ENFERMAGEM DO TRABALHO"
+    ],
+    [
+     "^TÉCNICO JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE\\s+TECNOLOGIA DA INFORMAÇÃO",
+     "CARGO 805: TÉCNICO JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE TECNOLOGIA DA INFORMAÇÃO"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA JUDICIÁRIA – ESPECIALIDADE OFICIAL DE JUSTIÇA\\s+AVALIADOR FEDERAL",
+     "CARGO 901: ANALISTA JUDICIÁRIO – ÁREA JUDICIÁRIA – ESPECIALIDADE OFICIAL DE JUSTIÇA AVALIADOR FEDERAL"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA JUDICIÁRIA\\s*(?=\\n+DIREITO)",
+     "CARGO 902: ANALISTA JUDICIÁRIO – ÁREA JUDICIÁRIA\n"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA ADMINISTRATIVA\\s*(?=\\n+DIREITO)",
+     "CARGO 903: ANALISTA JUDICIÁRIO – ÁREA ADMINISTRATIVA\n"
+    ],
+    [
+     "ESPECIALIDADE SERVIÇO\\s+SOCIAL",
+     "ESPECIALIDADE SERVIÇO SOCIAL"
+    ],
+    [
+     "^NOCÕES DE SEGURANÇA",
+     "NOÇÕES DE SEGURANÇA"
+    ],
+    [
+     "^(ANALISTA JUDICIÁRIO – ÁREA ADMINISTRATIVA – ESPECIALIDADE)\\s+CONTABILIDADE",
+     "$1 CONTABILIDADE"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA ADMINISTRATIVA – ESPECIALIDADE CONTABILIDADE",
+     "CARGO 910: ANALISTA JUDICIÁRIO – ÁREA ADMINISTRATIVA – ESPECIALIDADE CONTABILIDADE"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ARQUIVOLOGIA\\s*$",
+     "CARGO 911: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ARQUIVOLOGIA"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?COMUNICAÇÃO\\s+SOCIAL\\s*$",
+     "CARGO 912: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE COMUNICAÇÃO SOCIAL"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ENGENHARIA\\s+\\(MECÂNICA\\)\\s*$",
+     "CARGO 913: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ENGENHARIA (MECÂNICA)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ESTATÍSTICA\\s*$",
+     "CARGO 914: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ESTATÍSTICA"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ARQUITETURA\\s*$",
+     "CARGO 915: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ARQUITETURA"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ENGENHARIA\\s+\\(CIVIL\\)\\s*$",
+     "CARGO 916: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ENGENHARIA CIVIL"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ENGENHARIA\\s+\\(ELÉTRICA\\)\\s*$",
+     "CARGO 917: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ENGENHARIA (ELÉTRICA)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ENGENHARIA\\s+\\(SEGURANÇA\\s+DO\\s+TRABALHO\\)\\s*$",
+     "CARGO 918: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ENGENHARIA (SEGURANÇA DO TRABALHO)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?FISIOTERAPIA\\s*$",
+     "CARGO 919: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE FISIOTERAPIA"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?MEDICINA\\s+\\(CARDIOLOGIA\\)\\s*$",
+     "CARGO 920: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE MEDICINA (CARDIOLOGIA)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?MEDICINA\\s+\\(DO\\s+TRABALHO\\)\\s*$",
+     "CARGO 921: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE MEDICINA (DO TRABALHO)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?MEDICINA\\s+\\(PSIQUIATRIA\\)\\s*$",
+     "CARGO 922: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE MEDICINA (PSIQUIATRIA)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?MEDICINA\\s*$",
+     "CARGO 923: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE MEDICINA"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ODONTOLOGIA\\s+\\(ENDODONTIA\\)\\s*$",
+     "CARGO 924: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ODONTOLOGIA (ENDODONTIA)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ODONTOLOGIA\\s+\\(PEDIATRIA\\)\\s*$",
+     "CARGO 925: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ODONTOLOGIA (PEDIATRIA)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ODONTOLOGIA\\s+\\(PRÓTESE\\)\\s*$",
+     "CARGO 926: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ODONTOLOGIA (PRÓTESE)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ODONTOLOGIA\\s+\\(PERIODONTIA\\)\\s*$",
+     "CARGO 927: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ODONTOLOGIA (PERIODONTIA)"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?ODONTOLOGIA\\s*$",
+     "CARGO 928: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE ODONTOLOGIA"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?PSICOLOGIA\\s*$",
+     "CARGO 929: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE PSICOLOGIA"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?SERVIÇO\\s+SOCIAL\\s*$",
+     "CARGO 930: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE SERVIÇO SOCIAL"
+    ],
+    [
+     "^ANALISTA JUDICIÁRIO – ÁREA APOIO\\s+ESPECIALI(?:ZADO|DADE) –\\s+(?:ESPECIALIDADE\\s+)?TECNOLOGIA\\s+DA\\s+INFORMAÇÃO\\s*$",
+     "CARGO 931: ANALISTA JUDICIÁRIO – ÁREA APOIO ESPECIALIZADO – ESPECIALIDADE TECNOLOGIA DA INFORMAÇÃO"
+    ]
+   ]
+  },
+  "prova": "2022-10-23",
+  "quad": [
+   [
+    "^Técnico",
+    "Língua Portuguesa 15; Noções de Informática 5; Legislação 5; Noções de Direito Constitucional, Noções de Direito Administrativo 5; * 30"
+   ],
+   [
+    "Oficial de Justiça|Área Judiciária$|Área Administrativa$|^x",
+    "Língua Portuguesa 15; Noções de Informática 5; Legislação 10; * 30"
+   ],
+   [
+    ".",
+    "Língua Portuguesa 15; Noções de Informática 5; Legislação 5; Noções de Direito Constitucional, Noções de Direito Administrativo 5; * 30"
+   ]
+  ]
  },
  {
   "id": "dpemg-serv-2023",
@@ -14972,7 +15149,7 @@
   "cargos": [],
   "ano": 2023,
   "banca": "Fundep",
-  "url": "https://blog.ceisc.com.br/wp-content/uploads/2023/06/Edital-Concurso-DPE-MG-2023.pdf",
+  "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-dpe-mg-edital-1-2023.pdf",
   "tx": 1
  },
  {
@@ -15334,18 +15511,41 @@
   }
  },
  {
-  "id": "mprr-serv-2022",
+  "id": "mprr-promotor-2022",
   "sigla": "MP/RR",
   "orgao": "Ministério Público de Roraima",
   "uf": "RR",
   "area": "mp",
-  "nome": "",
+  "nome": "Promotor de Justiça Substituto",
   "filtro": "",
   "cargos": [],
   "ano": 2022,
-  "banca": "",
+  "banca": "Instituto AOCP",
   "url": "https://cj.estrategia.com/portal/wp-content/uploads/2022/10/15083105/Edital-MPRR.pdf",
-  "tx": 1
+  "ler": {
+   "mat": [
+    "Interesses Difusos, Coletivos e Individuais Homogêneos e Mecanismos de Tutela",
+    "Interesses Difusos, Coletivos e Individuais, Homogêneos e Mecanismos de Tutela"
+   ],
+   "troca": [
+    [
+     "^JANAÍNA CARNEIRO COSTA[\\s\\S]*?(?=^ANEXO|$(?![\\s\\S]))",
+     "\nANEXO III\n"
+    ]
+   ],
+   "nomes": [
+    [
+     "^Interesses Difusos",
+     "Interesses Difusos, Coletivos e Individuais Homogêneos"
+    ]
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Direito Penal 14; Direito Processual Penal 12; Direito Civil 10; Direito Processual Civil 10; Direito Constitucional 12; Direito da Infância e da Juventude 6; Interesses Difusos, Coletivos e Individuais Homogêneos 13; Direitos Humanos 6; Direito Administrativo 10; Direito Eleitoral 4; Legislação do Ministério Público 3"
+   ]
+  ]
  },
  {
   "id": "dpepr-serv-2023",
@@ -15691,6 +15891,23 @@
   "ano": 2023,
   "banca": "FGV",
   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/11.05-edital-tecnico-final-retificado.pdf",
-  "tx": 1
+  "ler": {
+   "troca": [
+    [
+     "^TÉCNICO \\(NÍVEL MÉDIO\\)\\s*$",
+     ""
+    ],
+    [
+     "^ÁREA: (?:APOIO ESPECIALIZADO – ESPECIALIDADE: |INFORMÁTICA – ESPECIALIDADE: )?",
+     "TÉCNICO – "
+    ]
+   ]
+  },
+  "quad": [
+   [
+    ".",
+    "Língua Portuguesa 20; Raciocínio Lógico-Matemático 12; Legislação 8; * 30"
+   ]
+  ]
  }
 ]
