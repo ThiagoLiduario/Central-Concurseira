@@ -61,36 +61,44 @@ def acha(qs):
     out = [None] * len(qs); G = collections.defaultdict(list)
     for i, q in enumerate(qs): G[q[0]].append(i)
     for k, I in G.items():
-        if k not in SUB: ix = np.flatnonzero(np.isin(ULEI, list(DE[k]))); SUB[k] = (ix, U[ix].T.tocsc() if len(ix) else None)
-        ix, UT = SUB[k]
+        if k not in SUB: ix = np.flatnonzero(np.isin(ULEI, list(DE[k]))); ix = ix[np.argsort(UA[ix], kind='stable')]; au = UA[ix]; ini = np.flatnonzero(np.r_[True, au[1:] != au[:-1]]) if len(ix) else ix; SUB[k] = (ix, U[ix].T.tocsr() if len(ix) else None, ini, np.r_[ini[1:], len(ix)])
+        ix, UT, ini, fim_ = SUB[k]
         if not len(ix): continue
         for b in range(0, len(I), 60):
             bl = I[b:b + 60]; S, dono = [], []
             for i in bl:
                 for s in pedacos(qs[i][1], qs[i][2]): S.append(tok(s)); dono.append(i)
-            X, n = mat(S); R_ = np.asarray((X @ UT).todense()); dono = np.array(dono); au = UA[ix]
+            X, n = mat(S); R_ = (X @ UT).toarray(); dono = np.array(dono); SG = np.maximum.reduceat(R_, ini, axis=1)
             for i in bl:
-                r = R_[dono == i]; mx = r.max(0); best = np.zeros(len(AL)); np.maximum.at(best, au, mx)
+                w = np.flatnonzero(dono == i); r = R_[w]; seg = SG[w]; best = seg.max(0)
                 # vários pedaços da questão no mesmo artigo reforçam
-                seg = np.zeros((r.shape[0], len(AL)), dtype=np.float32); [np.maximum.at(seg[z], au, r[z]) for z in range(r.shape[0])]; top = -np.sort(-seg, axis=0)[:3].sum(0); nt = best + .35 * (top - best); a = int(nt.argmax()); g = nt[a]; nt2 = nt.copy(); nt2[a] = 0; j = np.flatnonzero(au == a); u = UN[ix[j[mx[j].argmax()]]][2]
-                out[i] = (float(g), float(g - nt2.max()), AL[a], u)
+                top = (np.partition(seg, len(w) - 3, axis=0)[-3:] if len(w) > 3 else seg).sum(0); nt = best + .35 * (top - best); a = int(nt.argmax()); g = nt[a]; nt2 = nt.copy(); nt2[a] = 0; l = ini[a] + int(r[:, ini[a]:fim_[a]].max(0).argmax()); u = UN[ix[l]][2]
+                out[i] = (float(g), float(g - nt2.max()), AL[UA[ix[l]]], u)
     return out
 def principal():
     lista = json.load(open(LISTA, encoding='utf8')); P = []
     from multiprocessing import get_context
-    with get_context('fork').Pool(4) as po: po.map(texto, [p['u'] for p in lista], chunksize=4)
+    if os.environ.get('SO_TEXTOS'):
+        for f in glob.glob(os.path.join(CACHE, '*.no')): os.remove(f)
+        T0 = time.time(); n = 0
+        with get_context('fork').Pool(8) as po:
+            for x in po.imap_unordered(texto, [p['u'] for p in lista], chunksize=1):
+                n += 1
+                if n % 50 == 0: print(n, 'cadernos', round(time.time() - T0), 's', flush=True)
+        print('sem arquivo:', len(glob.glob(os.path.join(CACHE, '*.no')))); return
+    rel = lambda x, T=[time.time()]: (print(f'[{time.time() - T[0]:.0f} s] {x}', flush=True), T.__setitem__(0, time.time()))
     for p in lista:
         t = texto(p['u'])
         if len(t) < 3000: continue
         qs, ce = le(t); pf = p.get('perfil') or perfil(p.get('t', ''), t, p['orgao'])
         if pf == 'outro' and p.get('parte') != 'g': continue
         P.append(dict(p, perfil=pf, parte='' if p.get('perfil') else p.get('parte', ''), ce=ce, q=qs))
-    X, Y = editais(); ne = len(X)
+    rel('cadernos lidos'); X, Y = editais(); ne = len(X)
     for p in P:
         for n, k, tx, cm in p['q']:
             if k and '|' not in k and k in M or k in ('x:legislacao institucional', 'x:direito notarial e registral', 'x:direitos difusos', 'x:auditoria', 'x:economia', 'x:direito economico', 'eti'): X.append(deac(cm + ' ' + tx)[:2500]); Y.append(k)
     c = collections.Counter(Y); ok = [i for i, y in enumerate(Y) if c[y] >= 25]; V = TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_df=.25, sublinear_tf=True, max_features=160000); W = np.array([.35 if i < ne else 1. for i in ok])
-    clf = LogisticRegression(C=12, max_iter=90).fit(V.fit_transform([X[i] for i in ok]), [Y[i] for i in ok], sample_weight=W); print('cadernos:', len(P), 'questões:', sum(len(p['q']) for p in P)); Q = []
+    clf = LogisticRegression(C=12, max_iter=90).fit(V.fit_transform([X[i] for i in ok]), [Y[i] for i in ok], sample_weight=W); print('cadernos:', len(P), 'questões:', sum(len(p['q']) for p in P)); Q = []; rel('classificador pronto')
     for ip, p in enumerate(P):
         for (n, k, tx, cm), r in zip(p['q'], seq(p, V, clf)):
             r = k if k and '|' not in k else r; r = str(r); te = None
@@ -98,7 +106,7 @@ def principal():
                 di, dc = deac(tx), deac(cm); s = max(((nota(di, f, w) + (.3 * nota(dc, f, w) if cm else 0), -i) for i, (_, f, w) in enumerate(M[r]['t'])))
                 if s[0] >= 1: te = -s[1]
             Q.append((ip, n, r, te, tx, cm, cita(deac(cm + ' ' + tx))))
-    D_ = [q for q in Q if q[2] in DE]; print('questões de matéria com lei:', len(D_), '; citam artigo:', sum(bool(q[6]) for q in D_)); A_ = acha([(q[2], q[4], q[5]) for q in D_])
+    rel('matéria, tema e citação'); D_ = [q for q in Q if q[2] in DE]; print('questões de matéria com lei:', len(D_), '; citam artigo:', sum(bool(q[6]) for q in D_)); A_ = acha([(q[2], q[4], q[5]) for q in D_]); rel('comparação com o texto das leis')
     # conferência: nas que citam, o texto (sem o número) leva ao mesmo artigo?
     V_ = [(a[0], a[1], a[2] in q[6], a[2][0] in {c for c, _ in q[6]}, q[2]) for q, a in zip(D_, A_) if q[6] and a]; print('conferência em', len(V_), 'questões que citam o artigo')
     for g in (0, .3, .4, .5, .6, .7, .8, .9, 1.0, 1.2):

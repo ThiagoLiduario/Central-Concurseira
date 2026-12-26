@@ -14,14 +14,15 @@ M = carrega(termos=False)
 def baixa(u):
     h = os.path.join(CACHE, hashlib.sha1(u.encode()).hexdigest()[:16] + '.pdf')
     if os.path.exists(h): return h
-    for t in range(3):
+    if os.path.exists(h + '.no'): return None
+    for t in range(2):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(urllib.request.quote(u, safe=':/?&=%#+,;@()'), headers={'User-Agent': UA}), timeout=90); b = r.read()
+            r = urllib.request.urlopen(urllib.request.Request(urllib.request.quote(u, safe=':/?&=%#+,;@()'), headers={'User-Agent': UA}), timeout=45); b = r.read()
             if b[:5] != b'%PDF-': raise ValueError('não é PDF')
             open(h, 'wb').write(b); time.sleep(1.2); return h
         except Exception as e:
             erro = e; time.sleep(4 * (t + 1))
-    print('  x', u[-80:], erro); return None
+    open(h + '.no', 'w').write(str(erro)); print('  x', u[-80:], erro, flush=True); return None
 def linhas(pg, x0, x1):
     """linhas de uma faixa da página, de cima para baixo; o número na margem fica na mesma linha do texto"""
     W = [w for w in pg.get_text('words') if x0 <= (w[0] + w[2]) / 2 < x1 and 36 < w[1] < pg.rect.height - 30]; W.sort(key=lambda w: ((w[1] + w[3]) / 2, w[0])); L = []
