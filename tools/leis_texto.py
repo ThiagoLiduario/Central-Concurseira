@@ -20,7 +20,7 @@ def linhas(h):
     return [x for x in (re.sub(r'\s+', ' ', l).strip() for l in h.split('\n')) if x]
 NIV = {'parte': 0, 'livro': 1, 'titulo': 2, 'capitulo': 3, 'secao': 4, 'subsecao': 5}
 def parse(L, cf='', c=''):
-    arts, sec, pend, cur, p = [], {}, None, None, ''; fora, ult = False, 0
+    arts, sec, pend, cur, p = [], {}, None, None, ''; fora, ult = False, 0; rub = ''
     aspas = sum(1 for l in L if re.match(r'["“]\s*Art', l)) < .5 * sum(1 for l in L if re.match(r'["“]?\s*Art', l))
     if cf == 'ADCT': i = max([k for k, l in enumerate(L) if re.match(r'ATO DAS DISPOSI', l)] or [0]); L = L[i:]
     for l in L:
@@ -41,6 +41,7 @@ def parse(L, cf='', c=''):
             if aspas and (asp or fora and not ult <= nu <= ult + 6): fora = True; cur = {'n': '0', 's': [], 'u': []}; pend = None; continue
             fora = False; ult = nu
             pend = None; cur = {'n': m[1].replace('.', '') + let, 's': [sec[j][1] or sec[j][0] for j in sorted(sec)], 'u': []}; arts.append(cur); p = ''
+            if rub: cur['r'] = rub; rub = ''
             if tx1: cur['u'].append(['', tx1])
             continue
         if pend is not None and len(x) < 230 and not re.match(r'^(§|[IVXL]+ ?[-–]|[a-z]\))', x): sec[pend][1] = x; pend = None; continue
@@ -53,6 +54,8 @@ def parse(L, cf='', c=''):
         if m: b = re.sub(r'( |^)[a-z]$', '', cur['u'][-1][0]) if cur['u'] else ''; cur['u'].append([(b + ' ' if b else '') + m[1], m[2]]); continue
         if cur['u'] and (re.match(r'(?i)^penas?\b', x) or len(x) > 25 and re.search(r'[.;:,]$', x) and not re.match(r'^(Bras[íi]lia|Este texto|\*|Rio de Janeiro)', x)): cur['u'][-1][1] += ' ' + x
         elif not cur['u'] and len(x) > 12: cur['u'].append(['', x])
+        elif len(x) < 110 and x[:1].isupper() and not re.search(r'[.;:,]$', x): rub = x; continue # rubrica do artigo seguinte ("Homicídio simples")
+        rub = ''
     D = {} # artigo repetido (redação antiga sem risco): fica o último com texto
     for a in arts:
         a['u'] = [u for u in a['u'] if len(u[1]) > 3]

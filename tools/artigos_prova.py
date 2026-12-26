@@ -56,24 +56,32 @@ def pedacos(tx, cm):
     for x in P_: o.append(x) if len(x) < 420 else o.extend(x[i:i + 380] for i in range(0, len(x), 300))
     return (o + ([cm[-380:]] if cm else []))[:22] or [tx[:380]]
 SUB = {}
-def acha(qs):
-    """qs: [(matéria, texto, comando, proíbe)] -> [(nota, folga, artigo, trecho)] do melhor artigo entre as leis da matéria"""
-    out = [None] * len(qs); G = collections.defaultdict(list)
+# o artigo inteiro e os títulos da parte da lei em que ele está ("Dos Embargos de Declaração"), com a rubrica
+ATX = [set() for _ in AL]
+for u, a in zip(TXT, UART): ATX[a].update(u)
+TIT = {(c, a['n']): tok(' '.join([a.get('r', ''), *a['s'][-2:]])) for c, A in LEI.items() for a in A}
+G_, _ = mat(ATX); H_, _ = mat([TIT[a] for a in AL]); ALEI = np.array([a[0] for a in AL]); PU = np.array([sum(IDF[VO[w]] for w in set(t)) + 1e-9 for t in TXT])
+def acha(qs, K=12):
+    """qs: [(matéria, texto, comando)] -> candidatos de cada questão: [(artigo, trecho, medidas)], entre as leis da matéria"""
+    out = [[] for _ in qs]; G = collections.defaultdict(list)
     for i, q in enumerate(qs): G[q[0]].append(i)
     for k, I in G.items():
-        if k not in SUB: ix = np.flatnonzero(np.isin(ULEI, list(DE[k]))); ix = ix[np.argsort(UART[ix], kind='stable')]; au = UART[ix]; ini = np.flatnonzero(np.r_[True, au[1:] != au[:-1]]) if len(ix) else ix; SUB[k] = (ix, U[ix].T.tocsr() if len(ix) else None, ini, np.r_[ini[1:], len(ix)])
-        ix, UT, ini, fim_ = SUB[k]
+        if k not in SUB:
+            ix = np.flatnonzero(np.isin(ULEI, list(DE[k]))); ix = ix[np.argsort(UART[ix], kind='stable')]; au = UART[ix]; ini = np.flatnonzero(np.r_[True, au[1:] != au[:-1]]) if len(ix) else ix
+            SUB[k] = (ix, U[ix].T.tocsr() if len(ix) else None, ini, np.r_[ini[1:], len(ix)], G_[au[ini]].T.tocsr() if len(ix) else None, H_[au[ini]].T.tocsr() if len(ix) else None)
+        ix, UT, ini, fim_, GT, HT = SUB[k]
         if not len(ix): continue
         for b in range(0, len(I), 60):
             bl = I[b:b + 60]; S, dono = [], []
             for i in bl:
                 for s in pedacos(qs[i][1], qs[i][2]): S.append(tok(s)); dono.append(i)
-            X, n = mat(S); R_ = (X @ UT).toarray(); dono = np.array(dono); SG = np.maximum.reduceat(R_, ini, axis=1)
-            for i in bl:
-                w = np.flatnonzero(dono == i); r = R_[w]; seg = SG[w]; best = seg.max(0)
-                # vários pedaços da questão no mesmo artigo reforçam
-                top = (np.partition(seg, len(w) - 3, axis=0)[-3:] if len(w) > 3 else seg).sum(0); nt = best + .35 * (top - best); a = int(nt.argmax()); g = nt[a]; nt2 = nt.copy(); nt2[a] = 0; l = ini[a] + int(r[:, ini[a]:fim_[a]].max(0).argmax()); u = UN[ix[l]][2]
-                out[i] = (float(g), float(g - nt2.max()), AL[UART[ix[l]]], u)
+            X, n = mat(S); R_ = (X @ UT).toarray(); dono = np.array(dono); SG = np.maximum.reduceat(R_, ini, axis=1); PS = np.array([sum(IDF[VO[w]] for w in set(t) if w in VO) + 1e-9 for t in S])
+            XQ, _ = mat([tok(qs[i][1] + ' ' + qs[i][2]) for i in bl]); RG = (XQ @ GT).toarray(); RH = (XQ @ HT).toarray()
+            for z, i in enumerate(bl):
+                w = np.flatnonzero(dono == i); r = R_[w]; seg = SG[w]; best = seg.max(0); o3 = np.sort(seg, axis=0)[-3:].sum(0) - best; pre = best + .35 * o3 + .6 * RG[z] + .3 * RH[z]; win = np.bincount(seg.argmax(1), minlength=len(ini))
+                for a in np.argsort(-pre)[:K]:
+                    f = r[:, ini[a]:fim_[a]]; pi, l = np.unravel_index(f.argmax(), f.shape); u = ix[ini[a] + l]; t = set(S[w[pi]]); com = sum(IDF[VO[x]] for x in t & set(TXT[u]) if x in VO)
+                    out[i].append((AL[UART[u]], UN[u][2], [round(float(v), 3) for v in (best[a], o3[a], RG[z][a], RH[z][a], com / PU[u], com / PS[w[pi]], win[a] / len(w), np.log1p(com), np.log1p(fim_[a] - ini[a]))]))
     return out
 def principal():
     lista = json.load(open(LISTA, encoding='utf8')); P = []
@@ -101,27 +109,27 @@ def principal():
     clf = LogisticRegression(C=12, max_iter=90).fit(V.fit_transform([X[i] for i in ok]), [Y[i] for i in ok], sample_weight=W); print('cadernos:', len(P), 'questões:', sum(len(p['q']) for p in P)); Q = []; rel('classificador pronto')
     for ip, p in enumerate(P):
         for (n, k, tx, cm), r in zip(p['q'], seq(p, V, clf)):
-            r = k if k and '|' not in k else r; r = str(r); te = None
+            r = k if k and '|' not in k else r; r = str(r); te = None; no = []
             if r in M:
-                di, dc = deac(tx), deac(cm); s = max(((nota(di, f, w) + (.3 * nota(dc, f, w) if cm else 0), -i) for i, (_, f, w) in enumerate(M[r]['t'])))
+                di, dc = deac(tx), deac(cm); no = [nota(di, f, w) + (.3 * nota(dc, f, w) if cm else 0) for _, f, w in M[r]['t']]; s = max((v, -i) for i, v in enumerate(no))
                 if s[0] >= 1: te = -s[1]
-            Q.append((ip, n, r, te, tx, cm, cita(deac(cm + ' ' + tx))))
+            d_ = deac(cm + ' ' + tx); Q.append((ip, n, r, te, tx, cm, cita(d_), no, {c for c, x in RX.items() if x.search(d_)}))
     rel('matéria, tema e citação'); D_ = [q for q in Q if q[2] in DE]; print('questões de matéria com lei:', len(D_), '; citam artigo:', sum(bool(q[6]) for q in D_)); A_ = acha([(q[2], q[4], q[5]) for q in D_]); rel('comparação com o texto das leis')
-    # conferência: nas que citam, o texto (sem o número) leva ao mesmo artigo?
-    V_ = [(a[0], a[1], a[2] in q[6], a[2][0] in {c for c, _ in q[6]}, q[2]) for q, a in zip(D_, A_) if q[6] and a]; print('conferência em', len(V_), 'questões que citam o artigo')
-    for g in (0, .3, .4, .5, .6, .7, .8, .9, 1.0, 1.2):
-        for f in (0, .08, .15):
-            z = [v for v in V_ if v[0] >= g and v[1] >= f]; al = sum(1 for a in A_ if a and a[0] >= g and a[1] >= f)
-            if z: print(f'  nota ≥ {g:.1f} folga ≥ {f:.2f}: {sum(v[2] for v in z)}/{len(z)} = {sum(v[2] for v in z) / len(z):.0%} (mesma lei {sum(v[3] for v in z) / len(z):.0%}); vale para {al} questões')
-    nm = {k: [x[0] for x in m['t']] for k, m in M.items()}
-    # segunda conferência, sem citação: o artigo achado está entre os do tema que o classificador deu?
-    def tm(k, i):
-        n = nm[k][i]; return next((v for (a, b), v in TEMA.items() if a == k and (b == n or n.startswith(b))), None)
-    for g in (0, .4, .6, .8, 1.0):
-        z = [a[2] in tm(q[2], q[3]) for q, a in zip(D_, A_) if a and a[0] >= g and not q[6] and q[3] is not None and tm(q[2], q[3])]
-        if z: print(f'  sem citação, nota ≥ {g}: no tema {sum(z)}/{len(z)} = {sum(z) / len(z):.0%}')
-    H = [[ip, n, k, te, sorted(map(list, ci)), [round(a[0], 3), round(a[1], 3), *a[2], a[3]] if a else None] for (ip, n, k, te, _, _, ci), a in zip(D_, A_)]
-    json.dump({'provas': [dict(id=p['id'], perfil=p['perfil'], banca=p['banca'], ano=p.get('ano'), orgao=p.get('orgao', ''), parte=p.get('parte', ''), n=len(p['q']), ce=p['ce']) for p in P], 'q': H}, open(os.path.join(SAI, 'artigos_prova.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    for per in ('agu', 'proc_est', 'delegado', 'juiz_est'):
-        ct = collections.Counter(tuple(x) for q in H if P[q[0]]['perfil'] == per for x in (q[4] or ([q[5][2:4]] if q[5] and q[5][0] >= .7 else []))); print(per, [(f'{a} {b}', n) for (a, b), n in ct.most_common(25)])
+    nm = {k: [x[0] for x in m['t']] for k, m in M.items()}; TEM = {}
+    for (k, b), v in TEMA.items():
+        for i, n in enumerate(nm.get(k, [])):
+            if n == b or n.startswith(b): TEM[k, i] = v
+    DEL = collections.defaultdict(list) # temas em que cada artigo aparece
+    for (k, i), v in TEM.items():
+        for a in v: DEL[k, a].append(i)
+    # medidas de cada candidato, só números: quem escolhe o artigo é tools/artigos_mede.py
+    O = []
+    for (ip, n, k, te, _, _, ci, no, ls), C in zip(D_, A_):
+        mx = max(no or [0]) or 1; L_ = []
+        for a, u, f in C:
+            t = [no[i] for i in DEL.get((k, a), ()) if i < len(no)]; L_.append([*a, u, f + [round(max(t or [0]) / mx, 2), round(max(t or [0]), 1), int(bool(t)), 1 if a[0] in ls else -1 if ls else 0, int(te is not None and a in TEM.get((k, te), ()))]])
+        O.append([ip, n, k, te, sorted(map(list, ci)), sorted(ls), L_])
+    import gzip
+    json.dump({'provas': [dict(id=p['id'], perfil=p['perfil'], banca=p['banca'], ano=p.get('ano'), orgao=p.get('orgao', ''), parte=p.get('parte', ''), n=len(p['q']), ce=p['ce']) for p in P], 'q': O}, gzip.open(os.path.join(SAI, 'artigos_prova.json.gz'), 'wt', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    print('no tema:', sum(1 for q in O if q[3] is not None and q[6] and q[6][0][3][-1]), 'de', len(O))
 principal()
