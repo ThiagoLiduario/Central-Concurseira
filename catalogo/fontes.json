@@ -1517,7 +1517,35 @@
   "url": "https://cdn.cebraspe.org.br/concursos/cpnuje_24/arquivos/EDITAL_1_2024_CPNUJE_ABERTURA.PDF",
   "banca": "",
   "v": 1,
-  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti"
+  "tira": "Apoio Espec|Agente (da|de) Pol|Contador|Assistente Social|Psic[óo]log|Engenheiro|[ÁA]rea Ti",
+  "vale": [
+   "TRE/AC",
+   "TRE/AL",
+   "TRE/AM",
+   "TRE/AP",
+   "TRE/BA",
+   "TRE/CE",
+   "TRE/DF",
+   "TRE/ES",
+   "TRE/GO",
+   "TRE/MA",
+   "TRE/MG",
+   "TRE/MS",
+   "TRE/MT",
+   "TRE/PA",
+   "TRE/PB",
+   "TRE/PE",
+   "TRE/PI",
+   "TRE/PR",
+   "TRE/RJ",
+   "TRE/RN",
+   "TRE/RO",
+   "TRE/RR",
+   "TRE/RS",
+   "TRE/SC",
+   "TRE/SE",
+   "TRE/SP"
+  ]
  },
  {
   "id": "trf2-serv-2024",
@@ -10479,6 +10507,9 @@
      }
     ]
    }
+  ],
+  "vale": [
+   "MPDFT"
   ]
  },
  {

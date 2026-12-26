@@ -31,6 +31,7 @@ const cabeca = (t, d, url, extra = '') => `<!DOCTYPE html>
 
 const IDX = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/index.json'), 'utf8')).editais, P = [], FORA = [];
 for (const e of IDX) {
+  if (e.un) continue; // concurso unificado: a página é a do edital original
   const E = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/editais', e.id + '.json'), 'utf8'));
   for (const [i, c] of e.cargos.entries()) {
     if (await pg.evaluate(c => window.__cc.edFraco(c), c)) { FORA.push([e.id, c.nome, 'leitura parcial']); continue; }

@@ -73,6 +73,7 @@ async function pdfDaPagina(url) {
     return best.u;
   } finally { await pg.close(); }
 }
+const DO = { AC: 'do Acre', AL: 'de Alagoas', AM: 'do Amazonas', AP: 'do Amapá', BA: 'da Bahia', CE: 'do Ceará', DF: 'do Distrito Federal', ES: 'do Espírito Santo', GO: 'de Goiás', MA: 'do Maranhão', MG: 'de Minas Gerais', MS: 'de Mato Grosso do Sul', MT: 'de Mato Grosso', PA: 'do Pará', PB: 'da Paraíba', PE: 'de Pernambuco', PI: 'do Piauí', PR: 'do Paraná', RJ: 'do Rio de Janeiro', RN: 'do Rio Grande do Norte', RO: 'de Rondônia', RR: 'de Roraima', RS: 'do Rio Grande do Sul', SC: 'de Santa Catarina', SE: 'de Sergipe', SP: 'de São Paulo', TO: 'do Tocantins' };
 const relatorio = [];
 const idx = [];
 for (const F of fontes) {
@@ -169,6 +170,8 @@ for (const f of ARQ) {
     const lim = polir(fontes.find(F => F.id === e.id).guia ? e.cargos : await page.evaluate(cs => cs.map(c => ({ ...c, discs: window.__cc.edLimpa(c.discs) })), e.cargos), VOC);
     if (JSON.stringify(lim) !== JSON.stringify(e.cargos)) { e.cargos = lim; fs.writeFileSync(path.join(OUT, 'editais', f), JSON.stringify(e).normalize('NFC')); }
     idx.push({ id: e.id, orgao: e.orgao, sigla: e.sigla, uf: e.uf, area: e.area, ano: e.ano, banca: e.banca, status: e.status, ...(e.prova >= limite ? { prova: e.prova } : {}), ...(e.insc >= limite ? { insc: e.insc } : {}), cargos: await Promise.all(e.cargos.map(async c => ({ nome: c.nome, ...(await page.evaluate(d => window.__cc.edRuim(d), c.discs) ? { fr: 1 } : {}), ...(c.prova >= limite ? { prova: c.prova } : {}), nd: c.discs.length, nt: c.discs.reduce((a, d) => a + d.topicos.length, 0) }))) });
+    // concurso unificado (TSE com os TREs, MPU com o MPDFT): a mesma prova aparece em cada órgão, com `un` dizendo de onde veio
+    for (const v of fontes.find(F => F.id === e.id).vale || []) { const u = v === 'MPDFT' ? 'DF' : v.slice(-2); idx.push({ ...idx.find(x => x.id === e.id && !x.un), sigla: v, uf: u, orgao: v === 'MPDFT' ? 'Ministério Público do Distrito Federal e Territórios' : 'Tribunal Regional Eleitoral ' + DO[u], un: e.sigla }); }
   } catch {}
 }
 // só os concursos com prova ou inscrição pela frente: o app confere uma vez por dia e avisa quem tem aquele concurso no plano
