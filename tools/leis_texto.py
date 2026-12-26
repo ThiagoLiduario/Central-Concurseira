@@ -23,8 +23,10 @@ def parse(L, cf='', c=''):
     arts, sec, pend, cur, p = [], {}, None, None, ''; fora, ult = False, 0; rub = ''
     aspas = sum(1 for l in L if re.match(r'["“]\s*Art', l)) < .5 * sum(1 for l in L if re.match(r'["“]?\s*Art', l))
     if cf == 'ADCT': i = max([k for k, l in enumerate(L) if re.match(r'ATO DAS DISPOSI', l)] or [0]); L = L[i:]
+    if c[:1] == 'D' and not any(re.match(r'(?i)art(igo|\.)\s*\d', l) for l in L): # convenção com artigos em romanos
+        V = dict(I=1, V=5, X=10, L=50); L = [re.sub(r'(?i)^artigo ([IVXL]+)\b', lambda m: 'Artigo %d.' % sum(-V[a] if V[a] < V.get(b, 0) else V[a] for a, b in zip(m[1].upper(), m[1].upper()[1:] + ' ')), l) for l in L]
     for l in L:
-        x = re.sub(r'\s+([,.;:])', r'\1', re.sub(r'\s+', ' ', NOTA.sub('', l))).strip()
+        rev = bool(re.search(r'\(\s*Revogad[oa] (?:pel[ao] |d?pela |pelo )?(?:Lei|Decreto|Emenda)', l, re.I)); x = re.sub(r'\s+([,.;:])', r'\1', re.sub(r'\s+', ' ', NOTA.sub('', l))).strip()
         if not x: continue
         if cf == 'CF' and re.match(r'ATO DAS DISPOSI', x) and len(arts) > 100: break
         m = re.match(r'(?i)^(parte|livro|t[íi]tulo|cap[íi]tulo|se[çc][ãa]o|subse[çc][ãa]o)\s+(geral|especial|complementar|[IVXLC]+(?:-[A-Z])?|[úu]nic[oa])\b\s*[-–—:.]?\s*(.*)$', x)
@@ -32,7 +34,7 @@ def parse(L, cf='', c=''):
             n = NIV[m[1].lower().translate(str.maketrans('íçã', 'ica'))]
             for j in [j for j in sec if j >= n]: del sec[j]
             sec[n] = [m[1].capitalize() + ' ' + m[2], m[3].strip()]; pend = n if not m[3].strip() else None; continue
-        m = re.match(r'^["“]?\s*(?:Arts?\.?|Artigo)\s*(\d{1,2}\.\d{3}|\d{1,4})\s*[ºo°]?((?:-[A-Z]{1,2}\b(?!\s+(?:lei|pena|a[cç][aã]o)\b)|\s*[-–]\s?[A-Z]{1,2}(?=\s*[.–—-]))?)\s*[ºo°]?\s*[.–—-]*\s*(.*)$', x, re.I if c in ('CADH', 'DUDH') or c[:1] == 'D' and c[:2] != 'DL' else 0)
+        m = re.match(r'^["“]?\s*(?:Arts?\s?\.?(?:\s*\.)?|Artigo)\s*(\d{1,2}\.\d{3}|\d{1,4})\s*[ºo°]?((?:-[A-Z]{1,2}\b(?!\s+(?:lei|pena|a[cç][aã]o)\b)|\s*[-–]\s?[A-Z]{1,2}(?=\s*[.–—-]))?)\s*[ºo°]?\s*[.–—-]*\s*(.*)$', x, re.I if c in ('CADH', 'DUDH') or c[:1] == 'D' and c[:2] != 'DL' else 0)
         if m:
             let, tx1 = re.sub(r'[\s–-]+', '-', m[2]).strip(), m[3].strip()
             if let and tx1[:1].islower(): tx1 = let[1:] + ' ' + tx1; let = '' # "Art. 5-A lei" é o art. 5º
@@ -40,7 +42,7 @@ def parse(L, cf='', c=''):
             # artigo entre aspas é de outra lei que esta altera: pula até a numeração própria voltar
             if aspas and (asp or fora and not ult <= nu <= ult + 6): fora = True; cur = {'n': '0', 's': [], 'u': []}; pend = None; continue
             fora = False; ult = nu
-            pend = None; cur = {'n': m[1].replace('.', '') + let, 's': [sec[j][1] or sec[j][0] for j in sorted(sec)], 'u': []}; arts.append(cur); p = ''
+            pend = None; cur = {'n': m[1].replace('.', '') + let, 's': [sec[j][1] or sec[j][0] for j in sorted(sec)], 'u': [], 'x': rev}; arts.append(cur); p = ''
             if rub: cur['r'] = rub; rub = ''
             if tx1: cur['u'].append(['', tx1])
             continue
@@ -59,7 +61,8 @@ def parse(L, cf='', c=''):
     D = {} # artigo repetido (redação antiga sem risco): fica o último com texto
     for a in arts:
         a['u'] = [u for u in a['u'] if len(u[1]) > 3]
-        if a['u']: D[a['n']] = a
+        if a.pop('x', False): D.pop(a['n'], None) # caput revogado
+        elif a['u']: D[a['n']] = a
     return sorted(D.values(), key=lambda a: (int(re.match(r'\d+', a['n'])[0]), a['n']))
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); BR = os.path.join(os.path.dirname(out.rstrip('/')) or '.', 'leis-bruto'); os.makedirs(BR, exist_ok=True); so = sys.argv[2:]; J = json.load(open(os.path.join(AQ, '..', 'catalogo', 'artigos.json'), encoding='utf8')); usa = {}
