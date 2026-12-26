@@ -70,12 +70,12 @@ async function pdf(d){const A=595.28,B=841.89,ML=34,MR=34,PE=46,LG=A-ML-MR,TI='#
  const cx=(X,Y,on)=>{o.push(`${rgb(on?AZ:'#9aa0ae')} RG .8 w ${N(X)} ${N(Y)} 9 9 re S`);if(on)o.push(`${rgb(AZ)} RG 1.4 w ${N(X+2)} ${N(Y+4.5)} m ${N(X+4)} ${N(Y+2.2)} l ${N(X+7.2)} ${N(Y+7)} l S`)};
  /* colunas da direita: incidência, teoria, questões, acertos, revisões */
  const C=[['Incidência',42],['Teoria',36],['Questões',44],['Acertos',40],['Revisões',56]],LX=C.reduce((a,c)=>a+c[1],0),TX=LG-LX-8;let X0=A-MR-LX;const col=C.map(c=>{const r=[X0,c[1]];X0+=c[1];return r});
- const cab=()=>{y-=9;txt('Assunto',ML,y,7.5,1,CZ);C.forEach((c,i)=>meio(win(c[0]),col[i][0],col[i][1],y,7.5,1,CZ));y-=5;fio(ML,y,A-MR,TI,.9)},nova=()=>{o=[];P.push(o);y=B-34;if(P.length>1)cab()};
+ const um=d.um||'assunto',cab=()=>{y-=9;txt(win(um[0].toUpperCase()+um.slice(1)),ML,y,7.5,1,CZ);C.forEach((c,i)=>meio(win(c[0]),col[i][0],col[i][1],y,7.5,1,CZ));y-=5;fio(ML,y,A-MR,TI,.9)},nova=()=>{o=[];P.push(o);y=B-34;if(P.length>1)cab()};
  nova();quebra(d.t,17,1,LG).forEach(l=>{y-=17;txt(l,ML,y,17,1);y-=4});if(d.s){y-=2;quebra(d.s,9.5,0,LG).forEach(l=>{y-=12;txt(l,ML,y,9.5,0,CZ)})}
- y-=5;quebra('Incidência de 1 a 10: quanto cada assunto costuma cair. Em amarelo, 8 ou mais. '+(d.nota||''),8.5,0,LG).forEach(l=>{y-=11;txt(l,ML,y,8.5,0,CZ)});y-=8;cab();
+ y-=5;quebra('Incidência de 1 a 10: quanto cada '+um+' costuma cair. Em amarelo, 8 ou mais. '+(d.nota||''),8.5,0,LG).forEach(l=>{y-=11;txt(l,ML,y,8.5,0,CZ)});y-=8;cab();
  const alt=l=>Math.max(18,l.length*11+7);
  d.mats.forEach(m=>{const nm=quebra(m.n,11,1,LG-150),hb=nm.length*13+9,L=m.t.map(t=>quebra(t.n,9,0,TX));if(y-hb-14-L.slice(0,2).reduce((a,l)=>a+Math.min(alt(l),90),0)<PE)nova();
-  y-=9;ret(ML,y-hb,LG,hb,'#eef1fa');ret(ML,y-hb,4,hb,/^#[0-9a-f]{6}$/i.test(m.c||'')?m.c:AZ);nm.forEach((l,i)=>txt(l,ML+12,y-14-i*13,11,1));{const s=win([m.p?(m.p<.01?'menos de 1%':Math.round(m.p*100)+'%')+' da prova':'',m.t.length+(m.t.length===1?' assunto':' assuntos')].filter(Boolean).join(', '));txt(s,A-MR-8-larg(s,8.5,0),y-14,8.5,0,CZ)}y-=hb;
+  y-=9;ret(ML,y-hb,LG,hb,'#eef1fa');ret(ML,y-hb,4,hb,/^#[0-9a-f]{6}$/i.test(m.c||'')?m.c:AZ);nm.forEach((l,i)=>txt(l,ML+12,y-14-i*13,11,1));{const s=win([m.p?(m.p<.01?'menos de 1%':Math.round(m.p*100)+'%')+' da prova':'',m.t.length+' '+um+(m.t.length===1?'':'s')].filter(Boolean).join(', '));txt(s,A-MR-8-larg(s,8.5,0),y-14,8.5,0,CZ)}y-=hb;
   m.t.forEach((t,i)=>{let l=L[i];const h0=alt(l);if(y-h0<PE&&h0<700)nova();
    let h=alt(l),z=y-h/2;if(h>700){l=l.slice(0,60);h=alt(l);nova();z=y-h/2}
    l.forEach((s,k)=>txt(s,ML+2,y-(h-l.length*11)/2-8.3-k*11,9,0,t.est?'#8a90a0':TI));
