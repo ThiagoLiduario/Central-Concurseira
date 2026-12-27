@@ -6,6 +6,7 @@
 - Criador: Thiago Liduário (Brasil), desde dezembro de 2026. Projeto independente.
 - Preço: grátis nesta fase, sem cartão.
 - Plataformas: navegador do celular e do computador; Android em teste fechado na Play Store; iPhone pelo navegador.
+- Grupos de estudo: privados, por convite, até 50 pessoas; mostram quem está estudando agora, a semana de cada um e desafios.
 - Não tem relação com a Central de Concursos (cursinho) nem com a Central do Concurseiro.
 - Não vende curso, apostila nem questões. Organiza o estudo e abre o material que a pessoa já usa.
 
