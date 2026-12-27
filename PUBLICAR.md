@@ -69,7 +69,7 @@ Deixe para depois da Play Store. Pede Mac com Xcode, US$ 99 por ano e recursos n
 
 Está pronta e desligada. Com `assinatura:false` em `config.js`, tudo fica liberado e nenhuma tela fala de plano. A conta do dono vê a prévia em Ajustes › Administração › Prévia da assinatura.
 
-**Como funciona.** Quem cria conta usa tudo por 30 dias, sem cartão. Depois, o estudo do dia continua grátis, e o completo libera vários concursos no mesmo cronograma, leis e caderno sem limite, simulado marcado, proporção livre e previsão. O pagamento é único (1 ano ou 3 meses, por Pix ou cartão) e não renova sozinho. O que passa do limite é pausado, nunca apagado, e volta quando a pessoa assina.
+**Como funciona.** Quem cria conta usa tudo por 30 dias, sem cartão. Depois, o estudo do dia continua grátis, e o completo libera vários concursos no mesmo cronograma, leis e caderno sem limite, simulado marcado, proporção livre e previsão. O pagamento é único (1 ano por R$ 99,90, 3 meses por R$ 39,90 ou 1 mês por R$ 19,90, por Pix ou cartão) e não renova sozinho. O que passa do limite é pausado, nunca apagado, e volta quando a pessoa assina.
 
 Antes de ligar, nesta ordem:
 

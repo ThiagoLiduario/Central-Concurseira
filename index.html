@@ -1109,7 +1109,7 @@ let VIRA=0;const viraD=()=>{const n=new Date();if(VIRA&&n.getHours()*60+n.getMin
 function viraSet(){const a=tmin(S.cfg.acorda),z=tmin(S.cfg.dorme);VIRA=z>0&&z<a-60?Math.min(z+60,a-60):0}
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=64;/* igual ao número do cache em sw.js */
+const VS=65;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -3427,14 +3427,14 @@ async function chegou(){const q=new URLSearchParams(location.search);if(!q.has('
  Regra da casa: o que faz a pessoa estudar hoje é grátis para sempre, e nenhum limite apaga o que ela registrou. */
 const CFGX=window.CC_CONFIG||{};
 Object.assign(ICO,{estrela:'<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',olho:'<path d="M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'});
-const PLA0={inicio:'2099-01-01',teste:30,ano:99.9,tri:39.9,espera:7},LIMG={editais:1,leis:3,erros:100};
+const PLA0={inicio:'2099-01-01',teste:30,ano:99.9,tri:39.9,mes:19.9,espera:7},LIMG={editais:1,leis:3,erros:100};
 const plPv=()=>{try{return ctDono()&&NUV.ses?sessionStorage.getItem('cc-previa')||'':''}catch(e){return''}};
 const plCfg=()=>CFGX.assinatura&&typeof CFGX.assinatura==='object'?{...PLA0,...CFGX.assinatura}:plPv()?{...PLA0,inicio:'2026-01-01'}:null;
 /* livre: cobrança desligada; teste: mês completo de quem criou conta; gratis; completo */
 function plEst(){const P=plCfg();if(!P)return{st:'livre'};const pv=plPv(),t=today();
  if(pv)return pv==='teste'?{st:'teste',ate:addD(t,12)}:pv==='fim'?{st:'gratis',fim:t}:pv==='completo'?{st:'completo',ate:addD(t,320),loja:'web'}:{st:'gratis'};
  if(t<P.inicio)return{st:'livre'};const x=NUV.ses&&NUV.plano;if(!x)return{st:'gratis'};const ate=x.ate?String(x.ate).slice(0,10):null;
- if(x.nome&&x.nome!=='gratis'&&(!ate||ate>=t))return{st:'completo',ate,loja:x.loja};if(x.teste&&x.teste>=t)return{st:'teste',ate:x.teste};return{st:'gratis',fim:x.teste||null}}
+ if(x.nome&&x.nome!=='gratis'&&(!ate||ate>=t))return{st:'completo',ate,loja:x.loja,tipo:x.tipo};if(x.teste&&x.teste>=t)return{st:'teste',ate:x.teste};return{st:'gratis',fim:x.teste||null}}
 const ehPro=()=>plEst().st!=='gratis';
 let plQ=0;async function plBusca(){if(!CFGX.assinatura||!NUV.ses||navigator.onLine===false||Date.now()-plQ<6*36e5)return;plQ=Date.now();const a=JSON.stringify(NUV.plano);await nvPlano();if(JSON.stringify(NUV.plano)!==a)telaNova()}
 if(CFGX.assinatura){setTimeout(plBusca,600);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')plBusca()});if(/[?&]pago=/.test(location.search))setTimeout(()=>{history.replaceState(null,'',location.pathname+'#ajustes/plano');render();plVolta()},900)}
@@ -3451,7 +3451,7 @@ const plTab=()=>`<table class="plt"><thead><tr><th></th><th>Grátis</th><th>Comp
 /* alt: caminho grátis para a mesma tarefa, sempre visível */
 function pode(k,n,alt){if(ehPro()||k in LIMG&&n<LIMG[k])return true;setTimeout(()=>openPlano(k,alt),0);return false}
 let plT='ano';
-const plEsc=P=>`<div class="list plp" role="radiogroup" aria-label="Período">${[['ano','1 ano',P.ano,`sai por ${brl(P.ano/12)} ao mês`],['tri','3 meses',P.tri,`${brl(P.tri/3)} ao mês`]].map(([k,t,v,d])=>`<button type="button" class="pick${plT===k?' sel':''}" role="radio" aria-checked="${plT===k}" data-plt="${k}"><b>${t}: ${brl(v)}</b><span class="mut">${d}</span></button>`).join('')}</div>`;
+const plEsc=P=>`<div class="list plp" role="radiogroup" aria-label="Período">${[['ano','1 ano',P.ano,`sai por ${brl(P.ano/12)} ao mês`],['tri','3 meses',P.tri,`sai por ${brl(P.tri/3)} ao mês`],['mes','1 mês',P.mes,'vale 30 dias']].map(([k,t,v,d])=>`<button type="button" class="pick${plT===k?' sel':''}" role="radio" aria-checked="${plT===k}" data-plt="${k}"><b>${t}: ${brl(v)}</b><span class="mut">${d}</span></button>`).join('')}</div>`;
 const PLN='Você paga uma vez, por Pix ou cartão, e não renova sozinho. Se desistir em até 7 dias, devolvemos tudo.';
 function openPlano(k,alt){const P=plCfg();if(!P)return;const E=plEst(),K=PLK[k]||['O estudo do dia é grátis. O completo vai além','Para quem concilia concursos, acompanha várias leis e quer saber se vai dar tempo.'],semC=!NUV.ses&&NVON;contarPl('plano');
  modal(`<h2>${esc(K[0])}</h2><p class="mut">${esc(K[1])}</p>${semC?`<p><b>Crie a sua conta e use tudo por ${P.teste} dias, sem cartão.</b> Depois, o essencial continua grátis.</p><div class="row"><button class="btn p" id="plC">Criar conta grátis</button>${alt?`<button class="btn" id="plA">${esc(alt[0])}</button>`:''}</div>`
@@ -3474,7 +3474,7 @@ function plPagL(){plLiga();if($('#plcb'))$('#plcb').onclick=async()=>{const v=$(
 /* avisos na tela Agora: três dias antes do fim e no dia em que acaba */
 function plAviso(){const E=plEst(),t=today();if(E.st==='livre'||S.cfg.plZ===(E.ate||E.fim))return'';const row=a=>`<div class="row"><button class="btn s p" id="plV">${a}</button><button class="btn s" id="plZ">${E.st==='gratis'?'Ficar no grátis':'Depois'}</button></div></div>`;
  if(E.st==='teste'&&diff(t,E.ate)<=3)return`<div class="pvi">${ico('cadeado')}<div><b>Seu mês completo vai até ${dm(E.ate)}</b><span class="mut">Depois, o estudo do dia continua grátis e tudo o que você registrou fica guardado.</span></div>${row('Ver o que muda')}`;
- if(E.st==='completo'&&E.ate&&diff(t,E.ate)<=30)return`<div class="pvi">${ico('cadeado')}<div><b>Seu plano vai até ${dm(E.ate)}</b><span class="mut">Ele não renova sozinho. Se quiser continuar, some mais tempo agora: os dias que faltam não se perdem.</span></div>${row('Ver os planos')}`;
+ if(E.st==='completo'&&E.ate&&diff(t,E.ate)<=(E.tipo==='mes'?5:30))return`<div class="pvi">${ico('cadeado')}<div><b>Seu plano vai até ${dm(E.ate)}</b><span class="mut">Ele não renova sozinho. Se quiser continuar, some mais tempo agora: os dias que faltam não se perdem.</span></div>${row('Ver os planos')}`;
  if(E.st==='gratis'&&E.fim&&diff(E.fim,t)<=14){const a=addD(E.fim,-30),L=S.sess.filter(s=>s.data>=a),h=L.reduce((x,s)=>x+(+s.min||0),0),q=L.reduce((x,s)=>x+(+s.q||0),0);return`<div class="pvi">${ico('cadeado')}<div><b>${h>=60?`Em 30 dias: ${fh(h)} de estudo${q?' e '+pl(q,'questão','questões'):''}`:'Seu mês completo terminou'}</b><span class="mut">O estudo do dia continua grátis. O completo segue com todos os concursos, as leis e a previsão do edital.</span></div>${row('Continuar no completo')}`}return''}
 function plAvisoL(){const E=plEst();if($('#plV'))$('#plV').onclick=()=>openPlano();if($('#plZ'))$('#plZ').onclick=()=>{S.cfg.plZ=E.ate||E.fim;save()}}
 /* fim do mês completo: o que passa do limite é pausado, nunca apagado, e volta sozinho com o completo */
@@ -3556,7 +3556,7 @@ function nvAplica(o){const keep={};NVLOC.forEach(k=>keep[k]=S[k]);const kc={};NV
 const nvAp=()=>{let n=localStorage.getItem('cc-aparelho');if(!n){const u=navigator.userAgent;n=(NATIVE?'App Android':/iPhone|iPad/.test(u)?'iPhone ou iPad':/Android/.test(u)?'Navegador no Android':/Windows/.test(u)?'Computador Windows':/Mac/.test(u)?'Mac':'Navegador')+' · '+uid().slice(-4);localStorage.setItem('cc-aparelho',n)}return n};
 const nvLe=async()=>(await nvReq('/rest/v1/estados?select=rev,dados,aparelho,atualizado',{m:'GET'}))[0]||null;
 async function nvEnvia(o,base){const r=await nvReq('/rest/v1/rpc/salvar_estado',{b:{p_base:base,p_dados:await nvPack(o),p_aparelho:nvAp()}});return Array.isArray(r)?r[0]:r}
-async function nvPlano(){if(!CFGX.assinatura)return;try{const r=await nvReq('/rest/v1/rpc/meu_plano',{b:{}});if(r){NUV.plano={nome:r.plano,ate:r.ate||null,teste:r.teste||null,loja:r.loja||''};nvGrava()}}catch(e){}}
+async function nvPlano(){if(!CFGX.assinatura)return;try{const r=await nvReq('/rest/v1/rpc/meu_plano',{b:{}});if(r){NUV.plano={nome:r.plano,ate:r.ate||null,teste:r.teste||null,loja:r.loja||'',tipo:r.tipo||''};nvGrava()}}catch(e){}}
 let nvPend=false;
 async function nvSync(forca){if(NVON&&NUV.ses&&!S.cfg.onb)ajSinc();if(!NVON||!NUV.ses||NUV.esc||!S.cfg.onb||NUV.ocup){if(NUV.ocup)nvPend=true;return}if(navigator.onLine===false){NUV.st='Sem internet: sincroniza quando voltar.';nvPinta();return}NUV.ocup=true;NUV.st='Sincronizando…';nvPinta();
  try{await nvTrava('cc-sync',async()=>{if(outraAba())telaNova();nvConfere();await nvTok();for(let k=0;k<4;k++){const h=(await nvReq('/rest/v1/estados?select=rev',{m:'GET'}))[0],rv=h?+h.rev:0,base=await nvBase.get();outraAba();let loc=nvCopia();

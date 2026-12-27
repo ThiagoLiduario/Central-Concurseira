@@ -39,7 +39,7 @@ create table if not exists public.pagamentos (
   loja      text not null check (loja in ('web','play')),
   numero    text not null check (char_length(numero) between 1 and 200),
   user_id   uuid references auth.users (id) on delete set null,
-  tipo      text not null check (tipo in ('ano','tri')),
+  tipo      text not null check (tipo in ('ano','tri','mes')),
   dias      integer not null check (dias between 1 and 3650),
   valor     numeric(10,2) not null check (valor >= 0),
   situacao  text not null default 'pago' check (situacao in ('pago','devolvido')),
@@ -47,6 +47,9 @@ create table if not exists public.pagamentos (
   devolvido_em timestamptz,
   primary key (loja, numero)
 );
+-- quem já tinha rodado a versão sem o mensal
+alter table public.pagamentos drop constraint if exists pagamentos_tipo_check;
+alter table public.pagamentos add constraint pagamentos_tipo_check check (tipo in ('ano','tri','mes'));
 create index if not exists pagamentos_user on public.pagamentos (user_id, pago_em desc);
 
 -- Segurança: ninguém lê nem grava estas tabelas pelo app. Tudo passa pelas funções abaixo.
@@ -89,6 +92,7 @@ begin
     'plano', case when a.plano = 'completo' and (a.ate is null or a.ate > now()) then 'completo' when c.inicio is null then 'livre' else 'gratis' end,
     'ate', case when a.plano = 'completo' and a.ate > now() then a.ate end,
     'loja', a.loja,
+    'tipo', (select g.tipo from public.pagamentos g where g.user_id = u and g.situacao = 'pago' order by g.pago_em desc limit 1),
     'teste', case when c.inicio is not null then greatest((cr at time zone 'America/Sao_Paulo')::date, c.inicio) + c.teste end);
 end $$;
 revoke all on function public.meu_plano () from public, anon;

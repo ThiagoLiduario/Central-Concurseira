@@ -4,11 +4,12 @@
 //   POST /pagamento/aviso     Mercado Pago       -> confere a assinatura do aviso, consulta o pagamento e libera ou retira os dias
 //   POST /pagamento/devolver  pessoa com conta   -> devolve tudo se pagou há até 7 dias
 // Segredos (Supabase, Edge Functions, Secrets): MP_TOKEN (Access Token de produção) e MP_SEGREDO (assinatura secreta do webhook).
-// O preço mora aqui, no servidor: o app só diz "ano" ou "tri".
+// O preço mora aqui, no servidor: o app só diz "ano", "tri" ou "mes".
 
 const PRECOS: Record<string, { nome: string; valor: number; dias: number }> = {
   ano: { nome: "Central Concurseira, plano completo por 1 ano", valor: 99.9, dias: 365 },
   tri: { nome: "Central Concurseira, plano completo por 3 meses", valor: 39.9, dias: 91 },
+  mes: { nome: "Central Concurseira, plano completo por 1 mês", valor: 19.9, dias: 30 },
 };
 const SITE = "https://centralconcurseira.com.br";
 const MP = "https://api.mercadopago.com";
@@ -82,7 +83,7 @@ async function criar(req: Request) {
       auto_return: "approved",
       notification_url: `${env("SUPABASE_URL")}/functions/v1/pagamento/aviso?source_news=webhooks`,
       statement_descriptor: "CENTRALCONC",
-      payment_methods: { installments: 12, excluded_payment_types: [{ id: "ticket" }] },
+      payment_methods: { installments: tipo === "mes" ? 1 : 12, excluded_payment_types: [{ id: "ticket" }] },
     },
   });
   return j?.init_point ? diz({ url: j.init_point }) : diz({ erro: "sem página de pagamento" }, 502);
