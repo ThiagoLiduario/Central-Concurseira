@@ -1,4 +1,7 @@
+# /auth/ e /rest/ são trechos do código do login, não páginas
 User-agent: *
 Allow: /
+Disallow: /auth/
+Disallow: /rest/
 
 Sitemap: https://centralconcurseira.com.br/sitemap.xml

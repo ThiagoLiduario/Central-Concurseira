@@ -133,7 +133,7 @@ pg = f"""<!DOCTYPE html>
 <div id="arts"><h2>AGU e procuradorias, Cebraspe</h2><ol>{''.join(item(r) for r in R)}</ol></div>
 <h2>Vai fazer a AGU?</h2>
 <p>O concurso unificado terá 170 vagas, organizadas pelo Cebraspe. Antes da inscrição, é preciso ser habilitado no ENAP, o Exame Nacional da Advocacia Pública. A Central monta o cronograma com as matérias do ENAP ou da sua carreira, no tempo que você tem.</p>
-<div class="bs"><a class="b p" href="/?modelo=enap">Montar meu plano para o ENAP</a><a class="b" href="/?prova=agu-agu-advogado-da-uniao-2022&amp;cargo=0">Advogado da União</a><a class="b" href="/?prova=agu-agu-procurador-federal-2022&amp;cargo=0">Procurador Federal</a><a class="b" href="/?prova=agu-agu-procurador-da-fazenda-nacional-2022&amp;cargo=0">PFN</a></div>
+<div class="bs"><a class="b p" href="/?modelo=enap" rel="nofollow">Montar meu plano para o ENAP</a><a class="b" href="/?prova=agu-agu-advogado-da-uniao-2022&amp;cargo=0" rel="nofollow">Advogado da União</a><a class="b" href="/?prova=agu-agu-procurador-federal-2022&amp;cargo=0" rel="nofollow">Procurador Federal</a><a class="b" href="/?prova=agu-agu-procurador-da-fazenda-nacional-2022&amp;cargo=0" rel="nofollow">PFN</a></div>
 <h2>Os dez mais cobrados em cada carreira</h2>
 <ul>{''.join(f'<li><a href="?c={c}"><b>{H.escape(n[:1].upper() + n[1:])}</b></a>: {H.escape(lista10(c))}.</li>' for c, n in GRU)}</ul>
 <p>Entre parênteses, o número de questões em que o artigo foi identificado.</p>
