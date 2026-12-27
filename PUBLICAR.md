@@ -87,6 +87,8 @@ No app da Play Store, a compra digital passa pelo Google Play (hoje 15% nas assi
 
 ## 5. Manutenção
 
+**Grupos de estudo.** As tabelas e funções estão em `nuvem/grupos.sql`. Quando esse arquivo mudar, rode de novo no SQL Editor do Supabase; ele não apaga nada. As denúncias chegam em Ajustes, Atendimento, com um botão para ver o grupo.
+
 **Números e canais.** O contador soma só totais por dia. Quando `nuvem/contador.sql` mudar, rode de novo no SQL Editor do Supabase; ele não apaga nada. Desde a versão 50 ele também soma por onde o aparelho chegou na primeira visita. Instagram, busca, TikTok, YouTube e IA são reconhecidos sozinhos. Nos outros lugares, use o link com o fim certo:
 
 | Onde você vai pôr o link | Endereço |
