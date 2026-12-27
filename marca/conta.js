@@ -23,6 +23,8 @@ function canal(){try{
  l.setItem('cc-de',c);return c}catch(e){return''}}
 function conta(t){try{
  var n=(w.CC_CONFIG||{}).nuvem||{},l=localStorage,k={site:'cc-cts',pdf:'cc-pdf'}[t]||'cc-pag',d=new Date().toLocaleDateString('sv-SE'),c=l.getItem('cc-de'),L=[t];
+ /* robôs de busca abrem as páginas, mas não são visita. "Cubot" é marca de celular */
+ if(!w.CC_TESTE_CT&&(navigator.webdriver||/(^|[^u])bot|crawl|spider|slurp|headless|lighthouse|inspect|googleother|google-|playstore/i.test(navigator.userAgent)))return;
  if(!n.url||!(/(^|\.)centralconcurseira\.com\.br$/.test(location.hostname)||w.CC_TESTE_CT)||/CCNative/.test(navigator.userAgent)||l.getItem(k)===d)return;
  try{if((JSON.parse(l.getItem('central-concurseira-v1'))||{cfg:{}}).cfg.semCont)return}catch(e){}
  if(c&&!l.getItem('cc-dv'))L.push('v-'+c);
