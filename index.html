@@ -1109,7 +1109,7 @@ let VIRA=0;const viraD=()=>{const n=new Date();if(VIRA&&n.getHours()*60+n.getMin
 function viraSet(){const a=tmin(S.cfg.acorda),z=tmin(S.cfg.dorme);VIRA=z>0&&z<a-60?Math.min(z+60,a-60):0}
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const VS=66;/* igual ao número do cache em sw.js */
+const VS=67;/* igual ao número do cache em sw.js */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fh=m=>{m=Math.round(m);if(m<=0)return'0h';const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?pad(r):''):r+'min'};
 const pc=x=>Math.round(x*100)+'%',pcm=x=>x>0&&x<.01?'menos de 1%':pc(x);
@@ -2766,7 +2766,7 @@ function vErros(m){if(['novo','cartoes','anki'].includes(subv()))eTab=subv();con
  $('#eim').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const id='i'+uid();await IDB.put(id,await fotoCompacta(f));if(PRE&&PRE.img)IDB.del(PRE.img).catch(()=>{});PRE={...(PRE||{txt:'',fonte:''}),img:id};imv()}catch(x){toast('Não foi possível usar esta imagem')}};
  $('#fe [name=disc]').onchange=e=>{eDis=e.target.value;$('#dlA').innerHTML=[...new Set(S.topicos.filter(t=>t.disc===eDis).map(t=>t.nome))].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('')};
  $('#eok').onclick=()=>{const f=Object.fromEntries(new FormData($('#fe')));const img=PRE&&PRE.img||'';if(!img&&(!f.txt.trim()||!f.gab)){msg($('#fe'),'Preencha a assertiva e marque Certa ou Errada, ou anexe o print da questão.');return}if(f.txt.trim()&&!f.gab&&!img){msg($('#fe'),'Marque Certa ou Errada.');return}eDis=f.disc;eAss=f.ass.trim();const D=discOf(f.disc);
-  if(!pode('erros',S.errs.length))return;S.errs.push({id:uid(),data:today(),disc:f.disc||null,dn:D?D.nome:'Geral',ass:eAss,tipo:f.tipo,fonte:f.fonte.trim(),txt:f.txt.trim(),gab:f.gab||'',fund:f.fund.trim(),st:0,due:addD(today(),S.cfg.rev[0]||1),exp:false,...(img?{img}:{})});PRE=null;save();toast('Cartão salvo · volta em '+pl(S.cfg.rev[0]||1,'dia','dias'));setTimeout(()=>{const x=$('#fe textarea');if(x)x.focus()},0)}}
+  S.errs.push({id:uid(),data:today(),disc:f.disc||null,dn:D?D.nome:'Geral',ass:eAss,tipo:f.tipo,fonte:f.fonte.trim(),txt:f.txt.trim(),gab:f.gab||'',fund:f.fund.trim(),st:0,due:addD(today(),S.cfg.rev[0]||1),exp:false,...(img?{img}:{})});PRE=null;save();toast('Cartão salvo · volta em '+pl(S.cfg.rev[0]||1,'dia','dias'));setTimeout(()=>{const x=$('#fe textarea');if(x)x.focus()},0)}}
  if(g('fm')){$('#fm').onchange=e=>{fM=e.target.value;render()};$('#ft').oninput=e=>{fT=e.target.value;clearTimeout(vErros.t);vErros.t=setTimeout(render,350)}}
  $$('[data-vim]').forEach(b=>b.onclick=()=>verImg(b.dataset.vim));
  $$('[data-de]').forEach(b=>b.onclick=()=>confirm2(b,()=>{const x=S.errs.find(y=>y.id===b.dataset.de);if(x&&x.img)IDB.del(x.img).catch(()=>{});S.errs=S.errs.filter(x=>x.id!==b.dataset.de);save()}));
@@ -3236,7 +3236,7 @@ const novPend=()=>{const K=new Set(S.discs.map(d=>d.key)),v=S.novOk||{};return I
 /* artigos que mais caem (marca/artigos.js): começa na carreira e na banca do edital da pessoa e guarda a escolha enquanto o app está aberto */
 const artLib=()=>window.CCArtigos?Promise.resolve(CCArtigos):new Promise((ok,no)=>{const s=document.createElement('script');s.src='marca/artigos.js?v='+VS;s.onload=()=>ok(window.CCArtigos);s.onerror=()=>{s.remove();no(new Error('rede'))};document.head.appendChild(s)});
 function artMonta(el){const e=S.editais.filter(x=>x.on!==false).find(cobPf),p=e&&cobPf(e),car={pest:'pro',pmun:'pro',jtrab:'juiz',enac:'cart',aa:'aj',oab:'juiz'}[p]||p||({pol:'dele',trib:'aj',fis:'fis',tra:'aj',jur:'juiz'})[S.cfg.area]||'agu';
- const o=artMonta.o||{car,banca:{Cebraspe:'C',FGV:'F'}[e&&e.banca]||'',fx:'a'};artLib().then(A=>{if(el.isConnected)return A.monta(el,{...o,base:'',muda:x=>artMonta.o={car:x.car,banca:x.banca,mat:x.mat,fx:x.fx,q:x.q,vis:x.vis,n:x.n},pdf:async d=>{const V=await vtLib(),b=await V.pdf(d),nm=A.arq(d);if(NATIVE){if(!CCNative.openPdf){CCNative.openUrl(APK);return}CCNative.openPdf(nm,await rtB64(b));return}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);toast('PDF baixado')}})}).catch(()=>{if(el.isConnected)el.innerHTML='<p class="mut">Sem conexão para abrir a lista. Tente de novo com internet.</p>'})}
+ const o=artMonta.o||{car,banca:{Cebraspe:'C',FGV:'F'}[e&&e.banca]||'',fx:'a'};artLib().then(A=>{if(el.isConnected)return A.monta(el,{...o,base:'',lim:ehPro()?0:LIMG.art,trava:()=>openPlano('art'),muda:x=>artMonta.o=x.lim?{...o,car:x.car}:{car:x.car,banca:x.banca,mat:x.mat,fx:x.fx,q:x.q,vis:x.vis,n:x.n},pdf:async d=>{const V=await vtLib(),b=await V.pdf(d),nm=A.arq(d);if(NATIVE){if(!CCNative.openPdf){CCNative.openUrl(APK);return}CCNative.openPdf(nm,await rtB64(b));return}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);toast('PDF baixado')}})}).catch(()=>{if(el.isConnected)el.innerHTML='<p class="mut">Sem conexão para abrir a lista. Tente de novo com internet.</p>'})}
 function vLei(m){const t=today(),L=S.leis||[],sem=wk(t),tem=new Set(L.map(x=>x.k)),K=new Set(S.discs.map(d=>d.key)),daM=x=>K.has(x[4])||K.has(LVX[x[0]]),sug=LV.filter(x=>!tem.has(x[0])&&daM(x)),out=LV.filter(x=>!tem.has(x[0])&&!daM(x));
  const nS=L.reduce((a,x)=>a+(x.hist||[]).filter(h=>h.d>=sem).reduce((b,h)=>b+h.n,0),0),nM=L.reduce((a,x)=>a+(x.hist||[]).filter(h=>h.d>addD(t,-30)).reduce((b,h)=>b+h.n,0),0);
  const card=x=>{const p=x.at/x.tot,r=leiRitmo(x),D=S.discs.find(d=>d.key===x.dk),f=r?Math.ceil((x.tot-x.at)/r):0;return`<div class="lv"><div class="lvh"><div><h3 style="margin:0"><span class="dot" style="--c:${D?D.cor:'#9aa3b2'}"></span>${esc(x.sig)}</h3><span class="mut">${esc(x.nome)}${x.voltas?' · '+pl(x.voltas,'volta completa','voltas completas'):''}${x.pausa?' · pausada':''}</span></div><b class="pc">${pc(p)}</b></div><div class="bar" style="margin-top:10px"><i style="width:${p*100}%;--c:${D?D.cor:'var(--acc)'}"></i></div>
@@ -3427,7 +3427,7 @@ async function chegou(){const q=new URLSearchParams(location.search);if(!q.has('
  Regra da casa: o que faz a pessoa estudar hoje é grátis para sempre, e nenhum limite apaga o que ela registrou. */
 const CFGX=window.CC_CONFIG||{};
 Object.assign(ICO,{estrela:'<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',olho:'<path d="M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'});
-const PLA0={inicio:'2099-01-01',teste:30,ano:99.9,tri:39.9,mes:19.9,espera:7},LIMG={editais:1,leis:3,erros:100};
+const PLA0={inicio:'2099-01-01',teste:30,ano:99.9,tri:39.9,mes:19.9,espera:7},LIMG={editais:1,leis:3,art:10};
 const plPv=()=>{try{return ctDono()&&NUV.ses?sessionStorage.getItem('cc-previa')||'':''}catch(e){return''}};
 const plCfg=()=>CFGX.assinatura&&typeof CFGX.assinatura==='object'?{...PLA0,...CFGX.assinatura}:plPv()?{...PLA0,inicio:'2026-01-01'}:null;
 /* livre: cobrança desligada; teste: mês completo de quem criou conta; gratis; completo */
@@ -3441,11 +3441,11 @@ if(CFGX.assinatura){setTimeout(plBusca,600);document.addEventListener('visibilit
 const brl=v=>'R$ '+(+v).toFixed(2).replace('.',','),edAt=()=>S.editais.filter(e=>!e.manual&&e.on!==false),leAt=()=>(S.leis||[]).filter(x=>!x.pausa);
 const PLK={editais:['Junte os seus concursos em um cronograma só','O que cai em mais de um você estuda uma vez, e o tempo se divide pelo peso de cada prova.'],
  leis:['Acompanhe quantas leis quiser','A Central guarda o artigo em que você parou em cada uma e marca a volta.'],
- erros:['Seu caderno chegou a '+LIMG.erros+' frases','Isso é estudo de verdade. No completo, ele não tem limite.'],
+ art:['Veja todos os artigos que caem na sua carreira','A lista inteira, com filtro por banca, matéria e tema, a conta de cada lei e o PDF para baixar.'],
  prov:['Marque o dia do simulado','O cronograma reserva o bloco inteiro e ajusta o resto da semana.'],
  mix:['Use a sua própria proporção','Você define quanto tempo vai para teoria, questões, lei seca e jurisprudência.'],
  prev:['Saiba se vai dar tempo','A Central calcula quando você cobre o que mais cai, com o seu ritmo de verdade e não só com a meta.']};
-const PLF=[['O que estudar agora, cronograma e cronômetro','Sim','Sim'],['Revisões, questões e recomeço','Sim','Sim'],['Conta e estudos salvos na nuvem','Sim','Sim'],['Concursos no cronograma','1 por vez','Todos, combinados'],['Leis acompanhadas por artigo',LIMG.leis+'','Sem limite'],['Caderno de erros',LIMG.erros+' frases','Sem limite'],['Simulado e discursiva marcados','Não','Sim'],['Proporção do estudo','Modelos prontos','Do seu jeito'],['Previsão do edital e evolução por mês','Não','Sim']];
+const PLF=[['O que estudar agora, cronograma e cronômetro','Sim','Sim'],['Revisões, questões, caderno de erros e recomeço','Sim','Sim'],['Conta e estudos salvos na nuvem','Sim','Sim'],['Concursos no cronograma','1 por vez','Todos, combinados'],['Leis acompanhadas por artigo',LIMG.leis+'','Sem limite'],['Artigos que mais caem',LIMG.art+' por carreira','Todos, com filtros e PDF'],['Simulado e discursiva marcados','Não','Sim'],['Proporção do estudo','Modelos prontos','Do seu jeito'],['Previsão do edital e evolução por mês','Não','Sim']];
 const plX=(t,h)=>`<div class="set">${t?`<h3>${t}</h3>`:''}${h}</div>`;
 const plTab=()=>`<table class="plt"><thead><tr><th></th><th>Grátis</th><th>Completo</th></tr></thead><tbody>${PLF.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>`;
 /* alt: caminho grátis para a mesma tarefa, sempre visível */
