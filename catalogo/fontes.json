@@ -4405,7 +4405,72 @@
   "filtro": "advogado|procurador",
   "nome": "Advogado da União",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "processual civil",
+      17.5
+     ],
+     [
+      "constitucional",
+      14
+     ],
+     [
+      "administrativo",
+      11
+     ],
+     [
+      "direito civil",
+      8.5
+     ],
+     [
+      "internacional",
+      4
+     ],
+     [
+      "legisla.*AGU",
+      5.5
+     ],
+     [
+      "empresarial",
+      4
+     ],
+     [
+      "financeiro",
+      3.5
+     ],
+     [
+      "seguridade",
+      6.5
+     ],
+     [
+      "ambiental",
+      4
+     ],
+     [
+      "eleitoral",
+      4
+     ],
+     [
+      "trabalho",
+      4.5
+     ],
+     [
+      "tribut",
+      8
+     ],
+     [
+      "penal",
+      5
+     ]
+    ]
+   ]
+  ],
+  "pwa": 2022
  },
  {
   "id": "agu-agu-procurador-da-fazenda-nacional-2022",
@@ -4421,7 +4486,60 @@
   "filtro": "advogado|procurador",
   "nome": "Procurador da Fazenda Nacional",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "processual civil",
+      18.5
+     ],
+     [
+      "constitucional",
+      17
+     ],
+     [
+      "administrativo",
+      12
+     ],
+     [
+      "direito civil",
+      5.5
+     ],
+     [
+      "internacional",
+      3
+     ],
+     [
+      "empresarial",
+      4.5
+     ],
+     [
+      "financeiro",
+      8
+     ],
+     [
+      "seguridade",
+      6
+     ],
+     [
+      "trabalho",
+      2.5
+     ],
+     [
+      "tribut",
+      20
+     ],
+     [
+      "penal",
+      3
+     ]
+    ]
+   ]
+  ],
+  "pwa": 2022
  },
  {
   "id": "agu-agu-procurador-federal-2022",
@@ -4437,7 +4555,80 @@
   "filtro": "advogado|procurador",
   "nome": "Procurador Federal",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "processual do trabalho",
+      1
+     ],
+     [
+      "processual penal",
+      2
+     ],
+     [
+      "processual civil",
+      15
+     ],
+     [
+      "constitucional",
+      16
+     ],
+     [
+      "administrativo",
+      15.5
+     ],
+     [
+      "direito penal",
+      2.5
+     ],
+     [
+      "direito civil",
+      8
+     ],
+     [
+      "internacional",
+      3
+     ],
+     [
+      "do trabalho",
+      1.5
+     ],
+     [
+      "empresarial",
+      4
+     ],
+     [
+      "financeiro",
+      4
+     ],
+     [
+      "seguridade",
+      8
+     ],
+     [
+      "agr[áa]rio",
+      3.5
+     ],
+     [
+      "ambiental",
+      3
+     ],
+     [
+      "tribut",
+      9.5
+     ],
+     [
+      "educa",
+      3.5
+     ]
+    ]
+   ]
+  ],
+  "pwa": 2022
  },
  {
   "id": "cgu-cgu-2026",
