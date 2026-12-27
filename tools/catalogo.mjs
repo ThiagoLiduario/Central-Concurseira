@@ -9,6 +9,7 @@ import { lerNovo } from './ler.mjs';
 import { questoes } from './questoes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { poeNotas } from './notas.mjs';
 import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -126,7 +127,7 @@ for (const F of fontes) {
     fs.writeFileSync(path.join(TXT, F.id + '.txt'), texto);
     if (texto.replace(/\s/g, '').length < 2000) throw new Error('PDF sem texto (escaneado?)');
     if (F.tx) { console.log('só o texto, para conferir antes de entrar na biblioteca'); continue; } // tx: edital em preparo, ainda fora do site
-    if (F.ler) { const ed = await novo(F, texto, dest, urls, sig); fs.writeFileSync(dest, JSON.stringify(ed).normalize('NFC')); const m = `${ed.cargos.length} cargos: ` + ed.cargos.slice(0, 4).map(c => `${c.nome} ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp${c.qo ? ' ' + c.qo : ''}`).join(' | '); console.log('ok ' + m); relatorio.push(`OK   ${F.id} · ${m}`); continue; }
+    if (F.ler) { const ed = poeNotas(await novo(F, texto, dest, urls, sig)); fs.writeFileSync(dest, JSON.stringify(ed).normalize('NFC')); const m = `${ed.cargos.length} cargos: ` + ed.cargos.slice(0, 4).map(c => `${c.nome} ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp${c.qo ? ' ' + c.qo : ''}`).join(' | '); console.log('ok ' + m); relatorio.push(`OK   ${F.id} · ${m}`); continue; }
     const ini = texto.slice(0, 6000);
     let area = F.area, nome = F.nome, filtro = F.filtro;
     const mj = ini.match(/ju[ií]z(a)?\s+(de\s+direito\s+|federal\s+|do\s+trabalho\s+)?substitut/i);

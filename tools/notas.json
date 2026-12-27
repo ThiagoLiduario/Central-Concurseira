@@ -1,0 +1,446 @@
+{
+ "pgm-belo-horizonte-membro-2016": {
+  "cargo": ".",
+  "ano": 2017,
+  "caiu": {
+   "Direito Administrativo": {
+    "Administração pública: Administração pública em sentido objetivo e em sentido subjetivo": [
+     1
+    ],
+    "Introdução ao direito administrativo: Os diferentes critérios adotados para a conceituação do direito administrativo": [
+     1
+    ],
+    "Administração pública: Princípios expressos e implícitos da administração pública": [
+     2
+    ],
+    "Organização administrativa: Serviços sociais autônomos; Entidades de apoio; Organizações sociais; Organizações da sociedade civil de interesse público": [
+     3
+    ],
+    "Organização administrativa: Centralização, descentralização, concentração e desconcentração; Administração direta; Administração indireta": [
+     3
+    ],
+    "Atos administrativos: Requisitos ou elementos; Atributos; Classificação; Atos administrativos em espécie": [
+     4
+    ],
+    "Processo administrativo: Lei nº 9.784/1999; Disposições doutrinárias aplicáveis; Jurisprudência aplicada dos tribunais superiores": [
+     5
+    ],
+    "Atos administrativos: Atos administrativos nulos, anuláveis e inexistentes; Decadência administrativa": [
+     6
+    ],
+    "Atos administrativos: O silêncio no direito administrativo; Extinção dos atos administrativos: revogação, anulação e cassação": [
+     6
+    ],
+    "Atos administrativos: Convalidação; Vinculação e discricionariedade": [
+     6
+    ],
+    "Poderes e deveres da administração pública: Poder disciplinar; Poder de polícia": [
+     7
+    ],
+    "Poderes e deveres da administração pública: Poder regulamentar; Poder hierárquico": [
+     7
+    ],
+    "Agentes públicos: Lei Municipal nº 7.169/1996 (Estatuto dos Servidores Públicos do Quadro Geral de Pessoal do Município de Belo Horizonte, vinculados à Administração Direta)": [
+     8
+    ],
+    "Improbidade administrativa: Lei nº 8.429/1992 e suas alterações; Disposições doutrinárias aplicáveis; Jurisprudência aplicada dos tribunais superiores": [
+     9
+    ],
+    "Contratos administrativos: Decreto nº 6.170/2007, Portaria Interministerial CGU/MF/MP nº 507/2011 e suas alterações": [
+     10
+    ],
+    "Contratos administrativos: Lei nº 11.107/2005 e suas alterações e Decreto nº 6.017/2007 (consórcios públicos)": [
+     10
+    ],
+    "Intervenção do Estado na propriedade: Conceito; Fundamento; Modalidades; Jurisprudência aplicada dos tribunais superiores": [
+     11
+    ],
+    "Licitações: Lei nº 12.462/2011 e suas alterações (Regime Diferenciado de Contratações Públicas)": [
+     12
+    ],
+    "Licitações: Legislação pertinente; Lei nº 8.666/1993 e suas alterações": [
+     12
+    ],
+    "Responsabilidade civil do Estado: Responsabilidade civil do Estado no direito brasileiro": [
+     13
+    ],
+    "Responsabilidade civil do Estado: Teorias subjetivas e objetivas da responsabilidade patrimonial do Estado": [
+     13
+    ],
+    "Controle da administração pública: Controle exercido pela administração pública": [
+     14
+    ],
+    "Controle da administração pública: Conceito; Classificação das formas de controle": [
+     14
+    ],
+    "Bens públicos: Espécies; Afetação e desafetação; Aquisição e alienação; Uso dos bens públicos por particular": [
+     15
+    ],
+    "Bens públicos: Conceito; Classificação; Características": [
+     15
+    ]
+   },
+   "Direito Constitucional": {
+    "Constituição: Interpretação das normas constitucionais": [
+     16
+    ],
+    "Poder constituinte: Características; Poder constituinte originário; Poder constituinte derivado": [
+     16,
+     17
+    ],
+    "Constituição: Aplicabilidade das normas constitucionais": [
+     17
+    ],
+    "Controle da constitucionalidade: Controle abstrato de constitucionalidade": [
+     18
+    ],
+    "Controle da constitucionalidade: Jurisprudência aplicada dos tribunais superiores": [
+     18
+    ],
+    "Direitos e garantias fundamentais: Direitos políticos": [
+     19
+    ],
+    "Direitos e garantias fundamentais: Habeas corpus, mandado de segurança, mandado de injunção e habeas data": [
+     19
+    ],
+    "Direitos e garantias fundamentais: Jurisprudência aplicada dos tribunais superiores": [
+     20
+    ],
+    "Organização dos poderes no Estado: Mecanismos de freios e contrapesos; Poder Legislativo; Poder Executivo; Poder Judiciário; Jurisprudência aplicada dos tribunais superiores": [
+     20
+    ],
+    "Organização do Estado: Intervenção federal": [
+     21
+    ],
+    "Organização do Estado: Organização político‐ administrativa": [
+     21
+    ],
+    "Administração pública: Disposições gerais; Servidores públicos; Militares dos estados, do Distrito Federal e dos territórios; Jurisprudência aplicada dos tribunais superiores": [
+     22
+    ],
+    "Controle da constitucionalidade: Controle concreto e abstrato de constitucionalidade do direito municipal": [
+     23
+    ],
+    "Controle da constitucionalidade: Ação declaratória de constitucionalidade": [
+     23
+    ],
+    "Controle da constitucionalidade: Ação direta de inconstitucionalidade interventiva": [
+     24
+    ],
+    "Controle da constitucionalidade: Ação direta de inconstitucionalidade": [
+     24
+    ],
+    "Defesa do Estado e das instituições democráticas: Jurisprudência aplicada dos tribunais superiores": [
+     25
+    ],
+    "Sistema Tributário Nacional: Jurisprudência aplicada dos tribunais superiores": [
+     26
+    ],
+    "Sistema Tributário Nacional: Limitações do poder de tributar": [
+     26
+    ],
+    "Finanças públicas: Normas gerais; Orçamentos; Jurisprudência aplicada dos tribunais superiores": [
+     27
+    ],
+    "Lei Orgânica do Município de Belo Horizonte": [
+     28,
+     29
+    ],
+    "Funções essenciais à Justiça: Ministério Público; Advocacia Pública; Advocacia e Defensoria Pública; Jurisprudência aplicada dos tribunais superiores": [
+     29
+    ],
+    "Ordem econômica e financeira: Princípios gerais da atividade econômica; Política urbana, agrícola e fundiária e reforma agrária; Jurisprudência aplicada dos tribunais superiores": [
+     30
+    ]
+   },
+   "Direito Processual Civil": {
+    "Processos nos tribunais e meios de impugnação das decisões judiciais": [
+     31,
+     40,
+     41
+    ],
+    "A Ação: Conceito, natureza, elementos e características; Condições da ação; Classificação": [
+     32,
+     33
+    ],
+    "Preclusão": [
+     32
+    ],
+    "Pressupostos processuais": [
+     33
+    ],
+    "Sujeitos do processo: Capacidade processual e postulatória; Deveres das partes e procuradores; Procuradores; Sucessão das partes e dos procuradores": [
+     34
+    ],
+    "Litisconsórcio": [
+     35
+    ],
+    "Intervenção de terceiros": [
+     35
+    ],
+    "Advocacia Pública": [
+     36
+    ],
+    "Ministério Público": [
+     36
+    ],
+    "Atos processuais: Forma dos atos; Tempo e lugar; Prazos; Comunicação dos atos processuais; Nulidades; Distribuição e registro; Valor da causa": [
+     37
+    ],
+    "Tutela provisória: Tutela de urgência; Disposições gerais": [
+     38
+    ],
+    "Processo de conhecimento e do cumprimento de sentença: Sentença e coisa julgada": [
+     39
+    ],
+    "Processo de conhecimento e do cumprimento de sentença: Julgamento conforme o estado do processo": [
+     42
+    ],
+    "Processo de conhecimento e do cumprimento de sentença: Contestação, reconvenção e revelia": [
+     43
+    ],
+    "Mandado de segurança": [
+     44
+    ],
+    "Ação de improbidade administrativa": [
+     44
+    ],
+    "Processo de conhecimento e do cumprimento de sentença: Petição inicial": [
+     45
+    ],
+    "Processo de conhecimento e do cumprimento de sentença: Audiência de conciliação ou de mediação": [
+     45
+    ]
+   },
+   "Direito Tributário": {
+    "Crédito tributário: Lançamento; Modalidades de lançamento": [
+     46
+    ],
+    "Obrigação tributária: Obrigação principal e acessória": [
+     46
+    ],
+    "Processo judicial tributário: Lei nº 6.830/1980 (Execução Fiscal)": [
+     47
+    ],
+    "Processo judicial tributário: Ação de consignação em pagamento": [
+     47
+    ],
+    "Competência tributária: Imunidades em espécie": [
+     48
+    ],
+    "Sistema Tributário Nacional: Princípios do direito tributário; Limitações do poder de tributar; Repartição das receitas tributárias": [
+     48
+    ],
+    "Impostos dos municípios: Imposto sobre serviços de qualquer natureza": [
+     49
+    ],
+    "Impostos dos municípios: Imposto sobre a propriedade predial e territorial urbana": [
+     49
+    ],
+    "Imposto sobre transmissão inter vivos, a qualquer título, por ato oneroso, de bens imóveis, por natureza ou acessão física, e de direitos reais sobre imóveis, exceto os de garantia": [
+     49
+    ],
+    "Obrigação tributária: Sujeito passivo; Solidariedade": [
+     50
+    ],
+    "Crédito tributário: Extinção do crédito tributário": [
+     50
+    ],
+    "Crédito tributário: Garantias e privilégios do crédito tributário": [
+     50
+    ],
+    "Obrigação tributária: Responsabilidade por infrações": [
+     51
+    ],
+    "Obrigação tributária: Responsabilidade de terceiros": [
+     51
+    ],
+    "Imposto sobre operações relativas à circulação de mercadorias e sobre prestações de serviços de transporte interestadual e intermunicipal e de comunicação, ainda que as operações e as prestações se iniciem no exterior": [
+     52
+    ],
+    "Impostos da União: Imposto sobre a propriedade territorial rural": [
+     53
+    ]
+   },
+   "Direito Financeiro": {
+    "Orçamento público: Conceito, espécies e natureza jurídica; Princípios orçamentários; Leis orçamentárias; Lei nº 4.320/1964 e suas alterações; Fiscalização financeira e orçamentária": [
+     54,
+     59,
+     60
+    ],
+    "Lei de responsabilidade fiscal: Dívida e endividamento": [
+     55,
+     58
+    ],
+    "Lei de responsabilidade fiscal: Despesa pública": [
+     56,
+     57,
+     58
+    ],
+    "Lei de responsabilidade fiscal: Destinação de recursos públicos para o setor privado": [
+     57
+    ],
+    "Despesa pública: Conceito e classificação de despesa pública; Disciplina constitucional dos precatórios": [
+     59
+    ]
+   },
+   "Direito Penal": {
+    "Medidas de segurança: Execução das medidas de segurança": [
+     61
+    ],
+    "Penas: Aplicação da pena": [
+     61
+    ],
+    "Crimes contra a fé pública": [
+     62
+    ],
+    "Crimes contra a administração pública": [
+     62,
+     63
+    ],
+    "Lei nº 7.716/1989 e suas alterações (crimes resultantes de preconceitos de raça ou de cor)": [
+     63
+    ],
+    "Lei nº 8.069/1990 e suas alterações (Estatuto da Criança e do Adolescente).35Direito Penal Econômico": [
+     63
+    ]
+   },
+   "Direito Processual Penal": {
+    "Prova: Lei nº 9.296/1996 (interceptação telefônica)": [
+     64
+    ],
+    "Sujeitos do Processo": [
+     64
+    ],
+    "Prazos: Características, princípios e contagem": [
+     65
+    ],
+    "Aplicação da lei processual no tempo, no espaço e em relação às pessoas: Disposições preliminares do Código de Processo Penal": [
+     65
+    ],
+    "Ação penal": [
+     65
+    ]
+   },
+   "Direito do Trabalho": {
+    "Aviso prévio": [
+     66
+    ],
+    "Prescrição e decadência": [
+     66
+    ],
+    "Segurança e medicina no trabalho: CIPA; Atividades insalubres ou perigosas": [
+     67
+    ],
+    "Rescisão do contrato de trabalho: Justa causa; Rescisão indireta; Dispensa arbitrária; Culpa recíproca; Indenização": [
+     68
+    ]
+   },
+   "Direito Processual do Trabalho": {
+    "Processos de execução: Liquidação; Modalidades da execução; Embargos do executado ‐ impugnação do exequente": [
+     69
+    ],
+    "Mandado de segurança: Cabimento no processo do trabalho": [
+     70
+    ],
+    "Ação rescisória no processo do trabalho": [
+     70
+    ]
+   },
+   "Direito Civil": {
+    "Negócio jurídico: Simulação": [
+     71
+    ],
+    "Contratos: Princípios; Classificação; Contratos em geral; Disposições gerais; Interpretação; Extinção; Espécies de contratos regulados no Código Civil": [
+     71
+    ],
+    "Obrigações: Adimplemento e extinção das obrigações": [
+     72
+    ],
+    "Responsabilidade civil": [
+     73
+    ],
+    "Atos jurídicos lícitos e ilícitos. Prescrição e decadência": [
+     73
+    ]
+   },
+   "Direito Empresarial": {
+    "Títulos de crédito: Classificação dos títulos de crédito: letra de câmbio, nota promissória, cheque, duplicata, endosso e aval": [
+     74
+    ],
+    "Direito falimentar: Regime jurídico dos credores do falido": [
+     75
+    ],
+    "Direito falimentar: Regime jurídico dos atos e contratos do falido": [
+     75
+    ]
+   },
+   "Direito Urbanístico": {
+    "Desapropriação: Conceito. 7.2 Aplicações; Justa indenização; Recuperação das mais‐valias urbanísticas; Processo. Procedimento. Judicial e administrativo": [
+     76
+    ],
+    "Proteção do Patrimônio Cultural: Tombamento": [
+     77
+    ],
+    "Proteção do Patrimônio Cultural: Instrumentos de tutela de bens culturais materiais e imateriais": [
+     77
+    ],
+    "Parcelamento do solo urbano: Lei nº 6.766/1979; Regularização fundiária urbanística; Área de Preservação Permanente ‐ APP urbana": [
+     78
+    ],
+    "Estatuto da Cidade: Norma geral; Objetivos; Diretrizes; Instrumentos; Gestão Democrática das Cidades; Normas gerais para a elaboração do Plano Diretor; Disposições Gerais": [
+     79,
+     80
+    ],
+    "Constituição Federal: Política Urbana. Plano diretor. Função social da propriedade urbana": [
+     80
+    ]
+   },
+   "Direito Ambiental": {
+    "Direito ambiental constitucional: Art. 225 da Constituição Federal de 1988": [
+     81
+    ],
+    "Direito ambiental constitucional: Meio ambiente como direito fundamental": [
+     81
+    ],
+    "Princípios de direito ambiental: Prevenção, precaução, poluidor‐pagador e usuário‐pagador, cooperação, informação, participação, equidade intergeracional": [
+     82
+    ],
+    "Política Nacional de Meio Ambiente: Resolução do CONAMA nº 237 e suas alterações (Licenciamento Ambiental)": [
+     83
+    ],
+    "Espaços territoriais especialmente protegidos: Áreas de preservação permanente e reserva legal; Lei nº 9.985/2000 (SNUC)": [
+     84
+    ],
+    "Responsabilidades: Lei nº 9.605/1998 e alterações": [
+     85
+    ],
+    "Responsabilidades: Responsabilidade administrativa, civil e penal": [
+     85
+    ],
+    "Responsabilidades: Decreto nº 6.514/2008": [
+     85
+    ]
+   }
+  },
+  "nota": {
+   "Direito Constitucional": {
+    "Lei Orgânica do Município de Belo Horizonte": 7
+   }
+  },
+  "discursiva": {
+   "Direito Administrativo": 22.5,
+   "Direito Constitucional": 22.5,
+   "Direito Processual Civil": 22.5,
+   "Direito Tributário": 22.5,
+   "Direito Urbanístico": 5,
+   "Direito Ambiental": 5
+  },
+  "sobre": [
+   "A objetiva tem 85 questões e pede pelo menos 51 acertos. Só os 140 primeiros vão para a discursiva, que vale 100 pontos: uma peça, um parecer e cinco questões.",
+   "O edital é de 2016 e a prova foi em 25/06/2017, pelo Cebraspe. A comissão do próximo concurso saiu em fevereiro de 2026. Em dezembro de 2026 ainda não havia edital nem banca.",
+   "Três questões de 2017 pediram lei do município: a Lei Orgânica de Belo Horizonte e o Estatuto dos Servidores (Lei 7.169/1996). Vale ler as duas na versão atual.",
+   "Direito Previdenciário não está neste edital, mas caiu nas 9 provas de procurador municipal que medimos desde 2018, com 3% a 10% das questões. Pode entrar no próximo."
+  ]
+ }
+}

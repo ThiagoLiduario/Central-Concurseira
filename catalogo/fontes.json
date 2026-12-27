@@ -6810,7 +6810,70 @@
     ".",
     "Direito Administrativo 15; Direito Constitucional 15; Direito Processual Civil 15; Direito Tributário e Financeiro 15; Direito Penal e Processual Penal 5; Direito do Trabalho e Processual do Trabalho 5; Direito Civil e Empresarial 5; Direito Urbanístico e Ambiental 10"
    ]
-  ]
+  ],
+  "prova": "2017-06-25",
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Direito Administrativo$",
+      15
+     ],
+     [
+      "^Direito Constitucional$",
+      15
+     ],
+     [
+      "^Direito Processual Civil$",
+      15
+     ],
+     [
+      "^Direito Tributário$",
+      8.5
+     ],
+     [
+      "^Direito Financeiro$",
+      6.5
+     ],
+     [
+      "^Direito Penal$",
+      3
+     ],
+     [
+      "^Direito Processual Penal$",
+      2
+     ],
+     [
+      "^Direito do Trabalho$",
+      3
+     ],
+     [
+      "^Direito Processual do Trabalho$",
+      2
+     ],
+     [
+      "^Direito Civil$",
+      3
+     ],
+     [
+      "^Direito Empresarial$",
+      2
+     ],
+     [
+      "^Direito Urbanístico$",
+      5
+     ],
+     [
+      "^Direito Ambiental$",
+      5
+     ]
+    ]
+   ]
+  ],
+  "pwa": 2017,
+  "pwv": 1
  },
  {
   "id": "pgm-boa-vista-membro-2019",

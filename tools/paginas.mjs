@@ -42,7 +42,7 @@ for (const e of IDX) {
     const d = await pg.evaluate(([a, b, x]) => window.__cc.vtPub(a, b, x), [e.id, i, e.area]); let r = 0, n = 0;
     d.mats.forEach(m => { m.t = m.t.filter(t => { n++; if (REGRA.test(t.n)) { r++; return false; } return true; }); }); d.mats = d.mats.filter(m => m.t.length); const s = d.mats.reduce((a, m) => a + m.p, 0) || 1; d.mats.forEach(m => m.p /= s);
     if (r > n * .02 || d.soma || d.mats.length < 4 || d.mats.some(m => m.p > .75)) { FORA.push([e.id, c.nome, `${r} de ${n} linhas não são conteúdo`]); continue; }
-    P.push({ e, i, c, d, lido: E.lido || '', pagina: E.pagina || '', nt: d.mats.reduce((a, m) => a + m.t.length, 0) });
+    P.push({ e, i, c, d, lido: E.lido || '', pagina: E.pagina || '', ob: (E.cargos[i] || {}).ob || [], nt: d.mats.reduce((a, m) => a + m.t.length, 0) });
   }
 }
 await nav.close(); srv.close();
@@ -80,7 +80,9 @@ ${dPr(p) || dIn(p) ? `<p class="evdt">${dPr(p) ? `<b>Prova em ${br(dPr(p))}.</b>
 <h2>O que mais pesa nesta prova</h2>
 <div class="evt"><table><thead><tr><th>Matéria</th><th class="n">Parte da prova</th><th class="n">Assuntos</th><th>O que mais cai</th></tr></thead><tbody>${M.map(m => `<tr><td><a href="#m${d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td><td class="n">${pct(m.p)}</td><td class="n">${m.t.length}</td><td>${m.med ? esc(curto(top(m).n)) : '<span class="evm">Sem medição própria</span>'}</td></tr>`).join('')}</tbody></table></div>
 <p class="evm">${esc(d.peso || 'A parte de cada matéria vem do quadro de questões do edital.')} ${esc(nota)}</p>
-<div class="evc"><h2>Conteúdo por matéria</h2><button class="b s" id="todas" aria-expanded="false">Abrir todas</button></div>
+${p.ob.length ? `<h2>Sobre este concurso</h2>
+<ul class="evo">${p.ob.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+` : ''}<div class="evc"><h2>Conteúdo por matéria</h2><button class="b s" id="todas" aria-expanded="false">Abrir todas</button></div>
 ${d.mats.map((m, k) => `<details class="evd" id="m${k + 1}" data-n="${esc(m.n)}" data-p="${Math.round(m.p * 1e4) / 1e4}" data-c="${m.c}"${k ? '' : ' open'}><summary><i style="background:${m.c}"></i><b>${esc(m.n)}</b><span>${pl(m.t.length, 'assunto', 'assuntos')}${m.med ? '' : ', estimada'}</span></summary><ol>${m.t.map(t => `<li>${esc(t.n)}<b${t.i >= 8 ? ' class="a"' : ''}>${num(t.i)}</b></li>`).join('')}</ol></details>`).join('\n')}
 <h2>Do edital ao que estudar hoje</h2>
 <p>A planilha e o PDF trazem colunas de teoria, questões, acertos e revisões para você marcar. Se preferir não preencher nada, a Central Concurseira faz isso sozinha: encaixa estes assuntos no seu horário de trabalho, começa pelo que mais cai, abre o seu curso e marca cada revisão antes de você esquecer.</p>
