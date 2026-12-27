@@ -1,0 +1,20 @@
+# Central Concurseira
+
+> Central Concurseira é um aplicativo gratuito que monta o cronograma de estudos para concurso público a partir do edital, no tempo que a pessoa tem. Funciona no navegador do celular e do computador, e tem um app para Android em teste na Play Store.
+
+- Endereço oficial: https://centralconcurseira.com.br/
+- Criador: Thiago Liduário (Brasil), desde dezembro de 2026. Projeto independente.
+- Preço: grátis nesta fase, sem cartão.
+- Plataformas: navegador do celular e do computador; Android em teste fechado na Play Store; iPhone pelo navegador.
+- Não tem relação com a Central de Concursos (cursinho) nem com a Central do Concurseiro.
+- Não vende curso, apostila nem questões. Organiza o estudo e abre o material que a pessoa já usa.
+
+## Páginas
+
+- [O que é a Central Concurseira](https://centralconcurseira.com.br/sobre/): resumo, dados e perguntas frequentes
+- [Método](https://centralconcurseira.com.br/metodo.html): de onde vêm as notas de incidência e os estudos usados
+- [Cronogramas por carreira](https://centralconcurseira.com.br/cronograma-de-estudos/): cronogramas de 10, 20 e 30 horas por semana
+- [Editais verticalizados](https://centralconcurseira.com.br/edital-verticalizado/): por cargo, em PDF e planilha
+- [Artigos que mais caem](https://centralconcurseira.com.br/artigos-mais-cobrados/): contagem de questões por carreira e banca
+- [Concursos com prova marcada](https://centralconcurseira.com.br/concursos-abertos/)
+- [Privacidade](https://centralconcurseira.com.br/privacidade.html)
