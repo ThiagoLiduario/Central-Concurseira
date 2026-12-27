@@ -448,7 +448,69 @@
    }
   ],
   "v": 2,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Direito Digital$",
+      3.5
+     ],
+     [
+      "^Direito Civil$",
+      6
+     ],
+     [
+      "^Direito Processual Civil$",
+      3.5
+     ],
+     [
+      "^Direito Agrário$",
+      3.5
+     ],
+     [
+      "^Direito Ambiental$",
+      3.5
+     ],
+     [
+      "^Direito Administrativo$",
+      11.5
+     ],
+     [
+      "^Direito Constitucional$",
+      9.5
+     ],
+     [
+      "^Medicina Legal$",
+      6.5
+     ],
+     [
+      "^Direitos Humanos$",
+      4.5
+     ],
+     [
+      "^Direito Penal$",
+      15.5
+     ],
+     [
+      "^Direito Processual Penal$",
+      13.5
+     ],
+     [
+      "^Legislação Penal e Processual Penal Especial$",
+      10.5
+     ],
+     [
+      "^Criminologia$",
+      8.5
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1,
+  "pwa": 2026
  },
  {
   "id": "pcpi-2025-delegado",
@@ -3458,7 +3520,88 @@
   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-mp-ma-edital-1-2025-promotor.pdf",
   "banca": "",
   "v": 2,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Direito Constitucional$",
+      9.5
+     ],
+     [
+      "^Direito Administrativo$",
+      9.5
+     ],
+     [
+      "^Organização do Ministério Público$",
+      3
+     ],
+     [
+      "^Organização Judiciária do Estado do Maranhão$",
+      3
+     ],
+     [
+      "^Direito Civil$",
+      10
+     ],
+     [
+      "^Direito Processual Civil$",
+      12
+     ],
+     [
+      "^Direito Tributário$",
+      3
+     ],
+     [
+      "^Direito Penal$",
+      8
+     ],
+     [
+      "^Direito Processual Penal$",
+      12.5
+     ],
+     [
+      "^Direito Eleitoral$",
+      4.5
+     ],
+     [
+      "^Direito Ambiental$",
+      2.5
+     ],
+     [
+      "^Direito Sanitário$",
+      3.5
+     ],
+     [
+      "^Direito da Criança e do Adolescente$",
+      4.5
+     ],
+     [
+      "^Direito do Consumidor$",
+      1.5
+     ],
+     [
+      "^Direito do Idoso$",
+      3.5
+     ],
+     [
+      "^Direito das Pessoas com Deficiência$",
+      3.5
+     ],
+     [
+      "^Direito à Educação$",
+      3
+     ],
+     [
+      "^Direitos Humanos$",
+      3
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1
  },
  {
   "id": "dpems-defensor-2023",
@@ -4271,7 +4414,101 @@
   "filtro": "defensor",
   "nome": "Defensor Público",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Direitos Humanos$",
+      4.5
+     ],
+     [
+      "^Direito Constitucional$",
+      8.5
+     ],
+     [
+      "^Direito Administrativo$",
+      6
+     ],
+     [
+      "^Direito Urbanístico e Fundiário$",
+      1.5
+     ],
+     [
+      "^Direito Fundiário$",
+      1.5
+     ],
+     [
+      "^Direito Tributário$",
+      3
+     ],
+     [
+      "^Direito Penal$",
+      6
+     ],
+     [
+      "^Criminologia$",
+      3.5
+     ],
+     [
+      "^Execução Penal$",
+      6
+     ],
+     [
+      "^Direito Processual Penal$",
+      9.5
+     ],
+     [
+      "^Direito Civil$",
+      10
+     ],
+     [
+      "^Direito do Consumidor$",
+      4.5
+     ],
+     [
+      "^Direito Processual Civil$",
+      8
+     ],
+     [
+      "^Direito Sanitário$",
+      2.5
+     ],
+     [
+      "^Direito da Criança e Adolescente$",
+      7
+     ],
+     [
+      "^Sociologia Jurídica$",
+      3
+     ],
+     [
+      "^Teoria Geral do Estado$",
+      3
+     ],
+     [
+      "^Tutela Coletiva$",
+      3
+     ],
+     [
+      "^Direito das Pessoas Idosas e Direito das Pessoas com Deficiência$",
+      3
+     ],
+     [
+      "^Direito das Pessoas com Deficiência$",
+      3
+     ],
+     [
+      "^Princípios e Funções Institucionais da Defensoria Pública$",
+      3
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1,
+  "pwa": 2022
  },
  {
   "id": "dpe-ro-serv-2021",
@@ -4319,7 +4556,72 @@
   "filtro": "defensor",
   "nome": "Defensor Público",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Língua Portuguesa$",
+      10
+     ],
+     [
+      "^Direito Constitucional$",
+      8.5
+     ],
+     [
+      "^Direitos Humanos e Grupos Vulnerabilizados$",
+      5.5
+     ],
+     [
+      "^Direito da Infância e Juventude$",
+      7
+     ],
+     [
+      "^Direito Processual Civil$",
+      9
+     ],
+     [
+      "^Direito Civil$",
+      8.5
+     ],
+     [
+      "^Direito do Consumidor$",
+      3.5
+     ],
+     [
+      "^Direitos Difusos e Coletivos$",
+      5.5
+     ],
+     [
+      "^Direito Ambiental e Urbanístico$",
+      3.5
+     ],
+     [
+      "^Direito Processual Penal$",
+      11
+     ],
+     [
+      "^Direito das Execuções Penais$",
+      6.5
+     ],
+     [
+      "^Direito Penal e Criminologia$",
+      6.5
+     ],
+     [
+      "^Direito Administrativo e Tributário$",
+      11
+     ],
+     [
+      "^Direito Institucional$",
+      4
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1
  },
  {
   "id": "dpe-sc-membro-2021",
@@ -4373,7 +4675,113 @@
   "filtro": "defensor",
   "nome": "Defensor Público",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Direito Constitucional$",
+      10
+     ],
+     [
+      "^Direitos Humanos$",
+      5.5
+     ],
+     [
+      "^Direito Administrativo$",
+      6
+     ],
+     [
+      "^Direito Tributário$",
+      3.5
+     ],
+     [
+      "^Direito Civil$",
+      11.5
+     ],
+     [
+      "^Direito Empresarial$",
+      3
+     ],
+     [
+      "^Direito Processual Civil$",
+      8.5
+     ],
+     [
+      "^Direito Agrário$",
+      2
+     ],
+     [
+      "^Direito da Criança e do Adolescente$",
+      5
+     ],
+     [
+      "^Direito do Idoso$",
+      2.5
+     ],
+     [
+      "^Direito das Pessoas com Deficiência$",
+      2.5
+     ],
+     [
+      "^Direito Quilombola$",
+      2.5
+     ],
+     [
+      "^Direito do Consumidor$",
+      3
+     ],
+     [
+      "^Direito Ambiental$",
+      2.5
+     ],
+     [
+      "^Filosofia Jurídica$",
+      2
+     ],
+     [
+      "^Sociologia do Direito$",
+      1.5
+     ],
+     [
+      "^Princípios e Atribuições Institucionais da Defensoria Pública$",
+      2
+     ],
+     [
+      "^Direito Antidiscriminatório$",
+      1.5
+     ],
+     [
+      "^Direito Penal$",
+      3
+     ],
+     [
+      "^Direito Processual Penal$",
+      8
+     ],
+     [
+      "^Execução Penal$",
+      3
+     ],
+     [
+      "^Legislação Penal e Processual Penal Extravagante$",
+      8
+     ],
+     [
+      "^Criminologia$",
+      1
+     ],
+     [
+      "^Medicina Legal$",
+      2
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1,
+  "pwa": 2021
  },
  {
   "id": "dpu-membro-2017",
@@ -4698,7 +5106,76 @@
   "filtro": "policial rodoviario",
   "nome": "Policial Rodoviário Federal",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Língua Portuguesa$",
+      20.5
+     ],
+     [
+      "^Raciocínio Lógico-Matemático$",
+      3.5
+     ],
+     [
+      "^Informática$",
+      15
+     ],
+     [
+      "^Física$",
+      4
+     ],
+     [
+      "^Ética e Cidadania$",
+      4
+     ],
+     [
+      "^Geopolítica$",
+      4
+     ],
+     [
+      "^Língua Estrangeira \\(Inglês ou Espanhol\\)$",
+      2
+     ],
+     [
+      "^Língua Espanhola$",
+      2
+     ],
+     [
+      "^Legislação de Trânsito$",
+      30
+     ],
+     [
+      "^Direito Administrativo$",
+      4
+     ],
+     [
+      "^Direito Constitucional$",
+      4
+     ],
+     [
+      "^Direito Penal$",
+      10.5
+     ],
+     [
+      "^Direito Processual Penal$",
+      8
+     ],
+     [
+      "^Legislação Especial$",
+      7.5
+     ],
+     [
+      "^Direitos Humanos$",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1
  },
  {
   "id": "receita-federal-rfb-2026",
@@ -6246,7 +6723,72 @@
   "filtro": "procurador",
   "nome": "Procurador do Município",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Direito Constitucional e Processual Constitucional$",
+      19
+     ],
+     [
+      "^Direito Administrativo$",
+      27.5
+     ],
+     [
+      "^Direito Tributário$",
+      16.5
+     ],
+     [
+      "^Direito Financeiro$",
+      8
+     ],
+     [
+      "^Direito Urbanístico$",
+      7.5
+     ],
+     [
+      "^Direito Ambiental$",
+      7.5
+     ],
+     [
+      "^Direito Processual Civil$",
+      14
+     ],
+     [
+      "^Direito Civil$",
+      20
+     ],
+     [
+      "^Direito Empresarial$",
+      2
+     ],
+     [
+      "^Legislação Municipal$",
+      8
+     ],
+     [
+      "^Direito Previdenciário$",
+      8
+     ],
+     [
+      "^Direito do Trabalho$",
+      6
+     ],
+     [
+      "^Direito Processual do Trabalho$",
+      1.5
+     ],
+     [
+      "^Direito Penal$",
+      4.5
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1
  },
  {
   "id": "pgm-belo-horizonte-membro-2016",
@@ -6833,7 +7375,80 @@
   "filtro": "procurador",
   "nome": "Procurador do Distrito Federal",
   "auto": true,
-  "ler": {}
+  "ler": {},
+  "qs": [
+   [
+    ".",
+    "bloco",
+    [
+     [
+      "^Direito Constitucional$",
+      39
+     ],
+     [
+      "^Direito Tributário$",
+      14.5
+     ],
+     [
+      "^Direito Processual Tributário$",
+      14
+     ],
+     [
+      "^Direito Financeiro e Orçamentário$",
+      2.5
+     ],
+     [
+      "^Direito Administrativo$",
+      29
+     ],
+     [
+      "^Direito Urbanístico$",
+      8
+     ],
+     [
+      "^Direito Ambiental$",
+      8
+     ],
+     [
+      "^Direito do Consumidor$",
+      5.5
+     ],
+     [
+      "^Direito Penal$",
+      5.5
+     ],
+     [
+      "^Direito Processual Penal$",
+      3.5
+     ],
+     [
+      "^Conhecimentos sobre o Distrito Federal$",
+      5.5
+     ],
+     [
+      "^Direito Processual Civil$",
+      27
+     ],
+     [
+      "^Direito Civil$",
+      19
+     ],
+     [
+      "^Direito Empresarial$",
+      5
+     ],
+     [
+      "^Direito do Trabalho$",
+      8.5
+     ],
+     [
+      "^Direito Processual do Trabalho$",
+      5.5
+     ]
+    ]
+   ]
+  ],
+  "pwv": 1
  },
  {
   "id": "pge-ac-membro-0",
