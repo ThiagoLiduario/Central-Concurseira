@@ -4413,15 +4413,15 @@
     [
      [
       "processual civil",
-      17.5
+      15
      ],
      [
       "constitucional",
-      14
+      12
      ],
      [
       "administrativo",
-      11
+      10.5
      ],
      [
       "direito civil",
@@ -4429,31 +4429,31 @@
      ],
      [
       "internacional",
-      4
+      5
      ],
      [
       "legisla.*AGU",
-      5.5
+      6
      ],
      [
       "empresarial",
-      4
+      5.5
      ],
      [
       "financeiro",
-      3.5
+      4.5
      ],
      [
       "seguridade",
-      6.5
+      6
      ],
      [
       "ambiental",
-      4
+      5
      ],
      [
       "eleitoral",
-      4
+      4.5
      ],
      [
       "trabalho",
@@ -4470,7 +4470,9 @@
     ]
    ]
   ],
-  "pwa": 2022
+  "pwa": 2022,
+  "pwv": 2,
+  "pwi": 1
  },
  {
   "id": "agu-agu-procurador-da-fazenda-nacional-2022",
@@ -4539,7 +4541,8 @@
     ]
    ]
   ],
-  "pwa": 2022
+  "pwa": 2022,
+  "pwv": 1
  },
  {
   "id": "agu-agu-procurador-federal-2022",
@@ -4571,19 +4574,19 @@
      ],
      [
       "processual civil",
-      15
+      13
      ],
      [
       "constitucional",
-      16
+      14
      ],
      [
       "administrativo",
-      15.5
+      14
      ],
      [
       "direito penal",
-      2.5
+      2
      ],
      [
       "direito civil",
@@ -4591,7 +4594,7 @@
      ],
      [
       "internacional",
-      3
+      4
      ],
      [
       "do trabalho",
@@ -4599,15 +4602,15 @@
      ],
      [
       "empresarial",
-      4
+      5
      ],
      [
       "financeiro",
-      4
+      5
      ],
      [
       "seguridade",
-      8
+      8.5
      ],
      [
       "agr[áa]rio",
@@ -4615,7 +4618,7 @@
      ],
      [
       "ambiental",
-      3
+      5
      ],
      [
       "tribut",
@@ -4623,12 +4626,14 @@
      ],
      [
       "educa",
-      3.5
+      4
      ]
     ]
    ]
   ],
-  "pwa": 2022
+  "pwa": 2022,
+  "pwv": 2,
+  "pwi": 1
  },
  {
   "id": "cgu-cgu-2026",
