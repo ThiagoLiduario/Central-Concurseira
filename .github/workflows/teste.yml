@@ -1,0 +1,20 @@
+name: Teste do leitor
+on:
+  push:
+    branches: [bastidores-teste]
+permissions:
+  contents: write
+jobs:
+  baixa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: app }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium && node baixa.mjs
+      - env: { TK: '${{ github.token }}' }
+        run: |
+          cd saida && git init -q && git checkout -q -b bastidores-teste-saida && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm dados && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-teste-saida
