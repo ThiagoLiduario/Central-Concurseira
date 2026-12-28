@@ -831,5 +831,36 @@
    "Depois da objetiva vieram a discursiva, de 20 pontos com mínimo de 10, o teste físico, a avaliação psicológica, a de saúde, os títulos, a investigação social e o curso de formação.",
    "Até 22/12/2026, o próximo concurso não tinha autorização publicada, banca nem edital. Por isso o app usa as matérias de 2021."
   ]
+ },
+ "prf-agente-administrativo-2014": {
+  "cargo": ".",
+  "ano": 2014,
+  "assuntos": {
+   "Raciocínio Lógico": [
+    "Estruturas lógicas",
+    "Lógica de argumentação: analogias, inferências, deduções e conclusões",
+    "Lógica sentencial (ou proposicional): proposições simples e compostas",
+    "Lógica sentencial (ou proposicional): tabelas verdade",
+    "Lógica sentencial (ou proposicional): equivalências e leis de De Morgan",
+    "Lógica sentencial (ou proposicional): diagramas lógicos",
+    "Lógica de primeira ordem",
+    "Princípios de contagem e probabilidade",
+    "Operações com conjuntos",
+    "Raciocínio lógico envolvendo problemas aritméticos, geométricos e matriciais"
+   ],
+   "Legislação Relativa à PRF": [
+    "Art. 144 da Constituição Federal: segurança pública e funções da PRF",
+    "Art. 20 da Lei nº 9.503/1997 (CTB): competências da PRF",
+    "Decreto nº 1.655/1995: competência da Polícia Rodoviária Federal",
+    "Estrutura do Ministério da Justiça e Segurança Pública (Decreto nº 11.348/2023, antes Decreto nº 6.061/2007)"
+   ]
+  },
+  "sobre": [
+   "A última prova foi em 25/05/2014, pela Funcab: 60 questões de cinco alternativas, 90 pontos no total e nenhum desconto por erro. O mínimo era 27 pontos.",
+   "Português vale 2 pontos por questão e soma 24 dos 90. Ética e Raciocínio Lógico valem 1 ponto por questão, e as outras seis matérias valem 1,5.",
+   "Não havia redação nem teste físico. Depois da objetiva vinha a investigação social.",
+   "O edital é de 2014 e parte das normas mudou. A Lei 8.666/1993 deu lugar à Lei 14.133/2021, e o Decreto 6.061/2007 foi revogado em 2016. Estude pela versão atual.",
+   "Até 22/12/2026, o próximo concurso de agente administrativo só tinha sido pedido pela PRF: sem autorização publicada, banca nem edital. Por isso o app usa as matérias de 2014."
+  ]
  }
 }
