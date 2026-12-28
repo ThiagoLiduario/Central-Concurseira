@@ -1,4 +1,1 @@
-dpu-resolucao-255 https://cj.estrategia.com/portal/wp-content/uploads/2026/06/18220159/RESOLUCAO-255-Novo-Concurso-DPU-1.pdf
-dpu-resolucao-255-b https://magistrarcursos.com.br/blog/wp-content/uploads/2026/06/resolucao-dpu-defensor.pdf
-dpu-serv-2015 https://cdn.direcaoconcursos.com.br/uploads/2023/10/ED_1_2015_DPU_ADM___EDITAL_DE_ABERTURA.pdf
-dpu-serv-2015-b https://cdn.cebraspe.org.br/concursos/DPU_15_ADMINISTRATIVO/arquivos/ED_1_2015_DPU_ADM___EDITAL_DE_ABERTURA.PDF
+dpu-serv-2015-ret https://cdn.cebraspe.org.br/concursos/DPU_15_ADMINISTRATIVO/arquivos/ED_2_2015_DPU_ADM_RET.PDF
