@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import { chave } from './notas.mjs';
 import { chromium } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), SAI = path.join(ROOT, 'edital-verticalizado'), SITE = 'https://centralconcurseira.com.br';
@@ -42,7 +43,7 @@ for (const e of IDX) {
     const d = await pg.evaluate(([a, b, x]) => window.__cc.vtPub(a, b, x), [e.id, i, e.area]); let r = 0, n = 0;
     d.mats.forEach(m => { m.t = m.t.filter(t => { n++; if (REGRA.test(t.n)) { r++; return false; } return true; }); }); d.mats = d.mats.filter(m => m.t.length); const s = d.mats.reduce((a, m) => a + m.p, 0) || 1; d.mats.forEach(m => m.p /= s);
     if (r > n * .02 || d.soma || d.mats.length < 4 || d.mats.some(m => m.p > .75)) { FORA.push([e.id, c.nome, `${r} de ${n} linhas não são conteúdo`]); continue; }
-    P.push({ e, i, c, d, lido: E.lido || '', pagina: E.pagina || '', ob: (E.cargos[i] || {}).ob || [], nt: d.mats.reduce((a, m) => a + m.t.length, 0) });
+    P.push({ e, i, c, d, lido: E.lido || '', pagina: E.pagina || '', ob: (E.cargos[i] || {}).ob || [], ca: (E.cargos[i] || {}).ca, caa: (E.cargos[i] || {}).caa, nt: d.mats.reduce((a, m) => a + m.t.length, 0) });
   }
 }
 await nav.close(); srv.close();
@@ -67,8 +68,8 @@ for (const p of P) {
   const top = m => m.t.reduce((a, t) => t.i > a.i ? t : a, m.t[0]), curto = s => s.length > 90 ? s.slice(0, s.lastIndexOf(' ', 88)).replace(/[;:,.]+$/, '') + '…' : s;
   const irmaos = [...P.filter(q => q !== p && q.e.id === e.id), ...P.filter(q => q !== p && q.e.id !== e.id && q.org === p.org)].slice(0, 8), carreira = d.pf ? P.filter(q => q !== p && q.d.pf === d.pf && q.org !== p.org).sort((a, b) => b.e.ano - a.e.ano || a.org.localeCompare(b.org)).slice(0, 8) : [];
   const lista = L => `<ul class="evl">${L.map(q => `<li><a href="/edital-verticalizado/${q.slug}/">${esc(q.org)}, ${esc(q.c.nome)}</a> <span>${q.e.ano}</span></li>`).join('')}</ul>`;
-  const est = d.mats.filter(m => !m.med).map(m => m.n), trunc = d.mats.some(m => m.t.some(t => /…$/.test(t.n)));
-  const nota = d.med ? `Incidência medida em ${d.med}${est.length ? `; estimada em ${est.length > 3 ? est.length + ' matérias sem medição própria' : est.join(', ').replace(/, ([^,]*)$/, ' e $1')}` : ''}.` : 'Incidência estimada pelo que é comum na área.';
+  const cont = m => m.med || p.ca && m.t.some(t => p.ca[chave(m.n, t.n)]), est = d.mats.filter(m => !cont(m)).map(m => m.n), trunc = d.mats.some(m => m.t.some(t => /…$/.test(t.n)));
+  const nota = d.med ? `Incidência medida em ${d.med}${p.ca && p.caa ? ` e na prova de ${p.caa} deste cargo` : ''}${est.length ? `; estimada em ${est.length > 3 ? est.length + ' matérias sem medição própria' : est.join(', ').replace(/, ([^,]*)$/, ' e $1')}` : ''}.` : 'Incidência estimada pelo que é comum na área.';
   const desc = `Edital verticalizado ${junto} ${c.nome} ${e.ano}: ${d.mats.length} matérias e ${p.nt} assuntos, com a incidência de cada um. Baixe em PDF e planilha, grátis e sem cadastro.`;
   const html = cabeca(`Edital verticalizado ${p.org} ${c.nome} (${e.ano}): PDF e planilha`, desc, p.url, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Editais verticalizados', item: SITE + '/edital-verticalizado/' }, { '@type': 'ListItem', position: 2, name: nm }] })}</script>`) + `<body>
 ${topo('/edital-verticalizado/')}
@@ -78,7 +79,7 @@ ${topo('/edital-verticalizado/')}
 ${dPr(p) || dIn(p) ? `<p class="evdt">${dPr(p) ? `<b>Prova em ${br(dPr(p))}.</b> ` : ''}${dIn(p) ? `Inscrições até ${br(dIn(p))}. ` : ''}${p.pagina ? `<a href="${esc(p.pagina)}" rel="noopener nofollow" target="_blank">Confira na página oficial</a>.` : 'Confira no edital oficial.'}</p>\n` : ''}<div class="bs"><a class="b p" href="${abre}" rel="nofollow">Montar meu cronograma</a><button class="b" data-bx="planilha">Baixar planilha</button><button class="b" data-bx="pdf">Baixar PDF</button></div>
 <p class="evm" id="st" role="status">Tudo grátis. O cronograma já abre com este edital, antes de criar conta. Os arquivos não pedem cadastro.</p>
 <h2>O que mais pesa nesta prova</h2>
-<div class="evt"><table><thead><tr><th>Matéria</th><th class="n">Parte da prova</th><th class="n">Assuntos</th><th>O que mais cai</th></tr></thead><tbody>${M.map(m => `<tr><td><a href="#m${d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td><td class="n">${pct(m.p)}</td><td class="n">${m.t.length}</td><td>${m.med ? esc(curto(top(m).n)) : '<span class="evm">Sem medição própria</span>'}</td></tr>`).join('')}</tbody></table></div>
+<div class="evt"><table><thead><tr><th>Matéria</th><th class="n">Parte da prova</th><th class="n">Assuntos</th><th>O que mais cai</th></tr></thead><tbody>${M.map(m => `<tr><td><a href="#m${d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td><td class="n">${pct(m.p)}</td><td class="n">${m.t.length}</td><td>${cont(m) ? esc(curto(top(m).n)) : '<span class="evm">Sem medição própria</span>'}</td></tr>`).join('')}</tbody></table></div>
 <p class="evm">${esc(d.peso || 'A parte de cada matéria vem do quadro de questões do edital.')} ${esc(nota)}</p>
 ${p.ob.length ? `<h2>Sobre este concurso</h2>
 <ul class="evo">${p.ob.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
