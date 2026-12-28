@@ -862,5 +862,19 @@
    "O edital é de 2014 e parte das normas mudou. A Lei 8.666/1993 deu lugar à Lei 14.133/2021, e o Decreto 6.061/2007 foi revogado em 2016. Estude pela versão atual.",
    "Até 22/12/2026, o próximo concurso de agente administrativo só tinha sido pedido pela PRF: sem autorização publicada, banca nem edital. Por isso o app usa as matérias de 2014."
   ]
+ },
+ "tce-ma-2026": {
+  "cargo": ".",
+  "ano": 2026,
+  "nomes": {
+   "História e Geografia do Estado do Maranhão": "História do Estado do Maranhão"
+  }
+ },
+ "tce-ms-2025": {
+  "cargo": ".",
+  "ano": 2025,
+  "nomes": {
+   "Noções de Direito Administrativo e Noções de Direito Constitucional": "Noções de Direito Administrativo"
+  }
  }
 }

@@ -7,9 +7,10 @@ import http from 'node:http';
 import { nomeCargo, nomeMateria } from './nome_cargo.mjs';
 import { lerNovo } from './ler.mjs';
 import { questoes } from './questoes.mjs';
+import { marca } from './marca.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { poeNotas } from './notas.mjs';
+import { poeNotas, confereEtapas } from './notas.mjs';
 import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -77,6 +78,8 @@ async function pdfDaPagina(url) {
   } finally { await pg.close(); }
 }
 const DO = { AC: 'do Acre', AL: 'de Alagoas', AM: 'do Amazonas', AP: 'do Amapá', BA: 'da Bahia', CE: 'do Ceará', DF: 'do Distrito Federal', ES: 'do Espírito Santo', GO: 'de Goiás', MA: 'do Maranhão', MG: 'de Minas Gerais', MS: 'de Mato Grosso do Sul', MT: 'de Mato Grosso', PA: 'do Pará', PB: 'da Paraíba', PE: 'de Pernambuco', PI: 'do Piauí', PR: 'do Paraná', RJ: 'do Rio de Janeiro', RN: 'do Rio Grande do Norte', RO: 'de Rondônia', RR: 'de Roraima', RS: 'do Rio Grande do Sul', SC: 'de Santa Catarina', SE: 'de Sergipe', SP: 'de São Paulo', TO: 'do Tocantins' };
+// impressão digital de cada texto lido: é por ela que o app reconhece o edital que a pessoa envia
+let MARCAS = {}; try { MARCAS = JSON.parse(fs.readFileSync(path.join(OUT, 'marcas.json'), 'utf8')); } catch {}
 const relatorio = [];
 const idx = [];
 // leitura com o leitor novo: matérias e assuntos vêm de lá; questões e valor, do quadro do edital
@@ -127,7 +130,8 @@ for (const F of fontes) {
     fs.writeFileSync(path.join(TXT, F.id + '.txt'), texto);
     if (texto.replace(/\s/g, '').length < 2000) throw new Error('PDF sem texto (escaneado?)');
     if (F.tx) { console.log('só o texto, para conferir antes de entrar na biblioteca'); continue; } // tx: edital em preparo, ainda fora do site
-    if (F.ler) { const ed = poeNotas(await novo(F, texto, dest, urls, sig)); fs.writeFileSync(dest, JSON.stringify(ed).normalize('NFC')); const m = `${ed.cargos.length} cargos: ` + ed.cargos.slice(0, 4).map(c => `${c.nome} ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp${c.qo ? ' ' + c.qo : ''}`).join(' | '); console.log('ok ' + m); relatorio.push(`OK   ${F.id} · ${m}`); continue; }
+    MARCAS[F.id] = marca(texto).map(x => x.toString(36)).join(' ');
+    if (F.ler) { const ed = confereEtapas(poeNotas(await novo(F, texto, dest, urls, sig)), texto); fs.writeFileSync(dest, JSON.stringify(ed).normalize('NFC')); const m = `${ed.cargos.length} cargos: ` + ed.cargos.slice(0, 4).map(c => `${c.nome} ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp${c.qo ? ' ' + c.qo : ''}`).join(' | '); console.log('ok ' + m); relatorio.push(`OK   ${F.id} · ${m}`); continue; }
     const ini = texto.slice(0, 6000);
     let area = F.area, nome = F.nome, filtro = F.filtro;
     const mj = ini.match(/ju[ií]z(a)?\s+(de\s+direito\s+|federal\s+|do\s+trabalho\s+)?substitut/i);
@@ -171,7 +175,7 @@ for (const F of fontes) {
     const nomeLido = res.cargos.map(c => c.nome); if (!guiada) res.cargos.forEach((c, i) => { c.nome = (F.nomes || [])[i] || nomeCargo(c.nome); });
     const dt = await page.evaluate(t => window.__cc.edDatas(t), texto);
     const ed = { id: F.id, sig, orgao: F.orgao, sigla: F.sigla || '', uf: F.uf || '', area, ano, banca: F.banca || res.banca || '', status: F.status || 'ultimo', fonte: urls, pagina: F.pagina || '', insc: F.insc || dt.insc || '', prova: F.prova || dt.prova || '', cargos: await Promise.all(res.cargos.map(async (c, i) => { const d = res.cargos.length > 1 ? await page.evaluate(([t, n]) => window.__cc.edDatas(t, n), [texto, nomeLido[i]]) : dt; return d.prova && d.prova !== dt.prova && !F.prova ? { ...c, prova: d.prova } : c; })), lido: new Date().toISOString().slice(0, 10) };
-    fs.writeFileSync(dest, JSON.stringify(ed).normalize('NFC'));
+    fs.writeFileSync(dest, JSON.stringify(confereEtapas(poeNotas(ed), texto)).normalize('NFC'));
     const resumo = ed.cargos.map(c => `${c.nome}: ${c.discs.length} disc/${c.discs.reduce((a, d) => a + d.topicos.length, 0)} tóp/${c.discs.reduce((a, d) => a + (+d.q || 0), 0)}q`).join(' | ');
     console.log('ok ' + resumo);
     relatorio.push(`OK   ${F.id} · ${resumo}`);
@@ -205,6 +209,7 @@ for (const e of idx) {
   DT[e.id] = { ...(e.prova >= HJ ? { p: e.prova } : {}), ...(e.insc >= HJ ? { i: e.insc } : {}), ...(Object.keys(c).length ? { c } : {}), ...(u ? { u } : {}) };
 }
 fs.writeFileSync(path.join(OUT, 'datas.json'), JSON.stringify(DT));
+fs.writeFileSync(path.join(OUT, 'marcas.json'), '{\n' + Object.keys(MARCAS).filter(k => idx.some(e => e.id === k)).sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(MARCAS[k])).join(',\n') + '\n}\n');
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ atualizado: new Date().toISOString().slice(0, 10), editais: idx }).normalize('NFC'));
 fs.writeFileSync(path.join(TXT, '_relatorio.txt'), relatorio.join('\n') + '\n');
 console.log(`\n${idx.length} editais no índice.`);
