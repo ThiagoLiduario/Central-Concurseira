@@ -1,6 +1,6 @@
 import fs from 'node:fs';import { chromium } from 'playwright';
 fs.mkdirSync('saida', { recursive: true });const log = [], b = await chromium.launch(), c = await b.newContext({ viewport: { width: 412, height: 780 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }), S = 'https://centralconcurseira.com.br/';
-for (let i = 0; i < 20; i++) { const t = await (await c.request.get(S + 'sw.js?x=' + Date.now())).text(); if (/cc-v85/.test(t)) { log.push('sw cc-v85 na tentativa ' + i); break; } await new Promise(r => setTimeout(r, 15000)); }
+for (let i = 0; i < 20; i++) { const t = await (await c.request.get(S + 'sw.js?x=' + Date.now())).text(); if (/cc-v86/.test(t)) { log.push('sw cc-v86 na tentativa ' + i); break; } await new Promise(r => setTimeout(r, 15000)); }
 const p = await c.newPage(), er = [];p.on('pageerror', e => er.push(e.message));await p.goto(S + '?prova=tjsp-serv-2026&cargo=0&x=' + Date.now());await p.waitForTimeout(4000);log.push('VS ' + ((await p.content()).match(/const VS=(\d+)/) || [])[1]);
 await p.click('[data-ro=trab]');await p.click('#wn');await p.waitForTimeout(4500);
 await p.evaluate(() => { const k = Object.keys(localStorage).find(x => /central-concurseira-v1/.test(x)); const s = JSON.parse(localStorage.getItem(k)); const d = i => new Date(Date.now() - i * 864e5).toLocaleDateString('sv'); s.cfg.onb = true; s.cfg.tour = 'x'; s.sess = [{ id: 'z', data: d(4), disc: s.discs[0].id, dn: s.discs[0].nome, top: null, tn: '', tipo: 'Teoria', min: 200, q: 0, ac: 0, ft: 1, cr: 200 }]; localStorage.setItem(k, JSON.stringify(s)); });
