@@ -1,0 +1,318 @@
+# Artigos de cada assunto medido. Uma linha por assunto: matéria|assunto|LEI faixa, faixa; LEI faixa
+# Faixas conferidas com os títulos das leis (tools/lei_mapa.py). "5/LXVIII-LXXIII" é o artigo 5º, incisos LXVIII a LXXIII.
+con|Aplicabilidade e eficácia das normas|CF 5/§1º-§4º
+con|Poder constituinte e reforma|CF 60; ADCT 2-3, 11
+con|Princípios fundamentais|CF 1-4
+con|Direitos e deveres individuais e coletivos|CF 5
+con|Remédios constitucionais|CF 5/LXVIII-LXXIII; L12016 1-29; L13300 1-15; L9507 7-21
+con|Direitos sociais|CF 6-11
+con|Nacionalidade|CF 12-13
+con|Direitos políticos e partidos|CF 14-17
+con|Organização do Estado e repartição de competências|CF 18-33
+con|Intervenção federal e estadual|CF 34-36
+con|Administração pública e servidores|CF 37-43
+con|Poder Legislativo e CPI|CF 44-58
+con|Processo legislativo|CF 59-69
+con|Tribunal de Contas e fiscalização|CF 70-75
+con|Poder Executivo|CF 76-91
+con|Poder Judiciário, STF, STJ e CNJ|CF 92-126
+con|Funções essenciais à Justiça|CF 127-135
+con|Controle de constitucionalidade|CF 97, 102-103, 125/§2º; L9868 1-28; L9882 1-14
+con|Defesa do Estado e segurança pública|CF 136-144-B
+con|Ordem econômica e financeira|CF 170-192
+con|Ordem social (saúde, educação, família, índios)|CF 193-232
+con|Tributação e finanças na Constituição|CF 145-169
+adm|Princípios e regime jurídico administrativo|CF 37; L9784 2
+adm|Organização administrativa|CF 37/XIX-XX; DL200 4-5; L11107 1-6
+adm|Empresas estatais|CF 173; L13303 1-27
+adm|Terceiro setor e parcerias (OS, OSCIP, Lei 13.019)|L9637 1-10; L9790 1-15; L13019 1-35
+adm|Poderes administrativos|L9784 11-17
+adm|Poder de polícia|CTN 78; L9873 1-5
+adm|Atos administrativos|L9784 50-55; L4717 2-4
+adm|Agentes públicos e regime dos servidores|CF 37-41; L8112 1-39
+adm|Processo administrativo disciplinar|L8112 116-182
+adm|Processo administrativo|L9784 1-70
+adm|Licitações: modalidades e fases|L14133 1-71
+adm|Contratação direta (dispensa e inexigibilidade)|L14133 72-75
+adm|Contratos administrativos|L14133 89-154
+adm|Serviços públicos, concessões e PPP|CF 175; L8987 1-39; L11079 1-13
+adm|Responsabilidade civil do Estado|CF 37/§6º; CC 43; L8112 121-126-A
+adm|Improbidade administrativa|CF 37/§4º; L8429 1-25
+adm|Lei Anticorrupção|L12846 1-31
+adm|Controle da administração|CF 70-75; L9784 53-55; L4717 1-6
+adm|Bens públicos|CC 98-103; CF 20, 26; L14133 76-77
+adm|Intervenção do Estado na propriedade e desapropriação|CF 5/XXII-XXV, 182-186; DL3365 1-43
+adm|Acesso à informação e LGPD|L12527 1-32; L13709 1-32
+adm|LINDB no direito público e segurança jurídica|LINDB 20-30
+pen|Princípios do Direito Penal|CF 5/XXXIX-XLVII; CP 1
+pen|Lei penal no tempo e no espaço|CP 1-11
+pen|Conflito aparente de normas|CP 12
+pen|Teoria do crime, conduta e nexo causal|CP 13-19
+pen|Dolo, culpa e preterdolo|CP 18-19
+pen|Consumação, tentativa, desistência e arrependimento|CP 14-17
+pen|Erro de tipo, erro de proibição e erro na execução|CP 20-21, 73-74
+pen|Ilicitude e excludentes|CP 23-25
+pen|Culpabilidade e imputabilidade|CP 21-22, 26-28
+pen|Concurso de pessoas|CP 29-31
+pen|Concurso de crimes|CP 69-76
+pen|Penas: espécies e regimes|CP 32-58
+pen|Aplicação da pena (dosimetria, reincidência)|CP 59-68
+pen|Sursis, livramento condicional e efeitos da condenação|CP 77-95
+pen|Medidas de segurança|CP 96-99
+pen|Ação penal no Código Penal|CP 100-106
+pen|Extinção da punibilidade e prescrição|CP 107-120
+pen|Crimes contra a vida|CP 121-128
+pen|Lesão corporal, perigo, maus-tratos e rixa|CP 129-137
+pen|Crimes contra a honra|CP 138-145
+pen|Crimes contra a liberdade individual|CP 146-154-B
+pen|Furto e roubo|CP 155-157
+pen|Extorsão, estelionato, receptação e outros patrimoniais|CP 158-183-A
+pen|Crimes contra a dignidade sexual|CP 213-234-B
+pen|Crimes contra a família, a organização do trabalho e o sentimento religioso|CP 197-212, 235-249
+pen|Crimes contra a incolumidade e a paz pública|CP 250-288-A
+pen|Crimes contra a fé pública|CP 289-311-A
+pen|Crimes funcionais contra a administração|CP 312-327
+pen|Crimes de particular contra a administração|CP 328-337-D
+pen|Crimes contra a administração da Justiça|CP 338-359
+pen|Crimes contra licitações e finanças públicas|CP 337-E-337-P, 359-A-359-H
+pen|Crimes contra o Estado Democrático de Direito|CP 359-I-359-T
+leg|Lei de Drogas|L11343 27-64
+leg|Crimes hediondos|L8072 1-9
+leg|Estatuto do Desarmamento|L10826 1-21-A
+leg|Lei Maria da Penha|L11340 1-46
+leg|Organizações criminosas (Lei 12.850) e Antifacção|L12850 1-21-B
+leg|Abuso de autoridade|L13869 1-39
+leg|Tortura|L9455 1-3
+leg|Interceptação telefônica|L9296 1-10-A
+leg|Lavagem de dinheiro|L9613 1-12
+leg|Crimes de trânsito|CTB 291-312-B
+leg|Crimes ambientais|L9605 2-69-A
+leg|ECA: crimes e apuração de ato infracional|ECA 103-128, 171-190, 225-244-C
+leg|Racismo e injúria racial|L7716 1-20-D
+leg|Contravenções penais|DL3688 1-70
+leg|Juizado Especial Criminal|L9099 60-92
+leg|Crimes contra a ordem tributária e o sistema financeiro|L8137 1-16; L7492 1-31
+leg|Identificação criminal|L12037 1-8
+leg|Terrorismo|L13260 1-16
+leg|Prisão temporária|L7960 1-5
+leg|Proteção a vítimas, testemunhas e Lei Henry Borel|L9807 1-15; L14344 1-26
+leg|Estatuto da Pessoa Idosa e da PCD: crimes|L10741 93-108; L13146 88-91
+leg|Execução penal|LEP 1-60, 105-170
+pp|Princípios, sistemas e lei processual no tempo e espaço|CPP 1-3-F; CF 5/LIII-LXVIII
+pp|Inquérito policial e investigação|CPP 4-23
+pp|Acordo de não persecução penal|CPP 28-A
+pp|Ação penal, denúncia e queixa|CPP 24-62
+pp|Jurisdição, competência, conexão e foro|CPP 69-91
+pp|Questões e processos incidentes|CPP 92-154
+pp|Provas em geral e ilicitude|CPP 155-184
+pp|Provas em espécie: busca, reconhecimento, interrogatório, testemunhas|CPP 185-250
+pp|Prisão em flagrante e audiência de custódia|CPP 301-310-A
+pp|Prisão preventiva e temporária|CPP 311-318-B; L7960 1-5
+pp|Medidas cautelares diversas, liberdade provisória e fiança|CPP 282-300-A, 319-350
+pp|Juiz das garantias|CPP 3-A-3-F
+pp|Sujeitos do processo|CPP 251-281
+pp|Citações, intimações e prazos|CPP 351-372, 798
+pp|Procedimentos comum, sumário e especiais|CPP 394-405, 513-555
+pp|Tribunal do Júri|CPP 406-497
+pp|Sentença e coisa julgada|CPP 381-392
+pp|Nulidades|CPP 563-573
+pp|Recursos|CPP 574-620, 637-646
+pp|Habeas corpus, revisão criminal e mandado de segurança|CPP 621-631, 647-667
+pp|Execução penal (LEP)|LEP 1-60, 105-170
+pp|Cooperação internacional e tribunal penal internacional|CPP 780-790
+civ|LINDB e aplicação das leis|LINDB 1-19
+civ|Pessoas naturais e capacidade|CC 1-10
+civ|Direitos da personalidade|CC 11-21
+civ|Ausência e sucessão do ausente|CC 22-39
+civ|Pessoas jurídicas e desconsideração|CC 40-69
+civ|Domicílio|CC 70-78
+civ|Bens|CC 79-103; L8009 1-5
+civ|Negócio jurídico: elementos e invalidade|CC 104-137, 166-185
+civ|Defeitos do negócio jurídico|CC 138-165
+civ|Prescrição e decadência|CC 189-211
+civ|Obrigações: modalidades e transmissão|CC 233-303
+civ|Adimplemento e extinção das obrigações|CC 304-388
+civ|Inadimplemento, mora, juros e cláusula penal|CC 389-420
+civ|Teoria geral dos contratos|CC 421-480
+civ|Contratos em espécie: compra e venda, doação, locação|CC 481-578; L8245 1-75
+civ|Contratos em espécie: mandato, seguro, fiança, transporte e outros|CC 579-756, 803-853-A; L15040 1-134
+civ|Enriquecimento sem causa e atos unilaterais|CC 854-886
+civ|Responsabilidade civil|CC 186-188, 927-954
+civ|Posse|CC 1196-1224
+civ|Propriedade e usucapião|CC 1228-1276; CF 183, 191
+civ|Condomínio, vizinhança e incorporação|CC 1277-1358-U
+civ|Direitos reais sobre coisas alheias e garantia|CC 1225-1227, 1369-1510-E
+civ|Direito de família: casamento e regimes|CC 1511-1582, 1639-1688
+civ|União estável, parentesco, guarda e alimentos|CC 1583-1638, 1694-1710, 1723-1727
+civ|Sucessões|CC 1784-2027
+civ|Registros públicos e notas|L6015 1-28
+pc|Normas fundamentais e aplicação da lei processual|CPC 1-15
+pc|Jurisdição, ação e elementos|CPC 16-20
+pc|Competência e cooperação|CPC 21-69
+pc|Partes, procuradores, despesas e honorários|CPC 70-112
+pc|Litisconsórcio e intervenção de terceiros|CPC 113-138
+pc|Juiz, auxiliares, MP e Defensoria no processo|CPC 139-187
+pc|Atos processuais, prazos e comunicação|CPC 188-293
+pc|Formação, suspensão e extinção do processo|CPC 312-317, 485-488
+pc|Tutela provisória|CPC 294-311
+pc|Petição inicial, audiência de conciliação e pedidos|CPC 319-334
+pc|Contestação, reconvenção e revelia|CPC 335-346
+pc|Saneamento, julgamento antecipado e audiência de instrução|CPC 347-368
+pc|Provas|CPC 369-484
+pc|Sentença, remessa necessária e coisa julgada|CPC 485-508
+pc|Cumprimento de sentença|CPC 509-538
+pc|Execução de título extrajudicial|CPC 771-925
+pc|Execução fiscal e Fazenda Pública em juízo|L6830 1-42; CPC 534-535, 910; CF 100
+pc|Procedimentos especiais|CPC 539-770
+pc|Precedentes, IRDR, IAC e reclamação|CPC 926-928, 947, 976-993
+pc|Ação rescisória e ordem dos processos nos tribunais|CPC 929-946, 948-975
+pc|Teoria geral dos recursos|CPC 994-1008
+pc|Apelação e agravos|CPC 1009-1021
+pc|Embargos de declaração, RE, REsp e embargos de divergência|CPC 1022-1044
+pc|Juizados Especiais|L9099 1-59; L10259 1-27; L12153 1-28
+pc|Ação civil pública e processo coletivo|L7347 1-23; CDC 81-104
+pc|Mandado de segurança, ação popular e habeas data|L12016 1-29; L4717 1-22; L9507 7-21
+trib|Competência tributária e repartição de receitas|CF 145-149-C, 153-162; CTN 6-8
+trib|Espécies tributárias|CF 145, 148-149-A; CTN 3-5, 77-82
+trib|Princípios tributários|CF 150-152; CTN 97
+trib|Imunidades|CF 150/VI; CTN 9-15
+trib|Legislação tributária: vigência, aplicação e interpretação|CTN 96-112
+trib|Obrigação tributária, fato gerador e sujeitos|CTN 113-127-A
+trib|Responsabilidade tributária|CTN 128-138
+trib|Crédito tributário e lançamento|CTN 139-150
+trib|Suspensão da exigibilidade|CTN 151-155-A
+trib|Extinção do crédito, prescrição e decadência|CTN 156-174
+trib|Exclusão do crédito: isenção e anistia|CTN 175-182
+trib|Garantias, privilégios e administração tributária|CTN 183-208
+trib|ICMS|CF 155/§2º; LC87 1-36
+trib|ISS, IPTU e ITBI|CF 156; CTN 32-42; LC116 1-10
+trib|IPVA e ITCMD|CF 155/§1º, 155/§6º
+trib|Impostos federais e contribuições|CF 149, 153-154, 195; CTN 19-31, 43-51, 63-67
+trib|Reforma tributária: IBS, CBS e Imposto Seletivo|CF 149-B, 156-A-156-B; LC214 1-20
+trib|Processo tributário judicial e administrativo|L6830 1-42; D70235 1-45; L8397 1-18
+x:direito financeiro|Normas gerais, competência e princípios orçamentários|CF 163-169; L4320 1-8, 34-39
+x:direito financeiro|Leis orçamentárias: PPA, LDO e LOA|CF 165-167; LRF 4-10
+x:direito financeiro|Receita e despesa públicas|L4320 9-21, 47-70; LRF 11-24
+x:direito financeiro|Lei de Responsabilidade Fiscal|LRF 1-59
+x:direito financeiro|Dívida pública, crédito e precatórios|LRF 29-42; CF 100
+x:direito financeiro|Controle e tribunais de contas|CF 70-75; LRF 48-59; L4320 75-82
+afo|Orçamento: princípios e ciclo|CF 165-169; L4320 2-8, 22-33
+afo|PPA, LDO e LOA|CF 165-167; LRF 4-10
+afo|Receita pública|L4320 9-11, 51-57; LRF 11-14
+afo|Despesa pública e estágios|L4320 12-21, 58-70; LRF 15-24
+afo|Créditos adicionais|L4320 40-46; CF 167
+afo|Lei de Responsabilidade Fiscal|LRF 1-59
+afo|Lei 4.320 e classificações|L4320 1-46
+afo|Execução financeira e transferências|L4320 47-74; LRF 8-10, 25-28
+emp|Empresário, registro e estabelecimento|CC 966-980, 1142-1195
+emp|Sociedades: teoria geral e tipos menores|CC 981-1051, 1088-1112
+emp|Sociedade limitada|CC 1052-1087
+emp|Sociedade anônima e mercado de capitais|L6404 1-165-A
+emp|Operações societárias|CC 1113-1122; L6404 220-234
+emp|Títulos de crédito|CC 887-926; D57663 1-78; L7357 1-71; L5474 1-28
+emp|Falência|L11101 75-160
+emp|Recuperação judicial e extrajudicial|L11101 47-74, 161-167
+emp|Propriedade industrial e concorrência|L9279 6-83, 122-195
+emp|Contratos empresariais e bancários|CC 693-721; L4886 1-47; L13966 1-10
+trab|Princípios, fontes e aplicação da CLT|CLT 1-12; CF 7
+trab|Relação de emprego e terceirização|CLT 2-3, 442-442-B; L6019 1-19
+trab|Empregador, grupo econômico e sucessão|CLT 2, 10-10-A, 448-448-A
+trab|Contrato de trabalho: formação, alteração e suspensão|CLT 442-456-A, 468-476-A
+trab|Jornada, intervalos e horas extras|CLT 57-75-F
+trab|Férias|CLT 129-153
+trab|Remuneração, salário e equiparação|CLT 457-467
+trab|Segurança e saúde do trabalho|CLT 154-201
+trab|Rescisão, aviso prévio, justa causa e estabilidade|CLT 477-500; ADCT 10
+trab|FGTS, prescrição e danos extrapatrimoniais|L8036 15-22; CLT 11-11-A, 223-A-223-G
+trab|Trabalho da mulher, do menor, doméstico e aprendiz|CLT 372-441; LC150 1-47
+trab|Direito coletivo: sindicatos, normas coletivas e greve|CF 8-9; CLT 511-625; L7783 1-19
+ptrab|Organização e competência da Justiça do Trabalho|CF 111-116; CLT 643-735
+ptrab|Partes, procuradores, custas e honorários|CLT 789-793-D
+ptrab|Atos, prazos, nulidades e audiência|CLT 763-782, 794-802, 813-817, 843-852
+ptrab|Dissídio individual: petição, defesa e rito sumaríssimo|CLT 837-855-E
+ptrab|Provas|CLT 818-830
+ptrab|Recursos trabalhistas|CLT 893-901
+ptrab|Liquidação e execução trabalhista|CLT 876-892
+ptrab|Dissídio coletivo, ação rescisória e ações especiais|CF 114/§2º; CLT 836, 853-855, 856-875
+x:direito previdenciario|Seguridade social, princípios e custeio|CF 194-195; L8212 1-31
+x:direito previdenciario|Beneficiários, filiação e carência|L8213 9-27-A
+x:direito previdenciario|Benefícios por incapacidade e assistência (BPC)|L8213 42-47, 59-63, 86; L8742 20-21-B
+x:direito previdenciario|Aposentadorias e regras de transição|CF 201; EC103 15-26; L8213 48-58
+x:direito previdenciario|Pensão por morte e outros benefícios|L8213 65-80; EC103 23-24
+x:direito previdenciario|Regimes próprios e complementar|CF 40, 202; L9717 1-10; LC109 1-41
+x:direito previdenciario|Processo previdenciário e decadência|L8213 101-124-G; CF 109/§3º
+x:direito ambiental|Princípios e meio ambiente na Constituição|CF 225
+x:direito ambiental|Competências ambientais e SISNAMA|CF 23-24; LC140 1-17; L6938 2-9
+x:direito ambiental|Licenciamento e estudo de impacto|L15190 1-34; LC140 13-15
+x:direito ambiental|Responsabilidade civil, administrativa e penal ambiental|CF 225/§3º; L6938 14; L9605 2-76
+x:direito ambiental|Código Florestal, APP e reserva legal|L12651 1-A-25, 29-30, 59-68
+x:direito ambiental|Unidades de conservação e biodiversidade|L9985 1-41
+x:direito ambiental|Recursos hídricos, resíduos, saneamento e clima|L9433 1-50; L12305 1-49; L11445 1-11
+x:direito ambiental|Direito urbanístico e Estatuto da Cidade|CF 182-183; L10257 1-45; L6766 1-24
+dh|Teoria geral e evolução histórica|CF 1-5
+dh|Declaração Universal e sistema global (ONU)|DUDH 1-30; D592 1-27
+dh|Convenções especiais (mulher, criança, PCD, raça, tortura)|D4377 1-16; D1973 1-9; D6949 1-30; D40 1-16; D65810 1-7; D10932 1-12
+dh|Sistema interamericano e Pacto de São José|CADH 1-69
+dh|Incorporação de tratados e hierarquia|CF 5/§1º-§4º, 109/§5º
+dh|Tribunal Penal Internacional e outros sistemas|D4388 1-33; CF 5/§4º
+dh|Grupos vulneráveis e igualdade|L13146 1-9; L12288 1-10; L10741 1-10; CF 231-232
+dh|Direitos humanos, polícia e sistema prisional|CF 5/XLVII-LXVI; LEP 38-43
+dh|Política nacional: PNDH, conselhos e memória|L12986 1-11; L12528 1-13
+dh|Empresas e direitos humanos, trabalho escravo e meio ambiente|CP 149; CF 243
+x:direito do consumidor|Relação de consumo: consumidor e fornecedor|CDC 1-3, 17, 29
+x:direito do consumidor|Princípios e direitos básicos|CDC 4-7
+x:direito do consumidor|Responsabilidade pelo fato do produto e do serviço|CDC 8-17
+x:direito do consumidor|Vício do produto e do serviço, garantia e prazos|CDC 18-28
+x:direito do consumidor|Práticas comerciais: oferta, publicidade e práticas abusivas|CDC 29-42-A
+x:direito do consumidor|Bancos de dados e cadastros|CDC 43-44
+x:direito do consumidor|Proteção contratual e cláusulas abusivas|CDC 46-54
+x:direito do consumidor|Superendividamento|CDC 54-A-54-G, 104-A-104-C
+x:direito do consumidor|Defesa em juízo e ações coletivas|CDC 81-104
+x:direito do consumidor|Sanções, crimes e SNDC|CDC 55-80, 105-106
+x:direito da crianca e do adolescente|Direitos fundamentais e princípios|ECA 1-18-B, 53-69; CF 227
+x:direito da crianca e do adolescente|Convivência familiar, guarda, tutela e adoção|ECA 19-52-D
+x:direito da crianca e do adolescente|Prevenção e autorização para viajar|ECA 70-85
+x:direito da crianca e do adolescente|Política de atendimento e medidas de proteção|ECA 86-102, 129-130
+x:direito da crianca e do adolescente|Ato infracional e medidas socioeducativas|ECA 103-128; L12594 35-75
+x:direito da crianca e do adolescente|Conselho Tutelar e CMDCA|ECA 88-89, 131-140
+x:direito da crianca e do adolescente|Justiça da Infância, procedimentos e recursos|ECA 141-224
+x:direito da crianca e do adolescente|Crimes, infrações administrativas e proteção de vítimas|ECA 225-258-C; L13431 1-24
+x:direito eleitoral|Justiça Eleitoral e MP Eleitoral|CF 118-121; CE 12-41
+x:direito eleitoral|Alistamento, elegibilidade e inelegibilidades|CF 14-16; LC64 1-2; CE 42-81
+x:direito eleitoral|Partidos políticos, federações e convenções|CF 17; L9096 1-29; L9504 6-9
+x:direito eleitoral|Registro de candidatura e pesquisas|L9504 10-16-B, 33-35; LC64 3-18
+x:direito eleitoral|Propaganda eleitoral e direito de resposta|L9504 36-58-A
+x:direito eleitoral|Financiamento e prestação de contas|L9504 16-C-32; L9096 30-44-A
+x:direito eleitoral|Abuso de poder, condutas vedadas e ações eleitorais|L9504 41-A, 73-78; LC64 19-26-C; CF 14/§9º-§11
+x:direito eleitoral|Votação, apuração, diplomação e crimes eleitorais|CE 135-233, 283-364
+x:direito notarial e registral|Lei dos Notários e Registradores|CF 236; L8935 1-46
+x:direito notarial e registral|Emolumentos e gratuidade|L10169 1-10; L6015 14, 30
+x:direito notarial e registral|Corregedoria e Código Nacional de Normas do CNJ|CF 103-B, 236; L8935 37-38
+x:direito notarial e registral|Registro civil: nascimento, filiação e nome|L6015 50-66, 109-113; L8560 1-7
+x:direito notarial e registral|Registro civil: casamento, união estável, óbito e averbações|L6015 67-108
+x:direito notarial e registral|Registro de imóveis: princípios, matrícula e títulos|L6015 167-259
+x:direito notarial e registral|Registro de imóveis: retificação, georreferenciamento e parcelamento|L6015 176, 212-216; L6766 2-24, 37-49
+x:direito notarial e registral|Usucapião e adjudicação compulsória extrajudiciais|L6015 216-A-216-B
+x:direito notarial e registral|Alienação fiduciária, hipoteca e garantias|L9514 17-33-F; CC 1361-1368-B, 1473-1505
+x:direito notarial e registral|Imóvel rural, estrangeiro e terras|L5709 1-20; L4947 22
+x:direito notarial e registral|Tabelionato de notas: escrituras, atas e procurações|L8935 6-11; CC 108-109, 215; L7433 1-3; CPC 384
+x:direito notarial e registral|Inventário, partilha, divórcio e separação extrajudiciais|CPC 610-614, 733; CC 2015-2016
+x:direito notarial e registral|Protesto de títulos|L9492 1-43
+x:direito notarial e registral|Registro de títulos e documentos e pessoas jurídicas|L6015 114-166
+x:direito notarial e registral|Registro eletrônico, dados e prevenção à lavagem|L14382 1-10; L9613 9-11
+x:direito notarial e registral|Mediação, conciliação e desjudicialização|L13140 1-48; CPC 165-175
+x:nocoes gerais de direito e formacao humanistica|Ética e Estatuto da Magistratura|CF 93, 95; LC35 35-60
+x:nocoes gerais de direito e formacao humanistica|Direito digital|L12965 1-32; L13709 1-32
+x:direito internacional|Fontes, tratados e Convenção de Viena|D7030 1-85
+x:direito internacional|Estados, imunidades e organizações internacionais|D56435 1-41; D61078 1-68
+x:direito internacional|Nacionalidade, migração, refúgio e extradição|CF 12; L13445 1-105; L9474 1-48
+x:direito internacional|Direito internacional privado e LINDB|LINDB 7-19; CPC 21-41
+x:direito internacional|Cooperação, direito penal e soluções de conflitos|CPC 26-41, 960-965; D4388 1-33
+oab|Atividade de advocacia e inscrição|EOAB 1-5, 8-14
+oab|Direitos e prerrogativas do advogado|EOAB 6-7-B
+oab|Sociedade de advogados e advogado empregado|EOAB 15-21
+oab|Honorários|EOAB 22-26; CED 48-54
+oab|Incompatibilidades e impedimentos|EOAB 27-30
+oab|Ética, publicidade e relação com o cliente|EOAB 31-33; CED 1-47
+oab|Infrações e sanções disciplinares|EOAB 34-43
+oab|Processo disciplinar e órgãos da OAB|EOAB 44-77; CED 55-69

@@ -26,6 +26,8 @@ create table if not exists public.grupo_gente (
   unique (grupo_id, user_id)
 );
 create index if not exists grupo_gente_user on public.grupo_gente (user_id);
+-- av: o avatar escolhido, um nome da lista de marca/avatar.js. Vale para todos os grupos da pessoa
+alter table public.grupo_gente add column if not exists av text check (av ~ '^[a-z]{2,20}$');
 -- quem o administrador tirou não volta pelo mesmo grupo
 create table if not exists public.grupo_fora (
   grupo_id bigint not null references public.grupos (id) on delete cascade,
@@ -52,6 +54,8 @@ create table if not exists public.estudo_agora (
   ate  timestamptz,
   em   timestamptz not null default now()
 );
+-- pausa: segundos já estudados no bloco que está em pausa; nulo quando o cronômetro corre
+alter table public.estudo_agora add column if not exists pausa integer check (pausa between 0 and 43200);
 create table if not exists public.grupo_desafios (
   id       bigint generated always as identity primary key,
   grupo_id bigint not null references public.grupos (id) on delete cascade,
@@ -134,7 +138,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended(u::text, 7));
   if (select count(*) from public.grupo_gente x where x.user_id = u) >= 5 then raise exception 'voce ja esta em 5 grupos'; end if;
   insert into public.grupos (codigo, nome, adm, lim, meta, mostra) values (public.gr_codigo(), n, u, least(50, greatest(2, coalesce(p_lim, 50))), case when p_meta between 60 and 300000 then p_meta end, m) returning id into g;
-  insert into public.grupo_gente (grupo_id, user_id, apelido, aceita, viu) values (g, u, a, case when p_acertos then m else array_remove(m, 'a') end, m);
+  insert into public.grupo_gente (grupo_id, user_id, apelido, aceita, viu, av) values (g, u, a, case when p_acertos then m else array_remove(m, 'a') end, m, (select x.av from public.grupo_gente x where x.user_id = u and x.av is not null limit 1));
   return g;
 end $$;
 
@@ -163,7 +167,7 @@ begin
   if (select count(*) from public.grupo_gente x where x.user_id = u) >= 5 then raise exception 'voce ja esta em 5 grupos'; end if;
   if (select count(*) from public.grupo_gente x where x.grupo_id = g.id) >= g.lim then raise exception 'grupo cheio'; end if;
   if exists (select 1 from public.grupo_gente x where x.grupo_id = g.id and lower(x.apelido) = lower(a)) then raise exception 'apelido em uso'; end if;
-  insert into public.grupo_gente (grupo_id, user_id, apelido, aceita, viu, vivo) values (g.id, u, a, case when p_acertos then g.mostra else array_remove(g.mostra, 'a') end, g.mostra, coalesce(p_vivo, true));
+  insert into public.grupo_gente (grupo_id, user_id, apelido, aceita, viu, vivo, av) values (g.id, u, a, case when p_acertos then g.mostra else array_remove(g.mostra, 'a') end, g.mostra, coalesce(p_vivo, true), (select x.av from public.grupo_gente x where x.user_id = u and x.av is not null limit 1));
   return g.id;
 end $$;
 
@@ -176,7 +180,7 @@ begin
   return true;
 end $$;
 
--- o que a própria pessoa muda: apelido, o que mostra e se aparece estudando. viu: dados sobre os quais ela já decidiu
+-- o que a própria pessoa muda: apelido, avatar (em todos os grupos dela; vazio volta para a inicial), o que mostra e se aparece estudando. viu: dados sobre os quais ela já decidiu
 create or replace function public.grupo_meu (p_id bigint, p_muda jsonb)
 returns boolean language plpgsql security definer set search_path = '' as $$
 declare e public.grupo_gente := public.gr_eu(p_id); a text := public.gr_limpo(p_muda->>'apelido', 24);
@@ -191,6 +195,10 @@ begin
     viu = case when p_muda ? 'aceita' then (select g.mostra from public.grupos g where g.id = p_id) else x.viu end,
     vivo = case when jsonb_typeof(p_muda->'vivo') = 'boolean' then (p_muda->>'vivo')::boolean else x.vivo end
    where x.id = e.id;
+  if p_muda ? 'av' then
+    if coalesce(p_muda->>'av', '') !~ '^([a-z]{2,20})?$' then raise exception 'avatar desconhecido'; end if;
+    update public.grupo_gente x set av = nullif(p_muda->>'av', '') where x.user_id = e.user_id;
+  end if;
   return true;
 end $$;
 
@@ -237,7 +245,7 @@ end $$;
 
 -- ===== Resumo do estudo =====
 -- p_dias: [{d: dia, m: minutos no cronômetro, x: lançados à mão, q: questões, a: acertos (só se a pessoa mostra), r: artigos lidos, v: revisões atrasadas}]
--- p_vivo: {s: segundos já estudados, f: segundos até o fim previsto} ou {} para parar. Devolve quantos grupos a pessoa tem.
+-- p_vivo: {s: segundos já estudados, f: segundos até o fim previsto, p: em pausa} ou {} para parar. Devolve quantos grupos a pessoa tem.
 create or replace function public.grupo_dados (p_dias jsonb default null, p_meta integer default null, p_ed integer default null, p_vivo jsonb default null)
 returns integer language plpgsql security definer set search_path = '' as $$
 declare u uuid := auth.uid(); k integer; h date := public.gr_hoje();
@@ -254,12 +262,13 @@ begin
     on conflict (user_id, dia) do update set min = excluded.min, man = excluded.man, q = excluded.q, ac = excluded.ac, arts = excluded.arts, rev = coalesce(excluded.rev, t.rev);
     delete from public.estudo_dia t where t.user_id = u and t.dia < h - 70;
   end if;
-  insert into public.estudo_agora as t (user_id, meta, ed, ini, ate, em)
+  insert into public.estudo_agora as t (user_id, meta, ed, ini, ate, pausa, em)
   values (u, least(10080, greatest(0, p_meta)), least(100, greatest(0, p_ed)),
           case when p_vivo ? 's' then now() - make_interval(secs => least(43200, greatest(0, (p_vivo->>'s')::numeric))::double precision) end,
-          case when p_vivo ? 's' then now() + make_interval(secs => least(18000, greatest(60, (p_vivo->>'f')::numeric))::double precision) end, now())
+          case when p_vivo ? 's' then now() + make_interval(secs => least(18000, greatest(60, (p_vivo->>'f')::numeric))::double precision) end,
+          case when p_vivo ? 's' and p_vivo ? 'p' then least(43200, greatest(0, (p_vivo->>'s')::numeric))::integer end, now())
   on conflict (user_id) do update set meta = coalesce(excluded.meta, t.meta), ed = coalesce(excluded.ed, t.ed),
-    ini = case when p_vivo is null then t.ini else excluded.ini end, ate = case when p_vivo is null then t.ate else excluded.ate end, em = now();
+    ini = case when p_vivo is null then t.ini else excluded.ini end, ate = case when p_vivo is null then t.ate else excluded.ate end, pausa = case when p_vivo is null then t.pausa else excluded.pausa end, em = now();
   return k;
 end $$;
 
@@ -270,10 +279,12 @@ declare u uuid := auth.uid();
 begin
   if u is null then raise exception 'sem sessao' using errcode = '42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', g.id, 'nome', g.nome, 'cod', g.codigo, 'adm', g.adm = u, 'eu', e.id, 'apelido', e.apelido,
-      'mostra', to_jsonb(g.mostra), 'aceita', to_jsonb(e.aceita), 'viu', to_jsonb(e.viu), 'vivo', e.vivo,
+      'mostra', to_jsonb(g.mostra), 'aceita', to_jsonb(e.aceita), 'viu', to_jsonb(e.viu), 'vivo', e.vivo, 'av', e.av, 'ver', 81,
       'n', (select count(*) from public.grupo_gente x where x.grupo_id = g.id),
       'agora', coalesce((select jsonb_agg(x.apelido order by a.ini) from public.grupo_gente x join public.estudo_agora a on a.user_id = x.user_id
-                 where x.grupo_id = g.id and x.vivo and x.id <> e.id and a.ate > now()), '[]'::jsonb),
+                 where x.grupo_id = g.id and x.vivo and x.id <> e.id and a.ate > now() and a.pausa is null), '[]'::jsonb),
+      'vivos', coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('p', x.id, 'n', x.apelido, 'i', x.av, 's', greatest(0, coalesce(a.pausa, extract(epoch from now() - a.ini)))::integer, 'z', case when a.pausa is not null then true end)) order by (a.pausa is not null), a.ini)
+                 from public.grupo_gente x join public.estudo_agora a on a.user_id = x.user_id where x.grupo_id = g.id and x.vivo and x.id <> e.id and a.ate > now()), '[]'::jsonb),
       'des', (select count(*) from public.grupo_desafios d where d.grupo_id = g.id and d.fim >= public.gr_hoje() and not exists (select 1 from public.grupo_topo t where t.desafio_id = d.id and t.gente_id = e.id)),
       're', coalesce((select jsonb_agg(jsonb_build_object('n', x.apelido, 't', r.tipo) order by r.id desc) from public.grupo_reacoes r join public.grupo_gente x on x.id = r.de
               where r.para = e.id and not r.vista and r.em > now() - interval '7 days'), '[]'::jsonb)) order by e.entrou)
@@ -281,7 +292,7 @@ begin
 end $$;
 
 -- Uma semana do grupo. Cada dado só sai se o administrador ligou e a pessoa aceitou. ne: o que ela preferiu não mostrar.
--- As semanas de antes de a pessoa entrar não aparecem (j). v: minutos estudando agora. c: percentual de acertos dos últimos 30 dias, a partir de 50 questões.
+-- As semanas de antes de a pessoa entrar não aparecem (j). i: avatar. Bloco em andamento: s segundos já estudados, z em pausa, v minutos (para o app antigo). Ele ainda não está em h, mas já conta na meta da semana atual. c: percentual de acertos dos últimos 30 dias, a partir de 50 questões.
 create or replace function public.grupo_ver (p_id bigint, p_ini date default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare e public.grupo_gente := public.gr_eu(p_id); g public.grupos; h date := public.gr_hoje(); s date := date_trunc('week', public.gr_hoje())::date; r jsonb; o jsonb;
@@ -293,20 +304,22 @@ begin
     from public.grupo_reacoes k join public.grupo_gente x on x.id = k.de where k.para = e.id and not k.vista and k.em > now() - interval '7 days';
   o := jsonb_build_object('ini', s, 'hoje', h, 're', r,
     'g', jsonb_build_object('id', g.id, 'nome', g.nome, 'cod', g.codigo, 'lim', g.lim, 'meta', g.meta, 'mostra', to_jsonb(g.mostra), 'wa', g.wa, 'adm', g.adm = e.user_id),
-    'eu', jsonb_build_object('p', e.id, 'apelido', e.apelido, 'aceita', to_jsonb(e.aceita), 'viu', to_jsonb(e.viu), 'vivo', e.vivo),
-    'gente', (select jsonb_agg(z.j order by z.entrou, z.id) from (
+    'eu', jsonb_build_object('p', e.id, 'apelido', e.apelido, 'aceita', to_jsonb(e.aceita), 'viu', to_jsonb(e.viu), 'vivo', e.vivo, 'av', e.av),
+    'ver', 81, 'gente', (select jsonb_agg(z.j order by z.entrou, z.id) from (
       select x.id, x.entrou, jsonb_strip_nulls(jsonb_build_object('p', x.id, 'n', x.apelido, 'a', case when x.user_id = g.adm then true end,
         'j', case when date_trunc('week', x.entrou at time zone 'America/Sao_Paulo')::date > s then true end,
         'h', case when 'h' = any(b.ve) then coalesce(w.min, 0) end, 'x', case when 'h' = any(b.ve) and w.man > 0 then w.man end,
         'd', case when 'd' = any(b.ve) then w.d end, 'q', case when 'q' = any(b.ve) then coalesce(w.q, 0) end,
-        'm', case when 'm' = any(b.ve) and a.meta > 0 then round(100.0 * coalesce(w.min + w.man, 0) / a.meta) end,
+        'm', case when 'm' = any(b.ve) and a.meta > 0 then round(100.0 * (coalesce(w.min + w.man, 0) + case when s = date_trunc('week', h)::date then coalesce(floor(l.seg / 60), 0) else 0 end) / a.meta) end,
         'e', case when 'e' = any(b.ve) then a.ed end,
         'c', case when 'a' = any(b.ve) and c.q >= 50 then round(100.0 * c.ac / c.q) end,
-        'v', case when x.vivo and a.ate > now() then greatest(0, floor(extract(epoch from now() - a.ini) / 60)) end,
+        'i', x.av, 's', l.seg, 'z', case when l.seg is not null and a.pausa is not null then true end,
+        'v', case when a.pausa is null then floor(l.seg / 60) end,
         'ne', nullif(to_jsonb(array(select unnest(g.mostra) except select unnest(b.ve))), '[]'::jsonb))) as j
         from public.grupo_gente x
         cross join lateral (select array(select unnest(x.aceita) intersect select unnest(g.mostra)) as ve) b
         left join public.estudo_agora a on a.user_id = x.user_id
+        cross join lateral (select case when x.vivo and a.ate > now() then greatest(0, coalesce(a.pausa, extract(epoch from now() - a.ini)))::integer end as seg) l
         cross join lateral (select sum(t.min)::integer as min, sum(t.man)::integer as man, count(*) filter (where t.min + t.man >= 10) as d, sum(t.q) as q from public.estudo_dia t where t.user_id = x.user_id and t.dia between s and s + 6 and t.dia >= date_trunc('week', x.entrou at time zone 'America/Sao_Paulo')::date) w
         cross join lateral (select sum(t.q) as q, sum(t.ac) as ac from public.estudo_dia t where t.user_id = x.user_id and t.dia > h - 30 and t.ac is not null) c
        where x.grupo_id = p_id) z),

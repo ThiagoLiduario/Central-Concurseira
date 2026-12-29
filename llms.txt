@@ -7,7 +7,8 @@
 - Preço: grátis nesta fase, sem cartão.
 - Plataformas: navegador do celular e do computador; Android em teste fechado na Play Store; iPhone pelo navegador.
 - Cartões de memória (flashcards) com repetição espaçada: frente e verso, certo ou errado e palavras escondidas; o prazo de cada cartão sai do histórico de respostas (modelo FSRS); importa e exporta baralhos do Anki.
-- Grupos de estudo: privados, por convite, até 50 pessoas; mostram quem está estudando agora, a semana de cada um e desafios.
+- Lei seca: os assuntos mais comuns indicam os artigos correspondentes e abrem a lei no artigo, no site do Planalto; o progresso de leitura fica marcado por lei.
+- Grupos de estudo: privados, por convite, até 50 pessoas; mostram quem está estudando agora, com o tempo ao vivo, as horas da semana de cada um, avatares e desafios.
 - Não tem relação com a Central de Concursos (cursinho) nem com a Central do Concurseiro.
 - Não vende curso, apostila nem questões. Organiza o estudo e abre o material que a pessoa já usa.
 
