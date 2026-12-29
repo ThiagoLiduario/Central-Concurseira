@@ -72,17 +72,19 @@ for (const p of P) {
   const nota = d.med ? `Incidência medida em ${d.med}${p.ca && p.caa ? ` e na prova de ${p.caa} deste cargo` : ''}${est.length ? `; estimada em ${est.length > 3 ? est.length + ' matérias sem medição própria' : est.join(', ').replace(/, ([^,]*)$/, ' e $1')}` : ''}.` : 'Incidência estimada pelo que é comum na área.';
   // sem nenhuma matéria medida (Banco Central, ANPD, contador), a página fala do peso das matérias, não de incidência
   const inc = d.mats.some(cont);
-  const desc = `Edital verticalizado ${junto} ${c.nome} ${e.ano}: ${d.mats.length} matérias e ${p.nt} assuntos, com ${inc ? 'a incidência de cada um' : 'o peso de cada matéria'}. Baixe em PDF e planilha, grátis e sem cadastro.`;
-  const html = cabeca(`Edital verticalizado ${p.org} ${c.nome} (${e.ano}): PDF e planilha`, desc, p.url, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Editais verticalizados', item: SITE + '/edital-verticalizado/' }, { '@type': 'ListItem', position: 2, name: nm }] })}</script>`) + `<body>
+  // `reg`: o regulamento já saiu e o edital ainda não; a página diz isso em vez de falar em edital
+  const reg = e.reg ? `${e.reg === 'regulamento' ? 'o' : 'a'} ${e.reg} de ${e.ano}` : '';
+  const desc = `Edital verticalizado ${junto} ${c.nome} ${e.ano}: ${d.mats.length} matérias e ${p.nt} assuntos${reg ? `, conforme ${reg}` : ''}, com ${inc ? 'a incidência de cada um' : 'o peso de cada matéria'}. Baixe em PDF e planilha, grátis e sem cadastro.`;
+  const html = cabeca(`Edital verticalizado ${p.org} ${c.nome} (${e.ano}${reg ? ', antes do edital' : ''}): PDF e planilha`, desc, p.url, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Editais verticalizados', item: SITE + '/edital-verticalizado/' }, { '@type': 'ListItem', position: 2, name: nm }] })}</script>`) + `<body>
 ${topo('/edital-verticalizado/')}
 <main class="w ev" data-t="${esc(`${nm} (${e.ano})`)}" data-nota="${esc(nota)}" data-ano="${e.ano}" data-url="${p.url}">
 <h1>Edital verticalizado ${esc(p.org)}: ${esc(c.nome)}</h1>
-<p class="evs">${d.mats.length} matérias e ${pl(p.nt, 'assunto', 'assuntos')} do edital de ${e.ano}${e.banca ? ` (${esc(e.banca)})` : ''}, com ${inc ? 'a incidência de cada um: quanto ele costuma cair nas provas' : 'a parte de cada matéria na prova'}.</p>
+<p class="evs">${d.mats.length} matérias e ${pl(p.nt, 'assunto', 'assuntos')}${reg ? `, conforme ${esc(reg)}. <b>O edital ainda não saiu.</b> Vem` : ` do edital de ${e.ano}${e.banca ? ` (${esc(e.banca)})` : ''},`} com ${inc ? 'a incidência de cada um: quanto ele costuma cair nas provas' : 'a parte de cada matéria na prova'}.</p>
 ${dPr(p) || dIn(p) ? `<p class="evdt">${dPr(p) ? `<b>Prova em ${br(dPr(p))}.</b> ` : ''}${dIn(p) ? `Inscrições até ${br(dIn(p))}. ` : ''}${p.pagina ? `<a href="${esc(p.pagina)}" rel="noopener nofollow" target="_blank">Confira na página oficial</a>.` : 'Confira no edital oficial.'}</p>\n` : ''}<div class="bs"><a class="b p" href="${abre}" rel="nofollow">Montar meu cronograma</a><button class="b" data-bx="planilha">Baixar planilha</button><button class="b" data-bx="pdf">Baixar PDF</button></div>
-<p class="evm" id="st" role="status">Tudo grátis. O cronograma já abre com este edital, antes de criar conta. Os arquivos não pedem cadastro.</p>
+<p class="evm" id="st" role="status">Tudo grátis. O cronograma já abre com ${reg ? 'estas matérias' : 'este edital'}, antes de criar conta. Os arquivos não pedem cadastro.</p>
 <h2>O que mais pesa nesta prova</h2>
 <div class="evt"><table><thead><tr><th>Matéria</th><th class="n">Parte da prova</th><th class="n">Assuntos</th>${inc ? '<th>O que mais cai</th>' : ''}</tr></thead><tbody>${M.map(m => `<tr><td><a href="#m${d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td><td class="n">${pct(m.p)}</td><td class="n">${m.t.length}</td>${!inc ? '' : `<td>${cont(m) ? esc(curto(top(m).n)) : '<span class="evm">Sem medição própria</span>'}</td>`}</tr>`).join('')}</tbody></table></div>
-<p class="evm">${esc(d.peso || 'A parte de cada matéria vem do quadro de questões do edital.')} ${esc(nota)}</p>
+<p class="evm">${esc(d.peso || (reg ? `A parte de cada matéria vem d${reg}.` : 'A parte de cada matéria vem do quadro de questões do edital.'))} ${esc(nota)}</p>
 ${p.ob.length ? `<h2>Sobre este concurso</h2>
 <ul class="evo">${p.ob.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 ` : ''}<div class="evc"><h2>Conteúdo por matéria</h2><button class="b s" id="todas" aria-expanded="false">Abrir todas</button></div>
@@ -91,7 +93,7 @@ ${d.mats.map((m, k) => `<details class="evd" id="m${k + 1}" data-n="${esc(m.n)}"
 <p>A planilha e o PDF trazem colunas de teoria, questões, acertos e revisões para você marcar. Se preferir não preencher nada, a Central Concurseira faz isso sozinha: encaixa estes assuntos no seu horário de trabalho, começa pelo que mais cai, abre o seu curso e marca cada revisão antes de você esquecer.</p>
 <p><a class="b p" href="${abre}" rel="nofollow">Montar meu cronograma</a></p>
 ${irmaos.length ? `<h2>Outros editais ${esc(p.org)}</h2>${lista(irmaos)}` : ''}${carreira.length ? `<h2>O mesmo tipo de cargo em outros lugares</h2>${lista(carreira)}` : ''}
-<p class="evm">Página feita a partir do <a href="${esc(p.pagina || d.fonte)}" rel="noopener nofollow" target="_blank">edital oficial</a>. Confira nele o texto completo e as retificações.${trunc ? ' Assuntos muito longos aparecem resumidos, com reticências.' : ''} A Central Concurseira não tem vínculo com o órgão nem com a banca.</p>
+<p class="evm">${reg ? `Página feita a partir d${esc(reg)}, <a href="${esc(d.fonte)}" rel="noopener nofollow" target="_blank">neste documento</a>. Quando o edital sair, confira nele o texto completo.` : `Página feita a partir do <a href="${esc(p.pagina || d.fonte)}" rel="noopener nofollow" target="_blank">edital oficial</a>. Confira nele o texto completo e as retificações.`}${trunc ? ' Assuntos muito longos aparecem resumidos, com reticências.' : ''} A Central Concurseira não tem vínculo com o órgão nem com a banca.</p>
 </main>
 ${pe}<script src="/marca/vertical.js" defer></script><script src="/marca/edital.js" defer></script><script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`;
   fs.mkdirSync(path.join(SAI, p.slug)); fs.writeFileSync(path.join(SAI, p.slug, 'index.html'), html.normalize('NFC'));
