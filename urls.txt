@@ -1,166 +1,1077 @@
-CF https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-ADCT https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-L12016 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm
-L13300 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13300.htm
-L9507 https://www.planalto.gov.br/ccivil_03/leis/l9507.htm
-L8443 https://www.planalto.gov.br/ccivil_03/leis/l8443.htm
-L1079 https://www.planalto.gov.br/ccivil_03/leis/l1079.htm
-DL201 https://www.planalto.gov.br/ccivil_03/decreto-lei/del0201.htm
-L11417 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11417.htm
-LC80 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
-LC75 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp75.htm
-L8625 https://www.planalto.gov.br/ccivil_03/leis/l8625.htm
-LC73 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp73.htm
-L9469 https://www.planalto.gov.br/ccivil_03/leis/l9469.htm
-L9028 https://www.planalto.gov.br/ccivil_03/leis/l9028.htm
-L9868 https://www.planalto.gov.br/ccivil_03/leis/l9868.htm
-L9882 https://www.planalto.gov.br/ccivil_03/leis/l9882.htm
-L12529 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12529.htm
-L13874 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13874.htm
-L8080 https://www.planalto.gov.br/ccivil_03/leis/l8080.htm
-L9394 https://www.planalto.gov.br/ccivil_03/leis/l9394.htm
-L9784 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm
-DL200 https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm
-L11107 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11107.htm
-L9649 https://www.planalto.gov.br/ccivil_03/leis/l9649cons.htm
-L13848 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13848.htm
-L13303 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm
-L9637 https://www.planalto.gov.br/ccivil_03/leis/l9637.htm
-L9790 https://www.planalto.gov.br/ccivil_03/leis/l9790.htm
-L13019 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019.htm
-CTN https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm
-L9873 https://www.planalto.gov.br/ccivil_03/leis/l9873.htm
-L4717 https://www.planalto.gov.br/ccivil_03/leis/l4717.htm
-L8112 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm
-L14133 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-L8987 https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm
-L11079 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
-CC https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm
-D20910 https://www.planalto.gov.br/ccivil_03/decreto/antigos/d20910.htm
-L8429 https://www.planalto.gov.br/ccivil_03/leis/l8429.htm
-L12846 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12846.htm
-DL9760 https://www.planalto.gov.br/ccivil_03/decreto-lei/del9760.htm
-DL3365 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3365.htm
-L4132 https://www.planalto.gov.br/ccivil_03/leis/l4132.htm
-L12527 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm
-L13709 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
-LINDB https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657.htm
-L8009 https://www.planalto.gov.br/ccivil_03/leis/l8009.htm
-L8245 https://www.planalto.gov.br/ccivil_03/leis/l8245.htm
-L15040 https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm
-L5478 https://www.planalto.gov.br/ccivil_03/leis/l5478.htm
-L6015 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm
-CPC https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm
-L9307 https://www.planalto.gov.br/ccivil_03/leis/l9307.htm
-L6830 https://www.planalto.gov.br/ccivil_03/leis/l6830.htm
-L9494 https://www.planalto.gov.br/ccivil_03/leis/l9494.htm
-L8437 https://www.planalto.gov.br/ccivil_03/leis/l8437.htm
-L9099 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm
-L10259 https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10259.htm
-L12153 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12153.htm
-L7347 https://www.planalto.gov.br/ccivil_03/leis/l7347orig.htm
-CDC https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
-LC87 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm
-LC116 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm
-LC123 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
-L9430 https://www.planalto.gov.br/ccivil_03/leis/l9430.htm
-LC214 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm
-L8397 https://www.planalto.gov.br/ccivil_03/leis/l8397.htm
-D70235 https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm
-L10522 https://www.planalto.gov.br/ccivil_03/leis/2002/l10522.htm
-L4320 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm
-LRF https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm
-L6404 https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm
-D57663 https://www.planalto.gov.br/ccivil_03/decreto/antigos/d57663.htm
-L7357 https://www.planalto.gov.br/ccivil_03/leis/l7357.htm
-L5474 https://www.planalto.gov.br/ccivil_03/leis/l5474.htm
-L11101 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm
-L9279 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm
-L9610 https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
-L4886 https://www.planalto.gov.br/ccivil_03/leis/l4886.htm
-L13966 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13966.htm
-CLT https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
-L6019 https://www.planalto.gov.br/ccivil_03/leis/l6019.htm
-L8036 https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm
-LC150 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm
-L7783 https://www.planalto.gov.br/ccivil_03/leis/l7783.htm
-L8212 https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm
-L8213 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm
-L8742 https://www.planalto.gov.br/ccivil_03/leis/l8742.htm
-EC103 https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm
-L9717 https://www.planalto.gov.br/ccivil_03/leis/l9717.htm
-L12618 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12618.htm
-LC109 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp109.htm
-D7030 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d7030.htm
-D56435 https://www.planalto.gov.br/ccivil_03/decreto/antigos/d56435.htm
-D61078 https://www.planalto.gov.br/ccivil_03/decreto/d61078.htm
-L13445 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm
-L9474 https://www.planalto.gov.br/ccivil_03/leis/l9474.htm
-L6938 https://www.planalto.gov.br/ccivil_03/leis/l6938.htm
-LC140 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm
-L15190 https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm
-L9605 https://www.planalto.gov.br/ccivil_03/leis/l9605.htm
-L12651 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm
-L9985 https://www.planalto.gov.br/ccivil_03/leis/l9985.htm
-L9433 https://www.planalto.gov.br/ccivil_03/leis/l9433.htm
-L12305 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm
-L11445 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11445.htm
-L10257 https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm
-L6766 https://www.planalto.gov.br/ccivil_03/leis/l6766.htm
-D592 https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d0592.htm
-D6949 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6949.htm
-D4377 https://www.planalto.gov.br/ccivil_03/decreto/2002/d4377.htm
-D1973 https://www.planalto.gov.br/ccivil_03/decreto/1996/d1973.htm
-D40 https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d0040.htm
-D65810 https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/d65810.html
-D10932 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10932.htm
-CADH https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm
-D4388 https://www.planalto.gov.br/ccivil_03/decreto/2002/d4388.htm
-L13146 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
-L10741 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm
-L12288 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm
-LEP https://www.planalto.gov.br/ccivil_03/leis/l7210.htm
-L9455 https://www.planalto.gov.br/ccivil_03/leis/l9455.htm
-L12986 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12986.htm
-L12528 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12528.htm
-CP https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm
-L11343 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm
-L8072 https://www.planalto.gov.br/ccivil_03/leis/l8072.htm
-L10826 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm
-L11340 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm
-L12850 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm
-L13869 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm
-L9296 https://www.planalto.gov.br/ccivil_03/leis/l9296.htm
-L9613 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm
-CTB https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
-ECA https://www.planalto.gov.br/ccivil_03/leis/l8069.htm
-L7716 https://www.planalto.gov.br/ccivil_03/leis/l7716.htm
-DL3688 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3688.htm
-L8137 https://www.planalto.gov.br/ccivil_03/leis/l8137.htm
-L7492 https://www.planalto.gov.br/ccivil_03/leis/l7492.htm
-L12830 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12830.htm
-L12037 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12037.htm
-L13260 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13260.htm
-L7960 https://www.planalto.gov.br/ccivil_03/leis/l7960.htm
-L9807 https://www.planalto.gov.br/ccivil_03/leis/l9807.htm
-L14344 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14344.htm
-CPP https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm
-L12594 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm
-L13431 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13431.htm
-CE https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm
-LC64 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp64.htm
-L9096 https://www.planalto.gov.br/ccivil_03/leis/l9096.htm
-L9504 https://www.planalto.gov.br/ccivil_03/leis/l9504.htm
-L8935 https://www.planalto.gov.br/ccivil_03/leis/l8935.htm
-L10169 https://www.planalto.gov.br/ccivil_03/leis/l10169.htm
-L8560 https://www.planalto.gov.br/ccivil_03/leis/l8560.htm
-L9514 https://www.planalto.gov.br/ccivil_03/leis/l9514.htm
-L5709 https://www.planalto.gov.br/ccivil_03/leis/l5709.htm
-L4947 https://www.planalto.gov.br/ccivil_03/leis/l4947.htm
-L7433 https://www.planalto.gov.br/ccivil_03/leis/l7433.htm
-L9492 https://www.planalto.gov.br/ccivil_03/leis/l9492.htm
-L14382 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14382.htm
-L13140 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13140.htm
-EOAB https://www.planalto.gov.br/ccivil_03/leis/l8906.htm
-LC35 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp35.htm
-L12965 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+CF 5 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5
+CF 60 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60
+ADCT 2 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#:~:text=No%20dia%207%20de%20setembro
+ADCT 11 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#:~:text=Cada%20Assembl%C3%A9ia%20Legislativa%2C%20com%20poderes
+CF 1 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art1
+L12016 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm#art1
+L13300 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13300.htm#art1
+L9507 7 https://www.planalto.gov.br/ccivil_03/leis/l9507.htm#art7
+CF 6 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art6
+CF 12 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art12
+CF 14 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art14
+CF 18 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art18
+CF 34 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art34
+CF 37 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art37
+CF 44 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art44
+CF 59 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art59
+CF 70 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art70
+CF 76 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art76
+CF 92 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art92
+CF 127 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art127
+CF 97 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art97
+CF 102 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102
+CF 125 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art125
+L9868 1 https://www.planalto.gov.br/ccivil_03/leis/l9868.htm#art1
+L9882 1 https://www.planalto.gov.br/ccivil_03/leis/l9882.htm#art1
+CF 136 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art136
+CF 170 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art170
+CF 193 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art193
+CF 145 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art145
+L9784 2 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art2
+DL200 4 https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm#art4
+L11107 1 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11107.htm#art1
+CF 173 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art173
+L13303 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm#art1
+L9637 1 https://www.planalto.gov.br/ccivil_03/leis/l9637.htm#art1
+L9790 1 https://www.planalto.gov.br/ccivil_03/leis/l9790.htm#art1
+L13019 1 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019.htm#art1
+L9784 11 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art11
+CTN 78 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2078.
+L9873 1 https://www.planalto.gov.br/ccivil_03/leis/l9873.htm#art1
+L9784 50 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art50
+L4717 2 https://www.planalto.gov.br/ccivil_03/leis/l4717.htm#art2
+L8112 1 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art1
+L8112 116 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art116
+L9784 1 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art1
+L14133 1 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art1
+L14133 72 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art72
+L14133 89 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art89
+CF 175 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art175
+L8987 1 https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm#art1
+L11079 1 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm#art1
+CC 43 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2043.
+L8112 121 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art121
+L8429 1 https://www.planalto.gov.br/ccivil_03/leis/l8429.htm#art1
+L12846 1 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12846.htm#art1
+L9784 53 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art53
+L4717 1 https://www.planalto.gov.br/ccivil_03/leis/l4717.htm#art1
+CC 98 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2098.
+CF 20 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art20
+CF 26 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art26
+L14133 76 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art76
+CF 182 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art182
+DL3365 1 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3365.htm#art1
+L12527 1 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm#art1
+L13709 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm#art1
+LINDB 20 https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657.htm#art20
+CP 1 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=N%C3%A3o%20h%C3%A1%20crime%20sem%20lei
+CP 12 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2012%20%2D
+CP 13 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2013%20%2D
+CP 18 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2018%20%2D
+CP 14 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2014%20%2D
+CP 20 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2020%20%2D
+CP 73 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2073%20%2D
+CP 23 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2023%20%2D
+CP 21 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2021%20%2D
+CP 26 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2026%20%2D
+CP 29 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2029%20%2D
+CP 69 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2069%20%2D
+CP 32 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2032%20%2D
+CP 59 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2059%20%2D
+CP 77 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2077%20%2D
+CP 96 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2096.
+CP 100 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20100%20%2D
+CP 107 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20107%20%2D
+CP 121 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20121.
+CP 129 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20129.
+CP 138 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20138%20%2D
+CP 146 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20146%20%2D
+CP 155 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20155%20%2D
+CP 158 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20158%20%2D
+CP 213 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20213.
+CP 197 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20197%20%2D
+CP 235 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20235%20%2D
+CP 250 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20250%20%2D
+CP 289 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20289%20%2D
+CP 312 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20312%20%2D
+CP 328 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20328%20%2D
+CP 338 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20338%20%2D
+CP 337-E https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Admitir%2C%20possibilitar%20ou%20dar%20causa
+CP 359-A https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Ordenar%2C%20autorizar%20ou%20realizar%20opera%C3%A7%C3%A3o
+CP 359-I https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Negociar%20com%20governo%20ou%20grupo
+L11343 27 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art27
+L8072 1 https://www.planalto.gov.br/ccivil_03/leis/l8072.htm#art1
+L10826 1 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art1
+L11340 1 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art1
+L12850 1 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art1
+L13869 1 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art1
+L9455 1 https://www.planalto.gov.br/ccivil_03/leis/l9455.htm#art1
+L9296 1 https://www.planalto.gov.br/ccivil_03/leis/l9296.htm#art1
+L9613 1 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art1
+CTB 291 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20291.
+L9605 2 https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#art2
+ECA 103 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art103
+ECA 171 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art171
+ECA 225 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art225
+L7716 1 https://www.planalto.gov.br/ccivil_03/leis/l7716.htm#art1
+DL3688 1 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3688.htm#art1
+L9099 60 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art60
+L8137 1 https://www.planalto.gov.br/ccivil_03/leis/l8137.htm#art1
+L7492 1 https://www.planalto.gov.br/ccivil_03/leis/l7492.htm#art1
+L12037 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12037.htm#art1
+L13260 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13260.htm#art1
+L7960 1 https://www.planalto.gov.br/ccivil_03/leis/l7960.htm#art1
+L9807 1 https://www.planalto.gov.br/ccivil_03/leis/l9807.htm#art1
+L14344 1 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14344.htm#art1
+L10741 93 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm#art93
+L13146 88 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art88
+LEP 1 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art1
+LEP 105 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art105
+CPP 1 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art1
+CPP 4 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art4
+CPP 28-A https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#:~:text=N%C3%A3o%20sendo%20caso%20de%20arquivamento
+CPP 24 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art24
+CPP 69 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art69
+CPP 92 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art92
+CPP 155 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art155
+CPP 185 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art185
+CPP 301 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art301
+CPP 311 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#:~:text=Art.%20311.
+CPP 282 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art282
+CPP 319 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art319
+CPP 3-A https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art3a
+CPP 251 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art251
+CPP 351 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art351
+CPP 798 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art798
+CPP 394 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art394
+CPP 513 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art513
+CPP 406 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art406
+CPP 381 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art381
+CPP 563 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art563
+CPP 574 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art574
+CPP 637 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art637
+CPP 621 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art621
+CPP 647 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#:~:text=Art.%20647.
+CPP 780 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art780
+LINDB 1 https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657.htm#art1
+CC 1 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Toda%20pessoa%20%C3%A9%20capaz%20de
+CC 11 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2011.
+CC 22 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2022.
+CC 40 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2040.
+CC 70 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2070.
+CC 79 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2079.
+L8009 1 https://www.planalto.gov.br/ccivil_03/leis/l8009.htm#art1
+CC 104 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20104.
+CC 166 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20166.
+CC 138 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20138.
+CC 189 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20189.
+CC 233 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20233.
+CC 304 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20304.
+CC 389 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20389.
+CC 421 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20421.
+CC 481 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20481.
+L8245 1 https://www.planalto.gov.br/ccivil_03/leis/l8245.htm#art1
+CC 579 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20579.
+CC 803 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20803.
+L15040 1 https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm#art1
+CC 854 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20854.
+CC 186 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20186.
+CC 927 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20927.
+CC 1196 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.196.
+CC 1228 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.228.
+CF 183 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art183
+CF 191 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art191
+CC 1277 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.277.
+CC 1225 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.225.
+CC 1369 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.369.
+CC 1511 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.511.
+CC 1639 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.639.
+CC 1583 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.583.
+CC 1694 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.694.
+CC 1723 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.723.
+CC 1784 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.784.
+L6015 1 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Os%20servi%C3%A7os%20concernentes%20aos%20Registros
+CPC 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art1
+CPC 16 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art16
+CPC 21 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art21
+CPC 70 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art70
+CPC 113 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art113
+CPC 139 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art139
+CPC 188 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art188
+CPC 312 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art312
+CPC 485 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art485
+CPC 294 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art294
+CPC 319 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art319
+CPC 335 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art335
+CPC 347 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art347
+CPC 369 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art369
+CPC 509 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art509
+CPC 771 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art771
+L6830 1 https://www.planalto.gov.br/ccivil_03/leis/l6830.htm#art1
+CPC 534 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art534
+CPC 910 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art910
+CF 100 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art100
+CPC 539 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art539
+CPC 926 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art926
+CPC 947 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art947
+CPC 976 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art976
+CPC 929 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art929
+CPC 948 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art948
+CPC 994 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art994
+CPC 1009 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art1009
+CPC 1022 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art1022
+L9099 1 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art1
+L10259 1 https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10259.htm#art1
+L12153 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12153.htm#:~:text=Os%20Juizados%20Especiais%20da%20Fazenda%20P%C3%BAblica%2C%20%C3%B3rg%C3%A3os
+L7347 1 https://www.planalto.gov.br/ccivil_03/leis/l7347orig.htm#art1
+CDC 81 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2081.
+CF 153 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art153
+CTN 6 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=A%20atribui%C3%A7%C3%A3o%20constitucional%20de%20compet%C3%AAncia
+CF 148 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art148
+CTN 3 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Tributo%20%C3%A9%20toda%20presta%C3%A7%C3%A3o%20pecuni%C3%A1ria
+CTN 77 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2077.
+CF 150 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art150
+CTN 97 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2097.
+CTN 9 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=%C3%89%20vedado%20%C3%A0%20Uni%C3%A3o%2C%20aos
+CTN 96 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2096.
+CTN 113 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20113.
+CTN 128 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20128.
+CTN 139 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20139.
+CTN 151 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20151.
+CTN 156 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20156.
+CTN 175 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20175.
+CTN 183 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20183.
+CF 155 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art155
+LC87 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm#art1
+CF 156 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art156
+CTN 32 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2032.
+LC116 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm#art1
+CF 149 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art149
+CF 195 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art195
+CTN 19 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2019.
+CTN 43 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2043.
+CTN 63 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2063.
+CF 149-B https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art149b
+CF 156-A https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art156a
+LC214 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm#art1
+D70235 1 https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm#art1
+L8397 1 https://www.planalto.gov.br/ccivil_03/leis/l8397.htm#art1
+CF 163 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art163
+L4320 1 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art1
+L4320 34 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art34
+CF 165 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art165
+LRF 4 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art4
+L4320 9 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art9
+L4320 47 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art47
+LRF 11 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art11
+LRF 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art1
+LRF 29 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art29
+LRF 48 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art48
+L4320 75 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art75
+L4320 2 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art2
+L4320 22 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art22
+L4320 51 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art51
+L4320 12 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art12
+L4320 58 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art58
+LRF 15 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art15
+L4320 40 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art40
+CF 167 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art167
+LRF 8 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art8
+LRF 25 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art25
+CC 966 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20966.
+CC 1142 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.142.
+CC 981 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20981.
+CC 1088 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.088.
+CC 1052 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.052.
+L6404 1 https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm#art1
+CC 1113 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.113.
+L6404 220 https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm#art220
+CC 887 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20887.
+D57663 1 https://www.planalto.gov.br/ccivil_03/decreto/antigos/d57663.htm
+L7357 1 https://www.planalto.gov.br/ccivil_03/leis/l7357.htm#art1
+L5474 1 https://www.planalto.gov.br/ccivil_03/leis/l5474.htm#art1
+L11101 75 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art75
+L11101 47 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art47
+L11101 161 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art161
+L9279 6 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art6
+L9279 122 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art122
+CC 693 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20693.
+L4886 1 https://www.planalto.gov.br/ccivil_03/leis/l4886.htm#art1
+L13966 1 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13966.htm#art1
+CLT 1 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art1
+CF 7 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art7
+CLT 2 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art2
+CLT 442 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art442
+L6019 1 https://www.planalto.gov.br/ccivil_03/leis/l6019.htm#art1
+CLT 10 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art10
+CLT 448 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art448
+CLT 468 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art468
+CLT 57 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art57
+CLT 129 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art129
+CLT 457 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art457
+CLT 154 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art154
+CLT 477 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art477..
+ADCT 10 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#:~:text=At%C3%A9%20que%20seja%20promulgada%20a
+L8036 15 https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm#art15
+CLT 11 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art11..
+CLT 223-A https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art223a
+CLT 372 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art372
+LC150 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm#art1
+CF 8 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art8
+CLT 511 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art511.
+L7783 1 https://www.planalto.gov.br/ccivil_03/leis/l7783.htm#art1
+CF 111 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art111
+CLT 643 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art643
+CLT 789 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art789....
+CLT 763 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art763
+CLT 794 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art794
+CLT 813 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art813
+CLT 843 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art843
+CLT 837 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art837
+CLT 818 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art818.
+CLT 893 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art893
+CLT 876 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art876
+CF 114 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art114
+CLT 836 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art836..
+CLT 853 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art853
+CLT 856 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art856
+CF 194 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art194
+L8212 1 https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm#:~:text=A%20Seguridade%20Social%20compreende%20um
+L8213 9 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art9
+L8213 42 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art42
+L8213 59 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art59
+L8213 86 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art86
+L8742 20 https://www.planalto.gov.br/ccivil_03/leis/l8742.htm#art20
+CF 201 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art201
+EC103 15 https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm#art15
+L8213 48 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art48
+L8213 65 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art65
+EC103 23 https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm#art23
+CF 40 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art40
+CF 202 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art202
+L9717 1 https://www.planalto.gov.br/ccivil_03/leis/l9717.htm#art1
+LC109 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp109.htm#art1
+L8213 101 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art101
+CF 109 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art109
+CF 225 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art225
+CF 23 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art23
+LC140 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm#art1
+L6938 2 https://www.planalto.gov.br/ccivil_03/leis/l6938.htm#art2
+L15190 1 https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm#art1
+LC140 13 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm#art13
+L6938 14 https://www.planalto.gov.br/ccivil_03/leis/l6938.htm#art14
+L12651 1-A https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm#art1a
+L12651 29 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm#art29
+L12651 59 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm#art59
+L9985 1 https://www.planalto.gov.br/ccivil_03/leis/l9985.htm#:~:text=Esta%20Lei%20institui%20o%20Sistema
+L9433 1 https://www.planalto.gov.br/ccivil_03/leis/l9433.htm#art1
+L12305 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm#art1
+L11445 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11445.htm#art1
+L10257 1 https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm#art1
+L6766 1 https://www.planalto.gov.br/ccivil_03/leis/l6766.htm#art1
+D592 1 https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d0592.htm#:~:text=1.%20Todos%20os%20povos%20t%C3%AAm
+D4377 1 https://www.planalto.gov.br/ccivil_03/decreto/2002/d4377.htm#art1
+D1973 1 https://www.planalto.gov.br/ccivil_03/decreto/1996/d1973.htm#:~:text=Para%20os%20efeitos%20desta%20Conven%C3%A7%C3%A3o
+D6949 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6949.htm#art1
+D40 1 https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d0040.htm#:~:text=1.%20Para%20os%20fins%20da
+D65810 1 https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/d65810.html#art1
+D10932 1 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10932.htm#art1
+CADH 1 https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm#:~:text=Obriga%C3%A7%C3%A3o%20de%20Respeitar%20os%20Direitos
+D4388 1 https://www.planalto.gov.br/ccivil_03/decreto/2002/d4388.htm#art1
+L13146 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art1
+L12288 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm#art1
+L10741 1 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm#art1
+CF 231 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art231
+LEP 38 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art38
+L12986 1 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12986.htm#art1
+L12528 1 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12528.htm#:~:text=%C3%89%20criada%2C%20no%20%C3%A2mbito%20da
+CP 149 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20149.
+CF 243 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art243
+CDC 1 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=O%20presente%20c%C3%B3digo%20estabelece%20normas
+CDC 17 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2017.
+CDC 29 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2029.
+CDC 4 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=A%20Pol%C3%ADtica%20Nacional%20das%20Rela%C3%A7%C3%B5es
+CDC 8 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Os%20produtos%20e%20servi%C3%A7os%20colocados
+CDC 18 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2018.
+CDC 43 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2043.
+CDC 46 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2046.
+CDC 54-A https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Este%20Cap%C3%ADtulo%20disp%C3%B5e%20sobre%20a
+CDC 104-A https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=A%20requerimento%20do%20consumidor%20superendividado
+CDC 55 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2055.
+CDC 105 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%20105.
+ECA 1 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art1
+ECA 53 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art53
+CF 227 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art227
+ECA 19 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art19
+ECA 70 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art70
+ECA 86 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art86
+ECA 129 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art129
+L12594 35 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm#art35
+ECA 88 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art88
+ECA 131 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art131
+ECA 141 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art141
+L13431 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13431.htm#art1
+CF 118 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art118
+CE 12 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2012.
+LC64 1 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp64.htm#art1
+CE 42 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2042.
+CF 17 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art17
+L9096 1 https://www.planalto.gov.br/ccivil_03/leis/l9096.htm#art1
+L9504 6 https://www.planalto.gov.br/ccivil_03/leis/l9504.htm#art6
+L9504 10 https://www.planalto.gov.br/ccivil_03/leis/l9504.htm#art10
+L9504 33 https://www.planalto.gov.br/ccivil_03/leis/l9504.htm#art33
+LC64 3 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp64.htm#art3
+L9504 36 https://www.planalto.gov.br/ccivil_03/leis/l9504.htm#art36
+L9504 16-C https://www.planalto.gov.br/ccivil_03/leis/l9504.htm#art16c
+L9096 30 https://www.planalto.gov.br/ccivil_03/leis/l9096.htm#art30
+L9504 41-A https://www.planalto.gov.br/ccivil_03/leis/l9504.htm#art41a
+L9504 73 https://www.planalto.gov.br/ccivil_03/leis/l9504.htm#art73
+LC64 19 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp64.htm#art19
+CE 135 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20135.
+CE 283 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20283.
+CF 236 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art236
+L8935 1 https://www.planalto.gov.br/ccivil_03/leis/l8935.htm#art1
+L10169 1 https://www.planalto.gov.br/ccivil_03/leis/l10169.htm#art1
+L6015 14 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%2014.
+L6015 30 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%2030.
+CF 103-B https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art103b
+L8935 37 https://www.planalto.gov.br/ccivil_03/leis/l8935.htm#art37
+L6015 50 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%2050.
+L6015 109 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20109.
+L8560 1 https://www.planalto.gov.br/ccivil_03/leis/l8560.htm#art1
+L6015 67 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%2067.
+L6015 167 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20167%20%2D
+L6015 176 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20176%20%2D
+L6015 212 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20212.
+L6766 2 https://www.planalto.gov.br/ccivil_03/leis/l6766.htm#art2
+L6766 37 https://www.planalto.gov.br/ccivil_03/leis/l6766.htm#art37
+L6015 216-A https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Sem%20preju%C3%ADzo%20da%20via%20jurisdicional
+L9514 17 https://www.planalto.gov.br/ccivil_03/leis/l9514.htm#art17
+CC 1361 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.361.
+CC 1473 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.473.
+L5709 1 https://www.planalto.gov.br/ccivil_03/leis/l5709.htm#art1
+L4947 22 https://www.planalto.gov.br/ccivil_03/leis/l4947.htm#art22
+L8935 6 https://www.planalto.gov.br/ccivil_03/leis/l8935.htm#art6
+CC 108 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20108.
+CC 215 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20215.
+L7433 1 https://www.planalto.gov.br/ccivil_03/leis/l7433.htm#art1
+CPC 384 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art384
+CPC 610 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art610
+CPC 733 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art733
+CC 2015 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%202.015.
+L9492 1 https://www.planalto.gov.br/ccivil_03/leis/l9492.htm#art1
+L6015 114 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20114.
+L14382 1 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14382.htm#art1
+L9613 9 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art9
+L13140 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13140.htm#art1
+CPC 165 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art165
+CF 93 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art93
+CF 95 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art95
+LC35 35 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp35.htm#art35
+L12965 1 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm#art1
+D7030 1 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d7030.htm#:~:text=%C3%82mbito%20da%20Presente%20Conven%C3%A7%C3%A3o%20A
+D56435 1 https://www.planalto.gov.br/ccivil_03/decreto/antigos/d56435.htm#art1
+D61078 1 https://www.planalto.gov.br/ccivil_03/decreto/d61078.htm#:~:text=ARTIGO%201
+L13445 1 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm#art1
+L9474 1 https://www.planalto.gov.br/ccivil_03/leis/l9474.htm#art1
+LINDB 7 https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657.htm#art7
+CPC 26 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art26
+CPC 960 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art960
+EOAB 1 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art1
+EOAB 8 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art8
+EOAB 6 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art6
+EOAB 15 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art15
+EOAB 22 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art22
+EOAB 27 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art27
+EOAB 31 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art31
+EOAB 34 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art34
+EOAB 44 https://www.planalto.gov.br/ccivil_03/leis/l8906.htm#art44
+CPP 691 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art691
+CE 280 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20280.
+CC 1297 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.297.
+CC 1085 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.085.
+CPC 569 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art569
+CPC 28 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art28
+CC 840 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20840.
+CC 586 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20586.
+CP 184 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20184.
+CP 359 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20359%20%2D
+CP 205 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20205%20%2D
+CF 87 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art87
+CPC 354 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art354
+CPP 202 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art202
+CPP 531 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art531
+CF 53 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art53
+CF 137 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art137
+CP 202 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20202%20%2D
+CP 52 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2052%20%2D
+CP 337-B https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Prometer%2C%20oferecer%20ou%20dar%2C%20direta
+CF 57 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art57
+CC 1223 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.223.
+CP 122 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20122.
+CC 417 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20417.
+CP 43 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2043.
+CC 1071 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.071.
+CC 1179 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.179.
+CC 1510-A https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=O%20propriet%C3%A1rio%20de%20uma%20constru%C3%A7%C3%A3o%2Dbase
+CPP 427 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art427
+CP 311 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20311.
+CPC 783 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art783
+CP 292 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20292%20%2D
+CC 1888 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.888.
+CC 1864 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.864.
+CC 1245 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.245.
+CP 203 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20203%20%2D
+CF 61 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art61
+CP 117 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20117%20%2D
+CP 313 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20313%20%2D
+CPC 766 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art766
+CF 106 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art106
+CC 1447 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.447.
+CC 955 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20955.
+CP 340 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20340%20%2D
+CP 313-A https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Inserir%20ou%20facilitar%2C%20o%20funcion%C3%A1rio
+CPC 121 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art121
+CPC 536 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art536
+CPP 639 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art639
+CP 272 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20272%20%2D
+CPC 693 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art693
+CC 115 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20115.
+CC 250 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20250.
+CF 39 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art39
+CPP 95 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art95
+CP 115 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20115.
+CP 130 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20130%20%2D
+CP 34 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2034%20%2D
+CC 394 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20394.
+CP 335 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20335%20%2D
+L9279 19 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art19
+L11101 51 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art51
+L8429 13 https://www.planalto.gov.br/ccivil_03/leis/l8429.htm#art13
+CP 74 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2074%20%2D
+L9279 139 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art139
+CPC 159 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art159
+CP 109 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20109.
+L8429 10 https://www.planalto.gov.br/ccivil_03/leis/l8429.htm#art10
+CC 1410 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.410.
+L11101 7 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art7
+L9985 38 https://www.planalto.gov.br/ccivil_03/leis/l9985.htm#:~:text=Art.%2038.
+CP 215 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20215.
+L10257 4 https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm#art4.
+CPC 144 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art144
+L4320 90 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art90
+LRF 56 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art56
+L9279 40 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art40
+LRF 34 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art34
+L8213 94 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art94
+L13146 46 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art46
+L9784 18 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art18
+L9279 128 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art128
+L12850 15 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art15
+L8213 41-A https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art41a
+L14133 96 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art96
+L9279 118 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art118
+L9279 61 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art61
+L11101 129 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art129
+L9784 56 https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art56
+L11343 19-A https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art19a
+L9279 95 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art95
+L12305 20 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm#art20
+L9279 112 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art112
+L12850 18 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art18
+L12305 6 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm#art6
+L8213 88 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art88
+CE 87 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2087.
+L9605 77 https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#art77
+CE 103 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20103.
+L14133 141 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art141
+LRF 30 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art30
+L8213 33 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art33
+L9279 56 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art56
+L12305 47 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm#art47
+LRF 47 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art47
+CE 104 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20104.
+L8429 12 https://www.planalto.gov.br/ccivil_03/leis/l8429.htm#art12
+L11101 154 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art154
+CE 55 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2055.
+LRF 59 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art59
+L6015 266 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20266.
+L6015 106 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20106.
+CTN 194 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20194.
+CLT 578 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20578.
+L13869 9 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art9
+L6015 95 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%2095.
+L9279 165 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art165
+CE 188 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20188.
+CTN 81 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2081.
+CTB 7 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Comp%C3%B5em%20o%20Sistema%20Nacional%20de
+CTN 114 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20114.
+L11101 55 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art55
+L8112 51 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art51
+LRF 52 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art52
+LEP 75 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art75
+L8213 80 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art80
+CLT 402 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art402.
+L11101 94 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art94
+L11340 7 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art7
+LRF 43 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art43
+LEP 17 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art17
+CTN 119 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20119.
+CP 359-H https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Ordenar%2C%20autorizar%20ou%20promover%20a
+CP 165 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20165%20%2D
+CP 211 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20211%20%2D
+CP 204 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20204%20%2D
+CPC 212 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art212
+L14133 75 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art75
+CPC 36 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art36
+L14133 7 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art7
+CP 234 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20234%20%2D
+CPC 13 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art13
+CTB 74 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%2074.
+CP 248 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20248%20%2D
+CTB 72 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%2072.
+L14133 155 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art155
+CTN 121 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20121.
+L9433 25 https://www.planalto.gov.br/ccivil_03/leis/l9433.htm#art25
+CC 1783-A https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=A%20tomada%20de%20decis%C3%A3o%20apoiada
+CLT 548 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20548%20%2D
+CP 170 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20170%20%2D
+CLT 647 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art647.
+CC 1172 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.172.
+CLT 722 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art722
+CTN 136 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20136.
+L14133 53 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art53
+CTN 142 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20142.
+CPC 125 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art125
+CPC 206 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art206
+CC 2002 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%202.002.
+CC 1275 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.275.
+CP 45 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2045.
+CC 1868 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.868.
+CLT 522 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art522.
+L9279 38 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art38
+CLT 359 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art359
+L6015 76 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%2076.
+CE 82 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2082.
+CP 113 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20113%20%2D
+CC 1997 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.997.
+CPC 862 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art862
+CPC 867 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art867
+L9279 183 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art183
+L11101 102 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art102
+ECA 120 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art120
+L9279 127 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art127
+CP 60 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2060%20%2D
+CE 240 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20240.
+CPP 113 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art113
+L9279 133 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art133
+ECA 7 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art7
+CF 51 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art51
+CPC 439 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art439
+L14133 71 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art71
+ECA 81 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art81
+CF 33 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art33
+CLT 13 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art13
+CP 134 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20134%20%2D
+LRF 5 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art5
+CPC 876 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art876
+CLT 73 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art73
+CC 1282 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.282.
+L8429 9 https://www.planalto.gov.br/ccivil_03/leis/l8429.htm#art9
+L14133 78 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art78
+CF 220 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art220
+CPC 554 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art554
+L8112 118 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art118
+CPC 193 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art193
+LRF 17 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art17
+CF 43 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art43
+LEP 36 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art36
+CTN 29 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2029.
+CC 447 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20447.
+CC 121 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20121.
+L8213 10 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art10
+CLT 710 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art710
+L14133 137 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art137
+CC 1033 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.033.
+CC 37 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%2037.
+LEP 24 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art24
+CLT 611 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art611
+CC 1039 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.039.
+CPC 837 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art837
+CP 238 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20238%20%2D
+L13146 14 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art14
+CLT 884 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art884
+CPC 82 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art82
+CPC 951 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art951
+CE 131 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20131.
+CC 267 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20267.
+L4320 20 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art20
+CPC 520 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art520
+LEP 61 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art61
+CC 1001 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.001.
+CC 360 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20360.
+L11340 24-A https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art24a
+CC 1431 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.431.
+CTB 281 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20281.
+L12651 4 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm#art4
+L8213 18 https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm#art18
+L9279 120 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art120
+CPC 497 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art497
+CC 1347 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.347.
+L10257 28 https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm#art28
+CDC 103 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%20103.
+L14133 74 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art74
+CC 1735 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.735.
+CP 218-A https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Praticar%2C%20na%20presen%C3%A7a%20de%20algu%C3%A9m
+CP 209 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20209%20%2D
+CP 359-G https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Ordenar%2C%20autorizar%20ou%20executar%20ato
+CP 228 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20228.
+CC 1728 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.728.
+CPP 257 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art257
+CP 72 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2072%20%2D
+CC 1378 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.378.
+LRF 40 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art40
+CTN 170 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20170.
+ECA 191 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art191
+CC 521 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20521.
+LEP 175 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art175
+CP 131 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20131%20%2D
+CPC 1029 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art1029
+CP 201 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20201%20%2D
+L9279 191 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art191
+ECA 145 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art145
+CC 1467 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.467.
+L13146 31 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art31
+CDC 12 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2012.
+CP 124 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20124%20%2D
+CLT 40 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art40.0
+CC 264 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20264.
+CPC 1042 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art1042.0
+L12651 41 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm#art41
+CLT 317 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art317
+CPC 442 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art442
+CP 111 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20111%20%2D
+CP 311-A https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Utilizar%20ou%20divulgar%2C%20indevidamente%2C%20com
+CPP 75 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art75
+CLT 234 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art234
+CPC 861 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art861
+L14133 80 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art80
+CP 15 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2015%20%2D
+CPC 218 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art218
+L6404 23 https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm#art23
+CP 274 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20274%20%2D
+CF 218 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art218
+CTN 52 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm
+CE 25 https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2025.
+CC 247 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20247.
+ECA 139 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art139
+L9279 130 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art130
+L4320 101 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art101
+CPP 112 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art112
+L9099 5 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art5
+CPP 619 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art619
+L13869 6 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art6
+CP 47 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2047%20%2D
+L9279 124 https://www.planalto.gov.br/ccivil_03/leis/l9279.htm#art124
+LEP 49 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art49
+L12305 9 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm#art9
+CP 216-B https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#art216b
+CLT 860 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art860
+CTB 5 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=O%20Sistema%20Nacional%20de%20Tr%C3%A2nsito
+L11343 18 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art18
+CC 286 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20286.
+CPC 1015 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art1015
+L6404 7 https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm#art7
+L6404 278 https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm#art278
+L12651 31 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm#art31
+CF 42 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art42
+CP 83 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2083%20%2D
+CPC 921 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art921
+CC 1233 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.233.
+L10741 11 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm#art11
+L14133 45 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art45
+CF 205 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art205
+CP 270 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20270%20%2D
+LRF 24 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art24
+CC 462 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20462.
+CP 355 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20355%20%2D
+L13146 41 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art41
+L4320 32 https://www.planalto.gov.br/ccivil_03/leis/l4320.htm#art32
+CP 132 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20132%20%2D
+CC 243 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20243.
+CTB 120 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20120.
+CC 1238 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.238.
+L6015 227 https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm#:~:text=Art.%20227%20%2D
+CP 257 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20257%20%2D
+CPP 436 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art436
+L11343 7 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art7
+LEP 131 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art131
+CC 1357 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.357.
+CC 352 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20352.
+CP 276 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20276%20%2D
+CP 332 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20332%20%2D
+CLT 799 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art799
+CC 627 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20627.
+CP 208 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20208%20%2D
+LRF 50 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art50
+CP 317 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20317%20%2D
+CF 84 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art84
+CF 25 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art25
+CF 32 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art32.0
+CF 134 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art134
+CF 237 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art237
+CF 157 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art157
+CF 2 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art2
+CF 129 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art129
+CF 162 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art162
+CF 85 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art85
+CF 52 https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art52
+CP 231 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20231%20%2D
+CP 31 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2031%20%2D
+CP 236 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20236%20%2D
+CP 220 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20220%20%2D
+CP 249 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20249%20%2D
+CP 91 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2091%20%2D
+CP 48 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2048%20%2D
+CP 161 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20161%20%2D
+CP 244 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20244.
+CP 93 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2093%20%2D
+CP 38 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%2038%20%2D
+CP 212 https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20212%20%2D
+CPP 148 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art148
+CPP 744 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art744
+CPP 223 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art223
+CPP 458 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art458
+CPP 587 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art587
+CPP 243 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art243
+CPP 650 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art650
+CPP 5 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art5
+CPP 281 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art281
+CPP 11 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art11
+CPP 23 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art23
+CPP 419 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art419
+CPP 177 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art177
+CPP 245 https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm#art245
+CC 1939 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.939.
+CC 1950 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.950.
+CC 1828 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.828.
+CC 1114 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.114.
+CC 1138 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%201.138.
+CC 819 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20819.
+CC 597 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20597.
+CC 474 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20474.
+CC 687 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20687.
+CC 844 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20844.
+CC 958 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20958.
+CC 843 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20843.
+CC 265 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20265.
+CC 141 https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#:~:text=Art.%20141.
+CPC 615 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art615
+CPC 4 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art4
+CPC 65 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art65
+CPC 725 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art725
+CPC 405 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art405
+CPC 828 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art828
+CPC 430 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art430
+CPC 804 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art804
+CPC 585 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art585
+CPC 526 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art526
+CPC 35 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art35
+CPC 191 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art191
+CTN 147 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20147.
+CTN 10 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2010.
+CTN 218 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20218.
+CTN 27 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2027.
+CTN 79 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2079.
+CTN 70 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2070.
+CTN 141 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20141.
+CTN 184 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20184.
+CTN 162 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%20162.
+CTN 94 https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm#:~:text=Art.%2094.
+CLT 828 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art828
+CLT 277 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art277
+CLT 324 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art324
+CLT 881 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art881
+CLT 222 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art222
+CLT 114 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art114
+CLT 180 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art180
+CLT 123 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art123
+CLT 95 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art95
+CLT 198 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art198
+CLT 284 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art284
+CLT 889 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art889
+CLT 329 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20329%20%2D
+CLT 305 https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art305
+LEP 138 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art138
+LEP 140 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art140
+LEP 121 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art121
+LEP 188 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art188
+LEP 107 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art107
+LEP 41 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art41
+LEP 3 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art3
+LEP 174 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art174
+LEP 53 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art53
+LEP 192 https://www.planalto.gov.br/ccivil_03/leis/l7210.htm#art192
+L11343 63 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art63
+L11343 24 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art24
+L11343 46 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art46
+L11343 3 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art3
+L11343 6 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art6
+L11343 21 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art21
+L11343 47 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art47
+L11343 68 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art68
+L11343 49 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art49
+L11343 34 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art34
+L11343 16 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art16
+L11343 50 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm#art50
+L11340 3 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art3
+L11340 41 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art41
+L11340 4 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art4
+L11340 46 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art46
+L11340 37 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art37
+L11340 21 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art21
+L11340 30 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art30
+L11340 9 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art9
+L11340 35 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art35
+L11340 45 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm#art45
+L12850 12 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art12
+L12850 26 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art26
+L12850 21 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art21
+L12850 2 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art2
+L12850 27 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art27
+L12850 22 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art22
+L12850 8 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art8
+L12850 4 https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm#art4
+L10826 14 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art14
+L10826 16 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art16
+L10826 28 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art28
+L10826 20 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art20
+L10826 27 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art27
+L10826 30 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art30
+L10826 25 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art25
+L10826 5 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art5
+L10826 34 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art34
+L10826 26 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art26
+L10826 35 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art35
+L10826 13 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art13
+L10826 12 https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm#art12
+L13869 12 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art12
+L13869 30 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art30
+L13869 8 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art8
+L13869 4 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art4
+L13869 7 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art7
+L13869 13 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art13
+L13869 25 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art25
+L13869 44 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art44
+L13869 21 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art21
+L13869 2 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art2
+L13869 28 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art28
+L13869 26 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm#art26
+L9613 14 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art14
+L9613 7 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art7
+L9613 16 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art16
+L9613 11 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art11
+L9613 12 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art12
+L9613 18 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art18
+L9613 8 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art8
+L9613 4 https://www.planalto.gov.br/ccivil_03/leis/l9613.htm#art4
+CTB 193 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20193.
+CTB 246 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20246.
+CTB 67 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%2067.
+CTB 142 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20142.
+CTB 69 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%2069.
+CTB 138 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20138.
+CTB 82 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%2082.
+CTB 108 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20108.
+CTB 253 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20253.
+CTB 257 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20257.
+CTB 222 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20222.
+CTB 150 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20150.
+CTB 68 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%2068.
+CTB 197 https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%20197.
+L9099 39 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art39
+L9099 45 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art45
+L9099 52 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art52
+L9099 8 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art8
+L9099 26 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art26
+L9099 92 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art92
+L9099 3 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art3
+L9099 91 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art91
+L9099 33 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art33
+L9099 10 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art10
+L9099 93 https://www.planalto.gov.br/ccivil_03/leis/l9099.htm#art93
+L8112 32 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art32
+L8112 221 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art221
+L8112 106 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art106
+L8112 105 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art105
+L8112 249 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art249
+L8112 143 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art143
+L8112 222 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art222
+L8112 231 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art231
+L8112 25 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art25
+L8112 202 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art202
+L8112 103 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art103
+L8112 188 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art188
+L8112 133 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art133
+L8112 211 https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm#art211
+L14133 109 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art109
+L14133 52 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art52
+L14133 57 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art57
+L14133 48 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art48
+L14133 186 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art186
+L14133 119 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art119
+L14133 64 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art64
+L14133 169 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art169
+L14133 192 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art192
+L14133 151 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art151
+L14133 51 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art51
+L14133 150 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art150
+L14133 158 https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art158
+CDC 62 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2062.
+CDC 13 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2013.
+CDC 51 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2051.
+CDC 78 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2078.
+CDC 56 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2056.
+CDC 69 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2069.
+CDC 72 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2072.
+CDC 70 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2070.
+CDC 99 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2099.
+CDC 80 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2080.
+CDC 98 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2098.
+CDC 73 https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#:~:text=Art.%2073.
+ECA 115 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art115
+ECA 178 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art178
+ECA 32 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art32
+ECA 27 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art27
+ECA 229 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art229
+ECA 175 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art175
+ECA 15 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art15
+ECA 59 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art59
+ECA 79 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art79
+ECA 6 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art6
+ECA 142 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art142
+ECA 23 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art23
+ECA 102 https://www.planalto.gov.br/ccivil_03/leis/l8069.htm#art102
+LRF 33 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art33
+LRF 51 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art51
+LRF 58 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art58
+LRF 28 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art28
+LRF 42 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art42
+LRF 12 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art12
+LRF 62 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art62
+LRF 72 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art72
+LRF 7 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art7
+LRF 2 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art2
+LRF 75 https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm#art75
+L11101 54 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art54
+L11101 43 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art43
+L11101 85 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art85
+L11101 66 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art66
+L11101 21 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art21
+L11101 38 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art38
+L11101 188 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art188
+L11101 88 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art88
+L11101 10 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art10
+L11101 125 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art125
+L11101 189 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art189
+L11101 82 https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm#art82
