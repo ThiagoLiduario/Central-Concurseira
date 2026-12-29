@@ -1,0 +1,7 @@
+import http from 'http';import fs from 'fs';import path from 'path';import { createRequire } from 'module';
+const { webkit } = createRequire(import.meta.url)('playwright');const [, , DIR] = process.argv;
+const sv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(DIR, p); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return } r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : f.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' }); r.end(fs.readFileSync(f)) }).listen(8123);
+const b = await webkit.launch(); console.log('== WebKit ' + b.version()); const c = await b.newContext({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' }); await c.route('**/*supabase*/**', r => r.abort()); const p = await c.newPage();
+await p.addInitScript(() => { window.__e = []; addEventListener('error', e => { __e.push(e.message + ' @' + e.lineno + ':' + e.colno + ' ' + (e.error && e.error.stack || '').slice(0, 900)) }); addEventListener('unhandledrejection', e => __e.push('PROMESSA ' + (e.reason && (e.reason.message + ' ' + e.reason.stack) || e.reason).slice(0, 500))) });
+p.on('console', m => console.log('console', m.type(), m.text().slice(0, 200))); await p.goto('http://127.0.0.1:8123/index.html'); await p.waitForTimeout(5500);
+console.log(JSON.stringify(await p.evaluate(() => __e), null, 1)); console.log('main', (await p.innerText('#main').catch(() => '-')).slice(0, 80).replace(/\s+/g, ' ')); await b.close(); process.exit(0);

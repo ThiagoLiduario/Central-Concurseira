@@ -18,12 +18,8 @@ jobs:
         with: { ref: bastidores-v86, path: novo }
       - run: |
           mkdir -p saida
-          roda() { docker run --rm --ipc=host -e SAIDA=/w/saida -e ESC=$5 -v "$PWD:/w" mcr.microsoft.com/playwright:v$1-$2 bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@$1 >/dev/null 2>&1 && cp /w/antigo.mjs . && timeout 300 node antigo.mjs /w/$3 $4" > saida/_$4.saida 2>&1 || echo "falhou $4" >> saida/_log.txt; }
-          roda 1.15.0 focal app ios15-atual "" ; roda 1.15.0 focal novo ios15-novo ""
-          roda 1.20.0 focal novo ios154-novo "" ; roda 1.25.0 focal novo ios16-novo 1
-          roda 1.32.0 focal app ios164-atual "" ; roda 1.32.0 focal novo ios164-novo ""
-          roda 1.48.2 jammy novo ios18-novo ""
-          cat saida/_ios*.saida >> saida/_log.txt; ls saida >> saida/_log.txt
+          roda() { docker run --rm --ipc=host -v "$PWD:/w" mcr.microsoft.com/playwright:v$1-$2 bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@$1 >/dev/null 2>&1 && cp /w/pilha.mjs . && timeout 100 node pilha.mjs /w/$3" >> saida/_log.txt 2>/dev/null || echo "falhou $1" >> saida/_log.txt; }
+          roda 1.32.0 focal novo & roda 1.37.0 jammy novo & roda 1.40.0 jammy novo & roda 1.44.0 jammy novo & wait
       - env: { TK: '${{ github.token }}' }
         run: |
           cd saida && git init -q && git checkout -q -b bastidores-teste-saida && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm dados && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-teste-saida
