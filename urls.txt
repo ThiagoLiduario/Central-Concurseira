@@ -1,4 +1,4 @@
-pcms-2021 https://dhg1h5j42swfq.cloudfront.net/2021/10/26102013/editais-pc-ms-2021-2-212-1.pdf
-dpu-2015-ed2 https://cdn.cebraspe.org.br/concursos/DPU_15_ADMINISTRATIVO/arquivos/DPU_ADM_2015_ED_2___RETIFICA____O.PDF
-pgers-serv-2021 https://blog-static.infra.grancursosonline.com.br/wp-content/uploads/2021/10/15080109/EDITAL_PGE_RS_2021.pdf
-pgers-alt https://blog-static.infra.grancursosonline.com.br/wp-content/uploads/2026/09/30075352/concurso-pge-rs-alteracao-regulamento.pdf
+mprj-prog https://cj.estrategia.com/portal/wp-content/uploads/2026/03/17100455/16.03.2026.pdf
+mprj-prog-cpc https://conhecimento.fgv.br/sites/default/files/concursos/aviso_conteudo_programatico-concurso_xxxix_republicacao_direito_proc_civil_incorrecao.pdf
+mprj-prog-inc https://conhecimento.fgv.br/sites/default/files/concursos/aviso_conteudo_programatico-concurso_xxxix_republicacao_parcial_inclusao.pdf
+mprj-reg40 https://cdn-blog-cj.estrategia.com/portal/wp-content/uploads/2026/10/23010704/Diario-Oficial-do-Estado-do-RJ-Publicacoes-do-MPRJ-22_10_2026-diarioOficial.pdf
