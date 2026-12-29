@@ -1,5 +1,7 @@
-https://www.concursosfcc.com.br/concursos/pgeam221/index.html abert|0?1/2022 pgeam-proc
-https://www.concursosfcc.com.br/concursos/pgeap117/index.html . pgeap-proc
-https://www.concursosfcc.com.br/concursos/dpepb121/index.html . dpepb-def
-https://concursos-serventias.cloud.cnj.jus.br/concursos .
-https://www.iades.com.br/inscricao/?v=encerrado Assembleia|ALEGO
+https://blog.grancursosonline.com.br/edital-pc-ms-delegado/ \.pdf
+https://blog.grancursosonline.com.br/concurso-dpu-edital-retificado-conteudo-das-provas-foi-alterado-inscricoes-abertas/ \.pdf|cespe
+https://www.estrategiaconcursos.com.br/blog/edital-pc-ms-2021/ \.pdf|edital
+https://blog.grancursosonline.com.br/concurso-pge-rs/ \.pdf
+https://cj.estrategia.com/portal/concurso-procurador-mpc-ma-comissao-alterada-edital-iminente/ \.pdf|mpc
+https://cj.estrategia.com/portal/concurso-magistratura-tjm-rs/ \.pdf|tjm
+https://jcconcursos.com.br/concurso/concurso-pc-ms-delegado-76792 \.pdf
