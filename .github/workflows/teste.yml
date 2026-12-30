@@ -19,8 +19,10 @@ jobs:
       - run: |
           mkdir -p saida
           roda() { docker run --rm --ipc=host -e SAIDA=/w/saida -e ESC=$5 -v "$PWD:/w" mcr.microsoft.com/playwright:v$1-$2 bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@$1 >/dev/null 2>&1 && cp /w/antigo.mjs . && timeout 300 node antigo.mjs /w/$3 $4" > saida/_$4.saida 2>&1 || echo "falhou $4" >> saida/_log.txt; }
-          docker run --rm --ipc=host -e SAIDA=/w/saida -v "$PWD:/w" mcr.microsoft.com/playwright:v1.48.2-jammy bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@1.48.2 >/dev/null 2>&1 && cp /w/vivo89.mjs . && timeout 200 node vivo89.mjs" > saida/_vivo.saida 2>&1 || true
-          tail -n 14 saida/_vivo.saida >> saida/_log.txt; ls saida >> saida/_log.txt
+          roda 1.15.0 focal novo ios150 "" & roda 1.20.0 focal novo ios154 "" & roda 1.25.0 focal novo ios160 1 & wait
+          roda 1.32.0 focal novo ios164 "" & roda 1.37.0 jammy novo ios170 "" & roda 1.40.0 jammy novo ios174 1 & wait
+          roda 1.48.2 jammy novo ios180 ""
+          cat saida/_ios*.saida >> saida/_log.txt; ls saida >> saida/_log.txt
       - env: { TK: '${{ github.token }}' }
         run: |
           cd saida && git init -q && git checkout -q -b bastidores-teste-saida && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm dados && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-teste-saida
