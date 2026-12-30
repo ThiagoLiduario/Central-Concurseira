@@ -25,7 +25,7 @@ try {
   /* adianta o cronômetro em 7 minutos para não esperar os 10 */
   await p.goto(S + 'privacidade.html?z=1'); L('adiantou: ' + await p.evaluate(() => { const k = Object.keys(localStorage).find(x => /central-concurseira-v1/.test(x)), s = JSON.parse(localStorage.getItem(k)); if (!s.timer) return 'sem cronômetro'; s.timer.t0 -= 7 * 60000; localStorage.setItem(k, JSON.stringify(s)); return 'fim ' + new Date(s.timer.t0 + s.timer.alvo * 60000).toISOString().slice(11, 19); }));
   await p.goto(S + 'index.html?y=9#agora'); await p.waitForTimeout(6000); await p.screenshot({ path: 'saida/av3.png' }); await p.close(); L('fechou o site ' + new Date().toISOString().slice(11, 19)); const n0 = V.length;
-  for (let i = 0; i < 230 && V.length === n0; i++) await esp(1000); await esp(4000); L('com o site fechado:\n  ' + V.slice(n0).join('\n  '));
+  for (let i = 0; i < 240 && !V.slice(n0).some(x => / fim |Push event/i.test(x)); i++) await esp(1000); await esp(12000); L('com o site fechado:\n  ' + V.slice(n0).join('\n  '));
   p = await c.newPage(); p.on('response', async x => { if (/rpc\/aviso/.test(x.url())) falha.push(x.url().split('/').pop() + ' ' + x.status()); });
   await p.goto(S + 'index.html?y=3#ajustes/notificacoes'); await p.waitForTimeout(4000); await p.click('#avDe'); await p.waitForTimeout(3000); L('desligou: ' + /Ligar notificações/.test(await p.innerText('#main'))); L('erros ' + er.length + ' ' + er.join(' | ').slice(0, 300)); L('chamadas: ' + falha.join(', '));
 } catch (e) { L('falhou ' + String(e).slice(0, 400)); try { await p.screenshot({ path: 'saida/falha.png' }); } catch (_) {} }
