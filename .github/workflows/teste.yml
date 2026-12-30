@@ -19,7 +19,7 @@ jobs:
       - run: |
           mkdir -p saida
           roda() { docker run --rm --ipc=host -e SAIDA=/w/saida -e ESC=$5 -v "$PWD:/w" mcr.microsoft.com/playwright:v$1-$2 bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@$1 >/dev/null 2>&1 && cp /w/antigo.mjs . && timeout 300 node antigo.mjs /w/$3 $4" > saida/_$4.saida 2>&1 || echo "falhou $4" >> saida/_log.txt; }
-          docker run --rm --ipc=host -e SAIDA=/w/saida -v "$PWD:/w" mcr.microsoft.com/playwright:v1.48.2-jammy bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@1.48.2 >/dev/null 2>&1 && cp /w/vivo93.mjs . && timeout 200 node vivo93.mjs" > saida/_vivo.saida 2>&1 || true
+          docker run --rm --ipc=host -e SAIDA=/w/saida -v "$PWD:/w" mcr.microsoft.com/playwright:v1.48.2-jammy bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@1.48.2 >/dev/null 2>&1 && cp /w/vivo94.mjs . && timeout 200 node vivo94.mjs" > saida/_vivo.saida 2>&1 || true
           tail -n 20 saida/_vivo.saida >> saida/_log.txt; ls saida >> saida/_log.txt
       - env: { TK: '${{ github.token }}' }
         run: |
