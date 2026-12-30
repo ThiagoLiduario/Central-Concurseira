@@ -274,7 +274,7 @@ button.aji{width:100%;border:0;background:none;font:inherit;color:inherit;text-a
 #grT{min-height:112px}
 .toast button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;padding:6px 0 6px 12px}.toast button:focus-visible{outline:2px solid currentColor}
 /* os botões da janela ficam sempre à vista, mesmo quando ela rola */
-.md{padding-bottom:0}.md>.row.end{position:sticky;bottom:0;z-index:3;margin-top:6px;padding:14px 0 18px;background:linear-gradient(to top,var(--bg) calc(100% - 14px),transparent)}@media(max-width:600px){.md>.row.end .btn{flex:1 1 auto}}
+.md{padding-bottom:0}.md>.row.end{position:sticky;bottom:0;z-index:3;margin-top:6px;padding:14px 0 18px;background:var(--bg);box-shadow:0 -8px 10px var(--bg)}@media(max-width:600px){.md>.row.end .btn{flex:1 1 auto}}
 body:has(#ov:not([hidden])) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
 /* planos (desligado) e ritmo no Painel */
 .plr{margin:14px 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#ffc61a 22%,transparent);line-height:1.45}.plt{width:100%;border-collapse:collapse;font-size:16px}.plt th{font-weight:600;color:var(--mut);font-size:15px;text-align:left;padding:4px 8px 8px 0;vertical-align:bottom}.plt td{padding:10px 8px 10px 0;border-top:1.5px solid var(--ln);vertical-align:top;line-height:1.35}.plt td+td,.plt th+th{width:27%}.plt td:last-child{font-weight:600}.plp{margin:14px 0}.plp .pick b{font-size:18px}
