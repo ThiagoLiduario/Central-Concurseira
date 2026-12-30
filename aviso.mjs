@@ -19,8 +19,14 @@ try {
   const t0 = Date.now(); await p.click('#avTe'); let N = []; for (let i = 0; i < 40 && !N.length; i++) { await esp(1000); N = await NT(p); } L('teste em ' + Math.round((Date.now() - t0) / 1000) + ' s: ' + JSON.stringify(N)); L('chamadas: ' + falha.join(', '));
   /* fim do bloco de 10 minutos com o site fechado: passa pela rotina de cada minuto */
   await p.goto(S + 'index.html?y=2#agora'); await p.waitForTimeout(3000); await p.click('.du summary'); await p.click('[data-du="10"]'); await p.waitForTimeout(600); await p.click('#tgo'); await p.waitForTimeout(5000); const ini = Date.now(); L('estudando: ' + (await p.innerText('#main')).replace(/\s+/g, ' ').slice(0, 120));
-  const b = await c.newPage(); await b.goto('about:blank'); await p.close(); await esp(9 * 60000); p = await c.newPage(); await p.goto(S + 'privacidade.html?z=1'); 
-  await p.waitForTimeout(1000); L('antes da hora: ' + JSON.stringify((await NT(p)).filter(x => x[2] === 'fim'))); await p.goto('about:blank'); await esp(110000); await p.goto(S + 'privacidade.html?z=2'); await p.waitForTimeout(1500); L('depois de ' + Math.round((Date.now() - ini) / 60000 * 10) / 10 + ' min: ' + JSON.stringify(await NT(p)));
+  const b = await c.newPage(); await b.goto('about:blank'); const d = await c.newCDPSession(b), V = [];
+  d.on('BackgroundService.backgroundServiceEventReceived', ({ backgroundServiceEvent: e }) => V.push([new Date(e.timestamp * 1000).toISOString().slice(11, 19), e.service, e.eventName, e.instanceId, e.eventMetadata.map(m => m.key + '=' + m.value).join('; ')].join(' | ')));
+  for (const x of ['notifications', 'pushMessaging']) { await d.send('BackgroundService.setRecording', { shouldRecord: true, service: x }); await d.send('BackgroundService.startObserving', { service: x }); }
+  /* adianta o cronômetro em 7 minutos para não esperar os 10 */
+  await p.goto(S + 'privacidade.html?z=1'); L('adiantou: ' + await p.evaluate(() => { const k = Object.keys(localStorage).find(x => /central-concurseira-v1/.test(x)), s = JSON.parse(localStorage.getItem(k)); if (!s.timer) return 'sem cronômetro'; s.timer.t0 -= 7 * 60000; localStorage.setItem(k, JSON.stringify(s)); return 'fim ' + new Date(s.timer.t0 + s.timer.alvo * 60000).toISOString().slice(11, 19); }));
+  await p.goto(S + 'index.html?y=9#agora'); await p.waitForTimeout(6000); await p.screenshot({ path: 'saida/av3.png' }); await p.close(); L('fechou o site ' + new Date().toISOString().slice(11, 19)); const n0 = V.length;
+  for (let i = 0; i < 230 && V.length === n0; i++) await esp(1000); await esp(4000); L('com o site fechado:\n  ' + V.slice(n0).join('\n  '));
+  p = await c.newPage(); p.on('response', async x => { if (/rpc\/aviso/.test(x.url())) falha.push(x.url().split('/').pop() + ' ' + x.status()); });
   await p.goto(S + 'index.html?y=3#ajustes/notificacoes'); await p.waitForTimeout(4000); await p.click('#avDe'); await p.waitForTimeout(3000); L('desligou: ' + /Ligar notificações/.test(await p.innerText('#main'))); L('erros ' + er.length + ' ' + er.join(' | ').slice(0, 300)); L('chamadas: ' + falha.join(', '));
 } catch (e) { L('falhou ' + String(e).slice(0, 400)); try { await p.screenshot({ path: 'saida/falha.png' }); } catch (_) {} }
 fs.writeFileSync('saida/_log.txt', log.join('\n')); await c.close(); process.exit(0);
