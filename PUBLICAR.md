@@ -85,6 +85,16 @@ Antes de ligar, nesta ordem:
 
 No app da Play Store, a compra digital passa pelo Google Play (hoje 15% nas assinaturas no Brasil), e o app não pode mandar a pessoa pagar no site. Pede uma versão nova do app Android com a cobrança do Google e os produtos cadastrados no Play Console. Até lá, quem assinou pelo site usa o completo também no app, porque o plano fica na conta.
 
+## 4b. Notificações do site (Web Push)
+Quem usa pelo navegador recebe os mesmos lembretes do app Android. O responsável também liga o aviso de dúvida nova em Ajustes › Atendimento.
+
+1. No Supabase, SQL Editor: rode `nuvem/avisos.sql`.
+2. Edge Functions › Deploy a new function › Via Editor: nome `avisar`, cole `nuvem/funcoes/avisar/index.ts` e publique. Nas configurações da função, desligue **Verify JWT** (quem confere é o segredo entre o banco e a função).
+3. SQL Editor: `select public.aviso_prepara();`. Em alguns segundos, `select pub is not null from public.avisos_cfg;` precisa dar `true`. Não há chave para copiar nem segredo para configurar.
+4. No site: Ajustes › Notificações › Ligar notificações › Enviar uma de teste.
+
+Para acompanhar: `select status_code, content from net._http_response order by id desc limit 5;` mostra os últimos envios (só totais). Para parar tudo: `select cron.unschedule('avisos');`.
+
 ## 5. Manutenção
 
 **Grupos de estudo.** As tabelas e funções estão em `nuvem/grupos.sql`. Quando esse arquivo mudar, rode de novo no SQL Editor do Supabase; ele não apaga nada. As denúncias chegam em Ajustes, Atendimento, com um botão para ver o grupo.
