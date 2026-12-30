@@ -1,4 +1,6 @@
 {"itens":[
- {"id":"dpu-membro-2026","i":0,"d":"2026-12-30T21:00:00Z","a":"2027-03-14","de":["dpu-membro-2017"],"pf":["defe","jfed","juiz","jtrab","enam","agu","pest","pmun","prom","dele"],
+ {"id":"enap-2026","i":0,"iq":"2027-01-28","d":"2026-12-30T22:45:00Z","a":"2027-03-21","de":["mod:enap"],"pf":["agu","pest","pmun","jfed"],
+  "o":"ENAP, Exame Nacional da Advocacia Pública","t":"Saiu o edital do ENAP, o exame da AGU","x":"Ele é exigido de quem vai se inscrever nos concursos da AGU. As inscrições vão de 06/01 a 28/01, com taxa de R$ 96, e a prova é em 21/03. São 80 questões, e as 8 matérias já estão separadas na Central."},
+ {"id":"dpu-membro-2026","i":0,"iq":"2027-01-25","d":"2026-12-30T21:00:00Z","a":"2027-03-14","de":["dpu-membro-2017"],"pf":["defe","jfed","juiz","jtrab","enam","agu","pest","pmun","prom","dele"],
   "o":"DPU, Defensor Público Federal","t":"Saiu o edital da DPU para defensor","x":"São 14 vagas e cadastro de reserva, com subsídio de R$ 28.955,25. As inscrições vão de 31/12 a 25/01, e a prova é em 14/03. As 25 matérias já estão separadas na Central."}
 ]}

@@ -27,7 +27,7 @@ const hoje=()=>new Date().toLocaleDateString('sv-SE'),dm=d=>d.slice(8)+'/'+d.sli
 function papeis(e,c){const n=nm(c.nome),a=e.area,T=r=>r.test(n),R=[];
  if(T(/delegado/))return['dele'];
  if(a==='policia'||/^PR?F$/.test(e.sigla)){if(T(/perito|papiloscop/))return R;if(T(/escriv|oficial/))R.push('escr');if(T(/investiga|agente|inspetor|oficial|rodoviario/))R.push('inv');return R}
- if(T(/^juiz|magistratura/))return['juiz'];if(T(/^promotor|procurador da republica|procurador do trabalho/))return['prom'];if(T(/^defensor/))return['defe'];if(a==='cartorio')return['cart'];if(T(/^procurador|advogado da uniao/))return['proc'];if(a==='fiscal')return['fis'];
+ if(T(/^juiz|magistratura/))return['juiz'];if(T(/^promotor|procurador da republica|procurador do trabalho/))return['prom'];if(T(/^defensor/))return['defe'];if(a==='cartorio')return['cart'];if(T(/^procurador|advogado da uniao|advocacia publica/))return['proc'];if(a==='fiscal')return['fis'];
  if(/^(tribunal|mp|defensoria|procuradoria|municipio)$/.test(a)){const of=T(/oficial de justica|mandados/);if(of)R.push('ofi');if(T(/^tecnico|escrevente|assistente tecnico|agente de apoio/))R.push('tec');else if(T(/analista|^agente tecnico|^assessor/)&&(!of||T(/area judiciaria/)))R.push('ana')}
  return R}
 function ufs(e,c){const m=/^TR([TF]) ?(\d+)$/.exec(e.sigla||'');if(/^juiz (federal|do trabalho)/.test(nm(c.nome)))return['BR'];if(m)return((m[1]==='T'?TRT:TRF)[m[2]]||'BR').split(' ');return e.uf?[e.uf]:['BR']}
