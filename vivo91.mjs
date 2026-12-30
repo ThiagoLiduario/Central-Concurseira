@@ -1,0 +1,11 @@
+import { createRequire } from 'module';
+const { webkit } = createRequire(import.meta.url)('playwright');const S='https://centralconcurseira.com.br/',log=[],T=process.env.SAIDA;
+const b=await webkit.launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,locale:'pt-BR',timezoneId:'America/Sao_Paulo'});await c.route('**/*supabase*/**',r=>r.abort());await c.addInitScript(()=>localStorage.setItem('cc-semconta','1'));
+const p=await c.newPage();p.on('pageerror',e=>log.push('ERRO '+e.message.slice(0,200)));const tx=async s=>(await p.innerText(s).catch(()=>'(nada)')).replace(/\s+/g,' ');
+await p.goto(S+'index.html?prova=tjdft-juiz-2022&cargo=0');await p.waitForTimeout(5000);log.push('versão '+(await p.content()).match(/const VS=(\d+)/)[1]);
+try{log.push('tela: '+((await tx('#main')).match(/Último edital[^.]*\./)||['?'])[0]);await p.click('[data-ro=trab]',{timeout:8000});await p.click('#wn');await p.waitForTimeout(5000);await p.click('#wn');await p.waitForTimeout(2500);await p.evaluate(()=>{const x=document.querySelector('#cxDep');x&&x.click()});await p.waitForTimeout(2000);
+await p.evaluate(()=>{location.hash='edital'});await p.waitForTimeout(1500);const t=await tx('#main');log.push('peso: '+(t.match(/A divisão entre as matérias[^.]*\./)||['?'])[0]);
+log.push('dados: '+await p.evaluate(()=>{const k=Object.keys(localStorage).find(x=>/central-concurseira-v1/.test(x)),S=JSON.parse(localStorage.getItem(k)),n=x=>S.topicos.filter(t=>x.test(t.nome)).length;return JSON.stringify({materias:S.discs.length,assuntos:S.topicos.length,ambiental:S.discs.filter(d=>/Ambiental/.test(d.nome)).map(d=>d.nome),certos:n(/10\.671\/2003|4\.316\/2002|9\.847\/2019|9\.279\/1996/),errados:n(/10\.761\/2003|4\.316\/2022|9\.847\/2017|9\.276\/1996|militara|Resolução nº 8\/2015/)})}));await p.screenshot({path:T+'/vivo91.png'});
+}catch(e){log.push('PAROU '+e.message.slice(0,300));await p.screenshot({path:T+'/vivo91.png'})}
+await p.goto(S+'edital-verticalizado/tjdft-juiz-de-direito-substituto/');await p.waitForTimeout(1200);const h=await p.content();log.push('página: '+/Direito Ambiental</.test(h)+' '+/Direito Ambiental 1/.test(h));
+console.log(log.join('\n'));await b.close();process.exit(0);
