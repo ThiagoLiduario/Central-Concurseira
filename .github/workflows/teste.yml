@@ -17,10 +17,13 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: bastidores-v86, path: novo }
       - run: |
-          mkdir -p saida
-          roda() { docker run --rm --ipc=host -e SAIDA=/w/saida -e ESC=$5 -v "$PWD:/w" mcr.microsoft.com/playwright:v$1-$2 bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@$1 >/dev/null 2>&1 && cp /w/antigo.mjs . && timeout 300 node antigo.mjs /w/$3 $4" > saida/_$4.saida 2>&1 || echo "falhou $4" >> saida/_log.txt; }
-          docker run --rm --ipc=host -e SAIDA=/w/saida -v "$PWD:/w" mcr.microsoft.com/playwright:v1.48.2-jammy bash -c "mkdir -p /t && cd /t && npm init -y >/dev/null && npm i --no-save playwright@1.48.2 >/dev/null 2>&1 && cp /w/vivo90.mjs . && timeout 200 node vivo90.mjs" > saida/_vivo.saida 2>&1 || true
-          tail -n 20 saida/_vivo.saida >> saida/_log.txt; ls saida >> saida/_log.txt
+          mkdir -p saida && cd saida
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          B=https://cdn.cebraspe.org.br/concursos/TJDFT_22_JUIZ/arquivos
+          curl -sSL -A "$UA" -o ed1.pdf "$B/ED_1_TJDFT_JUIZ_2022_ABERTURA.PDF" || true
+          curl -sSL -A "$UA" -o ed2.pdf "$B/ED_2_TJDFT_JUIZ_2022_RETIFICAES_SUBITENS_E_CONTEDO.PDF" || true
+          curl -sSL -A "$UA" -o pagina.html "https://www.cebraspe.org.br/concursos/TJDFT_22_JUIZ" || true
+          ls -la > _log.txt; file *.pdf >> _log.txt
       - env: { TK: '${{ github.token }}' }
         run: |
           cd saida && git init -q && git checkout -q -b bastidores-teste-saida && git add -A && git -c user.name=robo -c user.email=actions@users.noreply.github.com commit -qm dados && git push -fq "https://x-access-token:$TK@github.com/${{ github.repository }}.git" bastidores-teste-saida
