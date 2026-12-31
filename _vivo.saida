@@ -1,0 +1,22 @@
+Unable to find image 'mcr.microsoft.com/playwright:v1.48.2-jammy' locally
+v1.48.2-jammy: Pulling from playwright
+6be876ce81b4: Pulling fs layer
+7478e0ac0f23: Pulling fs layer
+a4edda83fbcf: Pulling fs layer
+ba5411412a10: Pulling fs layer
+ba5411412a10: Download complete
+7478e0ac0f23: Download complete
+7478e0ac0f23: Pull complete
+a4edda83fbcf: Download complete
+a4edda83fbcf: Pull complete
+ba5411412a10: Pull complete
+6be876ce81b4: Download complete
+6be876ce81b4: Pull complete
+Digest: sha256:96dc479be9a603227fafc7126bd7d5e8152ae3e63749f377b2c49a4314b28ae1
+Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.48.2-jammy
+pcmg-2024-delegado chegou agora: AGU false, ENAP false, DPU false, cartoes false, vazio true
+pcmg-2024-delegado antigo: AGU true, ENAP true, DPU true, cartoes true, vazio false
+v cc-v96
+prf-prf-2021 chegou agora: AGU false, ENAP false, DPU false, cartoes false, vazio true
+prf-prf-2021 antigo: AGU true, ENAP true, DPU true, cartoes true, vazio false
+v cc-v96
