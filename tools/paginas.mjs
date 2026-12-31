@@ -57,7 +57,7 @@ const antigas = [...leJ(ANT, []), ...leJ(path.join(ROOT, 'catalogo/paginas.json'
 fs.rmSync(SAI, { recursive: true, force: true }); fs.mkdirSync(SAI, { recursive: true });
 for (const [k, id, i, org] of antigas) {
   const p = P.find(q => q.e.id === id && q.i === i) || P.find(q => q.e.id === id) || P.find(q => q.org === org), u = p ? `/edital-verticalizado/${p.slug}/` : '/edital-verticalizado/', d = path.join(SAI, k); fs.mkdirSync(d, { recursive: true });
-  fs.writeFileSync(path.join(d, 'index.html'), `<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8"><title>Esta página mudou de endereço</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${u}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><p>Esta página mudou de endereço. <a href="${u}">Abrir a página nova</a></p></body></html>\n`);
+  fs.writeFileSync(path.join(d, 'index.html'), `<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8"><title>Esta página mudou de endereço</title><link rel="canonical" href="${SITE}${u}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><p>Esta página mudou de endereço. <a href="${u}">Abrir a página nova</a></p></body></html>\n`);
 }
 fs.writeFileSync(ANT, JSON.stringify(antigas));
 
