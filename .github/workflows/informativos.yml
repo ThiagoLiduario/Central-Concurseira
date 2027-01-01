@@ -2,7 +2,7 @@ name: Informativos STF e STJ
 
 on:
   schedule:
-    - cron: '20 10,22 * * *'
+    - cron: '20 10,13,16,19,22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
