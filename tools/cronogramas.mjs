@@ -12,7 +12,7 @@ const num = n => String(n).replace('.', ','), pct = p => p < .01 ? 'menos de 1%'
 const dur = m => { m = Math.round(m / 5) * 5; const h = Math.floor(m / 60), r = m % 60; return h ? h + 'h' + (r ? String(r).padStart(2, '0') : '') : r + ' min'; };
 const curto = (s, n = 74) => s.length > n ? s.slice(0, s.lastIndexOf(' ', n)).replace(/[;:,.(]+$/, '') + '…' : s;
 const LOGO = fs.readFileSync(path.join(ROOT, 'conheca.html'), 'utf8').match(/<svg viewBox="0 0 64 64"[\s\S]*?<\/svg>/)[0];
-const PAG = fs.existsSync(path.join(ROOT, 'catalogo/paginas.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/paginas.json'), 'utf8')) : [];
+const PAG = fs.existsSync(path.join(ROOT, 'catalogo/paginas.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogo/paginas.json'), 'utf8')).filter(p => p.id !== 'agu-juntas-2026') : []; // o plano das 4 provas da AGU repete os quatro editais: não entra na média da carreira
 
 // k: modelo do app; h: onde o botão entra (tela de estado já com o cargo escolhido)
 const CAR = [

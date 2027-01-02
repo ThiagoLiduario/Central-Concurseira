@@ -43,7 +43,7 @@ for (const e of IDX) {
     const d = await pg.evaluate(([a, b, x]) => window.__cc.vtPub(a, b, x), [e.id, i, e.area]); let r = 0, n = 0;
     d.mats.forEach(m => { m.t = m.t.filter(t => { n++; if (REGRA.test(t.n)) { r++; return false; } return true; }); }); d.mats = d.mats.filter(m => m.t.length); const s = d.mats.reduce((a, m) => a + m.p, 0) || 1; d.mats.forEach(m => m.p /= s);
     if (r > n * .02 || d.soma || d.mats.length < 4 || d.mats.some(m => m.p > .75)) { FORA.push([e.id, c.nome, `${r} de ${n} linhas não são conteúdo`]); continue; }
-    P.push({ e, i, c, d, lido: E.lido || '', pagina: E.pagina || '', ob: (E.cargos[i] || {}).ob || [], ca: (E.cargos[i] || {}).ca, caa: (E.cargos[i] || {}).caa, nt: d.mats.reduce((a, m) => a + m.t.length, 0) });
+    P.push({ e, i, c, d, lido: E.lido || '', pagina: E.pagina || '', jt: (E.cargos[i] || {}).jt, qx: (E.cargos[i] || {}).qx, ob: (E.cargos[i] || {}).ob || [], ca: (E.cargos[i] || {}).ca, caa: (E.cargos[i] || {}).caa, nt: d.mats.reduce((a, m) => a + m.t.length, 0) });
   }
 }
 await nav.close(); srv.close();
@@ -63,8 +63,24 @@ fs.writeFileSync(ANT, JSON.stringify(antigas));
 
 // datas pela frente: o radar confere as páginas oficiais todo dia, e estas páginas são refeitas em seguida
 const HJ = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date()), br = d => d.split('-').reverse().join('/'), dPr = p => { const x = p.c.prova || p.e.prova || ''; return x >= HJ ? x : ''; }, dIn = p => p.e.insc >= HJ ? p.e.insc : '';
+// concurso em que a mesma inscrição vale para várias provas (AGU 2026): página própria, com os horários, o que é comum e a escolha das provas
+const JTS = { A: 'Advogado da União', P: 'Procurador Federal', F: 'Fazenda Nacional', B: 'Banco Central' }, JTC = { A: 'Adv. da União', P: 'Proc. Federal', F: 'Fazenda', B: 'Banco Central' }, eLis = L => L.join(', ').replace(/, ([^,]*)$/, ' e $1');
+const JUNTO = P.find(p => p.jt), ehJunto = p => JUNTO && p !== JUNTO && JUNTO.jt.some(x => x.id === p.e.id);
+const tagJ = (p, t) => !p.jt || !t.x ? '' : `<small>${t.x.length === p.jt.length ? 'Cai nas ' + p.jt.length : (t.x.length === 1 ? 'Só ' : '') + esc(eLis([...t.x].map(k => JTS[k])))}</small>`;
+function miolo(p, bts) {
+  const J = p.jt, M = [...p.d.mats].sort((a, b) => b.p - a.p), T = p.d.mats.flatMap(m => m.t), c = n => T.filter(t => t.x.length === n).length, tot = T.length, q = m => p.qx[m.n] || {}, sm = Object.fromEntries(J.map(x => [x.k, M.reduce((a, m) => a + (q(m)[x.k] || 0), 0)])), pc = (m, k) => q(m)[k] ? pct(q(m)[k] / sm[k]).replace('menos de 1%', '&lt;1%') : '<i>não cai</i>';
+  return `<h2>Quais provas você vai fazer?</h2>
+<form class="jtp" id="jtp">${J.map(x => `<label><input type="checkbox" value="${x.k}" checked><span><b>${esc(x.n)}</b><small>${br(x.d)}, ${esc(x.h)}</small></span></label>`).join('')}</form>
+<div class="jtr" role="status"><p id="jtx"><b>${tot} assuntos.</b> ${c(4)} caem nas quatro provas, ${c(3) + c(2)} em duas ou três e ${c(1)} em uma só.</p><div class="jtb" aria-hidden="true"><i style="flex:${c(4)}"></i><i style="flex:${c(3) + c(2)}"></i><i style="flex:${c(1)}"></i></div></div>
+${bts}<h2>Como fica o estudo</h2>
+<ul class="evo"><li>Cada assunto repetido aparece uma vez só. Estudou, vale para todas as provas em que ele cai.</li><li>O plano começa pelo que cai em mais provas. O que é de uma só fica para depois.</li><li>Se você fizer as quatro, depois de 25/07 ele segue só com Fazenda Nacional e Banco Central, até 01/08.</li></ul>
+<h2>Quanto cada matéria pesa em cada prova</h2>
+<div class="evt jtt"><table><thead><tr><th>Matéria</th>${J.map(x => `<th class="n" data-k="${x.k}">${esc(JTS[x.k])}</th>`).join('')}</tr></thead><tbody>${M.map(m => `<tr data-m="${esc(m.n)}"><td><a href="#m${p.d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td>${J.map(x => `<td class="n" data-k="${x.k}" data-l="${JTC[x.k]}">${pc(m, x.k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p class="evm">O edital dá só o total de questões por grupo. A divisão entre as matérias é uma estimativa, com as provas de 2022 da AGU e o tamanho do conteúdo de cada uma.</p>
+`;
+}
 for (const p of P) {
-  const { e, c, d } = p, junto = p.org.replace(/[\/\s-]/g, ''), nm = `${p.org}, ${c.nome}`, abre = `/?prova=${encodeURIComponent(e.id)}&amp;cargo=${p.i}`, M = [...d.mats].sort((a, b) => b.p - a.p);
+  const { e, c, d } = p, junto = p.org.replace(/[\/\s-]/g, ''), nm = `${p.org}, ${c.nome}`, abre = `/?prova=${encodeURIComponent(e.id)}&amp;cargo=${p.i}${p.jt ? '&amp;so=' + p.jt.map(x => x.k).join('') : ''}`, M = [...d.mats].sort((a, b) => b.p - a.p);
   const top = m => m.t.reduce((a, t) => t.i > a.i ? t : a, m.t[0]), curto = s => s.length > 90 ? s.slice(0, s.lastIndexOf(' ', 88)).replace(/[;:,.]+$/, '') + '…' : s;
   const irmaos = [...P.filter(q => q !== p && q.e.id === e.id), ...P.filter(q => q !== p && q.e.id !== e.id && q.org === p.org)].slice(0, 8), carreira = d.pf ? P.filter(q => q !== p && q.d.pf === d.pf && q.org !== p.org).sort((a, b) => b.e.ano - a.e.ano || a.org.localeCompare(b.org)).slice(0, 8) : [];
   const lista = L => `<ul class="evl">${L.map(q => `<li><a href="/edital-verticalizado/${q.slug}/">${esc(q.org)}, ${esc(q.c.nome)}</a> <span>${q.e.ano}</span></li>`).join('')}</ul>`;
@@ -75,25 +91,26 @@ for (const p of P) {
   // `reg`: o regulamento já saiu e o edital ainda não; a página diz isso em vez de falar em edital
   const reg = e.reg ? `${e.reg === 'regulamento' ? 'o' : 'a'} ${e.reg} de ${e.ano}` : '';
   const desc = `Edital verticalizado ${junto} ${c.nome} ${e.ano}: ${d.mats.length} matérias e ${p.nt} assuntos${reg ? `, conforme ${reg}` : ''}, com ${inc ? 'a incidência de cada um' : 'o peso de cada matéria'}. Baixe em PDF e planilha, grátis e sem cadastro.`;
-  const html = cabeca(`Edital verticalizado ${p.org} ${c.nome} (${e.ano}${reg ? ', antes do edital' : ''}): PDF e planilha`, desc, p.url, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Editais verticalizados', item: SITE + '/edital-verticalizado/' }, { '@type': 'ListItem', position: 2, name: nm }] })}</script>`) + `<body>
+  const bts = `<div class="bs"><a class="b p" href="${abre}" rel="nofollow">Montar meu cronograma</a><button class="b" data-bx="planilha">Baixar planilha</button><button class="b" data-bx="pdf">Baixar PDF</button></div>
+<p class="evm" id="st" role="status">Tudo grátis. O cronograma já abre com ${reg ? 'estas matérias' : 'este edital'}, antes de criar conta. Os arquivos não pedem cadastro.</p>
+`;
+  const html = cabeca(p.jt ? 'AGU 2026: edital verticalizado das 4 provas juntas' : `Edital verticalizado ${p.org} ${c.nome} (${e.ano}${reg ? ', antes do edital' : ''}): PDF e planilha`, p.jt ? `Uma inscrição, quatro provas. Os editais de Advogado da União, Procurador Federal, Fazenda Nacional e Banco Central unidos em ${p.nt} assuntos, com a prova em que cada um cai.` : desc, p.url, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Editais verticalizados', item: SITE + '/edital-verticalizado/' }, { '@type': 'ListItem', position: 2, name: nm }] })}</script>`) + `<body>
 ${topo('/edital-verticalizado/')}
 <main class="w ev" data-t="${esc(`${nm} (${e.ano})`)}" data-nota="${esc(nota)}" data-ano="${e.ano}" data-url="${p.url}">
-<h1>Edital verticalizado ${esc(p.org)}: ${esc(c.nome)}</h1>
-<p class="evs">${d.mats.length} matérias e ${pl(p.nt, 'assunto', 'assuntos')}${reg ? `, conforme ${esc(reg)}. <b>O edital ainda não saiu.</b> Vem` : ` do edital de ${e.ano}${e.banca ? ` (${esc(e.banca)})` : ''},`} com ${inc ? 'a incidência de cada um: quanto ele costuma cair nas provas' : 'a parte de cada matéria na prova'}.</p>
-${dPr(p) || dIn(p) ? `<p class="evdt">${dPr(p) ? `<b>Prova em ${br(dPr(p))}.</b> ` : ''}${dIn(p) ? `Inscrições até ${br(dIn(p))}. ` : ''}${p.pagina ? `<a href="${esc(p.pagina)}" rel="noopener nofollow" target="_blank">Confira na página oficial</a>.` : 'Confira no edital oficial.'}</p>\n` : ''}<div class="bs"><a class="b p" href="${abre}" rel="nofollow">Montar meu cronograma</a><button class="b" data-bx="planilha">Baixar planilha</button><button class="b" data-bx="pdf">Baixar PDF</button></div>
-<p class="evm" id="st" role="status">Tudo grátis. O cronograma já abre com ${reg ? 'estas matérias' : 'este edital'}, antes de criar conta. Os arquivos não pedem cadastro.</p>
-<h2>O que mais pesa nesta prova</h2>
+<h1>${p.jt ? 'AGU 2026: as 4 provas em um plano só' : `Edital verticalizado ${esc(p.org)}: ${esc(c.nome)}`}</h1>
+<p class="evs">${p.jt ? `Uma inscrição vale para as quatro provas objetivas. Unimos os quatro editais em ${d.mats.length} matérias e ${p.nt} assuntos, e cada um mostra em quais provas cai.</p>` : `${d.mats.length} matérias e ${pl(p.nt, 'assunto', 'assuntos')}${reg ? `, conforme ${esc(reg)}. <b>O edital ainda não saiu.</b> Vem` : ` do edital de ${e.ano}${e.banca ? ` (${esc(e.banca)})` : ''},`} com ${inc ? 'a incidência de cada um: quanto ele costuma cair nas provas' : 'a parte de cada matéria na prova'}.</p>`}
+${ehJunto(p) ? `<p class="evj"><b>Uma inscrição, quatro provas.</b> <a href="/edital-verticalizado/${JUNTO.slug}/">Estude para todas de uma vez</a></p>\n` : ''}${dPr(p) || dIn(p) ? `<p class="evdt">${p.jt ? '<b>Provas em 25/07/2027 e 01/08/2027.</b> ' : dPr(p) ? `<b>Prova em ${br(dPr(p))}.</b> ` : ''}${dIn(p) ? `Inscrições até ${br(dIn(p))}. ` : ''}${p.pagina ? `<a href="${esc(p.pagina)}" rel="noopener nofollow" target="_blank">Confira na página oficial</a>.` : 'Confira no edital oficial.'}</p>\n` : ''}${p.jt ? '' : bts}${p.jt ? miolo(p, bts) : `<h2>O que mais pesa nesta prova</h2>
 <div class="evt"><table><thead><tr><th>Matéria</th><th class="n">Parte da prova</th><th class="n">Assuntos</th>${inc ? '<th>O que mais cai</th>' : ''}</tr></thead><tbody>${M.map(m => `<tr><td><a href="#m${d.mats.indexOf(m) + 1}">${esc(m.n)}</a></td><td class="n">${pct(m.p)}</td><td class="n">${m.t.length}</td>${!inc ? '' : `<td>${cont(m) ? esc(curto(top(m).n)) : '<span class="evm">Sem medição própria</span>'}</td>`}</tr>`).join('')}</tbody></table></div>
 <p class="evm">${esc(d.peso || (reg ? `A parte de cada matéria vem d${reg}.` : 'A parte de cada matéria vem do quadro de questões do edital.'))} ${esc(nota)}</p>
-${p.ob.length ? `<h2>Sobre este concurso</h2>
+`}${p.ob.length ? `<h2>Sobre este concurso</h2>
 <ul class="evo">${p.ob.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 ` : ''}<div class="evc"><h2>Conteúdo por matéria</h2><button class="b s" id="todas" aria-expanded="false">Abrir todas</button></div>
-${d.mats.map((m, k) => `<details class="evd" id="m${k + 1}" data-n="${esc(m.n)}" data-p="${Math.round(m.p * 1e4) / 1e4}" data-c="${m.c}"${k ? '' : ' open'}><summary><i style="background:${m.c}"></i><b>${esc(m.n)}</b><span>${pl(m.t.length, 'assunto', 'assuntos')}${m.med ? '' : ', estimada'}</span></summary><ol>${m.t.map(t => `<li>${esc(t.n)}<b${t.i >= 8 ? ' class="a"' : ''}>${num(t.i)}</b></li>`).join('')}</ol></details>`).join('\n')}
+${d.mats.map((m, k) => `<details class="evd" id="m${k + 1}" data-n="${esc(m.n)}" data-p="${Math.round(m.p * 1e4) / 1e4}"${p.jt ? ` data-q="${p.jt.map(x => (p.qx[m.n] || {})[x.k] || 0).join(' ')}"` : ''} data-c="${m.c}"${k ? '' : ' open'}><summary><i style="background:${m.c}"></i><b>${esc(m.n)}</b><span>${pl(m.t.length, 'assunto', 'assuntos')}${m.med ? '' : ', estimada'}</span></summary><ol>${m.t.map(t => `<li${p.jt ? ` data-x="${t.x}"` : ''}>${esc(t.n)}<b${t.i >= 8 ? ' class="a"' : ''}>${num(t.i)}</b>${tagJ(p, t)}</li>`).join('')}</ol></details>`).join('\n')}
 <h2>Do edital ao que estudar hoje</h2>
 <p>A planilha e o PDF trazem colunas de teoria, questões, acertos e revisões para você marcar. Se preferir não preencher nada, a Central Concurseira faz isso sozinha: encaixa estes assuntos no seu horário de trabalho, começa pelo que mais cai, abre o seu curso e marca cada revisão antes de você esquecer.</p>
 <p><a class="b p" href="${abre}" rel="nofollow">Montar meu cronograma</a></p>
 ${irmaos.length ? `<h2>Outros editais ${esc(p.org)}</h2>${lista(irmaos)}` : ''}${carreira.length ? `<h2>O mesmo tipo de cargo em outros lugares</h2>${lista(carreira)}` : ''}
-<p class="evm">${reg ? `Página feita a partir d${esc(reg)}, <a href="${esc(d.fonte)}" rel="noopener nofollow" target="_blank">neste documento</a>. Quando o edital sair, confira nele o texto completo.` : `Página feita a partir do <a href="${esc(p.pagina || d.fonte)}" rel="noopener nofollow" target="_blank">edital oficial</a>. Confira nele o texto completo e as retificações.`}${trunc ? ' Assuntos muito longos aparecem resumidos, com reticências.' : ''} A Central Concurseira não tem vínculo com o órgão nem com a banca.</p>
+<p class="evm">${p.jt ? `Os assuntos iguais foram unidos por nós, e os nomes podem mudar em relação ao texto oficial. ${eLis(p.jt.map(x => { const q = P.find(y => y.e.id === x.id); return q ? `<a href="/edital-verticalizado/${q.slug}/">${esc(x.n)}</a>` : esc(x.n); }))} têm página própria, com o texto de cada edital. ` : ''}${reg ? `Página feita a partir d${esc(reg)}, <a href="${esc(d.fonte)}" rel="noopener nofollow" target="_blank">neste documento</a>. Quando o edital sair, confira nele o texto completo.` : `Página feita a partir do <a href="${esc(p.pagina || d.fonte)}" rel="noopener nofollow" target="_blank">edital oficial</a>. Confira nele o texto completo e as retificações.`}${trunc ? ' Assuntos muito longos aparecem resumidos, com reticências.' : ''} A Central Concurseira não tem vínculo com o órgão nem com a banca.</p>
 </main>
 ${pe}<script src="/marca/vertical.js" defer></script><script src="/marca/edital.js" defer></script><script src="/config.js"></script><script src="/marca/conta.js" data-conta="pag"></script></body></html>`;
   fs.mkdirSync(path.join(SAI, p.slug)); fs.writeFileSync(path.join(SAI, p.slug, 'index.html'), html.normalize('NFC'));
